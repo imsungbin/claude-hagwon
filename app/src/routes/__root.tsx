@@ -3,6 +3,7 @@ import { Outlet, createRootRoute, HeadContent, Scripts, Link, useRouter, useRout
 import baseCss from '../styles/base.css?url'
 import { localeStore, m, useUiLocale, useUiLocaleSync } from '../i18n'
 import { useHydrated } from '../lib/hydrated'
+import { withBase } from '../lib/base'
 import { SERVER_STORAGE_STATUS, storageStatus, subscribeStorageStatus } from '../lib/storage'
 import { ErrorRecovery } from '../components/ErrorRecovery'
 import { useSettings } from '../settings/store'
@@ -40,10 +41,10 @@ export const Route = createRootRoute({
     ],
     links: [
       { rel: 'stylesheet', href: baseCss },
-      { rel: 'icon', href: '/favicon.ico', sizes: '32x32' },
-      { rel: 'icon', href: '/favicon.svg', type: 'image/svg+xml' },
-      { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' },
-      { rel: 'manifest', href: '/manifest.webmanifest' },
+      { rel: 'icon', href: withBase('/favicon.ico'), sizes: '32x32' },
+      { rel: 'icon', href: withBase('/favicon.svg'), type: 'image/svg+xml' },
+      { rel: 'apple-touch-icon', href: withBase('/apple-touch-icon.png') },
+      { rel: 'manifest', href: withBase('/manifest.webmanifest') },
     ],
   }),
   component: RootComponent,
@@ -183,7 +184,7 @@ function treePath(el: Element | null): number[] | null {
 function NavLink({ to, exact, className, neutral, children }: { to: '/' | '/exam' | '/study' | '/settings'; exact?: boolean; className?: string; neutral: boolean; children: ReactNode }) {
   if (neutral)
     return (
-      <a href={to} className={className}>
+      <a href={withBase(to)} className={className}>
         {children}
       </a>
     )

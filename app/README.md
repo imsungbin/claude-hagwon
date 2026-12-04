@@ -54,6 +54,14 @@ CI (`../.github/workflows/ci.yml`) runs all of the above on every push and pull 
 - `scripts/csp.ts` hashes every inline `<script>` in the prerendered HTML and writes the hashes into the Content-Security-Policy in `dist/client/_headers`. Those scripts are the boot script that applies a saved theme and hides the default exam's content from someone who chose another exam until hydration (`BOOT_SCRIPT` in `src/settings/boot.ts`) and TanStack Start's hydration scripts, which embed hashed chunk names. Edit the policy in `public/_headers`: its `'inline-script-hashes'` placeholder is replaced at build time. The build fails if the placeholder is missing or a header line exceeds the 2,000-character limit on Pages. `src/settings/csp.test.ts` checks that the hash matches the boot script exactly as React renders it.
 - Scripts never get `'unsafe-inline'`. Styles do, because the prerendered markup has React `style` attributes and React 19 hoists the mascot's `<style>`.
 
+## Deploy (GitHub Pages)
+
+The live site is https://imsungbin.github.io/claude-hagwon/. `.github/workflows/pages.yml` builds and deploys it on every push to `main`.
+
+- The site is served under `/claude-hagwon/`. The workflow builds with `BASE_PATH` set to that path, so Vite prefixes every asset URL and TanStack Start sets the router's basepath to match. URLs written by hand (head links, plain `<a>` elements) go through `withBase()` in `src/lib/base.ts`. `manifest.webmanifest` uses URLs relative to itself.
+- Without `BASE_PATH` the build targets a domain root, as below and in the e2e suite.
+- GitHub Pages serves `404.html` (the shell copy) with status 404 for any path without a file, including mock exam results (`/exam/result/<id>`), and the app renders the right page from it. It reads neither `_headers` nor `_redirects`, so the workflow drops them; the site has no CSP or other security headers there.
+
 ## Deploy (Cloudflare Pages)
 
 | Setting | Value |

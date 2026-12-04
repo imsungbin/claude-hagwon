@@ -4,6 +4,10 @@ import viteReact from '@vitejs/plugin-react'
 import { paraglideVitePlugin } from '@inlang/paraglide-js'
 
 export default defineConfig({
+  // Path the site is served under. "/" for a domain root (Cloudflare Pages, local serve, e2e);
+  // the GitHub Pages workflow sets BASE_PATH=/<repo>/. TanStack Start derives the router's
+  // basepath from it; hand-written URLs go through withBase() (src/lib/base.ts).
+  base: process.env.BASE_PATH || '/',
   server: {
     port: 3000,
   },

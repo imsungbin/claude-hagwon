@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { m } from '../i18n'
 import { downloadBackup } from '../settings/download'
+import { withBase } from '../lib/base'
 
 /**
  * Shown only when a screen throws while rendering (router errorComponent). Calm and plain:
@@ -27,7 +28,7 @@ export function ErrorRecovery({ error }: { error?: unknown }) {
         <button type="button" className="cta" data-variant="primary" onClick={() => window.location.reload()}>
           {m.error_reload()}
         </button>
-        <a href="/" className="cta" data-variant="secondary">
+        <a href={withBase('/')} className="cta" data-variant="secondary">
           {m.common_back_home()}
         </a>
         <button type="button" className="cta" data-variant="secondary" onClick={() => setExportFailed(!downloadBackup())}>

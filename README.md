@@ -18,6 +18,8 @@ Anthropic Claude 인증(Partner Certification)을 준비하는 한국어 사용�
 
 ## 모의시험 앱 (`app/`)
 
+**바로 풀어 보기: https://imsungbin.github.io/claude-hagwon/**
+
 실전과 같은 조건(문항 수, 120분, 1000점 환산)의 모의시험과, 틀린 문제를 간격을 두고 다시 푸는 학습 모드. 문제는 영어 원문, 해설은 한국어 기본(영어 전환 가능). 백엔드와 계정 없이 진행 기록은 브라우저에만 저장한다.
 
 ```sh
