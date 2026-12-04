@@ -140,3 +140,7 @@ node app/scripts/notes/validate-notes.ts --self-test
 ```
 
 Failures print as `file:line rule: message`, then a summary line; exit code 1 on any failure. Coverage (tasks with no note) is reported, never a failure. English files (`<taskId>.en.md`) are skipped until their shape is defined. `parseNote()` and `validateNote()` are exported for reuse.
+
+## Reference titles
+
+`node app/scripts/notes/ref-titles.ts` writes `ref-titles.json` (real page title for every URL cited in `research/ledger/*/*.json`, read from the cache; never typed by hand) and lists pages without a title. `--check` writes nothing and exits 1 when a ledger URL has no title.

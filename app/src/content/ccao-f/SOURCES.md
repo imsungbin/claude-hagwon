@@ -32,7 +32,7 @@ Fact-check edits made during that pass (recorded in `app/scripts/import-ccao-f/d
 - evg Question 6: dropped the "(>20k token)" figure from the stem. The 12/7 guide does not test recall of published figures.
 - evg Question 9: "Artifacts display content but don't compute" overstated the limitation, because artifacts can draw charts with code. We reworded it and now cite the Help Center article on file creation (https://support.claude.com/en/articles/12111783) instead of the API tool doc.
 
-Accuracy edits made later (2026-12-05, also in `data/review.json`, applied by the importer; keys unchanged). Explanations and option rationales may be edited for accuracy and documentation links (`refs`) added in this way, and each affected item is listed here:
+Accuracy edits made later (2026-12-05, also in `data/review.json`, applied by the importer; keys unchanged). Items edited in this way are counted per source below, and the exact edit of each is in `data/review.json`. The earliest of these edits are listed here:
 
 - chi sequencing #4: removed "the documented troubleshooting order", for which we found no documentation; the explanation now calls it the order that fits the failure.
 - ray practice-exam-03 #32: removed the claim that Sonnet is a defensible tier for Research; Research runs on Claude Opus 5.5 whichever model the chat uses (https://support.claude.com/en/articles/11088861-use-research-on-claude).
@@ -43,6 +43,10 @@ The import pass gave these reasons for `needs-fix`:
 
 - **Out of scope for the 12/7 guide.** The guide says items "do not require recall of published figures such as pricing, context-window sizes, or rate limits". It also no longer names models in its tasks and targets business users rather than developers. Items whose answer turns on such recall, on model or version trivia, or on API and developer internals are marked `needs-fix`.
 - **A broken or contradictory key**, or an explanation that contradicts the keyed option.
+
+## Edits after import
+
+On 2026-12-05 we made further changes across the bank, in addition to the edits listed above and under each source. We rewrote the Korean explanation and option rationales of every eligible question. We added English option rationales where the source had none, edited some English explanations and existing option rationales so that they match current Claude documentation, added official documentation links (`refs`), and marked more questions `needs-fix`. No stem, option text or answer key was changed in this pass; the few earlier changes to those are listed above and under each source. Every English change to a source's text is kept per question in `app/scripts/import-ccao-f/data/review.json` (the fields `rationales`, `edits`, `explanation`, `optionRationales` and `refs`, under the key `<source>:<original id>`), so a reader can see the exact edit, and the importer re-applies it. The English edits are changes to the sources' text for the purposes of their licences; each source's section below gives its counts.
 
 ## pre: preporato/claude-certification-guide
 
@@ -60,6 +64,7 @@ The import pass gave these reasons for `needs-fix`:
   - The explanations name options with `{a}`…`{e}` placeholders. We replaced each placeholder with the option's own text in “curly quotes”, never with a letter.
   - We removed "(Select TWO)" from stems; `type` and `selectCount` carry it.
   - In the 12 worked questions, the explanations' letter references ("Option B assumes…, C invents…") were reworded to name the option's content. Nothing else changed.
+- Later edits (2026-12-05): 40 questions got English option rationales the source did not have, 14 questions had their English explanation or an existing option rationale edited, 38 questions got official documentation links (`refs`), and 1 is marked `needs-fix` (this count includes the ones marked at import, described above). The exact wording of every English change is recorded per question under the key `pre:<original id>` in `app/scripts/import-ccao-f/data/review.json` (`rationales` for added rationales, `edits` or `explanation` and `optionRationales` for edited text, `refs` for links). No stem, option text or answer key was changed in this pass.
 
 ## mkh: mkhalid1/claude-certification-study-notes
 
@@ -72,6 +77,7 @@ The import pass gave these reasons for `needs-fix`:
   - We reformatted the items into JSON.
   - Each "**A** is wrong because …" line became that option's rationale, written as "Wrong because …".
   - We removed "(Choose two.)" from stems.
+- Later edits (2026-12-05): 1 question had its English explanation or an existing option rationale edited, 22 questions got official documentation links (`refs`), and none is marked `needs-fix`. The exact wording of every English change is recorded per question under the key `mkh:<original id>` in `app/scripts/import-ccao-f/data/review.json` (`rationales` for added rationales, `edits` or `explanation` and `optionRationales` for edited text, `refs` for links). No stem, option text or answer key was changed in this pass.
 
 ## jor: JordiiSM/claude-certified-associate-practice-questions
 
@@ -88,6 +94,7 @@ The import pass gave these reasons for `needs-fix`:
   - Each explanation keeps its "References:" list as Markdown links.
   - The question wording is unchanged.
   - Any Korean translation added later goes in a `ko` field and counts as a further change.
+- Later edits (2026-12-05): 10 questions got English option rationales the source did not have, 2 questions had their English explanation or an existing option rationale edited, 9 questions got official documentation links (`refs`), and none is marked `needs-fix`. The exact wording of every English change is recorded per question under the key `jor:<original id>` in `app/scripts/import-ccao-f/data/review.json` (`rationales` for added rationales, `edits` or `explanation` and `optionRationales` for edited text, `refs` for links). No stem, option text or answer key was changed in this pass.
 
 ## chi: chitboon/ccao-f-field-guide
 
@@ -118,6 +125,7 @@ The import pass gave these reasons for `needs-fix`:
     - sequencing #4: see "Accuracy edits made later" above: one explanation phrase removed as unsupported.
     - frameworks #1 and #27: in the source, a letter-relabelling slip turned "one of the 4Ds" into "a *different* B" and "A statement" into "B statement". We restored the intended words.
   - Any Korean translation added later goes in a `ko` field and counts as a further change.
+- Later edits (2026-12-05): 46 questions got English option rationales the source did not have, 100 questions had their English explanation or an existing option rationale edited, 85 questions got official documentation links (`refs`), and 6 are marked `needs-fix` (this count includes the ones marked at import, described above). The exact wording of every English change is recorded per question under the key `chi:<original id>` in `app/scripts/import-ccao-f/data/review.json` (`rationales` for added rationales, `edits` or `explanation` and `optionRationales` for edited text, `refs` for links). No stem, option text or answer key was changed in this pass.
 
 ## ray: raybeecham/claude-certified-associate-foundations
 
@@ -133,6 +141,7 @@ The import pass gave these reasons for `needs-fix`:
   - We reformatted the items into JSON.
   - We removed the "**Select two.**" / "**Select three.**" markers from stems.
   - The wording is otherwise unchanged; the rationales name no option letters.
+- Later edits (2026-12-05): 60 questions got English option rationales the source did not have, 3 questions had their English explanation or an existing option rationale edited, 52 questions got official documentation links (`refs`), and none is marked `needs-fix`. The exact wording of every English change is recorded per question under the key `ray:<original id>` in `app/scripts/import-ccao-f/data/review.json` (`rationales` for added rationales, `edits` or `explanation` and `optionRationales` for edited text, `refs` for links). No stem, option text or answer key was changed in this pass.
 
 ## fou: foundersbr/anthropic-simulate-exame
 
@@ -153,6 +162,7 @@ The import pass gave these reasons for `needs-fix`:
   - The author writes the correct option first and lets the simulator shuffle. When an item has no `ans`, the key defaults to the first option. We shuffled each item's options once at import, deterministically.
   - The importer's review read every key against its stem and explanation, and found no wrong key.
   - We removed "(Select 2.)" from stems, together with a stray ")" that the source's marker left at the end of some stems.
+- Later edits (2026-12-05): 198 questions got English option rationales the source did not have, 3 questions had their English explanation or an existing option rationale edited, 158 questions got official documentation links (`refs`), and 4 are marked `needs-fix` (this count includes the ones marked at import, described above). The exact wording of every English change is recorded per question under the key `fou:<original id>` in `app/scripts/import-ccao-f/data/review.json` (`rationales` for added rationales, `edits` or `explanation` and `optionRationales` for edited text, `refs` for links). No stem, option text or answer key was changed in this pass.
 
 ## ame: Amey-Thakur/CLAUDE-CERTIFICATIONS
 
@@ -173,6 +183,7 @@ The import pass gave these reasons for `needs-fix`:
   - We reformatted the items into JSON.
   - The rationales cite options with parenthesised letters ("Self-checking (B) is not independent evidence"). We deleted these or reworded them to name the option's content.
   - The rest of the wording is unchanged.
+- Later edits (2026-12-05): 72 questions got English option rationales the source did not have, 64 questions had their English explanation or an existing option rationale edited, 59 questions got official documentation links (`refs`), and 2 are marked `needs-fix` (this count includes the ones marked at import, described above). The exact wording of every English change is recorded per question under the key `ame:<original id>` in `app/scripts/import-ccao-f/data/review.json` (`rationales` for added rationales, `edits` or `explanation` and `optionRationales` for edited text, `refs` for links). No stem, option text or answer key was changed in this pass.
 
 ## evg: evggzzz/ccao-f-guide
 
@@ -196,6 +207,7 @@ The import pass gave these reasons for `needs-fix`:
   - We reworded letter references in the explanations to name the option's content.
   - The "[Source: …]" citations are kept.
   - Any Korean translation added later goes in a `ko` field and counts as a further change.
+- Later edits (2026-12-05): 5 questions got English option rationales the source did not have, 11 questions had their English explanation or an existing option rationale edited, 4 questions got official documentation links (`refs`), and 7 are marked `needs-fix` (this count includes the ones marked at import, described above). The exact wording of every English change is recorded per question under the key `evg:<original id>` in `app/scripts/import-ccao-f/data/review.json` (`rationales` for added rationales, `edits` or `explanation` and `optionRationales` for edited text, `refs` for links). No stem, option text or answer key was changed in this pass.
 
 ## Not imported
 

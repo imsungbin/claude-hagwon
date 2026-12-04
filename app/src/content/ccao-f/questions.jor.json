@@ -45,8 +45,32 @@
     ],
     "explanation": {
       "en": "Anthropic's guidance is that, whichever model you are on, if Claude did not do as well as expected you should try a higher effort first before moving up a model; higher effort means more thorough responses. Asking Claude to confirm its own output is not a check, and the incognito chat changes what is saved, not how thoroughly the documents are analyzed.\n\nReferences:\n- Which Claude model is best to use for knowledge work (https://claude.com/resources/articles/using-claude-opus-5-5-as-your-daily-driver-for-knowledge-work)\n- Change the model, effort, and thinking settings (https://support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings)",
-      "ko": "Anthropic의 안내는 어떤 모델을 쓰든 Claude가 기대만큼 해내지 못했다면 모델을 올리기 전에 effort를 먼저 높여 보라는 것이에요. effort가 높을수록 응답이 더 철저해져요. Claude에게 자기 출력을 확인하게 하는 것은 검증이 아니고, incognito chat은 무엇이 저장되는지를 바꿀 뿐 문서를 얼마나 철저히 분석하는지는 바꾸지 않아요.\n\n참고:\n- Which Claude model is best to use for knowledge work (https://claude.com/resources/articles/using-claude-opus-5-5-as-your-daily-driver-for-knowledge-work)\n- Change the model, effort, and thinking settings (https://support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings)"
+      "ko": "요청은 분명했는데 기본 effort에서 정책 속 예외 몇 가지를 놓쳤어요. 어떤 모델을 쓰든 Claude가 기대만큼 해내지 못하면, 모델을 올리기 전에 effort부터 높여 봐요. effort가 높을수록 응답이 더 철저해져요. Claude에게 자기 출력을 확인하게 해도 검증이 되지 않아요. incognito chat은 무엇이 저장되는지를 바꿀 뿐, 문서를 얼마나 철저히 분석하는지는 바꾸지 않아요.\n\n참고:\n- Which Claude model is best to use for knowledge work (https://claude.com/resources/articles/using-claude-opus-5-5-as-your-daily-driver-for-knowledge-work)\n- Change the model, effort, and thinking settings (https://support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings)"
     },
+    "optionRationales": {
+      "A": {
+        "en": "An incognito chat changes what is saved, not how thoroughly the policies are analyzed.",
+        "ko": "incognito chat은 무엇이 저장되는지만 바꿀 뿐, 정책을 얼마나 철저히 분석하는지는 그대로예요."
+      },
+      "C": {
+        "en": "Missed exceptions call for more thorough responses through higher effort; a faster model only speeds up iteration.",
+        "ko": "묻힌 예외를 잡으려면 effort를 높여 더 철저한 응답을 받아야 하는데, 빠른 모델로 바꾸면 반복 속도만 올라가요."
+      },
+      "D": {
+        "en": "Asking Claude to confirm its own output is not a check, so buried exceptions can stay missed.",
+        "ko": "Claude가 스스로 놓친 게 없다고 답해도 검증이 아니라서, 묻힌 예외가 그대로 빠져 있을 수 있어요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://claude.com/resources/articles/using-claude-opus-5-5-as-your-daily-driver-for-knowledge-work",
+        "title": "Which Claude model is best to use for knowledge work"
+      },
+      {
+        "url": "https://support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings",
+        "title": "Change the model, effort, and thinking settings"
+      }
+    ],
     "source": {
       "name": "JordiiSM/claude-certified-associate-practice-questions",
       "url": "https://github.com/JordiiSM/claude-certified-associate-practice-questions/blob/f42d441e5974a5d8860effdcff604984f9e5cb5e/README.md",
@@ -105,8 +129,28 @@
     ],
     "explanation": {
       "en": "An uploaded PDF is a fixed copy, whereas Google Docs added to chats and projects from Google Drive sync from Drive, so the project keeps working from the latest version; this is available because her project is private. A more capable model is a real option applied to the wrong layer: the problem is stale knowledge, and no model can know prices that are missing from the copy it was given.\n\nReferences:\n- Use Google Workspace connectors (https://support.claude.com/en/articles/10166901-use-google-workspace-connectors)\n- Google Drive (https://claude.com/docs/connectors/google/drive)",
-      "ko": "업로드한 PDF는 고정된 사본이지만, Google Drive에서 채팅과 Project에 추가한 Google Docs는 Drive와 동기화되므로 Project가 항상 최신 버전으로 작업해요. 매니저의 Project가 비공개라서 이 방법을 쓸 수 있어요. 더 성능이 높은 모델은 실제로 있는 선택지이지만 잘못된 층에 적용한 것이에요. 문제는 오래된 지식이고, 어떤 모델도 받은 사본에 없는 가격을 알 수는 없어요.\n\n참고:\n- Use Google Workspace connectors (https://support.claude.com/en/articles/10166901-use-google-workspace-connectors)\n- Google Drive (https://claude.com/docs/connectors/google/drive)"
+      "ko": "두 달 전에 올린 PDF는 고정된 사본이라 가격 팀이 고친 내용이 들어오지 않아요. Google Drive에서 채팅이나 Project에 추가한 Google Docs는 Drive와 동기화돼요. 그래서 Project가 늘 최신 버전으로 작업해요. 매니저의 Project가 비공개라서 이 방법을 쓸 수 있어요. 더 성능이 높은 모델로 바꾸는 방법도 실제로 있지만 고칠 곳이 달라요. 문제는 오래된 지식이고, 받은 사본에 없는 가격은 어떤 모델도 알 수 없어요.\n\n참고:\n- Use Google Workspace connectors (https://support.claude.com/en/articles/10166901-use-google-workspace-connectors)\n- Google Drive (https://claude.com/docs/connectors/google/drive)"
     },
+    "optionRationales": {
+      "A": {
+        "en": "The PDF stays a fixed copy, so an instruction to disregard old prices cannot supply the prices the team has changed.",
+        "ko": "PDF 사본은 그대로라서, 오래된 가격을 무시하라고 해도 가격 팀이 바꾼 새 가격은 들어오지 않아요."
+      },
+      "B": {
+        "en": "Keeps the manual re-uploads she wants to avoid, and wrong prices reach answers until she notices them.",
+        "ko": "피하려던 수동 재업로드를 계속해야 하고, 매니저가 알아채기 전까지는 틀린 가격이 답에 나가요."
+      },
+      "C": {
+        "en": "No model can know prices missing from the copy it was given; the problem is stale knowledge, not the model.",
+        "ko": "받은 사본에 없는 가격은 어떤 모델도 알 수 없어요. 고칠 곳은 모델이 아니라 오래된 지식이에요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://support.claude.com/en/articles/10166901-use-google-workspace-connectors",
+        "title": "Use Google Workspace connectors"
+      }
+    ],
     "source": {
       "name": "JordiiSM/claude-certified-associate-practice-questions",
       "url": "https://github.com/JordiiSM/claude-certified-associate-practice-questions/blob/f42d441e5974a5d8860effdcff604984f9e5cb5e/README.md",
@@ -165,8 +209,32 @@
     ],
     "explanation": {
       "en": "An internal draft whose purpose is to choose what to research can carry unverified figures if they are clearly labelled, while anything that later supports a decision or leaves the team must meet the higher standard. Full verification before an exploratory workshop over-invests in figures the team may discard, and deleting the numbers removes the material it needs to discuss. Circulating without a label relies on readers guessing which figures are unchecked.\n\nReferences:\n- AI Fluency: Framework & Foundations (https://academy.claude.com/courses/ai-fluency-framework-foundations)\n- Reduce hallucinations (https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations)",
-      "ko": "무엇을 조사할지 고르는 것이 목적인 내부 초안에는 분명히 표시만 해 두면 검증되지 않은 수치가 들어가도 돼요. 다만 나중에 결정을 뒷받침하거나 팀 밖으로 나가는 내용은 더 높은 기준을 통과해야 해요. 탐색용 워크숍 전에 모두 검증하는 것은 버려질 수도 있는 수치에 과하게 투자하는 것이고, 숫자를 지우면 논의에 필요한 자료가 사라져요. 표시 없이 돌리면 어떤 수치가 확인되지 않았는지 읽는 사람이 짐작해야 해요.\n\n참고:\n- AI Fluency: Framework & Foundations (https://academy.claude.com/courses/ai-fluency-framework-foundations)\n- Reduce hallucinations (https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations)"
+      "ko": "워크숍은 무엇을 제대로 조사할지 고르는 내부 자리예요. 그래서 검증되지 않은 시장 규모 수치도 분명히 표시해 두면 자료에 넣어도 돼요. 다만 나중에 결정을 뒷받침하거나 팀 밖으로 나가는 수치는 더 높은 기준을 통과해야 해요. 탐색용 워크숍 전에 모두 검증하면 팀이 버릴 수도 있는 수치에 공을 너무 많이 들여요. 수치를 지우면 팀이 논의할 자료가 사라져요. 표시 없이 돌리면 어떤 수치를 확인하지 않았는지 읽는 사람이 짐작해야 해요.\n\n참고:\n- AI Fluency: Framework & Foundations (https://academy.claude.com/courses/ai-fluency-framework-foundations)\n- Reduce hallucinations (https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations)"
     },
+    "optionRationales": {
+      "A": {
+        "en": "Deleting the figures removes the material the team needs to discuss which opportunities to research.",
+        "ko": "수치를 모두 지우면 어떤 시장 기회를 조사할지 팀이 논의할 자료가 사라져요."
+      },
+      "B": {
+        "en": "Full verification before an exploratory workshop over-invests in figures the team may discard, and delays the session.",
+        "ko": "탐색용 워크숍이라 팀이 버릴 수도 있는 수치까지 모두 검증하느라 공을 너무 들이고, 워크숍까지 미뤄요."
+      },
+      "D": {
+        "en": "Without a label, readers have to guess which figures are unchecked, even if they know Claude can make mistakes.",
+        "ko": "팀원 모두 Claude가 사실 오류를 낼 수 있다고 알아도, 표시가 없으면 어떤 수치를 확인하지 않았는지 짐작해야 해요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-diligence",
+        "title": "A closer look at Diligence"
+      },
+      {
+        "url": "https://academy.claude.com/tutorials/can-you-trust-what-ai-tells-you",
+        "title": "Can you trust what AI tells you?"
+      }
+    ],
     "source": {
       "name": "JordiiSM/claude-certified-associate-practice-questions",
       "url": "https://github.com/JordiiSM/claude-certified-associate-practice-questions/blob/f42d441e5974a5d8860effdcff604984f9e5cb5e/README.md",
@@ -224,9 +292,29 @@
       "B"
     ],
     "explanation": {
-      "en": "Anthropic's guidance warns against over-constrained roles such as an expert who only speaks in jargon and never makes mistakes, and notes that stating the perspective and audience you want is often more effective than a persona. Simply removing the persona and shortening the text does not tell Claude who the readers are, so the jargon problem can remain.\n\nReferences:\n- Best practices for prompt engineering (https://claude.com/resources/articles/best-practices-for-prompt-engineering)",
-      "ko": "Anthropic의 안내는 전문 용어로만 말하고 절대 실수하지 않는 전문가처럼 지나치게 제약된 역할을 피하라고 하고, 원하는 관점과 독자를 밝히는 편이 페르소나보다 효과적인 경우가 많다고 해요. 페르소나를 빼고 글만 줄이면 독자가 누구인지 Claude에게 알려 주지 않으므로 전문 용어 문제가 남을 수 있어요.\n\n참고:\n- Best practices for prompt engineering (https://claude.com/resources/articles/best-practices-for-prompt-engineering)"
+      "en": "Naming the readers and what the statement has to explain (a plain-language statement for households, covering impact and next steps) does more for the jargon problem than a persona. A role limited to industry terminology tells Claude nothing about who it is writing for. Removing the persona and only shortening the text still does not tell Claude who the readers are, so the jargon problem can remain.\n\nReferences:\n- Best practices for prompt engineering (https://claude.com/resources/articles/best-practices-for-prompt-engineering)",
+      "ko": "가정 고객에게 영향과 다음 조치를 쉬운 말로 설명하라고 독자와 내용을 밝혀요. 이편이 페르소나보다 전문 용어 문제를 더 잘 풀어요. 업계 용어로만 말하라는 역할은 누가 읽을 글인지 Claude에게 알려 주지 않아요. 페르소나를 빼고 글만 줄여도 독자가 누구인지 모르니 전문 용어 문제가 남을 수 있어요.\n\n참고:\n- Best practices for prompt engineering (https://claude.com/resources/articles/best-practices-for-prompt-engineering)"
     },
+    "optionRationales": {
+      "A": {
+        "en": "A shorter statement still does not tell Claude who the readers are, so the jargon can remain.",
+        "ko": "글이 짧아져도 독자가 가정 고객이라는 건 Claude가 모르니 전문 용어가 남을 수 있어요."
+      },
+      "C": {
+        "en": "Keeps the jargon-only persona; a reminder to avoid mistakes says nothing about the household audience.",
+        "ko": "업계 용어로만 말하라는 페르소나가 그대로라서, 실수하지 말라는 말을 더해도 가정 고객이 이해할 말로 바뀌지 않아요."
+      },
+      "D": {
+        "en": "A more capable model still gets the jargon-only persona and no audience, so the jargon problem remains.",
+        "ko": "더 성능이 높은 모델도 업계 용어로만 말하라는 페르소나를 받고 독자는 모르니 전문 용어 문제가 그대로예요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-description",
+        "title": "A closer look at Description · AI Fluency: Framework and foundations"
+      }
+    ],
     "source": {
       "name": "JordiiSM/claude-certified-associate-practice-questions",
       "url": "https://github.com/JordiiSM/claude-certified-associate-practice-questions/blob/f42d441e5974a5d8860effdcff604984f9e5cb5e/README.md",
@@ -285,8 +373,32 @@
     ],
     "explanation": {
       "en": "The defect is the output format, and the prompting guidance is to be specific about the output format and constraints you want; Claude can also produce CSV files through code execution. A more capable model still cannot know the tool's import schema unless the request states it, and a dashboard is the wrong format for an import.\n\nReferences:\n- Prompting best practices (https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)\n- Create and edit files with Claude (https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude)",
-      "ko": "결함은 출력 형식에 있고, 프롬프트 안내는 원하는 출력 형식과 제약을 구체적으로 밝히라는 것이에요. Claude는 코드 실행으로 CSV 파일도 만들 수 있어요. 더 성능이 높은 모델도 요청에 적혀 있지 않으면 도구의 가져오기 스키마를 알 수 없고, 대시보드는 가져오기에 맞지 않는 형식이에요.\n\n참고:\n- Prompting best practices (https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)\n- Create and edit files with Claude (https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude)"
+      "ko": "티켓 도구는 정해진 네 열이 순서대로 있는 CSV만 가져오니, 문제는 출력 형식이에요. 원하는 출력 형식과 제약은 요청에 딱 집어 적어야 해요. Claude는 코드 실행으로 CSV 파일도 만들 수 있어요. 성능이 더 높은 모델이라도 요청에 없는 열과 순서는 알 수 없고, 대시보드는 가져오기에 맞지 않는 형식이에요.\n\n참고:\n- Prompting best practices (https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)\n- Create and edit files with Claude (https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude)"
     },
+    "optionRationales": {
+      "A": {
+        "en": "Shorter, more consistent summaries are still bullets, not the four-column CSV the tool imports.",
+        "ko": "짧고 고르게 다듬어도 글머리 요약일 뿐, 도구가 가져오는 네 열짜리 CSV가 아니에요."
+      },
+      "C": {
+        "en": "A more capable model still cannot know the tool's import schema unless the request states it.",
+        "ko": "성능이 더 높은 모델이라도 요청에 적혀 있지 않은 열과 순서는 알 수 없어요."
+      },
+      "D": {
+        "en": "A dashboard is the wrong format for an import; the tool takes only CSV files.",
+        "ko": "대시보드는 가져오기에 맞지 않는 형식이라서, CSV 파일만 가져오는 티켓 도구에 넣을 수 없어요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+        "title": "Prompting best practices"
+      },
+      {
+        "url": "https://academy.claude.com/courses/claude-101/your-first-conversation-with-claude",
+        "title": "Your first conversation with Claude · Claude 101"
+      }
+    ],
     "source": {
       "name": "JordiiSM/claude-certified-associate-practice-questions",
       "url": "https://github.com/JordiiSM/claude-certified-associate-practice-questions/blob/f42d441e5974a5d8860effdcff604984f9e5cb5e/README.md",
@@ -345,8 +457,32 @@
     ],
     "explanation": {
       "en": "Each project has its own memory, but in a project Claude also uses your memory from chats outside projects; the help center says that to keep a project's memory fully separate you turn off Use account memory under Memory on the project's page. Reset permanently deletes all memories, including project memories, and incognito is not available for chats inside projects.\n\nReferences:\n- Use Claude's chat search and memory to build on previous context (https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context)\n- How can I create and manage projects? (https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects)",
-      "ko": "Project마다 자체 memory가 있지만, Project 안에서 Claude는 Project 밖 채팅의 memory도 함께 써요. Help Center는 Project의 memory를 완전히 분리하려면 Project 페이지의 Memory에서 Use account memory를 끄라고 안내해요. 초기화(Reset)는 Project memory까지 포함해 모든 memory를 영구 삭제하고, incognito chat은 Project 안의 채팅에서는 쓸 수 없어요.\n\n참고:\n- Use Claude's chat search and memory to build on previous context (https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context)\n- How can I create and manage projects? (https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects)"
+      "ko": "Project마다 memory가 따로 있어요. 그래도 Project 안에서 Claude는 Project 밖 채팅의 memory를 함께 써요. 다른 고객사의 캠페인 톤이 끌려오는 까닭이에요. 이 Project의 memory를 완전히 분리하려면 Project 페이지의 Memory에서 Use account memory를 꺼요. 초기화(Reset)는 Project memory까지 모든 memory를 영구히 지워요. incognito chat은 Project 안의 채팅에서는 쓸 수 없어요.\n\n참고:\n- Use Claude's chat search and memory to build on previous context (https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context)\n- How can I create and manage projects? (https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects)"
     },
+    "optionRationales": {
+      "A": {
+        "en": "Incognito is not available for chats inside projects.",
+        "ko": "Project 안의 채팅에서는 incognito chat을 쓸 수 없어서 이 방법은 막혀 있어요."
+      },
+      "C": {
+        "en": "The premise is wrong: in a project, Claude also uses memory from chats outside projects.",
+        "ko": "Project 안에서도 Project 밖 채팅의 memory를 함께 쓰니, 바깥 memory를 안 쓴다는 전제가 틀렸어요."
+      },
+      "D": {
+        "en": "Reset permanently deletes all memories, including this Project's memory.",
+        "ko": "memory를 초기화하면 이 Project의 memory까지 모든 memory가 영구히 지워져요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context",
+        "title": "Use Claude's chat search and memory to build on previous context"
+      },
+      {
+        "url": "https://support.claude.com/en/articles/12260368-use-incognito-chats",
+        "title": "Use incognito chats"
+      }
+    ],
     "source": {
       "name": "JordiiSM/claude-certified-associate-practice-questions",
       "url": "https://github.com/JordiiSM/claude-certified-associate-practice-questions/blob/f42d441e5974a5d8860effdcff604984f9e5cb5e/README.md",
@@ -405,8 +541,28 @@
     ],
     "explanation": {
       "en": "With code execution and file creation, Claude can analyze uploaded data and create Excel financial models with working formulas, directly in the chat. The help center also notes that you may need to review and refine Claude's outputs to meet your exact requirements, so promising guaranteed formulas overstates capability. Saying formulas must be added by hand, or that a developer is needed, understates it.\n\nReferences:\n- Create and edit files with Claude (https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude)",
-      "ko": "코드 실행과 파일 생성이 켜져 있으면 Claude는 채팅 안에서 바로 업로드된 데이터를 분석하고 작동하는 수식이 담긴 Excel 재무 모델을 만들 수 있어요. Help Center는 정확한 요구에 맞추려면 Claude의 출력을 검토하고 다듬어야 할 수 있다고도 적고 있어서, 수식이 정확하다고 보장하는 것은 능력을 과장하는 것이에요. 수식을 손으로 넣어야 한다거나 개발자가 필요하다는 말은 능력을 과소평가해요.\n\n참고:\n- Create and edit files with Claude (https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude)"
+      "ko": "조직에 코드 실행과 파일 생성이 켜져 있어요. 그러면 Claude는 채팅 안에서 바로 업로드된 데이터를 분석할 수 있어요. 작동하는 수식이 담긴 Excel 재무 모델도 만들 수 있어요. 다만 정확한 요구에 맞추려면 Claude의 출력을 검토하고 다듬어야 할 수 있어요. 그러니 수식이 정확하다고 장담하면 능력을 부풀리는 셈이에요. 수식을 손으로 넣어야 한다거나 개발자가 필요하다고 하면 능력을 깎아내려요.\n\n참고:\n- Create and edit files with Claude (https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude)"
     },
+    "optionRationales": {
+      "A": {
+        "en": "Understates: Claude can create Excel models with working formulas, not just static tables.",
+        "ko": "Claude는 작동하는 수식이 담긴 Excel 모델도 만들 수 있어서, 고정된 표뿐이라는 말은 능력을 깎아내려요."
+      },
+      "B": {
+        "en": "Overstates: outputs may need review and refinement, so formulas cannot be guaranteed and review stays.",
+        "ko": "출력은 검토하고 다듬어야 할 수 있어서, 모든 수식을 보장하고 검토를 없애면 능력을 부풀려요."
+      },
+      "D": {
+        "en": "Understates: with code execution and file creation enabled, Claude creates the file directly in the chat, with no developer needed.",
+        "ko": "코드 실행과 파일 생성이 켜져 있으면 채팅에서 바로 파일을 만들 수 있어서, 개발자가 필요하다는 말은 능력을 깎아내려요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude",
+        "title": "Create and edit files with Claude"
+      }
+    ],
     "source": {
       "name": "JordiiSM/claude-certified-associate-practice-questions",
       "url": "https://github.com/JordiiSM/claude-certified-associate-practice-questions/blob/f42d441e5974a5d8860effdcff604984f9e5cb5e/README.md",
@@ -465,8 +621,28 @@
     ],
     "explanation": {
       "en": "Anthropic's guidance on the delegation-diligence loop says that if AI matches your known results you can use it for similar tasks, but if you cannot get there after several refinements, you have learned that the task is not one to delegate. Delegating the failed step with a sample check or while still refining ignores her own test results, and Research gathers outside sources rather than fixing the categorization of her notes.\n\nReferences:\n- Getting better results (https://academy.claude.com/courses/claude-101/getting-better-results)",
-      "ko": "위임–성실성 루프에 관한 Anthropic의 안내는 AI가 이미 아는 결과와 일치하면 비슷한 작업에 써도 되지만, 여러 번 다듬어도 거기에 이르지 못하면 그 작업은 위임할 일이 아니라는 것을 배운 것이라고 해요. 실패한 단계를 표본 검사와 함께, 또는 다듬는 동안 위임하는 것은 본인의 시험 결과를 무시하는 것이에요. Research는 외부 출처를 모을 뿐 메모 분류를 고쳐 주지 않아요.\n\n참고:\n- Getting better results (https://academy.claude.com/courses/claude-101/getting-better-results)"
+      "ko": "표 서식은 모든 시험을 통과했지만, 분류는 여러 번 다듬어도 손으로 분류한 결과와 맞지 않았어요. AI가 내가 이미 아는 결과, 곧 손으로 분류해 둔 결과와 맞으면 비슷한 작업에 써도 돼요. 여러 번 다듬어도 거기에 이르지 못하면 위임할 일이 아니라는 걸 배운 셈이에요. 실패한 분류를 표본 점검과 함께 위임하거나 다듬는 동안 위임하면 본인의 시험 결과를 무시해요. Research는 외부 출처를 모을 뿐, 메모 분류를 고쳐 주지 않아요.\n\n참고:\n- Getting better results (https://academy.claude.com/courses/claude-101/getting-better-results)"
     },
+    "optionRationales": {
+      "A": {
+        "en": "Research gathers outside sources such as published studies; it does not fix how her own notes are categorized.",
+        "ko": "Research는 공개된 연구 같은 외부 출처를 모을 뿐, 메모를 어떻게 분류할지는 고쳐 주지 않아요."
+      },
+      "B": {
+        "en": "Delegating the step that failed her test, with only a small sample check, ignores her own results.",
+        "ko": "시험에서 실패한 분류까지 위임하고 작은 표본만 보면, 본인이 직접 얻은 시험 결과를 무시해요."
+      },
+      "C": {
+        "en": "Delegating the categorization while still refining ignores that several refinements already failed to match her coding.",
+        "ko": "여러 번 다듬어도 맞지 않았는데 다듬는 동안에도 분류를 위임해서, 본인의 시험 결과를 무시해요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://academy.claude.com/courses/claude-101/getting-better-results",
+        "title": "Getting better results"
+      }
+    ],
     "source": {
       "name": "JordiiSM/claude-certified-associate-practice-questions",
       "url": "https://github.com/JordiiSM/claude-certified-associate-practice-questions/blob/f42d441e5974a5d8860effdcff604984f9e5cb5e/README.md",
@@ -525,8 +701,32 @@
     ],
     "explanation": {
       "en": "Ranking candidates is a high-risk employment use, so the Usage Policy requires a qualified person to meaningfully review each recommendation with authority to change it and requires candidates to be told AI was used; removing the irrelevant criterion addresses the observed bias. A general instruction to be unbiased or a different model leaves rankings unreviewed and undisclosed, and hiding AI's role deepens the transparency failure.\n\nReferences:\n- Usage Policy (https://www.anthropic.com/legal/aup)",
-      "ko": "후보자 순위 매기기는 고용 분야의 고위험 사용이라서, 사용 정책은 자격 있는 사람이 각 권장 사항을 바꿀 권한을 갖고 의미 있게 검토하고 후보자에게 AI가 쓰였다고 알리도록 요구해요. 관련 없는 기준을 없애면 확인된 편향도 해결돼요. 편향되지 말라는 일반 지시나 다른 모델은 순위를 검토하지도, 고지하지도 않은 채로 남겨 두고, AI의 역할을 숨기면 투명성 문제가 더 깊어져요.\n\n참고:\n- Usage Policy (https://www.anthropic.com/legal/aup)"
+      "ko": "후보자 순위를 매기는 일은 고용 분야의 고위험 사용이에요. 그래서 사용 정책은 두 가지를 요구해요. 자격 있는 사람이 순위를 하나하나 제대로 검토하고 필요하면 권고를 바꿀 권한이 있어야 해요. 후보자에게는 AI가 쓰였다고 알려야 해요. 직무와 관련 없는 경력 공백 요소를 없애면 감사에서 드러난 편향에도 대응해요. 편향되지 말라는 일반 지시를 넣거나 모델을 바꾸면 순위는 검토도 고지도 없이 넘어가요. AI의 역할을 숨기면 투명성 문제가 더 커져요.\n\n참고:\n- Usage Policy (https://www.anthropic.com/legal/aup)"
     },
+    "optionRationales": {
+      "A": {
+        "en": "A stronger model or higher effort leaves the rankings unreviewed by a qualified person and undisclosed to candidates.",
+        "ko": "모델과 effort 수준을 올려도 자격 있는 사람의 검토와 후보자 고지는 빠진 채로 남아요."
+      },
+      "B": {
+        "en": "Hiding Claude's role from hiring managers deepens the transparency failure instead of telling candidates AI is used.",
+        "ko": "채용 관리자에게까지 Claude의 역할을 숨기면, 후보자에게 AI 사용을 알리기는커녕 투명성 문제가 더 커져요."
+      },
+      "C": {
+        "en": "A general instruction to be unbiased leaves the rankings unreviewed and undisclosed.",
+        "ko": "편향되지 말라고 지시해도 순위는 사람의 검토 없이 넘어가고, 후보자도 AI가 쓰인 줄 모른 채 남아요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://www.anthropic.com/news/2026-usage-policy-update",
+        "title": "2026 Usage Policy update"
+      },
+      {
+        "url": "https://www.anthropic.com/legal/aup",
+        "title": "Usage Policy"
+      }
+    ],
     "source": {
       "name": "JordiiSM/claude-certified-associate-practice-questions",
       "url": "https://github.com/JordiiSM/claude-certified-associate-practice-questions/blob/f42d441e5974a5d8860effdcff604984f9e5cb5e/README.md",
@@ -584,8 +784,22 @@
       "D"
     ],
     "explanation": {
-      "en": "Anthropic warns against over-engineering, noting that longer, more complex prompts are not always better and that you should not use every technique at once; its advice is to start simple, add complexity only when needed and test each addition. Adding more rules makes it even harder to see which part causes the errors. Chaining by example splits the work along the wrong lines, since the examples are not stages of the task.\n\nReferences:\n- Best practices for prompt engineering (https://claude.com/resources/articles/best-practices-for-prompt-engineering)",
-      "ko": "Anthropic은 과도한 설계를 경계하며, 길고 복잡한 프롬프트가 항상 더 나은 것은 아니고 모든 기법을 한꺼번에 쓰지 말라고 해요. 단순하게 시작해 필요할 때만 복잡도를 더하고, 더할 때마다 시험해 보라는 것이 안내예요. 규칙을 더 넣으면 어느 부분이 오류를 일으키는지 보기가 더 어려워져요. 예시별로 연결하는 것은 작업을 잘못된 기준으로 나누는 것이에요. 예시는 작업의 단계가 아니기 때문이에요.\n\n참고:\n- Best practices for prompt engineering (https://claude.com/resources/articles/best-practices-for-prompt-engineering)"
+      "en": "Strip the request back to a clear core, then add techniques one at a time and keep only those that help, so that the effect of each addition can be seen. Adding more rules makes it even harder to see which part causes the errors. Chaining by example splits the work along the wrong lines, since the examples are not stages of the task.\n\nReferences:\n- Best practices for prompt engineering (https://claude.com/resources/articles/best-practices-for-prompt-engineering)",
+      "ko": "두 쪽짜리 요청에서 오류의 원인을 가려내려면 분명한 핵심만 남기고 줄여요. 그다음 기법을 하나씩 더하면서 도움이 되는 것만 남겨요. 그래야 더할 때마다 효과를 볼 수 있어요. 규칙을 더 넣으면 어느 부분이 오류를 일으키는지 보기가 더 어려워져요. 예시별로 나눠 연결하면 작업을 잘못된 기준으로 나눠요. 예시는 작업의 단계가 아니니까요.\n\n참고:\n- Best practices for prompt engineering (https://claude.com/resources/articles/best-practices-for-prompt-engineering)"
+    },
+    "optionRationales": {
+      "A": {
+        "en": "A more capable model does not reveal which part of the two-page request causes the errors.",
+        "ko": "더 성능 좋은 모델로 옮겨도 두 쪽짜리 요청의 어느 부분이 오류를 일으키는지는 그대로 알 수 없어요."
+      },
+      "B": {
+        "en": "The examples are not stages of the task, so one chained prompt per example splits the work along the wrong lines.",
+        "ko": "예시는 작업의 단계가 아니라서, 예시마다 프롬프트를 나눠 연결하면 작업을 엉뚱한 기준으로 쪼개요."
+      },
+      "C": {
+        "en": "More rules make it even harder to see which part of the request causes the errors.",
+        "ko": "규칙 섹션을 더할수록 어느 부분이 오류를 일으키는지 가려내기가 더 어려워요."
+      }
     },
     "source": {
       "name": "JordiiSM/claude-certified-associate-practice-questions",

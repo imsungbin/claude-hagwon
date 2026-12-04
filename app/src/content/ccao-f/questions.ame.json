@@ -45,8 +45,32 @@
     ],
     "explanation": {
       "en": "Unsourced quantitative claims are a classic hallucination surface; the professional move is verification against an authoritative source, keeping what survives. Plausibility is not accuracy, deleting everything discards genuinely verifiable material, and consistency across regenerations does not establish truth.",
-      "ko": "출처 없는 수치는 환각이 잘 생기는 대표적인 곳이에요. 권위 있는 출처와 대조해 검증하고, 확인된 것만 남기는 것이 맞아요. 그럴듯함이 정확성은 아니고, 전부 지우면 검증할 수 있었던 내용까지 버리게 돼요. 다시 생성해서 숫자가 같게 나와도 사실이라는 근거는 되지 않아요."
+      "ko": "출처 없이 들어간 경쟁사 세 곳의 시장 점유율 수치는 환각이 잘 생기는 대표적인 곳이에요. 실무에서는 권위 있는 출처와 대조해 검증하고, 확인된 것만 남겨요. 그럴듯하다고 정확한 것은 아니에요. 전부 지우면 검증할 수 있었던 내용까지 버리고, 다시 생성해서 숫자가 같게 나와도 사실이라는 근거가 되지 않아요."
     },
+    "optionRationales": {
+      "A": {
+        "en": "Plausibility is not accuracy; unsourced figures go into the document unchecked.",
+        "ko": "그럴듯해 보여도 정확하다는 뜻은 아니라서, 출처 없는 점유율 수치가 확인 없이 문서에 들어가요."
+      },
+      "C": {
+        "en": "Deleting all the figures discards material that could have been verified.",
+        "ko": "수치를 모두 지우면 시장 조사 자료로 검증할 수 있었던 내용까지 버려요."
+      },
+      "D": {
+        "en": "Consistency across regenerations does not establish that the numbers are true.",
+        "ko": "다시 생성할 때마다 숫자가 같게 나와도, 그 숫자가 사실이라는 근거는 되지 않아요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://academy.claude.com/courses/ai-capabilities-and-limitations/next-token-prediction",
+        "title": "Next Token Prediction"
+      },
+      {
+        "url": "https://academy.claude.com/courses/claude-101/getting-better-results",
+        "title": "Getting better results · Claude 101"
+      }
+    ],
     "source": {
       "name": "Amey-Thakur/CLAUDE-CERTIFICATIONS",
       "url": "https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/blob/8abca40db185a5ff68bec219d3dae4f087cc4823/associate-foundations/practice-questions.md",
@@ -105,8 +129,32 @@
     ],
     "explanation": {
       "en": "Structure, explicit constraints, and an example of the target format are the most effective fixes for a formatting and tone miss. Re-rolling leaves the deficiency in place, a larger model does not learn unstated requirements, and over-fragmentation destroys coherence.",
-      "ko": "형식과 어조가 어긋났을 때는 구조, 명시적인 제약, 목표 형식의 예시가 가장 효과적인 해결책이에요. 다시 돌려도 빠진 부분은 그대로이고, 더 큰 모델도 말하지 않은 요구 사항을 알아내지는 못해요. 지나치게 잘게 쪼개면 글의 일관성이 무너져요."
+      "ko": "첫 시도가 구조와 어조를 놓쳤으니 프롬프트를 다시 써요. 역할, 필요한 섹션과 순서, 어조를 적고 지난 분기 보고서를 형식 예시로 붙여요. 형식과 어조가 어긋났을 때는 구조, 분명한 제약, 목표 형식의 예시가 가장 효과적인 해결책이에요. 같은 프롬프트로 다시 돌려도 빠진 부분은 그대로예요. 더 큰 모델도 말하지 않은 요구 사항을 알아내지는 못하고, 지나치게 잘게 쪼개면 글의 일관성이 무너져요."
     },
+    "optionRationales": {
+      "A": {
+        "en": "Outputs do vary between runs, but the identical prompt still lacks the structure and tone the report needs.",
+        "ko": "실행마다 출력이 달라져도, 같은 프롬프트에는 보고서에 필요한 구조와 어조가 빠져 있어요."
+      },
+      "B": {
+        "en": "A larger model does not learn section order and tone that the prompt never states.",
+        "ko": "모델을 바꿔도 프롬프트에 적지 않은 섹션 순서와 어조는 알아내지 못해요."
+      },
+      "D": {
+        "en": "Forty single-sentence prompts fragment the report, so its coherence breaks down.",
+        "ko": "보고서를 한 문장짜리 프롬프트 40개로 쪼개면 글이 조각나서 일관성이 무너져요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+        "title": "Prompting best practices"
+      },
+      {
+        "url": "https://academy.claude.com/courses/claude-101/getting-better-results",
+        "title": "Getting better results"
+      }
+    ],
     "source": {
       "name": "Amey-Thakur/CLAUDE-CERTIFICATIONS",
       "url": "https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/blob/8abca40db185a5ff68bec219d3dae4f087cc4823/associate-foundations/practice-questions.md",
@@ -165,8 +213,32 @@
     ],
     "explanation": {
       "en": "Decomposition turns a vague compound request into a sequence of verifiable steps, each with a concrete output. Vague intensifiers do not add structure, repetition multiplies the vagueness, and more input without more structure usually worsens focus.",
-      "ko": "작업 분해는 모호한 복합 요청을 단계마다 구체적인 결과물이 나오는, 검증 가능한 순서로 바꿔요. 막연한 강조어는 구조를 더하지 않고, 같은 질문을 반복하면 모호함만 늘어요. 구조 없이 입력만 늘리면 보통 초점이 더 흐려져요."
+      "ko": "'분석하고 해결해 줘'는 두 가지가 섞인 막연한 요청이에요. 불만 주제 목록, 빈도 상위 3개, 주제별 조치안으로 나누면 단계마다 구체적인 결과물이 나와서 하나씩 검증할 수 있어요. 막연한 강조어는 구조를 더하지 않고, 같은 질문을 반복하면 모호함도 그만큼 늘어요. 구조 없이 입력만 늘리면 보통 초점이 더 흐려져요."
     },
+    "optionRationales": {
+      "A": {
+        "en": "'Be specific and detailed' is an intensifier; the request stays one vague compound task.",
+        "ko": "'구체적이고 자세하게'를 붙여도 구조는 생기지 않아서, 분석과 해결이 섞인 막연한 요청 하나로 남아요."
+      },
+      "B": {
+        "en": "Asking the same vague question three times multiplies the vagueness instead of breaking the task into steps.",
+        "ko": "막연한 질문을 세 번 해서 합치면 단계는 생기지 않고 모호함이 세 배로 늘어요."
+      },
+      "C": {
+        "en": "More feedback without more structure usually worsens focus.",
+        "ko": "구조는 그대로인데 피드백을 더 붙이면 보통 초점이 더 흐려져요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://support.claude.com/en/articles/7996857-my-prompt-isn-t-giving-me-a-helpful-answer",
+        "title": "My prompt isn’t giving me a helpful answer."
+      },
+      {
+        "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations/effective-prompting-techniques",
+        "title": "Effective prompting techniques"
+      }
+    ],
     "source": {
       "name": "Amey-Thakur/CLAUDE-CERTIFICATIONS",
       "url": "https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/blob/8abca40db185a5ff68bec219d3dae4f087cc4823/associate-foundations/practice-questions.md",
@@ -225,8 +297,28 @@
     ],
     "explanation": {
       "en": "Durable, repeated workflows belong in a Project where instructions and knowledge persist and improve. Re-pasting monthly rebuilds context by hand every time, full autonomy over financial figures without review ignores appropriate-use judgment, and spellchecking forfeits the actual value.",
-      "ko": "반복되는 지속적 워크플로는 지시와 지식이 유지되고 개선되는 Project에 두는 것이 맞아요. 매달 다시 붙여 넣으면 매번 손으로 컨텍스트를 새로 만들어야 해요. 재무 수치를 검토 없이 완전히 자율에 맡기는 것은 적절한 사용 판단을 건너뛰는 것이고, 맞춤법 검사만 하면 실제 가치를 놓쳐요."
+      "ko": "월 결산처럼 매달 되풀이되는 워크플로는 Project에 두는 게 맞아요. 코멘트 작성 관례, 이전 보고 자료, 구조 지시가 그 안에 계속 남고 점점 나아져요. 매달 새로 붙여 넣으면 컨텍스트를 매번 손으로 다시 만들어요. 재무 수치를 검토 없이 완전히 자율에 맡기면 적절한 사용인지 따져 보지 않고 넘어가요. 맞춤법 검사만 하면 실제 가치를 놓쳐요."
     },
+    "optionRationales": {
+      "B": {
+        "en": "Rebuilds the context by hand every month instead of keeping the conventions and prior packs in one place.",
+        "ko": "매달 컨텍스트를 손으로 다시 만들어야 하고, 관례와 이전 자료가 한곳에 남지 않아요."
+      },
+      "C": {
+        "en": "Hands financial figures to Claude with no review, skipping the judgment about appropriate use.",
+        "ko": "재무 수치까지 검토 없이 Claude에게 맡겨서, 적절한 사용인지 따지는 판단을 건너뛰어요."
+      },
+      "D": {
+        "en": "Leaves the drafting and formatting work untouched, forfeiting the actual value Claude could add.",
+        "ko": "코멘트 초안과 서식 작업이 그대로 사람 몫으로 남아서 Claude가 줄 실제 가치를 놓쳐요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects",
+        "title": "How can I create and manage projects?"
+      }
+    ],
     "source": {
       "name": "Amey-Thakur/CLAUDE-CERTIFICATIONS",
       "url": "https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/blob/8abca40db185a5ff68bec219d3dae4f087cc4823/associate-foundations/practice-questions.md",
@@ -285,8 +377,32 @@
     ],
     "explanation": {
       "en": "The Associate's core skill is translating a business ask into a realistic division of labor: where Claude adds value, where humans stay, and what the limits are. Unqualified yes and unqualified no both skip the analysis, and Anthropic support does not know your process.",
-      "ko": "Associate의 핵심 역량은 업무 요청을 현실적인 역할 분담으로 옮기는 거예요. Claude가 가치를 더하는 곳, 사람이 맡아야 하는 곳, 한계가 무엇인지를 나누는 거죠. 무조건 된다, 무조건 안 된다는 답은 둘 다 이 분석을 건너뛰고, Anthropic 지원팀은 우리 회사의 프로세스를 알지 못해요."
+      "ko": "'고객 온보딩을 맡아 줄 수 있나'라는 요청은 현실적인 역할 분담으로 옮겨야 답할 수 있어요. Claude가 가치를 더하는 단계, 사람이 남을 단계, 한계가 어디인지를 나눠요. Associate의 핵심 역량이 이 일이에요. 무조건 된다는 답도, 무조건 안 된다는 답도 이 분석을 건너뛰어요. Anthropic 지원팀은 우리 회사의 프로세스를 알지 못해요."
     },
+    "optionRationales": {
+      "A": {
+        "en": "An unqualified yes skips the analysis of which onboarding steps Claude can actually take on.",
+        "ko": "단계를 따져 보지 않고 된다고 답해서, Claude가 실제로 맡을 수 있는 단계가 어디인지 모른 채 구축을 시작해요."
+      },
+      "C": {
+        "en": "An unqualified no skips the analysis of which onboarding steps Claude could help with.",
+        "ko": "고객 데이터가 들어간다는 이유 하나로 거절해서, Claude가 도울 수 있는 단계를 따져 보지도 않아요."
+      },
+      "D": {
+        "en": "Anthropic support does not know your onboarding process, so it cannot divide the work for you.",
+        "ko": "Anthropic 지원팀은 이 회사의 온보딩 프로세스를 몰라서 역할을 나눠 줄 수 없어요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://academy.claude.com/courses/ai-fluency-for-nonprofits/workflow-augmentation",
+        "title": "Workflow augmentation (AI Fluency for nonprofits)"
+      },
+      {
+        "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-delegation",
+        "title": "A closer look at Delegation"
+      }
+    ],
     "source": {
       "name": "Amey-Thakur/CLAUDE-CERTIFICATIONS",
       "url": "https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/blob/8abca40db185a5ff68bec219d3dae4f087cc4823/associate-foundations/practice-questions.md",
@@ -345,8 +461,28 @@
     ],
     "explanation": {
       "en": "Project knowledge is maintained, not self-updating; stale sources are a quality defect the configurer owns. Claude does not fetch your internal documents on its own, keeping both versions invites contradictory answers, and pushing the burden onto every user is not maintenance.",
-      "ko": "Project 지식은 저절로 갱신되지 않고 관리해야 하는 대상이에요. 오래된 자료는 설정한 사람이 책임져야 하는 품질 결함이에요. Claude는 내부 문서를 알아서 가져오지 않고, 두 버전을 함께 두면 서로 모순된 답이 나올 수 있어요. 부담을 모든 사용자에게 떠넘기는 것은 관리가 아니에요."
+      "ko": "HR이 새 핸드북을 냈어도 Project 지식은 저절로 갱신되지 않아서, 설정한 사람이 직접 관리해야 해요. 오래된 자료는 그 사람이 책임지는 품질 결함이에요. Claude는 내부 문서를 알아서 가져오지 않아요. 두 버전을 함께 두면 서로 모순된 답이 나올 수 있고, 부담을 사용자 모두에게 떠넘기면 관리라고 할 수 없어요."
     },
+    "optionRationales": {
+      "A": {
+        "en": "Claude does not fetch your internal documents on its own, so the Project keeps answering from the old handbook.",
+        "ko": "Claude는 내부 문서를 알아서 가져오지 않아서, Project는 옛 핸드북으로 계속 답해요."
+      },
+      "B": {
+        "en": "Keeping both versions invites contradictory answers between the old and new handbook.",
+        "ko": "옛 핸드북과 새 핸드북이 함께 남아 있어서 서로 모순된 답이 나올 수 있어요."
+      },
+      "D": {
+        "en": "Pushes the burden onto every user while the outdated handbook stays in the Project; that is not maintenance.",
+        "ko": "오래된 핸드북은 Project에 그대로 남고, 관리할 부담만 사용자 모두에게 넘어가요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://academy.claude.com/courses/claude-101/introduction-to-projects",
+        "title": "Introduction to projects"
+      }
+    ],
     "source": {
       "name": "Amey-Thakur/CLAUDE-CERTIFICATIONS",
       "url": "https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/blob/8abca40db185a5ff68bec219d3dae4f087cc4823/associate-foundations/practice-questions.md",
@@ -405,8 +541,28 @@
     ],
     "explanation": {
       "en": "The change that coincided with the regression is the first suspect: new knowledge can crowd out or conflict with the relevant sources. Rewriting the prompt, upgrading the model, or rebuilding everything all treat symptoms before diagnosing the actual change.",
-      "ko": "품질 저하와 같은 시점에 일어난 변화가 첫 번째 용의자예요. 새 지식이 관련 자료를 밀어내거나 그와 충돌할 수 있어요. 프롬프트 재작성, 모델 교체, 전체 재구축은 모두 실제 변화를 진단하기 전에 증상부터 다루는 거예요."
+      "ko": "엇나간 답은 팀이 새 문서를 많이 추가한 뒤에 시작됐으니, 그 변화부터 의심해요. 새 지식이 관련 자료를 밀어내거나 그와 충돌할 수 있어요. 프롬프트를 다시 쓰거나, 모델을 바꾸거나, 전부 다시 만들면 실제 변화를 진단하기도 전에 증상부터 손대요."
     },
+    "optionRationales": {
+      "B": {
+        "en": "Rewriting the prompt treats the symptom before checking the documents that were just added.",
+        "ko": "새로 넣은 문서를 확인하기도 전에 프롬프트부터 고쳐서 증상부터 다뤄요."
+      },
+      "C": {
+        "en": "A larger model treats the symptom before diagnosing the change that coincided with the regression: the new documents.",
+        "ko": "답이 엇나간 건 새 문서를 넣은 뒤부터인데, 그 변화를 보기도 전에 모델부터 바꿔요."
+      },
+      "D": {
+        "en": "Rebuilding discards a Project that worked for weeks before the actual change is diagnosed.",
+        "ko": "원인을 알기도 전에 몇 주 동안 잘 돌던 Project를 통째로 버려요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+        "title": "Claude Certified Associate – Foundations Exam Guide"
+      }
+    ],
     "source": {
       "name": "Amey-Thakur/CLAUDE-CERTIFICATIONS",
       "url": "https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/blob/8abca40db185a5ff68bec219d3dae4f087cc4823/associate-foundations/practice-questions.md",
@@ -518,9 +674,33 @@
       "C"
     ],
     "explanation": {
-      "en": "Disagreement between runs shows the figure is not grounded in a reliable source, so neither is established. Preferring the larger number is arbitrary, averaging treats two unverified numbers as measurements, and context length is unrelated to whether the figure is true.",
-      "ko": "실행마다 값이 다르다는 것은 그 수치가 믿을 만한 출처에 근거하지 않았다는 뜻이라, 어느 쪽도 확정된 게 아니에요. 큰 수를 고르는 건 임의적이고, 평균을 내면 검증되지 않은 두 숫자를 측정값처럼 다루게 돼요. 컨텍스트 길이는 수치가 사실인지와 관계없어요."
+      "en": "Disagreement between runs is a sign the figure may not be grounded in a reliable source, so neither is established. Preferring the larger number is arbitrary, averaging treats two unverified numbers as measurements, and context length is unrelated to whether the figure is true.",
+      "ko": "같은 지표에서 두 실행의 수치가 갈렸다면, 그 수치가 믿을 만한 출처에 근거하지 않았을 수 있다는 신호예요. 그래서 어느 쪽도 확정된 값이 아니에요. 큰 수를 고르는 건 임의적인 선택이고, 평균을 내면 검증되지 않은 두 숫자를 측정값처럼 다뤄요. 컨텍스트 길이는 수치가 사실인지와 상관없어요."
     },
+    "optionRationales": {
+      "A": {
+        "en": "Preferring the larger figure is arbitrary; neither run's number has been confirmed against a source.",
+        "ko": "더 큰 수치를 고를 근거가 없고, 어느 쪽도 출처로 확인되지 않아서 하나를 임의로 고르는 셈이에요."
+      },
+      "B": {
+        "en": "Averaging treats two unverified numbers as measurements, so the average is unverified too.",
+        "ko": "두 수치를 평균 내면 검증되지 않은 숫자 둘을 측정값처럼 다뤄서, 평균도 검증되지 않은 숫자예요."
+      },
+      "D": {
+        "en": "Context length is unrelated to whether the figure is true; it still has to be checked against the source.",
+        "ko": "컨텍스트 윈도우를 늘려도 수치가 사실인지는 달라지지 않아서, 출처와 대조할 일이 그대로 남아요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+        "title": "Reduce hallucinations"
+      },
+      {
+        "url": "https://academy.claude.com/courses/claude-101/getting-better-results",
+        "title": "Getting better results · Claude 101"
+      }
+    ],
     "source": {
       "name": "Amey-Thakur/CLAUDE-CERTIFICATIONS",
       "url": "https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/blob/8abca40db185a5ff68bec219d3dae4f087cc4823/associate-foundations/practice-questions.md",
@@ -579,8 +759,32 @@
     ],
     "explanation": {
       "en": "Extraction fails by omission more often than by error, and a tidy output gives no signal about completeness. Formatting is cosmetic, self-report is not evidence, and temperature changes phrasing rather than recall.",
-      "ko": "추출은 틀리기보다 빠뜨려서 실패하는 경우가 더 많고, 깔끔한 결과는 완전성에 대해 아무것도 말해 주지 않아요. 서식은 겉모양일 뿐이고, 모델의 자기 보고는 증거가 아니에요. temperature는 표현을 바꿀 뿐 빠짐없이 찾아내는 정도를 높이지 않아요."
+      "ko": "지급 조건 4개가 깔끔하게 정리돼 있어도, 40쪽 계약서에서 빠진 조건이 없는지는 알 수 없어요. 추출은 틀리기보다 빠뜨려서 실패하는 일이 더 많아요. 서식은 겉모양이고, Claude가 스스로 한 보고는 증거가 아니에요. temperature는 표현을 바꿀 뿐 빠짐없이 찾아내는 정도를 높이지 않아요."
     },
+    "optionRationales": {
+      "A": {
+        "en": "Consistent formatting is cosmetic and says nothing about whether terms were missed.",
+        "ko": "네 항목의 서식이 고른지는 겉모양일 뿐, 40쪽에서 빠진 조건이 있는지는 알려 주지 않아요."
+      },
+      "B": {
+        "en": "Claude's own report that it found everything is not evidence of completeness.",
+        "ko": "다 찾았다는 Claude의 대답은 증거가 아니라서, 빠진 조건이 있는지는 계약서를 읽어야 알아요."
+      },
+      "C": {
+        "en": "Temperature changes phrasing rather than recall, so it does not surface missed terms.",
+        "ko": "temperature를 올리면 표현이 바뀔 뿐 빠짐없이 찾아내는 정도는 높아지지 않아요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://academy.claude.com/tutorials/discernment-toolkit",
+        "title": "How people check Claude's work"
+      },
+      {
+        "url": "https://academy.claude.com/courses/claude-101/getting-better-results",
+        "title": "Getting better results"
+      }
+    ],
     "source": {
       "name": "Amey-Thakur/CLAUDE-CERTIFICATIONS",
       "url": "https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/blob/8abca40db185a5ff68bec219d3dae4f087cc4823/associate-foundations/practice-questions.md",
@@ -639,8 +843,28 @@
     ],
     "explanation": {
       "en": "The disagreement is resolvable by returning to the passage in question, which settles it on evidence. Deferring either way decides without checking, and canvassing opinion substitutes plausibility for the source.",
-      "ko": "이 불일치는 해당 대목으로 돌아가 보면 증거로 판가름할 수 있어요. 어느 한쪽을 그냥 따르면 확인 없이 결정하는 것이고, 주변 의견을 모으는 것은 원문 대신 그럴듯함으로 판단하는 거예요."
+      "ko": "요약의 결론과 내 해석이 갈리면, 그 결론이 기대는 대목으로 돌아가 증거로 판가름할 수 있어요. 어느 한쪽을 그냥 따르면 확인하지 않고 정하는 셈이에요. 주변 의견을 모으면 원문 대신 그럴듯함으로 판단해요."
     },
+    "optionRationales": {
+      "B": {
+        "en": "Deferring to the summary decides without checking the passage the conclusion rests on.",
+        "ko": "모델이 전체를 읽었다는 이유로 요약을 따르면, 결론이 기대는 대목을 확인하지 않고 정해요."
+      },
+      "C": {
+        "en": "Deferring to your own reading decides without checking the passage, so a misreading on your side goes unnoticed.",
+        "ko": "내 해석을 그냥 따르면 대목을 확인하지 않고 정하는 셈이라, 내가 잘못 읽었어도 알 수 없어요."
+      },
+      "D": {
+        "en": "Canvassing a colleague substitutes plausibility for the source.",
+        "ko": "동료에게 더 그럴듯한 쪽을 물으면 원문 대신 그럴듯함으로 판단해요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://academy.claude.com/tutorials/discernment-toolkit",
+        "title": "Anthropic Education Report: How people check Claude's work"
+      }
+    ],
     "source": {
       "name": "Amey-Thakur/CLAUDE-CERTIFICATIONS",
       "url": "https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/blob/8abca40db185a5ff68bec219d3dae4f087cc4823/associate-foundations/practice-questions.md",
@@ -699,8 +923,28 @@
     ],
     "explanation": {
       "en": "Unsourced reasoning is a starting point, useful for structuring an enquiry but not for deciding. Internal consistency is not accuracy, discarding it overlooks that the reasoning may still be useful, and citations produced on demand need the same verification as the claim.",
-      "ko": "출처 없는 추론은 출발점이에요. 조사의 틀을 잡는 데는 쓸모 있지만 결정의 근거로는 부족해요. 내부 일관성은 정확성이 아니고, 버리면 여전히 쓸모 있을 수 있는 추론까지 놓쳐요. 요청해서 받은 인용도 원래 주장과 똑같이 검증해야 해요."
+      "ko": "전문 지식이 없는 주제에서 인용 없이 나온 권고안은 출발점이에요. 조사의 틀을 잡는 데는 쓸모 있지만, 권고안만 보고 결정하기는 부족해요. 논리가 앞뒤로 맞아도 정확하다는 뜻은 아니고, 버리면 쓸모 있을 수 있는 추론까지 놓쳐요. 요청해서 받은 인용도 원래 주장과 똑같이 검증해야 해요."
     },
+    "optionRationales": {
+      "A": {
+        "en": "Internal consistency is not accuracy; acting on it means acting on claims no source has checked.",
+        "ko": "논리가 앞뒤로 맞아도 정확하다는 뜻은 아니라서, 출처로 확인하지 않은 주장 위에서 행동해요."
+      },
+      "C": {
+        "en": "Discarding it overlooks that unsourced reasoning can still help structure the enquiry.",
+        "ko": "출처가 없어도 조사의 틀을 잡는 데는 쓸모 있을 수 있는데, 버리면 그 쓸모까지 잃어요."
+      },
+      "D": {
+        "en": "Citations produced on demand need the same verification as the claim; adopting them as returned skips that check.",
+        "ko": "요청해서 받은 인용도 원래 주장과 똑같이 검증해야 하는데, 돌아온 대로 채택하면 확인을 건너뛰어요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on",
+        "title": "Claude is providing incorrect or misleading responses. What's going on?"
+      }
+    ],
     "source": {
       "name": "Amey-Thakur/CLAUDE-CERTIFICATIONS",
       "url": "https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/blob/8abca40db185a5ff68bec219d3dae4f087cc4823/associate-foundations/practice-questions.md",
@@ -759,8 +1003,32 @@
     ],
     "explanation": {
       "en": "A stable, maintained definition of the deliverable is what keeps output consistent as people and inputs change. Model size does not fix an undefined task, higher frequency multiplies an unclear output, and per-person prompts guarantee drift.",
-      "ko": "사람과 입력이 바뀌어도 결과를 일관되게 유지하는 것은 결과물에 대한 안정적이고 관리되는 정의예요. 모델 크기로는 정의되지 않은 작업을 해결할 수 없고, 빈도를 높이면 불명확한 결과만 늘어요. 사람마다 프롬프트를 따로 쓰면 품질이 흐트러질 수밖에 없어요."
+      "ko": "몇 달 동안 사람과 입력이 바뀌어도 상태 요약이 일관되려면 요약에 들어갈 내용부터 정의해야 해요. 그 정의는 팀이 관리하는 한곳에 둬요. 모델이 커도 정의되지 않은 작업은 풀리지 않아요. 매일 만들면 불명확한 결과만 늘어나요. 사람마다 프롬프트를 따로 쓰면 품질이 흐트러질 수밖에 없어요."
     },
+    "optionRationales": {
+      "A": {
+        "en": "A larger model does not fix a task whose output was never defined.",
+        "ko": "요약에 무엇이 들어가야 하는지 정해지지 않았으면 모델이 커도 해결되지 않아요."
+      },
+      "B": {
+        "en": "Running it more often multiplies an unclear output rather than defining it.",
+        "ko": "무엇을 담을지 정해지지 않은 요약이 더 자주 나올 뿐이에요."
+      },
+      "D": {
+        "en": "Per-person prompts make the summaries drift apart across the team.",
+        "ko": "사람마다 프롬프트가 달라서 요약이 팀 안에서 제각각으로 흐트러져요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://support.claude.com/en/articles/12512176-what-are-skills",
+        "title": "What are skills?"
+      },
+      {
+        "url": "https://academy.claude.com/courses/claude-101/introduction-to-projects",
+        "title": "Introduction to projects · Claude 101"
+      }
+    ],
     "source": {
       "name": "Amey-Thakur/CLAUDE-CERTIFICATIONS",
       "url": "https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/blob/8abca40db185a5ff68bec219d3dae4f087cc4823/associate-foundations/practice-questions.md",
@@ -819,8 +1087,32 @@
     ],
     "explanation": {
       "en": "The escalation decision carries accountability and depends on relationships and context the model does not hold. Drafting, reformatting, and extraction are all bounded tasks with checkable output.",
-      "ko": "에스컬레이션 결정에는 책임이 따르고, 모델이 갖고 있지 않은 관계와 맥락에 달려 있어요. 초안 작성, 서식 변경, 추출은 모두 범위가 정해져 있고 결과를 확인할 수 있는 작업이에요."
+      "ko": "부진한 거래처 중 어디를 경영진에게 에스컬레이션할지 정하는 결정에는 책임이 따라요. 모델에게 없는 관계와 맥락에도 달려 있어요. 초안 작성, 서식 변경, 추출은 모두 범위가 정해져 있고 결과를 확인할 수 있는 작업이에요."
     },
+    "optionRationales": {
+      "A": {
+        "en": "Drafting from agreed figures is bounded, and the output can be checked against those figures.",
+        "ko": "합의된 수치로 쓰는 초안이라 범위가 정해져 있고, 그 수치와 맞춰 결과를 확인할 수 있어요."
+      },
+      "B": {
+        "en": "Reformatting into a new template is a bounded task with checkable output.",
+        "ko": "지난달 보고서를 새 템플릿으로 옮기는 일은 범위가 정해져 있고 결과를 확인할 수 있어요."
+      },
+      "C": {
+        "en": "Extracting the top five variances is a bounded extraction with checkable output.",
+        "ko": "상위 5개 차이를 뽑는 일은 범위가 정해진 추출이라 결과를 확인할 수 있어요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://academy.claude.com/courses/ai-fluency-for-small-businesses/human-in-the-loop",
+        "title": "Human in the loop (AI Fluency for small businesses)"
+      },
+      {
+        "url": "https://academy.claude.com/courses/ai-fluency-for-nonprofits/workflow-augmentation",
+        "title": "Workflow augmentation (AI Fluency for nonprofits)"
+      }
+    ],
     "source": {
       "name": "Amey-Thakur/CLAUDE-CERTIFICATIONS",
       "url": "https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/blob/8abca40db185a5ff68bec219d3dae4f087cc4823/associate-foundations/practice-questions.md",
@@ -879,8 +1171,28 @@
     ],
     "explanation": {
       "en": "One person succeeding with the same prompt usually means they are contributing unstated context, such as knowing which file to attach or what good looks like. A model change does not supply missing context, the task is not unsuitable since it clearly works, and input length is a symptom rather than a cause.",
-      "ko": "같은 프롬프트로 한 사람만 성공한다면 보통 그 사람이 말하지 않은 컨텍스트를 더하고 있다는 뜻이에요. 어떤 파일을 첨부해야 하는지, 좋은 결과가 어떤 모습인지 아는 것 같은 거죠. 모델을 바꿔도 빠진 컨텍스트는 채워지지 않고, 분명히 잘 되는 경우가 있으니 작업이 부적합한 것도 아니에요. 입력 길이는 원인이 아니라 증상이에요."
+      "ko": "같은 프롬프트로 한 분석가만 잘 된다면, 보통 그 사람이 말하지 않은 컨텍스트를 채우고 있어요. 어떤 파일을 첨부할지, 좋은 결과가 어떤 모습인지 아는 식이에요. 모델을 바꿔도 빠진 컨텍스트는 채워지지 않아요. 한 사람에게는 분명히 잘 되니 작업이 Claude에 맞지 않는다고 볼 수도 없어요. 입력 길이는 원인이 아니라 증상이에요."
     },
+    "optionRationales": {
+      "B": {
+        "en": "A different model cannot supply context the prompt never gives.",
+        "ko": "프롬프트에 없는 컨텍스트는 더 좋은 모델로도 채워지지 않아요."
+      },
+      "C": {
+        "en": "The process clearly works for one analyst, so the task itself is not the problem.",
+        "ko": "한 분석가에게는 분명히 잘 되니 작업이 Claude에 맞지 않는다고 볼 수 없어요."
+      },
+      "D": {
+        "en": "Input length is a symptom; the cause is the context the first analyst supplies.",
+        "ko": "입력 길이는 증상일 뿐이고, 원인은 첫 번째 분석가가 채워 넣는 컨텍스트에 있어요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://academy.claude.com/courses/ai-capabilities-and-limitations/working-memory",
+        "title": "Working Memory · AI capabilities and limitations"
+      }
+    ],
     "source": {
       "name": "Amey-Thakur/CLAUDE-CERTIFICATIONS",
       "url": "https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/blob/8abca40db185a5ff68bec219d3dae4f087cc4823/associate-foundations/practice-questions.md",
@@ -939,8 +1251,28 @@
     ],
     "explanation": {
       "en": "Approval earns its cost where a mistake is expensive or hard to undo. Blanket approval and blanket removal both ignore the specific risk, and a time-based rule removes the check regardless of what the action does.",
-      "ko": "승인은 실수의 대가가 크거나 되돌리기 어려운 곳에서 비용만큼의 값을 해요. 일괄 승인과 일괄 제거는 둘 다 구체적인 위험을 무시하고, 기간을 기준으로 하면 작업이 무엇이든 점검을 없애 버려요."
+      "ko": "되돌리기 어렵거나 외부에 영향이 가는 작업은 실수하면 대가가 커서, 승인 단계를 두는 비용만큼 값을 해요. 승인을 일괄로 두든 일괄로 없애든 작업마다 다른 위험을 보지 않아요. 기간으로 정하면 작업이 무엇을 하든 점검이 사라져요."
     },
+    "optionRationales": {
+      "A": {
+        "en": "Blanket approval ignores the specific risk of each action, so the cost of approval is paid even where a mistake is easy to undo.",
+        "ko": "모든 작업에 승인을 붙이면 작업마다 다른 위험을 보지 않아서, 되돌리기 쉬운 실수에도 승인 비용을 치러요."
+      },
+      "C": {
+        "en": "A time-based rule removes the check regardless of what the action does, including actions that stay hard to reverse.",
+        "ko": "기간이 지나면 점검을 없애서, 되돌리기 어려운 작업도 승인 없이 실행돼요."
+      },
+      "D": {
+        "en": "Blanket removal ignores the specific risk, leaving hard-to-reverse or externally consequential actions with no check.",
+        "ko": "승인을 일괄로 없애면 되돌리기 어렵거나 외부에 영향이 가는 작업에도 점검이 남지 않아요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://support.claude.com/en/articles/13364135-use-claude-cowork-safely",
+        "title": "Use Claude Cowork safely"
+      }
+    ],
     "source": {
       "name": "Amey-Thakur/CLAUDE-CERTIFICATIONS",
       "url": "https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/blob/8abca40db185a5ff68bec219d3dae4f087cc4823/associate-foundations/practice-questions.md",
@@ -999,8 +1331,28 @@
     ],
     "explanation": {
       "en": "Working on anonymised data and reattaching identifiers afterwards achieves the task without exposing the personal data. Assumptions about storage are not a control, an instruction to the model is not a safeguard, and deleting afterwards does not undo the disclosure.",
-      "ko": "익명화한 데이터로 작업하고 식별 정보는 나중에 다시 붙이면 개인정보를 노출하지 않고도 작업을 마칠 수 있어요. 저장 방식에 대한 추측은 통제 수단이 아니고, 모델에게 하는 지시는 안전장치가 아니에요. 나중에 삭제해도 이미 일어난 노출은 되돌릴 수 없어요."
+      "ko": "고객 목록의 식별 정보를 지우거나 바꾼 채로 초안을 쓰고, 식별 정보는 나중에 다시 붙여요. 그러면 개인정보를 드러내지 않고도 영업 메일 초안을 쓸 수 있어요. 저장 방식을 짐작하는 건 통제 수단이 아니고, 모델에게 하는 지시는 안전장치가 아니에요. 나중에 삭제해도 이미 드러난 정보는 되돌릴 수 없어요."
     },
+    "optionRationales": {
+      "A": {
+        "en": "Assuming the prompt is not stored is not a control; the personal data is still disclosed.",
+        "ko": "프롬프트가 저장되지 않는다고 짐작해도 통제 수단은 아니라서, 고객 개인정보는 그대로 넘어가요."
+      },
+      "B": {
+        "en": "An instruction to the model is not a safeguard; the names have already been shared.",
+        "ko": "모델에게 기밀로 지켜 달라고 지시해도 안전장치는 아니고, 이름은 이미 넘어간 뒤예요."
+      },
+      "D": {
+        "en": "Deleting the conversation afterwards does not undo the disclosure.",
+        "ko": "나중에 대화를 삭제해도 고객 개인정보를 이미 넘긴 일은 되돌릴 수 없어요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://academy.claude.com/courses/ai-fluency-for-nonprofits/understanding-privacy-and-data",
+        "title": "Understanding privacy and data"
+      }
+    ],
     "source": {
       "name": "Amey-Thakur/CLAUDE-CERTIFICATIONS",
       "url": "https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/blob/8abca40db185a5ff68bec219d3dae4f087cc4823/associate-foundations/practice-questions.md",
@@ -1059,8 +1411,28 @@
     ],
     "explanation": {
       "en": "Prompt instructions influence behavior and are not guarantees, so anything that must hold is enforced in the surrounding system. Placement and repetition change the strength of the steer, not its nature, and treating it as enforcement is the error the question tests.",
-      "ko": "프롬프트 지시는 행동에 영향을 줄 뿐 보장이 아니므로, 반드시 지켜져야 하는 것은 주변 시스템에서 강제해요. 위치와 반복은 유도의 강도를 바꿀 뿐 성격을 바꾸지 않아요. 지시를 강제 수단으로 여기는 것이 이 문제가 묻는 오류예요."
+      "ko": "모델에게 하지 말라고 지시해도 행동에 영향을 줄 뿐 그대로 된다고 보장하지는 않아요. 그래서 꼭 지켜져야 하는 일은 프롬프트 밖, 주변 시스템에서 강제해요. 시스템 프롬프트에 넣거나 여러 번 반복하면 유도하는 세기는 달라져도 지시라는 성격은 그대로예요. 세 오답은 모두 지시를 강제 수단으로 여겨요."
     },
+    "optionRationales": {
+      "A": {
+        "en": "Treats a prompt instruction as enforcement; it shapes behavior but guarantees nothing.",
+        "ko": "프롬프트 지시는 행동에 영향을 줄 뿐이라서, 꼭 지켜야 할 일을 맡겨도 지켜진다고 보장받지 못해요."
+      },
+      "B": {
+        "en": "Placing an instruction in the system prompt changes how strongly it steers, not whether it is enforced.",
+        "ko": "시스템 프롬프트에 넣으면 유도하는 세기는 달라져도 지시라는 성격은 그대로라서 강제력이 생기지 않아요."
+      },
+      "C": {
+        "en": "Repetition changes the strength of the steer but does not turn an instruction into a control.",
+        "ko": "여러 번 반복하면 유도하는 세기는 달라져도, 지시가 강제력 있는 통제 수단으로 바뀌지는 않아요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://academy.claude.com/courses/ai-capabilities-and-limitations/steerability",
+        "title": "Steerability"
+      }
+    ],
     "source": {
       "name": "Amey-Thakur/CLAUDE-CERTIFICATIONS",
       "url": "https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/blob/8abca40db185a5ff68bec219d3dae4f087cc4823/associate-foundations/practice-questions.md",
@@ -1119,8 +1491,32 @@
     ],
     "explanation": {
       "en": "Accountability sits with the person who files, and the tool used does not transfer it. Policy compliance, prompt content, and version records are all reasonable practices that do not replace responsibility for the document.",
-      "ko": "책임은 제출하는 사람에게 있고, 어떤 도구를 썼는지가 책임을 옮기지는 않아요. 정책 준수, 프롬프트 내용, 버전 기록은 모두 합리적인 관행이지만 문서에 대한 책임을 대신하지 못해요."
+      "ko": "규제 보고서의 책임은 그 보고서를 제출하는 사람에게 있어요. Claude로 초안을 썼다고 책임이 옮겨 가지 않아요. 정책에 맞게 썼는지, 프롬프트에 무엇을 넣었는지, 어떤 버전을 썼는지 기록하는 일은 모두 합리적인 관행이지만 문서의 책임을 대신하지는 못해요."
     },
+    "optionRationales": {
+      "B": {
+        "en": "Using Claude according to policy is a reasonable practice but does not answer for whether the filed report is accurate and compliant.",
+        "ko": "Claude를 정책대로 썼는지 확인해도, 제출하는 보고서가 정확하고 규정에 맞는지는 따로 책임져야 해요."
+      },
+      "C": {
+        "en": "Checking the prompt content is a reasonable practice about how the draft was made; it does not replace responsibility for the filed document.",
+        "ko": "프롬프트에 규정이 들어 있었는지는 초안을 만든 과정의 일이라, 제출하는 보고서 내용의 책임을 대신하지 못해요."
+      },
+      "D": {
+        "en": "A record of the model version documents how the draft was made, not whether the filed report is accurate and compliant.",
+        "ko": "모델 버전을 기록하면 초안이 어떻게 만들어졌는지는 남지만, 제출하는 보고서가 정확하고 규정에 맞는지는 확인되지 않아요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://www.anthropic.com/legal/aup",
+        "title": "Usage Policy"
+      },
+      {
+        "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-diligence",
+        "title": "A closer look at Diligence"
+      }
+    ],
     "source": {
       "name": "Amey-Thakur/CLAUDE-CERTIFICATIONS",
       "url": "https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/blob/8abca40db185a5ff68bec219d3dae4f087cc4823/associate-foundations/practice-questions.md",
@@ -1179,8 +1575,28 @@
     ],
     "explanation": {
       "en": "Disclosure matters where provenance would change how a reader weighs the work. A universal rule makes the signal meaningless, and confining it to external publication or written policy misses internal cases where it genuinely matters.",
-      "ko": "고지는 만들어진 과정이 독자가 작업을 평가하는 방식을 바꿀 때 중요해요. 무조건 고지하는 규칙은 고지를 의미 없는 신호로 만들고, 외부 공개나 서면 정책으로 한정하면 정말 중요한 내부 사례를 놓쳐요."
+      "ko": "독자가 작업을 어떻게 평가할지가 그 작업을 만든 과정에 따라 달라진다면 고지가 중요해요. AI가 조금이라도 닿을 때마다 고지하는 규칙을 두면 고지가 아무 신호도 되지 못해요. 외부 공개나 서면 정책이 있을 때로 좁히면, 고지가 중요한 내부 사례를 놓쳐요."
     },
+    "optionRationales": {
+      "A": {
+        "en": "A rule triggered by any AI involvement attaches disclosure to everything, so it no longer signals anything to the reader.",
+        "ko": "AI가 조금만 닿아도 고지하면 모든 작업에 같은 고지가 붙어서, 독자가 판단하는 데 아무 신호가 되지 못해요."
+      },
+      "C": {
+        "en": "Limiting disclosure to external publication misses internal work whose readers' judgment depends on how it was produced.",
+        "ko": "외부 공개로 좁히면, 어떻게 만들었는지에 따라 독자의 판단이 달라지는 내부 작업을 놓쳐요."
+      },
+      "D": {
+        "en": "Tying disclosure to a written policy misses cases where provenance changes how the work is judged but no policy says so.",
+        "ko": "서면 정책이 요구할 때로 좁히면, 정책에 없어도 만든 과정이 독자의 판단을 바꾸는 경우를 놓쳐요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-diligence",
+        "title": "A closer look at Diligence"
+      }
+    ],
     "source": {
       "name": "Amey-Thakur/CLAUDE-CERTIFICATIONS",
       "url": "https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/blob/8abca40db185a5ff68bec219d3dae4f087cc4823/associate-foundations/practice-questions.md",
@@ -1239,8 +1655,32 @@
     ],
     "explanation": {
       "en": "Concrete limits are checkable and reproducible in a way that adjectives are not. “Be concise” is interpreted differently each run, summarising afterwards adds a step and a second failure point, and a smaller model trades accuracy for brevity.",
-      "ko": "구체적인 한도는 형용사와 달리 확인할 수 있고 매번 똑같이 적용돼요. “간결하게”는 실행할 때마다 다르게 해석되고, 나중에 요약하면 단계가 하나 늘어 실패 지점도 하나 더 생겨요. 더 작은 모델은 짧아지는 대신 정확도를 잃어요."
+      "ko": "단어 수나 글머리 기호 개수 같은 한도는 형용사와 달리 지켰는지 확인할 수 있고, 실행할 때마다 같은 기준으로 적용돼요. '간결하게'는 실행할 때마다 다르게 해석돼요. 나중에 요약하면 단계가 하나 늘고, 실패할 수 있는 곳도 하나 더 생겨요. 더 작은 모델은 짧아지는 대신 정확도를 내줘요."
     },
+    "optionRationales": {
+      "A": {
+        "en": "'Be concise' is interpreted differently on each run, so it sets no limit the output can be checked against.",
+        "ko": "'간결하게'는 실행할 때마다 다르게 해석돼서, 출력이 한도를 지켰는지 확인할 기준이 되지 못해요."
+      },
+      "B": {
+        "en": "Summarising afterwards adds a step and a second point where the output can fail.",
+        "ko": "출력을 받은 뒤 요약을 따로 요청하면 단계가 하나 늘고, 실패할 수 있는 곳도 하나 더 생겨요."
+      },
+      "D": {
+        "en": "A smaller model trades the accuracy the prompt already achieves for brevity.",
+        "ko": "더 작은 모델은 출력이 짧아지는 대신 지금 맞게 나오는 정확도를 내줘요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://academy.claude.com/courses/claude-101/getting-better-results",
+        "title": "Getting better results"
+      },
+      {
+        "url": "https://academy.claude.com/courses/ai-capabilities-and-limitations/steerability",
+        "title": "Steerability · AI capabilities and limitations"
+      }
+    ],
     "source": {
       "name": "Amey-Thakur/CLAUDE-CERTIFICATIONS",
       "url": "https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/blob/8abca40db185a5ff68bec219d3dae4f087cc4823/associate-foundations/practice-questions.md",
@@ -1299,8 +1739,32 @@
     ],
     "explanation": {
       "en": "An example specifies the target unambiguously and is the strongest available signal for format. Prose description leaves room for interpretation, a vague request leaves more, and generating twice does not define the target at all.",
-      "ko": "예시는 목표를 모호함 없이 지정해 주고, 형식에 대해 줄 수 있는 가장 강한 신호예요. 글로 설명하면 해석의 여지가 남고, 막연한 요청은 그 여지가 더 커요. 두 번 생성하는 것은 목표를 정의하지 않아요."
+      "ko": "원하는 구조를 그대로 채운 예시는 템플릿에 붙일 목표를 모호함 없이 보여 줘요. 형식에 관해 줄 수 있는 신호 가운데 가장 강해요. 구조를 글로 설명하면 해석할 여지가 남고, 막연한 요청은 그 여지가 더 커요. 두 번 생성하면 목표를 아예 정하지 않아요."
     },
+    "optionRationales": {
+      "A": {
+        "en": "A prose description leaves room for interpretation, so the structure the template needs is not pinned down.",
+        "ko": "구조를 글로 설명하면 해석할 여지가 남아서, 템플릿에 맞는 구조가 하나로 정해지지 않아요."
+      },
+      "B": {
+        "en": "'Well organized' names no structure at all, leaving even more room for interpretation than a prose description.",
+        "ko": "'잘 정리해 달라'는 말에는 구조가 전혀 담겨 있지 않아서 해석할 여지가 글로 설명할 때보다 더 커요."
+      },
+      "C": {
+        "en": "Picking the better of two outputs never defines the structure the template needs.",
+        "ko": "두 출력 가운데 나은 쪽을 골라도 템플릿에 맞출 구조는 어디에도 정해지지 않아요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+        "title": "Prompting best practices"
+      },
+      {
+        "url": "https://academy.claude.com/courses/claude-101/getting-better-results",
+        "title": "Getting better results"
+      }
+    ],
     "source": {
       "name": "Amey-Thakur/CLAUDE-CERTIFICATIONS",
       "url": "https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/blob/8abca40db185a5ff68bec219d3dae4f087cc4823/associate-foundations/practice-questions.md",
@@ -1359,8 +1823,32 @@
     ],
     "explanation": {
       "en": "Splitting the work reduces how much must hold at once and gives a checkpoint between stages. Emphasis, ordering, and a meta-rule all leave the same load in a single step.",
-      "ko": "작업을 나누면 한 번에 지켜야 할 것이 줄고 단계 사이에 점검 지점이 생겨요. 강조, 순서 변경, 메타 규칙은 모두 한 단계에 같은 부담을 그대로 남겨요."
+      "ko": "규칙이 많은 작업을 단계로 나누면 한 번에 지켜야 할 규칙이 줄고, 단계 사이에 확인 지점이 생겨요. 강조, 순서 바꾸기, 규칙을 지키라는 규칙은 모두 한 단계에 같은 부담을 그대로 남겨요."
     },
+    "optionRationales": {
+      "B": {
+        "en": "Capitals add emphasis but leave every rule in the same single step.",
+        "ko": "대문자로 강조해도 모든 규칙이 한 단계에 몰려 있어서 부담은 줄지 않아요."
+      },
+      "C": {
+        "en": "Reordering the rules leaves the same load in a single step.",
+        "ko": "규칙을 맨 위로 옮겨도 한 단계에서 지켜야 할 규칙 수는 그대로예요."
+      },
+      "D": {
+        "en": "A rule about following the rules adds one more rule to the same single step.",
+        "ko": "모든 규칙을 지키라는 규칙은 이미 무거운 한 단계에 규칙을 하나 더 얹어요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://support.claude.com/en/articles/7996857-my-prompt-isn-t-giving-me-a-helpful-answer",
+        "title": "My prompt isn’t giving me a helpful answer."
+      },
+      {
+        "url": "https://academy.claude.com/courses/ai-capabilities-and-limitations/steerability",
+        "title": "Steerability"
+      }
+    ],
     "source": {
       "name": "Amey-Thakur/CLAUDE-CERTIFICATIONS",
       "url": "https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/blob/8abca40db185a5ff68bec219d3dae4f087cc4823/associate-foundations/practice-questions.md",
@@ -1419,8 +1907,32 @@
     ],
     "explanation": {
       "en": "Purpose and criteria tell the model what to look for, which is what a review depends on. Thoroughness is unmeasurable, extra documents add noise without criteria, and formatting shapes presentation rather than substance.",
-      "ko": "목적과 기준은 모델에게 무엇을 찾아야 하는지 알려 주고, 검토의 질은 여기에 달려 있어요. '철저함'은 측정할 수 없고, 기준 없이 문서만 더하면 잡음이 늘어요. 서식은 내용이 아니라 보여 주는 방식만 바꿔요."
+      "ko": "검토의 목적과 무엇을 문제로 볼지 알려 주면 모델이 무엇을 찾아야 할지 알아요. 검토는 바로 여기에 달려 있어요. '철저하게'는 잴 수 없고, 기준 없이 문서를 더하면 잡음이 늘어요. 서식은 내용이 아니라 보여 주는 방식을 정해요."
     },
+    "optionRationales": {
+      "A": {
+        "en": "'Thorough' cannot be measured, so it does not tell Claude what counts as a problem.",
+        "ko": "'철저하게'는 잴 수 없는 말이라서 무엇을 문제로 볼지 Claude에게 알려 주지 못해요."
+      },
+      "C": {
+        "en": "Without criteria, extra documents add noise rather than telling Claude what to look for.",
+        "ko": "기준 없이 비슷한 문서를 더 붙이면 무엇을 찾을지는 알려 주지 못한 채 잡음이 늘어요."
+      },
+      "D": {
+        "en": "A numbered list shapes how the review is presented, not what it checks.",
+        "ko": "번호 목록은 검토 결과를 보여 주는 방식을 정할 뿐, 무엇을 살필지는 정하지 않아요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations/effective-prompting-techniques",
+        "title": "Effective prompting techniques"
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+        "title": "Prompting best practices"
+      }
+    ],
     "source": {
       "name": "Amey-Thakur/CLAUDE-CERTIFICATIONS",
       "url": "https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/blob/8abca40db185a5ff68bec219d3dae4f087cc4823/associate-foundations/practice-questions.md",
@@ -1479,7 +1991,21 @@
     ],
     "explanation": {
       "en": "The binding constraint is reliable comprehension across a long document, which is what the choice must satisfy. Cost and speed matter only among models that can do the task, and splitting risks losing the cross-document reasoning the question needs.",
-      "ko": "결정적인 제약은 긴 문서 전체를 안정적으로 이해하는 것이고, 모델 선택은 이를 충족해야 해요. 비용과 속도는 작업을 해낼 수 있는 모델들 사이에서만 의미가 있어요. 나누어 처리하면 질문에 필요한 문서 전체에 걸친 추론을 잃을 위험이 있어요."
+      "ko": "200쪽 보고서를 끝까지 안정적으로 이해해야 질문 하나에 답할 수 있어요. 가장 큰 제약이 여기 있어서, 모델 선택도 이 조건부터 채워야 해요. 비용과 속도는 이 작업을 해낼 수 있는 모델끼리 견줄 때만 의미가 있어요. 작업을 나누면 질문에 필요한, 문서 전체를 아우르는 추론을 잃을 수 있어요."
+    },
+    "optionRationales": {
+      "A": {
+        "en": "Cost matters only among models that can reliably reason over the whole 200-page document.",
+        "ko": "한 번만 돌리더라도 비용은 200쪽 전체를 안정적으로 추론할 수 있는 모델끼리 견줄 때만 의미가 있어요."
+      },
+      "B": {
+        "en": "Speed matters only among models that can reliably reason over the whole document.",
+        "ko": "응답 속도는 문서 전체를 안정적으로 추론할 수 있는 모델끼리 견줄 때나 따질 문제예요."
+      },
+      "D": {
+        "en": "Splitting the report across small models risks losing the cross-document reasoning the question needs.",
+        "ko": "보고서를 작은 모델 여럿에 나눠 맡기면 질문에 필요한, 문서 전체를 아우르는 추론을 잃을 수 있어요."
+      }
     },
     "source": {
       "name": "Amey-Thakur/CLAUDE-CERTIFICATIONS",
@@ -1539,8 +2065,28 @@
     ],
     "explanation": {
       "en": "Projects suit human, iterative work where the context is curated and reused by people. High volume, programmatic handoff, and scheduling all describe system integration, which is what the API is for.",
-      "ko": "Project는 사람이 컨텍스트를 정리해 두고 다시 쓰면서 반복적으로 하는 작업에 맞아요. 많은 처리량, 프로그램으로 넘기는 출력, 일정 실행은 모두 시스템 연동의 특징이고, 그것이 API의 용도예요."
+      "ko": "작업이 탐색적이고 시스템이 아니라 사람이 하면 Project가 맞아요. 사람이 컨텍스트를 정리해 두고 다시 쓰면서 여러 번 다듬어 가는 일이에요. 처리량이 많거나, 출력을 프로그램으로 넘기거나, 일정에 따라 돌리는 일은 모두 시스템 연동이에요. 이런 일에 쓰는 게 API예요."
     },
+    "optionRationales": {
+      "A": {
+        "en": "High, predictable volume describes system integration, which is what the API is for, not human work in a Project.",
+        "ko": "처리량이 많고 예측 가능한 일은 시스템 연동에 가까워서, 사람이 다듬는 Project보다 API가 맡을 몫이에요."
+      },
+      "B": {
+        "en": "Inserting output into another system automatically is a programmatic handoff, which the API handles.",
+        "ko": "출력을 다른 시스템에 자동으로 넣으려면 프로그램으로 넘겨야 해서 API가 맡을 일이에요."
+      },
+      "C": {
+        "en": "Running on a schedule is system integration, which is what the API is for.",
+        "ko": "일정에 맞춰 돌아가는 작업은 시스템 연동이라, 사람이 컨텍스트를 다듬어 가는 Project보다 API에 맞아요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://support.claude.com/en/articles/9517075-what-are-projects",
+        "title": "What are projects?"
+      }
+    ],
     "source": {
       "name": "Amey-Thakur/CLAUDE-CERTIFICATIONS",
       "url": "https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/blob/8abca40db185a5ff68bec219d3dae4f087cc4823/associate-foundations/practice-questions.md",
@@ -1599,8 +2145,28 @@
     ],
     "explanation": {
       "en": "Inconsistency usually traces to an underspecified task or variable inputs, which a larger model does not fix. Cost, availability, and speed are inputs to a decision that has not yet been shown to be the right one.",
-      "ko": "일관성 부족은 보통 명세가 부족한 작업이나 들쭉날쭉한 입력에서 나오고, 더 큰 모델로는 해결되지 않아요. 비용, 사용 가능 여부, 속도는 아직 옳다고 확인되지 않은 결정에 들어가는 고려 사항일 뿐이에요."
+      "ko": "출력이 들쭉날쭉한 원인은 보통 작업 명세가 부족하거나 입력이 들쭉날쭉한 데 있어요. 더 큰 모델로 옮겨도 이건 해결되지 않아요. 비용, 사용 가능 여부, 속도는 모델을 옮기는 결정에 넣을 고려 사항인데, 그 결정이 맞는지는 아직 확인되지 않았어요."
     },
+    "optionRationales": {
+      "B": {
+        "en": "The cost difference only matters once a larger model is shown to fix the inconsistency.",
+        "ko": "비용 차이는 더 큰 모델이 들쭉날쭉함을 고친다는 게 확인된 뒤에야 따질 문제예요."
+      },
+      "C": {
+        "en": "Regional availability feeds a move that has not yet been shown to be the right one.",
+        "ko": "그 지역에서 쓸 수 있는지는 모델을 옮기는 게 맞는 해법이라고 확인된 뒤에 따질 일이에요."
+      },
+      "D": {
+        "en": "Comparing speed says nothing about whether the prompt or inputs cause the inconsistency.",
+        "ko": "속도를 견줘 봐도 들쭉날쭉함이 프롬프트와 입력에서 오는지는 알 수 없어요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://academy.claude.com/courses/introduction-to-evals/iterate-the-prompt-before-you-upgrade-the-model",
+        "title": "Iterate the prompt before you upgrade the model"
+      }
+    ],
     "source": {
       "name": "Amey-Thakur/CLAUDE-CERTIFICATIONS",
       "url": "https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/blob/8abca40db185a5ff68bec219d3dae4f087cc4823/associate-foundations/practice-questions.md",
@@ -1659,8 +2225,32 @@
     ],
     "explanation": {
       "en": "Project knowledge holds what recurs, so each conversation starts from the same base. Today's question, a single formatting preference, and a one-off document all belong in the prompt that needs them.",
-      "ko": "Project 지식에는 반복해서 쓰이는 것을 담아 모든 대화가 같은 기반에서 시작하게 해요. 오늘의 질문, 한 번만 쓰는 서식 선호, 일회성 문서는 모두 그것이 필요한 프롬프트에 넣어요."
+      "ko": "Project 지식에는 Project 안의 모든 대화가 되풀이해 참고할 자료를 담아요. 그래야 대화마다 같은 기반에서 시작해요. 오늘 묻는 질문, 보고서 한 건의 서식 선호, 일회성 문서는 그 내용이 필요한 프롬프트에 넣어요."
     },
+    "optionRationales": {
+      "A": {
+        "en": "Today's question would sit in the base of every conversation in the project.",
+        "ko": "오늘 묻는 질문이 Project의 모든 대화가 시작하는 기반에 섞여 들어가요."
+      },
+      "C": {
+        "en": "A length preference for one report belongs in the prompt for that report.",
+        "ko": "보고서 한 건에만 필요한 길이 선호라서, 그 보고서를 요청하는 프롬프트에 넣으면 돼요."
+      },
+      "D": {
+        "en": "A one-off document reviewed this week does not recur across conversations.",
+        "ko": "이번 주에 한 번 검토하는 문서는 다른 대화에서 다시 쓰이지 않아서 프롬프트에 넣어요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://support.claude.com/en/articles/9517075-what-are-projects",
+        "title": "What are projects?"
+      },
+      {
+        "url": "https://academy.claude.com/courses/claude-101/introduction-to-projects",
+        "title": "Introduction to projects"
+      }
+    ],
     "source": {
       "name": "Amey-Thakur/CLAUDE-CERTIFICATIONS",
       "url": "https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/blob/8abca40db185a5ff68bec219d3dae4f087cc4823/associate-foundations/practice-questions.md",
@@ -1719,8 +2309,28 @@
     ],
     "explanation": {
       "en": "Accumulated, unmaintained knowledge dilutes retrieval, and the symptom is exactly this drift toward vagueness. A version change is unrelated to what was added, and both too few documents and overly specific prompts contradict the described trend.",
-      "ko": "관리 없이 쌓인 지식은 검색을 흐리게 만들고, 그 증상이 바로 이렇게 답이 모호해지는 거예요. 버전 변경은 무엇을 추가했는지와 관계없고, 문서가 너무 적다는 것과 프롬프트가 너무 구체적이라는 것은 둘 다 설명된 추세와 맞지 않아요."
+      "ko": "문서를 추가할수록 답이 모호해진 건, 관리 없이 쌓인 지식이 검색을 흐려서예요. 겹치거나 오래된 자료가 올바른 자료와 경쟁하면 지금처럼 답이 흐릿해져요. 모델 버전이 바뀐 일은 무엇을 추가했는지와 관계가 없어요. 문서가 너무 적다는 설명과 프롬프트가 너무 구체적이라는 설명은 둘 다 문서를 늘릴수록 모호해진 흐름과 맞지 않아요."
     },
+    "optionRationales": {
+      "A": {
+        "en": "A model version change is unrelated to the documents that were added as answers grew vaguer.",
+        "ko": "모델 버전이 바뀐 일은 문서를 추가할수록 답이 모호해진 흐름과 관계가 없어요."
+      },
+      "B": {
+        "en": "Answers grew vaguer as documents were added, which contradicts having too few.",
+        "ko": "문서를 더할수록 답이 모호해졌으니, 문서가 너무 적다는 설명과는 반대 방향이에요."
+      },
+      "D": {
+        "en": "The trend tracks the documents added, so overly specific prompts contradict it.",
+        "ko": "답이 모호해진 흐름은 문서 추가를 따라가서, 프롬프트가 너무 구체적이라는 설명과 맞지 않아요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://academy.claude.com/courses/claude-101/introduction-to-projects",
+        "title": "Introduction to projects"
+      }
+    ],
     "source": {
       "name": "Amey-Thakur/CLAUDE-CERTIFICATIONS",
       "url": "https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/blob/8abca40db185a5ff68bec219d3dae4f087cc4823/associate-foundations/practice-questions.md",
@@ -1839,8 +2449,28 @@
     ],
     "explanation": {
       "en": "A working system that degrades points to a change, and identifying it is faster and safer than rebuilding. Rewriting, switching models, and adding context all alter the system before the cause is known.",
-      "ko": "잘 동작하던 시스템의 품질이 떨어졌다면 무언가가 바뀐 거예요. 그것을 찾는 편이 다시 만드는 것보다 빠르고 안전해요. 재작성, 모델 교체, 컨텍스트 추가는 모두 원인을 알기 전에 시스템을 바꿔 버려요."
+      "ko": "몇 달 동안 안정적으로 돌던 워크플로가 엇나가면 무언가가 바뀌었을 가능성을 가리켜요. 입력, 설정, 지식 중 무엇이 바뀌었는지 찾는 편이 다시 만드는 것보다 빠르고 안전해요. 프롬프트를 다시 쓰거나, 모델을 바꾸거나, 컨텍스트를 더하면 원인을 알기도 전에 워크플로부터 바꿔요."
     },
+    "optionRationales": {
+      "B": {
+        "en": "Rewriting alters the workflow before the cause of the change is known.",
+        "ko": "무엇이 바뀌었는지 모르는 채 프롬프트를 새로 쓰면 원인을 찾기 전에 워크플로부터 바뀌어요."
+      },
+      "C": {
+        "en": "Switching models alters the system before anyone knows what changed.",
+        "ko": "모델을 바꾸면 무엇이 바뀌었는지 알기도 전에 워크플로가 또 달라져요."
+      },
+      "D": {
+        "en": "Adding context changes the inputs before the original change has been identified.",
+        "ko": "컨텍스트를 늘리면 처음 바뀐 게 무엇인지 찾기도 전에 입력이 또 바뀌어요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+        "title": "Claude Certified Associate – Foundations Exam Guide"
+      }
+    ],
     "source": {
       "name": "Amey-Thakur/CLAUDE-CERTIFICATIONS",
       "url": "https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/blob/8abca40db185a5ff68bec219d3dae4f087cc4823/associate-foundations/practice-questions.md",
@@ -1898,8 +2528,22 @@
       "B"
     ],
     "explanation": {
-      "en": "Locating the actual delay comes before optimising anything, and in practice the surrounding steps often dominate. Changing the model or the prompt assumes the model is the bottleneck, and abandoning discards a process that already produces acceptable output.",
-      "ko": "무엇이든 최적화하기 전에 실제로 어디서 지연되는지부터 찾아야 하고, 실제로는 주변 단계가 대부분을 차지하는 경우가 많아요. 모델이나 프롬프트를 바꾸는 것은 모델이 병목이라고 가정하는 거예요. 포기하면 이미 괜찮은 결과를 내는 프로세스를 버리게 돼요."
+      "en": "Locating the actual delay comes before optimising anything, and in practice the surrounding steps often dominate. Changing the model or the prompt assumes that one of them is the bottleneck, and abandoning discards a process that already produces acceptable output.",
+      "ko": "품질은 괜찮은데 오래 걸린다면, 무엇을 고치기 전에 느린 곳이 모델인지 그 주변의 사람 단계인지부터 찾아야 해요. 실제로는 주변 단계가 시간 대부분을 차지하는 경우가 많아요. 모델이나 프롬프트를 바꾸면 둘 중 하나가 병목이라고 가정한 셈이에요. 포기하면 이미 괜찮은 결과를 내는 프로세스를 버려요."
+    },
+    "optionRationales": {
+      "A": {
+        "en": "Assumes the model is the bottleneck before anyone has located the delay.",
+        "ko": "어디서 늦어지는지 찾기 전에 모델을 병목으로 단정해요."
+      },
+      "C": {
+        "en": "Assumes the prompt is what makes the process slow, without locating the delay.",
+        "ko": "느린 곳을 찾지 않은 채 프롬프트 때문에 늦어진다고 가정해요."
+      },
+      "D": {
+        "en": "Discards a process whose output is already acceptable.",
+        "ko": "출력 품질이 이미 괜찮은데 프로세스를 통째로 버려요."
+      }
     },
     "source": {
       "name": "Amey-Thakur/CLAUDE-CERTIFICATIONS",
@@ -1959,8 +2603,32 @@
     ],
     "explanation": {
       "en": "Role, audience, explicit structure, and length constraints are what turn a vague request into a usable draft. Intensifiers like \"detailed and thorough\" add no structure",
-      "ko": "역할, 독자, 명시적인 구조, 길이 제약이 모호한 요청을 쓸 만한 초안으로 바꿔요. \"자세하고 철저하게\" 같은 강조어는 구조를 더해 주지 않아요. 그냥 요약해 달라거나 괜찮은 글을 써 달라는 요청은 독자와 형식을 정해 주지 않아서, 무엇을 써야 할지 모델이 추측하게 돼요."
+      "ko": "주간 업데이트를 쓰는 역할과 비기술직 임원이라는 독자가 정해져 있어요. 한 줄 현황부터 다음 주 중점까지 구조를 정했고, 200단어 이내라는 길이 제약도 있어요. 이 네 가지가 막연한 요청을 쓸 만한 초안으로 바꿔요. '자세하고 철저하게' 같은 강조어는 구조를 더하지 않아요."
     },
+    "optionRationales": {
+      "A": {
+        "en": "Names no audience, structure or length, so Claude has to guess what the stakeholder update should contain.",
+        "ko": "독자도 구조도 길이도 정하지 않아서, 이해관계자에게 무엇을 써야 할지 Claude가 짐작해야 해요."
+      },
+      "B": {
+        "en": "'My boss' and 'something good' set no structure or length, so the draft's content is left to guesswork.",
+        "ko": "'상사'와 '괜찮은 글'로는 구조도 길이도 정해지지 않아서 초안에 무엇을 담을지 짐작에 맡겨요."
+      },
+      "C": {
+        "en": "Intensifiers add emphasis, not the audience, structure or length the draft needs.",
+        "ko": "'자세하고 철저하고 전문적으로'를 붙여도 초안에 필요한 독자, 구조, 길이는 하나도 생기지 않아요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://academy.claude.com/courses/claude-101/getting-better-results",
+        "title": "Getting better results"
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+        "title": "Prompting best practices"
+      }
+    ],
     "source": {
       "name": "Amey-Thakur/CLAUDE-CERTIFICATIONS",
       "url": "https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/blob/8abca40db185a5ff68bec219d3dae4f087cc4823/associate-foundations/mock-exam-1.md",
@@ -2019,8 +2687,28 @@
     ],
     "explanation": {
       "en": "Project knowledge is maintained by you; stale documents produce confidently outdated answers",
-      "ko": "Project 지식은 우리가 관리하는 거예요. 오래된 문서가 있으면 확신에 찬, 하지만 낡은 답이 나와요."
+      "ko": "지난 분기에 없어진 기능을 자신 있게 설명한다면, Project 지식에 예전 매뉴얼이 아직 남아 있다는 뜻이에요. Project 지식은 쓰는 쪽이 직접 관리하는 대상이라, 오래된 문서가 남아 있으면 오래된 답이 자신 있게 나와요."
     },
+    "optionRationales": {
+      "A": {
+        "en": "Retraining is not the fix; the Project's knowledge is maintained by you, and the outdated manual is still in it.",
+        "ko": "고칠 곳은 모델 학습이 아니라 예전 매뉴얼이 남아 있는 Project 지식이에요."
+      },
+      "C": {
+        "en": "The answers come from the outdated manual in the knowledge, not from how users phrase their questions.",
+        "ko": "없어진 기능을 다룬 답은 지식에 남은 예전 매뉴얼에서 나오지, 질문하는 방식 때문이 아니에요."
+      },
+      "D": {
+        "en": "Confident answers about a removed feature are the symptom of stale knowledge, not of a small context window.",
+        "ko": "없어진 기능을 자신 있게 답하는 건 오래된 지식의 증상이라, 컨텍스트 윈도우 크기와는 맞지 않아요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://academy.claude.com/courses/claude-101/introduction-to-projects",
+        "title": "Introduction to projects"
+      }
+    ],
     "source": {
       "name": "Amey-Thakur/CLAUDE-CERTIFICATIONS",
       "url": "https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/blob/8abca40db185a5ff68bec219d3dae4f087cc4823/associate-foundations/mock-exam-1.md",
@@ -2079,8 +2767,32 @@
     ],
     "explanation": {
       "en": "Format failures are fixed by stating the format, not by re-rolling or upgrading the model",
-      "ko": "형식 실패는 다시 돌리거나 모델을 바꿔서가 아니라 형식을 명시해서 고쳐요."
+      "ko": "글머리 기호 3개가 필요했다면 개수와 항목별 최대 길이까지 형식을 적어 줘야 해요. 형식이 어긋난 답은 다시 돌리거나 모델을 바꿔서가 아니라 형식을 적어서 고쳐요."
     },
+    "optionRationales": {
+      "A": {
+        "en": "Asking again changes nothing in the request, so the bullet format is still unstated.",
+        "ko": "다시 물어도 요청은 그대로라서 글머리 기호 3개라는 형식은 어디에도 적혀 있지 않아요."
+      },
+      "B": {
+        "en": "A more capable model still has no stated format to follow.",
+        "ko": "더 성능 좋은 모델로 바꿔도 따를 형식이 프롬프트에 적혀 있지 않아요."
+      },
+      "C": {
+        "en": "Reformatting by hand fixes each answer but leaves the prompt unchanged, so the work repeats every time.",
+        "ko": "직접 고치면 답 하나는 맞춰지지만 프롬프트는 그대로라서 응답마다 같은 손질을 되풀이해요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+        "title": "Prompting best practices"
+      },
+      {
+        "url": "https://academy.claude.com/courses/claude-101/getting-better-results",
+        "title": "Getting better results"
+      }
+    ],
     "source": {
       "name": "Amey-Thakur/CLAUDE-CERTIFICATIONS",
       "url": "https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/blob/8abca40db185a5ff68bec219d3dae4f087cc4823/associate-foundations/mock-exam-1.md",
@@ -2139,8 +2851,28 @@
     ],
     "explanation": {
       "en": "Specific, consequential details are the highest-risk surface for fabrication. Length, speed, and vocabulary carry no accuracy signal",
-      "ko": "구체적이고 결과에 영향을 주는 세부 사항이 지어낼 위험이 가장 큰 부분이에요. 길이, 속도, 어휘는 정확성에 대해 아무것도 알려 주지 않아요."
+      "ko": "틀리면 문제가 되는 구체적인 숫자, 날짜, 인용은 지어낸 내용이 나올 위험이 가장 큰 부분이에요. 길이, 속도, 어휘는 정확성에 대해 아무것도 알려 주지 않아요."
     },
+    "optionRationales": {
+      "B": {
+        "en": "Length carries no accuracy signal, so it cannot pick out which claims to verify.",
+        "ko": "답의 길이는 정확성을 알려 주지 않아서, 검증할 주장을 고르는 신호가 되지 못해요."
+      },
+      "C": {
+        "en": "How fast the answer arrived carries no accuracy signal.",
+        "ko": "답이 빨리 나왔는지로는 내용이 맞는지 알 수 없어요."
+      },
+      "D": {
+        "en": "Technical vocabulary carries no accuracy signal, so it does not show which claims need checking.",
+        "ko": "전문 용어가 들어가도 내용이 정확한지는 드러나지 않아서, 검증이 필요한지 가려 주지 못해요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://academy.claude.com/courses/ai-capabilities-and-limitations/next-token-prediction",
+        "title": "Next Token Prediction"
+      }
+    ],
     "source": {
       "name": "Amey-Thakur/CLAUDE-CERTIFICATIONS",
       "url": "https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/blob/8abca40db185a5ff68bec219d3dae4f087cc4823/associate-foundations/mock-exam-1.md",
@@ -2199,8 +2931,28 @@
     ],
     "explanation": {
       "en": "The valued skill is a realistic division of labor with a review step, not a yes or a no",
-      "ko": "필요한 역량은 '된다'나 '안 된다'가 아니라 검토 단계를 포함한 현실적인 역할 분담을 제시하는 거예요."
+      "ko": "주간 보고 프로세스를 대체할 수 있냐고 물으면 '된다', '안 된다' 대신 역할을 현실에 맞게 나눠 답해요. 검토 단계도 함께 넣어요."
     },
+    "optionRationales": {
+      "A": {
+        "en": "Promises full replacement without saying which steps still need human judgment or review.",
+        "ko": "어느 단계에 사람의 판단과 검토가 남는지 말하지 않고 대체를 약속해요."
+      },
+      "C": {
+        "en": "Rules Claude out entirely, though it can draft or summarize parts of the reporting.",
+        "ko": "Claude가 초안이나 요약을 맡을 단계가 있는데도 통째로 막아서 능력을 깎아내려요."
+      },
+      "D": {
+        "en": "Defers the question instead of answering what Claude can and cannot do in the process.",
+        "ko": "Claude가 이 프로세스에서 무엇을 하고 못 하는지는 답하지 않고 질문을 다른 사람에게 넘겨요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations/capabilities-limitations",
+        "title": "Capabilities & limitations (AI Fluency)"
+      }
+    ],
     "source": {
       "name": "Amey-Thakur/CLAUDE-CERTIFICATIONS",
       "url": "https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/blob/8abca40db185a5ff68bec219d3dae4f087cc4823/associate-foundations/mock-exam-1.md",
@@ -2259,8 +3011,32 @@
     ],
     "explanation": {
       "en": "Durable, shared conventions belong in instructions; per-message specifics belong in the prompt",
-      "ko": "오래 유지되고 모두가 공유하는 관례는 지시에, 메시지마다 다른 세부 사항은 프롬프트에 넣어요."
+      "ko": "회사 어조, 필수 고지 문구, 고객 메시지의 표준 구조는 여러 동료가 오래 함께 지킬 관례라서 Project 지시에 둬요. 메시지마다 달라지는 세부 사항은 프롬프트에 넣어요."
     },
+    "optionRationales": {
+      "A": {
+        "en": "Today's client name is a per-message detail that belongs in the prompt.",
+        "ko": "오늘 보낼 고객의 이름은 메시지마다 바뀌는 세부 사항이라 프롬프트에 넣을 정보예요."
+      },
+      "B": {
+        "en": "The date changes with every message, so it belongs in the prompt, not the Project instructions.",
+        "ko": "오늘 날짜는 메시지마다 달라져서 Project 지시가 아니라 프롬프트에 들어가요."
+      },
+      "D": {
+        "en": "One colleague's personal preferences are not a shared convention for everyone using the Project.",
+        "ko": "동료 한 사람의 글쓰기 취향은 Project를 함께 쓰는 모두가 지킬 관례가 아니에요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects",
+        "title": "How can I create and manage projects?"
+      },
+      {
+        "url": "https://support.claude.com/en/articles/10185728-understanding-claude-s-personalization-features",
+        "title": "Understanding Claude's personalization features"
+      }
+    ],
     "source": {
       "name": "Amey-Thakur/CLAUDE-CERTIFICATIONS",
       "url": "https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/blob/8abca40db185a5ff68bec219d3dae4f087cc4823/associate-foundations/mock-exam-1.md",
@@ -2319,8 +3095,32 @@
     ],
     "explanation": {
       "en": "Omission is as damaging as fabrication and is only visible if you read the source, not just the output",
-      "ko": "누락은 지어낸 내용만큼 해롭고, 출력만이 아니라 원문을 읽어야 드러나요."
+      "ko": "원본에 있던 중요한 단서 조항이 요약에서 빠졌으니 누락이에요. 누락은 지어낸 내용만큼 해롭고, 출력만 봐서는 드러나지 않아요. 원문을 읽어야 보여요."
     },
+    "optionRationales": {
+      "A": {
+        "en": "Nothing was invented; a caveat from the source was left out.",
+        "ko": "지어낸 내용은 없고, 원본에 있던 단서 조항이 요약에서 빠졌어요."
+      },
+      "B": {
+        "en": "Nothing in the scenario points to a context window limit; the failure is an omitted caveat.",
+        "ko": "컨텍스트 윈도우 한도를 넘었다고 볼 근거는 상황에 없고, 드러난 문제는 단서 조항 누락이에요."
+      },
+      "C": {
+        "en": "Nothing suggests injected instructions; the summary simply dropped a caveat.",
+        "ko": "누가 지시를 끼워 넣었다는 정황은 없고, 요약에서 단서 조항이 빠졌을 뿐이에요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://academy.claude.com/courses/claude-101/getting-better-results",
+        "title": "Getting better results"
+      },
+      {
+        "url": "https://academy.claude.com/tutorials/discernment-toolkit",
+        "title": "How people check Claude's work"
+      }
+    ],
     "source": {
       "name": "Amey-Thakur/CLAUDE-CERTIFICATIONS",
       "url": "https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/blob/8abca40db185a5ff68bec219d3dae4f087cc4823/associate-foundations/mock-exam-1.md",
@@ -2379,8 +3179,28 @@
     ],
     "explanation": {
       "en": "Diagnose the change that coincided with the regression before rewriting anything",
-      "ko": "무엇이든 다시 쓰기 전에, 품질 저하와 같은 시점에 일어난 변화부터 진단해요."
+      "ko": "결과가 약해진 건 팀이 문서 12개를 추가한 뒤부터라, 무엇이든 다시 쓰기 전에 그 변화부터 진단해요. 새 문서가 답이 써야 할 자료를 희석하거나 그와 모순되는지 봐요."
     },
+    "optionRationales": {
+      "B": {
+        "en": "The regression coincided with the twelve new documents, so they are the first thing to check, not the model.",
+        "ko": "결과가 약해진 건 문서 12개를 추가한 뒤부터라, 먼저 볼 곳은 모델이 아니라 그 문서예요."
+      },
+      "C": {
+        "en": "Browsers do not affect the answers Claude gives from the Project's knowledge.",
+        "ko": "동료가 어떤 브라우저를 쓰든 Project 지식으로 나오는 답은 달라지지 않아요."
+      },
+      "D": {
+        "en": "Lengthening the prompt rewrites it before diagnosing the documents that coincided with the regression.",
+        "ko": "프롬프트를 늘리면 새 문서 12개를 진단하기도 전에 프롬프트부터 고쳐요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+        "title": "Claude Certified Associate – Foundations Exam Guide"
+      }
+    ],
     "source": {
       "name": "Amey-Thakur/CLAUDE-CERTIFICATIONS",
       "url": "https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/blob/8abca40db185a5ff68bec219d3dae4f087cc4823/associate-foundations/mock-exam-1.md",
@@ -2439,8 +3259,32 @@
     ],
     "explanation": {
       "en": "Repeated work with stable context and structure is exactly what Projects are for",
-      "ko": "컨텍스트와 구조가 안정적인 반복 작업이 바로 Project의 용도예요."
+      "ko": "월간 보고서는 매달 같은 구조를 따르고 같은 참고 문서를 써요. 컨텍스트와 구조가 안정적인 반복 작업이라 Project에 딱 맞아요."
     },
+    "optionRationales": {
+      "A": {
+        "en": "A single synonym request is one-off, with no recurring context for a Project to hold.",
+        "ko": "동의어 하나는 한 번 묻고 끝나서, Project에 담아 둘 반복되는 컨텍스트가 없어요."
+      },
+      "C": {
+        "en": "Checking a single fact is one-off, so there are no instructions or knowledge to reuse.",
+        "ko": "사실 하나는 한 번 확인하면 끝나서, 다시 쓸 지시나 지식이 생기지 않아요."
+      },
+      "D": {
+        "en": "Rewriting one email is one-off work that does not need persistent instructions and knowledge.",
+        "ko": "이메일 한 통은 한 번 고치면 끝나서, 지속 지시와 지식을 갖춘 Project까지 꾸릴 이유가 없어요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://support.claude.com/en/articles/12512176-what-are-skills",
+        "title": "What are skills?"
+      },
+      {
+        "url": "https://support.claude.com/en/articles/9517075-what-are-projects",
+        "title": "What are projects?"
+      }
+    ],
     "source": {
       "name": "Amey-Thakur/CLAUDE-CERTIFICATIONS",
       "url": "https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/blob/8abca40db185a5ff68bec219d3dae4f087cc4823/associate-foundations/mock-exam-1.md",
@@ -2499,8 +3343,32 @@
     ],
     "explanation": {
       "en": "Verification of consequential claims plus human review for customer-facing material. Model size is not a control",
-      "ko": "결과에 영향을 주는 주장을 검증하고, 고객용 자료는 사람이 검토해요. 모델 크기는 통제 수단이 아니에요."
+      "ko": "고객에게 나갈 출력이라 틀리면 피해가 생길 주장을 검증하고, 고객용 자료는 다른 사람이 한 번 더 검토해요. 모델 크기는 위험을 통제하는 수단이 아니에요."
     },
+    "optionRationales": {
+      "A": {
+        "en": "A tone read does not check whether the claims are accurate, so inaccurate content still reaches the customer.",
+        "ko": "어조를 읽어 봐도 주장이 맞는지는 확인되지 않아서, 부정확한 내용이 그대로 고객에게 가요."
+      },
+      "B": {
+        "en": "Disclosing AI assistance does not make the content accurate; wrong claims still reach the customer.",
+        "ko": "AI 도움을 받았다고 밝혀도 내용이 정확해지지는 않아서, 틀린 주장이 그대로 고객에게 가요."
+      },
+      "D": {
+        "en": "Model size is not a control; output from the largest model still carries the risk if it goes out unverified.",
+        "ko": "모델 크기는 통제 수단이 아니라서, 가장 큰 모델의 출력이라도 검증 없이 보내면 위험이 그대로예요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://academy.claude.com/courses/claude-101/getting-better-results",
+        "title": "Getting better results · Claude 101"
+      },
+      {
+        "url": "https://academy.claude.com/tutorials/discernment-toolkit",
+        "title": "Anthropic Education Report: How people check Claude's work"
+      }
+    ],
     "source": {
       "name": "Amey-Thakur/CLAUDE-CERTIFICATIONS",
       "url": "https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/blob/8abca40db185a5ff68bec219d3dae4f087cc4823/associate-foundations/mock-exam-1.md",
@@ -2559,7 +3427,21 @@
     ],
     "explanation": {
       "en": "Process redesign requires giving Claude the current steps, the pain points, and asking for alternatives with tradeoffs",
-      "ko": "프로세스를 재설계하려면 Claude에게 현재 단계와 문제 지점을 주고, 장단점이 있는 대안을 요청해야 해요."
+      "ko": "느린 승인 프로세스를 다시 설계하려면 Claude에게 현재 단계와 지연이 생기는 지점을 줘야 해요. 그리고 장단점을 붙인 대안을 요청해요."
+    },
+    "optionRationales": {
+      "A": {
+        "en": "Asks only for speed, so Claude has no current steps or delay points to work from and is not asked for alternatives.",
+        "ko": "속도만 요구하고 현재 단계나 지연 지점을 주지 않아서, 다시 설계할 재료도 대안을 내라는 요청도 없어요."
+      },
+      "B": {
+        "en": "Asks to automate the existing approvals rather than redesign them, and gives no current steps or delay points.",
+        "ko": "지금 승인 방식을 자동화하라는 요청이라 재설계를 묻지 않고, 현재 단계와 지연 지점도 주지 않아요."
+      },
+      "C": {
+        "en": "Asks about other companies instead of giving Claude this process's steps and delays, so the answer cannot address this process.",
+        "ko": "이 회사의 승인 단계와 지연 지점을 주지 않고 다른 회사 사례를 물어서, 답이 이 프로세스에 맞춰질 수 없어요."
+      }
     },
     "source": {
       "name": "Amey-Thakur/CLAUDE-CERTIFICATIONS",
@@ -2618,8 +3500,22 @@
       "A"
     ],
     "explanation": {
-      "en": "System integrations belong to the Developer and Architect scope; recognizing that boundary is an Associate competency",
-      "ko": "시스템 연동은 개발자와 아키텍트의 영역이에요. 그 경계를 알아보는 것도 Associate의 역량이에요."
+      "en": "Connecting Claude directly to an internal database is a system integration, which is work for a technical colleague.",
+      "ko": "Claude를 회사 내부 주문 데이터베이스에 직접 연결하는 일은 시스템 연동이라 기술 담당 동료에게 넘길 일이에요."
+    },
+    "optionRationales": {
+      "B": {
+        "en": "Improving a prompt's structure is not a system integration, so it stays within your own scope.",
+        "ko": "프롬프트 구조를 다듬는 일은 시스템 연동이 아니라서 직접 해결할 수 있어요."
+      },
+      "C": {
+        "en": "Fixing an output's tone is not a system integration.",
+        "ko": "어조가 잘못된 출력을 바로잡는 일은 시스템 연동이 아니라서, 기술 담당 동료에게 넘길 일이 아니에요."
+      },
+      "D": {
+        "en": "Updating a Project's knowledge is not a system integration.",
+        "ko": "Project 지식을 갱신하는 일은 시스템 연동이 아니라서, 주문 데이터베이스 연결과는 다른 일이에요."
+      }
     },
     "source": {
       "name": "Amey-Thakur/CLAUDE-CERTIFICATIONS",
@@ -2679,8 +3575,28 @@
     ],
     "explanation": {
       "en": "Agreement with what you already believed is the easiest error to miss, since nothing prompts a check. Neither confirmation, rewording, nor an assumption about retrieval establishes that the claim is true",
-      "ko": "이미 믿고 있던 것과 맞는 답은 확인할 계기가 없어서 가장 놓치기 쉬운 오류예요. 확인됐다고 보거나, 표현만 다듬거나, 문서를 읽었을 거라고 가정하는 것 어느 것도 주장이 사실임을 입증하지 못해요."
+      "ko": "내가 이미 믿던 것과 똑같은 답은 확인할 계기가 없어서 가장 놓치기 쉬운 오류예요. 확인됐다고 보든, 표현만 다듬든, 모델이 문서를 읽었다고 가정하든, 어느 것도 주장이 사실이라고 입증하지 못해요."
     },
+    "optionRationales": {
+      "A": {
+        "en": "Agreement with your understanding is not evidence; a wrong answer that matches your expectation goes unchecked.",
+        "ko": "내 이해와 맞는다고 증거가 되지는 않아서, 틀린 답이라도 예상과 같으면 확인 없이 넘어가요."
+      },
+      "B": {
+        "en": "Rewording does nothing to establish that the claim is true.",
+        "ko": "표현을 다듬어도 주장이 사실인지는 확인되지 않은 채 남아요."
+      },
+      "D": {
+        "en": "The match says nothing about retrieval; with no citation, there is no basis for assuming the model read the policy.",
+        "ko": "예상과 맞는다고 모델이 정책 문서를 읽었다는 근거가 되지는 않아요. 인용도 없는 답이에요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://academy.claude.com/courses/ai-capabilities-and-limitations/how-ai-gets-its-character",
+        "title": "How AI Gets Its Character · AI capabilities and limitations"
+      }
+    ],
     "source": {
       "name": "Amey-Thakur/CLAUDE-CERTIFICATIONS",
       "url": "https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/blob/8abca40db185a5ff68bec219d3dae4f087cc4823/associate-foundations/mock-exam-2.md",
@@ -2739,8 +3655,28 @@
     ],
     "explanation": {
       "en": "Self-review is not an independent source and cannot establish correctness. Detail and model choice do not make a self-check independent",
-      "ko": "자기 검토는 독립된 출처가 아니어서 정확성을 입증할 수 없어요. 자세함이나 모델 선택이 자기 점검을 독립적인 것으로 만들지 않아요."
+      "ko": "Claude가 앞서 한 자기 답을 점검하면 독립된 출처가 아니라서, 답이 맞다는 확인으로는 무게가 없어요. 확인 내용이 자세한지, 어떤 모델을 쓰느냐도 자기 점검을 독립적인 점검으로 만들지 않아요."
     },
+    "optionRationales": {
+      "B": {
+        "en": "Reviewing its own reasoning is not independent of the thing being checked.",
+        "ko": "모델이 자기 추론을 다시 봐도 점검 대상과 독립되지 않아서, 답이 맞다는 근거가 되지 못해요."
+      },
+      "C": {
+        "en": "Detail does not make a self-check independent.",
+        "ko": "확인 내용이 자세해도 같은 모델이 자기 답을 본 결과라서 독립적인 점검이 아니에요."
+      },
+      "D": {
+        "en": "Model choice does not make a self-check independent.",
+        "ko": "어떤 모델을 쓰든 자기 답을 스스로 점검하면 독립적인 점검이 아니에요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://academy.claude.com/tutorials/discernment-toolkit",
+        "title": "Anthropic Education Report: How people check Claude's work"
+      }
+    ],
     "source": {
       "name": "Amey-Thakur/CLAUDE-CERTIFICATIONS",
       "url": "https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/blob/8abca40db185a5ff68bec219d3dae4f087cc4823/associate-foundations/mock-exam-2.md",
@@ -2799,8 +3735,32 @@
     ],
     "explanation": {
       "en": "An unverifiable claim should not be presented as fact, and a labeled gap is honest. A blanket disclaimer does not address the specific figure, an unfounded estimate misrepresents it, and a citation produced on demand needs the same verification",
-      "ko": "검증할 수 없는 주장을 사실처럼 제시하면 안 되고, 빈칸임을 밝혀 두는 것이 정직해요. 일반적인 고지 문구는 그 수치 자체를 다루지 못하고, 근거 없는 추정치 표시는 수치의 성격을 잘못 전해요. 요청해서 받은 인용도 똑같이 검증해야 해요."
+      "ko": "어떤 출처로도 검증할 수 없는 수치는 사실처럼 내놓으면 안 되고, 검증하지 못한 빈자리라고 밝혀 두는 게 정직해요. 일반적인 AI 고지 문구는 그 수치를 다루지 못해요. 근거 없이 추정치라고 표시하면 수치를 잘못 전하고, 요청해서 받은 출처도 똑같이 검증해야 해요."
     },
+    "optionRationales": {
+      "A": {
+        "en": "A blanket AI disclaimer does not address the specific unverified figure, which still reads as fact.",
+        "ko": "일반적인 AI 고지 문구를 붙여도 검증할 수 없는 그 수치는 사실처럼 그대로 남아요."
+      },
+      "B": {
+        "en": "Labelling it an estimate misrepresents a figure that has no basis.",
+        "ko": "근거가 없는 수치에 추정치라고 붙이면, 추정할 근거가 있는 것처럼 잘못 전해요."
+      },
+      "C": {
+        "en": "A source produced on demand needs the same verification as the figure; keeping it as returned skips that check.",
+        "ko": "요청해서 받은 출처도 수치와 똑같이 검증해야 해서, 돌아온 대로 두면 확인을 건너뛰어요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+        "title": "Reduce hallucinations"
+      },
+      {
+        "url": "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on",
+        "title": "Claude is providing incorrect or misleading responses. What's going on?"
+      }
+    ],
     "source": {
       "name": "Amey-Thakur/CLAUDE-CERTIFICATIONS",
       "url": "https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/blob/8abca40db185a5ff68bec219d3dae4f087cc4823/associate-foundations/mock-exam-2.md",
@@ -2859,8 +3819,32 @@
     ],
     "explanation": {
       "en": "Drafting from agreed inputs is bounded and checkable. Approval, sign-off, and the decision about what to investigate all carry accountability",
-      "ko": "합의된 입력으로 초안을 쓰는 일은 범위가 정해져 있고 확인할 수 있어요. 승인, 최종 결재, 무엇을 조사할지에 대한 결정에는 모두 책임이 따라요."
+      "ko": "이미 합의된 수치로 차이 분석 코멘트 초안을 쓰는 일은 범위가 정해져 있고 결과를 확인할 수 있어요. 최종 분개 승인, 계정 대사 결과 최종 승인, 어떤 차이를 조사할지 정하는 결정에는 모두 책임이 따라요."
     },
+    "optionRationales": {
+      "A": {
+        "en": "Approving the final journal entries carries accountability; it is not a bounded drafting task.",
+        "ko": "최종 분개를 승인하면 그 결과를 책임져야 해서, 범위가 정해진 초안 작업과 달라요."
+      },
+      "C": {
+        "en": "Deciding which variances to investigate is a decision that carries accountability, not a bounded, checkable draft.",
+        "ko": "어떤 차이를 조사할지는 책임이 따르는 결정이라, 결과를 맞춰 확인할 초안 작업과 달라요."
+      },
+      "D": {
+        "en": "Signing off the reconciliation carries accountability for the result.",
+        "ko": "계정 대사 결과를 최종 승인하면 그 결과에 책임을 져야 해요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://academy.claude.com/courses/ai-fluency-for-nonprofits/workflow-augmentation",
+        "title": "Workflow augmentation (AI Fluency for nonprofits)"
+      },
+      {
+        "url": "https://academy.claude.com/courses/ai-fluency-for-small-businesses/human-in-the-loop",
+        "title": "Human in the loop (AI Fluency for small businesses)"
+      }
+    ],
     "source": {
       "name": "Amey-Thakur/CLAUDE-CERTIFICATIONS",
       "url": "https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/blob/8abca40db185a5ff68bec219d3dae4f087cc4823/associate-foundations/mock-exam-2.md",
@@ -2919,7 +3903,21 @@
     ],
     "explanation": {
       "en": "Adoption usually fails on fit with the existing process rather than on output quality. Model and prompt length address quality that is already acceptable, and training treats a symptom",
-      "ko": "도입은 보통 출력 품질이 아니라 기존 프로세스와의 맞물림 때문에 실패해요. 모델과 프롬프트 길이는 이미 괜찮은 품질을 다루는 것이고, 교육은 증상을 다루는 거예요."
+      "ko": "출력이 좋은데도 아무도 쓰지 않으면, 출력이 일이 실제로 이루어지는 곳에 바로 행동할 수 있는 형태로 오는지부터 봐요. 도입이 실패하는 건 보통 출력 품질 때문이 아니라 기존 프로세스와 잘 맞물리지 않아서예요. 모델과 프롬프트 길이는 이미 괜찮은 품질을 손봐요. 교육은 원인이 아니라 증상을 다뤄요."
+    },
+    "optionRationales": {
+      "A": {
+        "en": "The output is already good; a model upgrade works on quality, which is not why nobody uses it.",
+        "ko": "출력은 이미 좋아서 쓰이지 않는 이유가 품질이 아닌데, 모델 업그레이드는 품질을 손봐요."
+      },
+      "C": {
+        "en": "Prompt length also works on output quality, which is already acceptable.",
+        "ko": "프롬프트를 늘려도 손보는 건 출력 품질인데, 품질은 이미 괜찮아요."
+      },
+      "D": {
+        "en": "Training more people treats the symptom of low use rather than checking whether the output fits the existing process.",
+        "ko": "교육을 늘리면 쓰이지 않는 증상을 다룰 뿐, 출력이 기존 프로세스에 맞물리는지는 보지 않아요."
+      }
     },
     "source": {
       "name": "Amey-Thakur/CLAUDE-CERTIFICATIONS",
@@ -2978,8 +3976,22 @@
       "D"
     ],
     "explanation": {
-      "en": "Removing names does not remove identifying detail from free text, which is why a review step remains. Treating anonymisation as complete is the error tested, and neither storage assumptions nor reliability is the governance issue here",
-      "ko": "이름을 지워도 자유 서술 텍스트의 식별 가능한 세부 내용은 남기 때문에 검토 단계가 계속 필요해요. 익명화를 완전한 것으로 여기는 것이 이 문제가 묻는 오류이고, 저장에 대한 추측이나 분석의 신뢰성은 여기서의 거버넌스 쟁점이 아니에요."
+      "en": "Removing names does not remove identifying detail from free text, which is why a review step remains. Treating anonymisation as complete is the error, and neither storage assumptions nor reliability is the governance issue here",
+      "ko": "고객 피드백에서 이름을 지워도, 자유 서술 텍스트 속 구체적인 세부 내용으로 사람을 식별할 수 있어요. 그래서 보내기 전 검토 단계가 남아요. 이름을 지운 익명화를 끝난 것으로 여기는 게 이 상황의 오류예요. 저장 방식을 짐작하는 일이나 분석의 신뢰성은 여기서 다루는 거버넌스 쟁점이 아니에요."
+    },
+    "optionRationales": {
+      "A": {
+        "en": "Removing names leaves identifying detail in free text, so the risk is not gone.",
+        "ko": "이름을 지워도 자유 서술 속 세부 내용으로 사람을 식별할 수 있어서 위험이 남아요."
+      },
+      "B": {
+        "en": "Storage is not the remaining risk; identifying detail left in the text is.",
+        "ko": "여기서 남는 위험은 저장이 아니라, 텍스트 속 세부 내용으로 사람을 식별할 수 있다는 점이에요."
+      },
+      "C": {
+        "en": "Analysis reliability is not the governance issue; identifying detail left in the free text is.",
+        "ko": "주제 분석의 신뢰성은 거버넌스 쟁점이 아니에요. 남는 위험은 자유 서술 속 식별 가능한 세부 내용이에요."
+      }
     },
     "source": {
       "name": "Amey-Thakur/CLAUDE-CERTIFICATIONS",
@@ -3039,8 +4051,32 @@
     ],
     "explanation": {
       "en": "Accountability for the outgoing communication decides the question. Prompt authorship is incidental, self-assessment is not independent, and prior approval of a workflow does not review this instance",
-      "ko": "나가는 커뮤니케이션에 대한 책임이 이 질문의 답을 정해요. 프롬프트를 누가 썼는지는 부차적이고, 자기 평가는 독립적이지 않아요. 워크플로를 미리 승인했다고 해서 이번 건을 검토한 것은 아니에요."
+      "ko": "고객에게 나가는 출력을 누가 책임지느냐가 답을 정해서, 그 고객 관계를 책임지는 사람이 결정해요. 프롬프트를 누가 썼는지는 부차적이에요. 모델의 자기 평가는 독립적이지 않고, 워크플로를 미리 승인했어도 이번 출력을 검토한 건 아니에요."
     },
+    "optionRationales": {
+      "B": {
+        "en": "Writing the prompt does not make someone accountable for what goes to the customer.",
+        "ko": "프롬프트를 쓴 사람이 고객에게 나가는 출력까지 책임지지는 않아서, 보낼지 정할 자리에 있지 않아요."
+      },
+      "C": {
+        "en": "A model assessing its own output is not an independent check, and the model is not accountable for the relationship.",
+        "ko": "모델이 자기 출력을 평가하면 독립적인 확인이 되지 않고, 모델은 고객 관계를 책임지지도 않아요."
+      },
+      "D": {
+        "en": "Approving the workflow in advance does not review this particular output before it goes out.",
+        "ko": "미리 승인한 건 워크플로이지 이번 출력이 아니라서, 이번 출력은 따로 검토한 게 아니에요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://www.anthropic.com/legal/aup",
+        "title": "Usage Policy"
+      },
+      {
+        "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-diligence",
+        "title": "A closer look at Diligence"
+      }
+    ],
     "source": {
       "name": "Amey-Thakur/CLAUDE-CERTIFICATIONS",
       "url": "https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/blob/8abca40db185a5ff68bec219d3dae4f087cc4823/associate-foundations/mock-exam-2.md",
@@ -3099,8 +4135,28 @@
     ],
     "explanation": {
       "en": "Dilution across a much longer input is the usual cause of this pattern. The model has not changed, prompt length is not the variable that changed, and length alone is not determinative",
-      "ko": "훨씬 긴 입력에서 관련 내용이 희석되는 것이 이런 패턴의 흔한 원인이에요. 모델은 바뀌지 않았고, 바뀐 변수는 프롬프트 길이가 아니에요. 길이만으로 결과가 정해지는 것도 아니에요."
+      "ko": "입력 문서가 훨씬 길어지면 관련 내용이 훨씬 많은 주변 텍스트 속에서 희석돼요. 이런 패턴은 보통 그래서 생겨요. 모델은 바뀌지 않았고, 바뀐 변수도 프롬프트 길이가 아니에요. 길이만으로 결과가 정해지지도 않아요."
     },
+    "optionRationales": {
+      "A": {
+        "en": "Nothing about the model changed; only the input document grew longer.",
+        "ko": "모델은 그대로고 달라진 건 입력 문서의 길이뿐이라서 능력이 떨어졌다고 볼 근거가 없어요."
+      },
+      "B": {
+        "en": "The prompt is the same one that works on normal inputs; the variable that changed is the document's length.",
+        "ko": "평소에 잘 되던 프롬프트를 그대로 썼으니 바뀐 건 프롬프트가 아니라 입력 문서의 길이예요."
+      },
+      "D": {
+        "en": "Length alone does not decide quality; the drop comes from relevant material being diluted in the longer input.",
+        "ko": "길이만으로 품질이 정해지지는 않고, 품질이 떨어진 건 관련 내용이 긴 입력에 희석됐기 때문이에요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://academy.claude.com/courses/ai-capabilities-and-limitations/working-memory",
+        "title": "Working Memory · AI capabilities and limitations"
+      }
+    ],
     "source": {
       "name": "Amey-Thakur/CLAUDE-CERTIFICATIONS",
       "url": "https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/blob/8abca40db185a5ff68bec219d3dae4f087cc4823/associate-foundations/mock-exam-2.md",
@@ -3159,8 +4215,28 @@
     ],
     "explanation": {
       "en": "Consistency across a set comes from holding the instruction and the output shape constant. Model size does not create consistency, one long conversation invites drift, and sampling is a review policy rather than a design",
-      "ko": "여러 건에 걸친 일관성은 지시와 출력 형태를 고정하는 데서 나와요. 모델 크기가 일관성을 만들지는 않고, 긴 대화 하나로 처리하면 품질이 흐트러지기 쉬워요. 표본 검토는 설계가 아니라 검토 방침이에요."
+      "ko": "문서 50개의 출력이 일관되려면 프롬프트와 출력 구조를 고정하고 모든 문서에 그대로 적용해야 해요. 모델이 크다고 일관성이 생기지는 않아요. 대화 하나에서 길게 처리하면 출력이 서로 달라지기 쉬워요. 표본 검토는 검토 방침이지 설계가 아니에요."
     },
+    "optionRationales": {
+      "A": {
+        "en": "Model size does not make fifty outputs consistent with one another.",
+        "ko": "모델이 커도 문서 50개의 출력이 서로 같은 모양으로 나오지는 않아요."
+      },
+      "B": {
+        "en": "One long conversation invites drift across the fifty documents.",
+        "ko": "긴 대화 하나에서는 문서 50개를 처리하는 동안 출력이 서로 달라지기 쉬워요."
+      },
+      "C": {
+        "en": "Sampling decides how outputs are reviewed, not how consistent output is produced.",
+        "ko": "표본 검토는 결과를 확인하는 방침일 뿐, 출력을 고르게 내는 설계가 아니에요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://academy.claude.com/courses/claude-101/getting-better-results",
+        "title": "Getting better results"
+      }
+    ],
     "source": {
       "name": "Amey-Thakur/CLAUDE-CERTIFICATIONS",
       "url": "https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/blob/8abca40db185a5ff68bec219d3dae4f087cc4823/associate-foundations/mock-exam-2.md",
@@ -3219,8 +4295,28 @@
     ],
     "explanation": {
       "en": "With a hard latency requirement and a simple task, the smallest sufficient model is the fit. The most capable model spends latency for accuracy that is not needed, batching breaks interactivity, and more context adds cost and time",
-      "ko": "지연 시간 요구가 엄격하고 작업이 단순하면 충분한 성능의 가장 작은 모델이 맞아요. 가장 성능 좋은 모델은 필요 없는 정확도를 위해 지연 시간을 쓰고, 배치 처리는 대화형 응답을 깨뜨려요. 컨텍스트를 늘리면 비용과 시간만 늘어요."
+      "ko": "대화형 인터페이스에서 1초 안에 답해야 하고 작업은 단순한 분류라서, 정확도 요구를 채우는 가장 작은 모델이 맞아요. 가장 성능 좋은 모델은 필요 없는 정확도를 얻느라 지연 시간을 써요. 배치로 묶으면 대화형 응답이 깨지고, 컨텍스트를 늘리면 비용과 시간이 늘어요."
     },
+    "optionRationales": {
+      "A": {
+        "en": "The most capable model spends latency on accuracy a simple classification does not need.",
+        "ko": "단순한 분류에 필요 없는 정확도를 얻느라 지연 시간을 써서, 1초라는 제약과 맞지 않아요."
+      },
+      "B": {
+        "en": "Batching breaks the interactive, within-a-second response the interface needs.",
+        "ko": "요청을 배치로 묶으면 1초 안에 돌려줘야 하는 대화형 응답이 깨져요."
+      },
+      "D": {
+        "en": "More context adds cost and time, working against the latency limit.",
+        "ko": "컨텍스트를 늘리면 비용과 시간이 늘어서, 1초 안에 답해야 하는 제약과 반대로 가요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://claude.com/resources/articles/using-claude-opus-5-5-as-your-daily-driver-for-knowledge-work",
+        "title": "Which Claude model is best to use for knowledge work"
+      }
+    ],
     "source": {
       "name": "Amey-Thakur/CLAUDE-CERTIFICATIONS",
       "url": "https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/blob/8abca40db185a5ff68bec219d3dae4f087cc4823/associate-foundations/mock-exam-2.md",
@@ -3279,7 +4375,21 @@
     ],
     "explanation": {
       "en": "Benchmarks indicate general capability and cannot stand in for measurement on the actual task. Treating them as predictive or irrelevant are both wrong, and they do not set price",
-      "ko": "벤치마크는 일반적인 능력을 보여 줄 뿐, 실제 작업에서의 측정을 대신할 수 없어요. 예측 지표로 보는 것도, 무관하다고 보는 것도 틀렸고, 벤치마크가 가격을 정하지도 않아요."
+      "ko": "공개 벤치마크 점수는 모델의 일반적인 능력을 보여 줄 뿐, 내 업무에서 직접 재 보는 일을 대신하지 못해요. 그래서 일반적인 신호로 읽어요. 성능을 예측한다고 보거나 관련이 없다고 보면 둘 다 틀리고, 벤치마크가 가격을 정하지도 않아요."
+    },
+    "optionRationales": {
+      "A": {
+        "en": "A benchmark indicates general capability and cannot stand in for measuring your own task.",
+        "ko": "벤치마크는 일반적인 능력을 보여 줄 뿐이라, 내 작업에서 나올 성능을 대신 알려 주지 못해요."
+      },
+      "C": {
+        "en": "A benchmark is still a general signal of capability, just not a substitute for evaluating your own task.",
+        "ko": "벤치마크는 일반적인 능력을 보여 주는 신호라서, 내 작업 평가를 대신하진 못해도 무관하지는 않아요."
+      },
+      "D": {
+        "en": "Benchmarks indicate general capability; they do not set price.",
+        "ko": "벤치마크 점수는 일반적인 능력을 보여 줄 뿐, 가격을 정하지 않아요."
+      }
     },
     "source": {
       "name": "Amey-Thakur/CLAUDE-CERTIFICATIONS",
@@ -3339,8 +4449,28 @@
     ],
     "explanation": {
       "en": "Duplicated knowledge diverges as each copy is maintained separately, producing inconsistent answers. Storage and speed are minor, and projects do not leak into one another",
-      "ko": "중복된 지식은 각 사본이 따로 관리되면서 달라지고, 결국 답이 일관되지 않게 돼요. 저장과 속도는 사소한 문제이고, Project끼리 내용이 섞이지 않아요."
+      "ko": "두 팀이 같은 참고 문서를 각자 따로 관리하면 사본 내용이 점점 달라져요. 그러면 같은 질문에도 팀마다 다른 답이 나와요. 저장 비용과 속도는 사소한 문제이고, Project끼리 내용이 섞이지도 않아요."
     },
+    "optionRationales": {
+      "B": {
+        "en": "Storage is a minor concern next to the copies drifting apart and producing inconsistent answers.",
+        "ko": "저장 비용은 사소하고, 위험은 사본 내용이 어긋나 팀마다 답이 달라지는 데 있어요."
+      },
+      "C": {
+        "en": "Speed is a minor concern; the real risk is the separately maintained copies diverging.",
+        "ko": "응답 속도는 사소한 문제이고, 따로 관리되는 사본이 서로 달라지는 쪽이 위험해요."
+      },
+      "D": {
+        "en": "Projects do not leak into one another, so the model is not confused between them.",
+        "ko": "Project끼리는 내용이 섞이지 않아서 모델이 두 Project를 혼동하지 않아요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://academy.claude.com/courses/claude-101/introduction-to-projects",
+        "title": "Introduction to projects"
+      }
+    ],
     "source": {
       "name": "Amey-Thakur/CLAUDE-CERTIFICATIONS",
       "url": "https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/blob/8abca40db185a5ff68bec219d3dae4f087cc4823/associate-foundations/mock-exam-2.md",
@@ -3399,8 +4529,28 @@
     ],
     "explanation": {
       "en": "A deliberate, minimal base keeps retrieval sharp and is maintainable. Uploading everything and accumulating without review both dilute, and instruction length is not the question",
-      "ko": "의도적으로 최소한만 담은 기반이 검색을 정확하게 유지하고 관리하기도 쉬워요. 전부 올리거나 검토 없이 쌓는 것은 둘 다 지식을 희석하고, 지시의 길이는 핵심이 아니에요."
+      "ko": "반복 작업용 Project는 작업이 매번 알아야 하는 것만 골라 넣고 시작해요. 일부러 최소한만 담은 기반이라야 검색이 정확하고 관리하기도 쉬워요. 전부 올리거나 검토 없이 쌓으면 둘 다 지식이 묽어져요. 지시가 얼마나 긴지는 핵심이 아니에요."
     },
+    "optionRationales": {
+      "B": {
+        "en": "Uploading everything dilutes the base with material the task does not need every time.",
+        "ko": "작업에 매번 필요하지 않은 문서까지 섞여서 지식이 묽어져요."
+      },
+      "C": {
+        "en": "Instruction length is not the question; deciding what the task needs every time is.",
+        "ko": "지시가 길다고 작업이 매번 알아야 할 것이 정해지지는 않아요."
+      },
+      "D": {
+        "en": "Adding documents without review dilutes the base and makes it hard to maintain.",
+        "ko": "검토 없이 쌓인 문서가 지식을 묽게 하고 관리도 어렵게 해요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://academy.claude.com/courses/claude-101/introduction-to-projects",
+        "title": "Introduction to projects"
+      }
+    ],
     "source": {
       "name": "Amey-Thakur/CLAUDE-CERTIFICATIONS",
       "url": "https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/blob/8abca40db185a5ff68bec219d3dae4f087cc4823/associate-foundations/mock-exam-2.md",
@@ -3459,7 +4609,21 @@
     ],
     "explanation": {
       "en": "Reproduction depends on the exact conditions, and gathering them is the only way to diagnose. Dismissing the report discards the signal, and a model change or a warning acts before the cause is known",
-      "ko": "재현은 정확한 조건에 달려 있고, 그 조건을 모으는 것만이 진단하는 방법이에요. 보고를 무시하면 신호를 버리게 되고, 모델 변경이나 경고 문구는 원인을 알기 전에 조치하는 거예요."
+      "ko": "재현은 정확한 조건에 달려 있어요. 그래서 진단하려면 사용자가 쓴 프롬프트, 입력, 설정을 모으는 수밖에 없어요. 보고를 무시하면 신호를 버리고, 모델을 바꾸거나 경고 문구를 붙이면 원인을 알기도 전에 손을 써요."
+    },
+    "optionRationales": {
+      "A": {
+        "en": "Assuming user error discards the signal in the report before it has been diagnosed.",
+        "ko": "사용자 실수로 보고 넘기면 진단도 하기 전에 보고에 담긴 신호를 버려요."
+      },
+      "C": {
+        "en": "A bigger model for everyone acts before the cause is known.",
+        "ko": "틀린 답이 왜 나왔는지 알기도 전에 모든 사람의 모델부터 바꿔요."
+      },
+      "D": {
+        "en": "Adding a warning acts before the cause of the wrong answer is known.",
+        "ko": "틀린 답이 왜 나왔는지 알기도 전에 경고 문구부터 붙여요."
+      }
     },
     "source": {
       "name": "Amey-Thakur/CLAUDE-CERTIFICATIONS",
@@ -3519,8 +4683,28 @@
     ],
     "explanation": {
       "en": "Generation is not deterministic, so the design must tolerate variation within acceptable bounds. Treating it as breakage misreads normal behavior, a universal temperature rule is too blunt, and input length is unrelated",
-      "ko": "생성은 결정적이지 않으므로, 허용 범위 안의 편차를 견딜 수 있게 설계해야 해요. 고장으로 보는 것은 정상 동작을 잘못 읽은 것이고, 모든 작업에 같은 temperature 규칙을 두는 것은 너무 거칠어요. 입력 길이는 관련이 없어요."
+      "ko": "입력도 프롬프트도 같은데 품질이 달라지는 건 생성이 결정론적이지 않기 때문이에요. 그래서 편차가 허용 범위 안에 머물러도 괜찮도록 설계해야 해요. 고장으로 보면 정상 동작을 잘못 읽은 셈이에요. 모든 작업에 같은 temperature 규칙을 적용하면 너무 거칠고, 입력 길이는 상관이 없어요."
     },
+    "optionRationales": {
+      "A": {
+        "en": "Some variation between runs is normal behaviour, so calling it breakage misreads it.",
+        "ko": "실행마다 어느 정도 달라지는 건 정상 동작이라서, 고장으로 읽으면 원인을 잘못 짚어요."
+      },
+      "B": {
+        "en": "One temperature rule for every task is too blunt; the fix is constraints tight enough that the variation does not matter.",
+        "ko": "모든 작업에 같은 temperature 규칙을 두기엔 너무 거칠고, 편차가 문제 되지 않게 할 곳은 작업 제약이에요."
+      },
+      "D": {
+        "en": "The variation appears on identical input, so input length is unrelated to it.",
+        "ko": "같은 입력을 넣어도 실행마다 달라지는 상황이라, 입력을 줄이는 것과는 관련이 없어요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://academy.claude.com/courses/ai-capabilities-and-limitations/next-token-prediction",
+        "title": "Next Token Prediction · AI capabilities and limitations"
+      }
+    ],
     "source": {
       "name": "Amey-Thakur/CLAUDE-CERTIFICATIONS",
       "url": "https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/blob/8abca40db185a5ff68bec219d3dae4f087cc4823/associate-foundations/mock-exam-2.md",
@@ -3578,9 +4762,33 @@
       "C"
     ],
     "explanation": {
-      "en": "Verification does not generalise from one claim to the others. Treating it as a proxy for the whole is the error tested, and naming a source does not verify the remaining claims",
-      "ko": "검증은 한 주장에서 다른 주장으로 일반화되지 않아요. 하나를 전체의 대리 지표로 보는 것이 이 문제가 묻는 오류이고, 출처를 명시했다고 나머지 주장이 검증되는 것도 아니에요."
+      "en": "Verification does not generalise from one claim to the others. Treating it as a proxy for the whole is the error, and naming a source does not verify the remaining claims",
+      "ko": "통계 하나가 맞다고 확인돼도 그 검증이 요약의 다른 주장으로 넓혀지지 않아요. 맞은 통계 하나를 요약 전체의 대리 지표로 삼으면 잘못이에요. 출처를 밝혔다고 나머지 주장이 검증되는 것도 아니에요."
     },
+    "optionRationales": {
+      "A": {
+        "en": "One verified claim says nothing about the others; verification does not generalise.",
+        "ko": "통계 하나가 맞아도 다른 주장이 맞는지는 알 수 없어서, 나머지는 검증되지 않은 채 남아요."
+      },
+      "B": {
+        "en": "Even if the hardest claim checks out, the others are not verified; each needs its own check.",
+        "ko": "가장 어려운 주장이 맞았어도 다른 주장까지 검증되지는 않아서, 하나하나 따로 확인해야 해요."
+      },
+      "D": {
+        "en": "Naming a source does not verify the remaining claims.",
+        "ko": "출처를 밝혔어도 나머지 주장이 그 출처와 맞는지는 확인되지 않아요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+        "title": "Reduce hallucinations"
+      },
+      {
+        "url": "https://academy.claude.com/courses/claude-101/getting-better-results",
+        "title": "Getting better results · Claude 101"
+      }
+    ],
     "source": {
       "name": "Amey-Thakur/CLAUDE-CERTIFICATIONS",
       "url": "https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/blob/8abca40db185a5ff68bec219d3dae4f087cc4823/associate-foundations/mock-exam-3.md",
@@ -3639,7 +4847,21 @@
     ],
     "explanation": {
       "en": "A refusal with a reason is a signal about the task, not an obstacle to route around. Working around it ignores the reason, and neither prompt length nor model choice is indicated",
-      "ko": "이유를 밝힌 거절은 작업에 대한 신호이지, 돌아가야 할 장애물이 아니에요. 우회하면 그 이유를 무시하게 되고, 프롬프트 길이나 모델 선택이 원인이라는 근거도 없어요."
+      "ko": "Claude가 요청 일부를 거절하면서 이유를 설명했다면, 그 이유는 작업에 관한 신호예요. 돌아가야 할 장애물이 아니에요. 우회하면 그 이유를 무시한 채 넘어가요. 프롬프트 길이나 모델을 원인으로 볼 단서도 없어요."
+    },
+    "optionRationales": {
+      "B": {
+        "en": "Working around the refusal ignores the reason Claude gave.",
+        "ko": "거절을 우회하면 Claude가 설명한 이유를 무시한 채 진행해요."
+      },
+      "C": {
+        "en": "Claude explained its reason; nothing points to prompt length as the cause.",
+        "ko": "Claude가 거절 이유를 설명했는데, 프롬프트 길이가 원인이라는 단서는 어디에도 없어요."
+      },
+      "D": {
+        "en": "Claude explained its reason; nothing points to the model as the cause.",
+        "ko": "거절 이유가 이미 설명돼 있고, 모델이 원인이라는 단서는 없어요."
+      }
     },
     "source": {
       "name": "Amey-Thakur/CLAUDE-CERTIFICATIONS",
@@ -3699,8 +4921,32 @@
     ],
     "explanation": {
       "en": "Retrieving the evidence and reading it keeps the judgment with you. A summary and a direct verdict hand the judgment to the model, and a confidence score is not evidence",
-      "ko": "증거를 찾아 직접 읽으면 판단이 내 손에 남아요. 요약이나 직접적인 판정을 요청하면 판단을 모델에게 넘기는 것이고, 신뢰도 점수는 증거가 아니에요."
+      "ko": "결론과 관련된 대목을 받아 직접 읽으면, 보고서가 결론을 뒷받침하는지 판단을 내가 쥐고 있어요. 요약을 읽거나 뒷받침하는지 바로 물으면 그 판단을 모델에게 넘겨요. 신뢰도 점수는 증거가 아니에요."
     },
+    "optionRationales": {
+      "A": {
+        "en": "Reading a summary hands the judgment to the model instead of the report's own text.",
+        "ko": "요약을 읽으면 보고서 원문 대신 모델이 정리한 내용으로 판단해서, 판단을 모델에게 넘기는 셈이에요."
+      },
+      "B": {
+        "en": "A direct verdict hands the judgment to the model without showing the evidence.",
+        "ko": "뒷받침하는지 바로 물으면 증거는 보지 못한 채 판정을 모델에게 맡겨요."
+      },
+      "C": {
+        "en": "A confidence score is not evidence of which passages, if any, support the conclusion.",
+        "ko": "신뢰도 점수는 증거가 아니라서, 보고서의 어느 대목이 결론을 뒷받침하는지 알려 주지 않아요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+        "title": "Reduce hallucinations"
+      },
+      {
+        "url": "https://academy.claude.com/tutorials/discernment-toolkit",
+        "title": "Anthropic Education Report: How people check Claude's work"
+      }
+    ],
     "source": {
       "name": "Amey-Thakur/CLAUDE-CERTIFICATIONS",
       "url": "https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/blob/8abca40db185a5ff68bec219d3dae4f087cc4823/associate-foundations/mock-exam-3.md",
@@ -3759,8 +5005,28 @@
     ],
     "explanation": {
       "en": "Automating unnecessary work makes waste faster. Proceeding regardless skips the question, and redistributing it does not address whether it is needed",
-      "ko": "불필요한 일을 자동화하면 낭비만 빨라져요. 무조건 진행하는 것은 이 질문을 건너뛰고, 일을 나눠 맡겨도 필요한지 여부는 다뤄지지 않아요."
+      "ko": "아무도 읽지 않는 문서라서, 자동화하기 전에 그 문서가 필요한지부터 확인해야 해요. 불필요한 일을 자동화하면 낭비가 더 빨라져요. 어쨌든 진행하면 이 질문을 건너뛰고, 더 많은 사람에게 나눠 맡겨도 문서가 필요한지는 따져 보지 않아요."
     },
+    "optionRationales": {
+      "A": {
+        "en": "Saving four hours on a document nobody reads only speeds up waste, and it never asks whether the document is needed.",
+        "ko": "아무도 읽지 않는 문서라면 4시간을 줄여도 낭비가 빨라질 뿐이고, 문서가 필요한지는 묻지 않아요."
+      },
+      "C": {
+        "en": "Measuring adoption afterwards still automates first, so the waste is automated before anyone asks whether the document is needed.",
+        "ko": "자동화부터 하고 나서 활용도를 재면, 문서가 필요한지 묻기도 전에 낭비를 자동화해 둬요."
+      },
+      "D": {
+        "en": "Splitting the work across more people does not address whether the document is needed at all.",
+        "ko": "일을 여러 사람에게 나눠도 그 문서가 애초에 필요한지는 따져 보지 않아요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://academy.claude.com/courses/ai-fluency-for-creative-work/delegation-and-diligence",
+        "title": "Delegation and Diligence · AI Fluency for creative work"
+      }
+    ],
     "source": {
       "name": "Amey-Thakur/CLAUDE-CERTIFICATIONS",
       "url": "https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/blob/8abca40db185a5ff68bec219d3dae4f087cc4823/associate-foundations/mock-exam-3.md",
@@ -3819,8 +5085,28 @@
     ],
     "explanation": {
       "en": "A bounded first step produces evidence and trust cheaply. Full automation first risks everything at once, the hardest step is the least likely to succeed early, and uncoordinated adoption produces drift",
-      "ko": "범위가 정해진 첫 단계는 적은 비용으로 근거와 신뢰를 만들어요. 처음부터 전체를 자동화하면 모든 것을 한꺼번에 걸게 되고, 가장 어려운 단계는 초기에 성공할 가능성이 가장 낮아요. 조율 없는 도입은 품질이 흐트러지게 해요."
+      "ko": "범위가 정해지고 확인할 수 있는 단계로 시작하면 적은 비용으로 근거와 신뢰가 쌓여요. 처음부터 전체를 자동화하면 모든 것을 한꺼번에 걸어요. 가장 어려운 단계는 처음에 성공하기가 가장 어려워요. 조율 없이 각자 도입하면 방식이 제각각으로 어긋나요."
     },
+    "optionRationales": {
+      "A": {
+        "en": "Automating the whole process first risks every step at once before any step has been proved.",
+        "ko": "프로세스 전체를 한 번에 자동화하면 어느 단계도 입증되기 전에 모든 단계를 한꺼번에 걸어요."
+      },
+      "C": {
+        "en": "The hardest step is the least likely to succeed early, so it is a poor place to build evidence and trust.",
+        "ko": "가장 어려운 단계는 처음에 성공하기가 가장 어려워서, 근거와 신뢰를 쌓을 첫 단계로 맞지 않아요."
+      },
+      "D": {
+        "en": "Uncoordinated adoption produces drift, and no single step is proved before the use spreads.",
+        "ko": "조율 없이 사람마다 다르게 쓰면 방식이 제각각으로 어긋나고, 한 단계를 입증해 넓혀 갈 근거도 생기지 않아요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://academy.claude.com/courses/claude-101/getting-better-results",
+        "title": "Getting better results"
+      }
+    ],
     "source": {
       "name": "Amey-Thakur/CLAUDE-CERTIFICATIONS",
       "url": "https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/blob/8abca40db185a5ff68bec219d3dae4f087cc4823/associate-foundations/mock-exam-3.md",
@@ -3879,7 +5165,21 @@
     ],
     "explanation": {
       "en": "Submitting the content is the act the policy governs. Framing it as summarising or by where the output goes misreads the policy, and it is not limited to named individuals",
-      "ko": "정책이 규율하는 행위는 내용을 제출하는 것 자체예요. '요약'이라고 부르거나 출력이 어디로 가는지로 판단하면 정책을 잘못 읽은 것이고, 정책은 이름이 나온 개인에만 한정되지 않아요."
+      "ko": "정책이 다루는 행위는 고객 이메일 내용을 Claude에 제출하는 일이에요. '요약'이라고 부르거나 출력이 어디로 가는지로 판단하면 정책을 잘못 읽어요. 정책은 이름이 나온 고객에만 해당하지도 않아요."
+    },
+    "optionRationales": {
+      "A": {
+        "en": "Summarising still requires submitting the email, which is the act the policy governs.",
+        "ko": "요약하려면 고객 이메일을 Claude에 보내야 해서, 정책이 다루는 행위가 그대로 일어나요."
+      },
+      "B": {
+        "en": "The policy covers customer data, not only data that names the customer.",
+        "ko": "정책은 고객 데이터를 다루고, 고객 이름이 나온 경우로 한정되지 않아요."
+      },
+      "C": {
+        "en": "Where the output goes does not matter; the email has already been submitted.",
+        "ko": "출력이 내부에 머물러도 고객 이메일은 이미 외부 서비스에 보낸 뒤예요."
+      }
     },
     "source": {
       "name": "Amey-Thakur/CLAUDE-CERTIFICATIONS",
@@ -3939,8 +5239,28 @@
     ],
     "explanation": {
       "en": "Actively misrepresenting provenance is the issue, and it belongs to the person accountable for the relationship. Editing and internal records do not make the representation true, and quality is not the point",
-      "ko": "문제는 만들어진 과정을 적극적으로 거짓으로 꾸미는 것이고, 이 문제는 관계를 책임지는 사람이 다뤄야 해요. 수정이나 내부 기록이 그 표현을 사실로 만들지 않고, 품질은 핵심이 아니에요."
+      "ko": "모델 출력을 사람이 쓴 것처럼 보여 주면 만든 과정을 적극적으로 속이는 셈이라 거절해요. 이 고지 문제는 고객 관계를 책임지는 사람이 다뤄야 해요. 많이 고쳤거나 내부에 기록해 두어도 그 표현이 사실이 되지 않고, 품질은 핵심이 아니에요."
     },
+    "optionRationales": {
+      "B": {
+        "en": "Quality is not the point; presenting model output as human-written misrepresents how it was made.",
+        "ko": "품질이 좋아도 모델 출력을 사람이 썼다고 보여 주면 만든 과정을 거짓으로 알리는 셈이에요."
+      },
+      "C": {
+        "en": "Heavy editing does not make 'human-written' true; the draft still came from the model.",
+        "ko": "많이 고쳐도 초안은 모델이 만들었으니, 사람이 썼다는 표현은 사실이 되지 않아요."
+      },
+      "D": {
+        "en": "An internal record does not change what the customer is told, which is still untrue.",
+        "ko": "내부에 기록해 둬도 고객이 듣는 말은 그대로 사실이 아니에요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-diligence",
+        "title": "A closer look at Diligence"
+      }
+    ],
     "source": {
       "name": "Amey-Thakur/CLAUDE-CERTIFICATIONS",
       "url": "https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/blob/8abca40db185a5ff68bec219d3dae4f087cc4823/associate-foundations/mock-exam-3.md",
@@ -3999,8 +5319,28 @@
     ],
     "explanation": {
       "en": "Output shape follows the instruction, and no decision was requested. Incapability is not the issue, and neither temperature nor input length determines whether a recommendation is given",
-      "ko": "출력의 형태는 지시를 따르는데, 결정을 내려 달라는 요청이 없었어요. 능력이 없어서가 아니고, temperature나 입력 길이가 권고 여부를 정하지도 않아요."
+      "ko": "양쪽을 고루 다룬 논의가 나온 건 이유를 붙인 권고 하나가 필요하다고 프롬프트에 적지 않았기 때문이에요. 출력의 모양은 지시를 따라가는데, 결정을 내려 달라는 요청은 없었어요. 모델이 권고를 못 해서가 아니고, temperature나 입력 길이가 권고를 낼지 말지 정하지도 않아요."
     },
+    "optionRationales": {
+      "A": {
+        "en": "Incapability is not the issue; the prompt never required a single decision.",
+        "ko": "능력이 없어서가 아니라, 결정 하나를 내려 달라는 요구가 프롬프트에 없어서 논의로 끝났어요."
+      },
+      "B": {
+        "en": "Temperature does not decide whether a recommendation is given; the instruction does, and it asked for no decision.",
+        "ko": "권고를 낼지 말지는 temperature가 아니라 지시에 달려 있는데, 지시에 결정 요구가 없었어요."
+      },
+      "D": {
+        "en": "Input length does not decide whether a recommendation is given; what is missing is an instruction to decide.",
+        "ko": "입력 길이는 권고를 낼지 말지와 상관없고, 빠진 건 결정을 내려 달라는 지시예요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://academy.claude.com/courses/claude-101/your-first-conversation-with-claude",
+        "title": "Your first conversation with Claude"
+      }
+    ],
     "source": {
       "name": "Amey-Thakur/CLAUDE-CERTIFICATIONS",
       "url": "https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/blob/8abca40db185a5ff68bec219d3dae4f087cc4823/associate-foundations/mock-exam-3.md",
@@ -4059,8 +5399,32 @@
     ],
     "explanation": {
       "en": "Naming the reader and their prior knowledge is what calibrates level. Clarity, length, and vocabulary are consequences rather than the instruction",
-      "ko": "독자와 그들의 사전 지식을 밝히는 것이 수준을 맞추는 방법이에요. 명확성, 길이, 어휘는 지시가 아니라 그 결과로 따라오는 거예요."
+      "ko": "독자가 누구이고 이미 무엇을 아는지 알려 줘야 그 독자에게 맞는 수준이 정해져요. 명확함, 길이, 어휘는 따로 지시할 대상이 아니라 그렇게 수준을 맞춘 결과로 따라와요."
     },
+    "optionRationales": {
+      "A": {
+        "en": "'Clear' names no reader, so Claude still cannot tell what level this audience needs.",
+        "ko": "누구에게 명확해야 하는지가 빠져 있어서, 이 독자에게 맞는 수준을 Claude가 알 수 없어요."
+      },
+      "B": {
+        "en": "Length follows from knowing the reader; asking for a shorter response does not say who the reader is.",
+        "ko": "길이는 독자를 알면 따라오는 결과라서, 짧게 써 달라고 해도 누가 읽는지는 전해지지 않아요."
+      },
+      "C": {
+        "en": "Vocabulary follows from knowing the reader; 'simpler words' does not say what this audience already knows.",
+        "ko": "어휘는 독자를 알면 따라오는 결과라서, '더 쉬운 단어'로는 독자가 이미 무엇을 아는지 전해지지 않아요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://academy.claude.com/courses/claude-101/getting-better-results",
+        "title": "Getting better results"
+      },
+      {
+        "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-description",
+        "title": "A closer look at Description · AI Fluency: Framework and foundations"
+      }
+    ],
     "source": {
       "name": "Amey-Thakur/CLAUDE-CERTIFICATIONS",
       "url": "https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/blob/8abca40db185a5ff68bec219d3dae4f087cc4823/associate-foundations/mock-exam-3.md",
@@ -4119,8 +5483,28 @@
     ],
     "explanation": {
       "en": "Fit-to-task is the principle, and simple work does not benefit from extra capability. Capability is not free, larger models are not less accurate on simple tasks, and manual work is not the alternative",
-      "ko": "핵심 원칙은 작업에 맞추는 것이고, 단순한 작업은 추가 능력의 덕을 보지 않아요. 능력은 공짜가 아니고, 큰 모델이 단순한 작업에서 덜 정확하지도 않아요. 손으로 하는 것은 대안이 아니에요."
+      "ko": "서식 같은 단순한 작업은 큰 모델의 추가 능력에서 얻는 게 없어서, 작업에 맞는 모델을 쓰면 잃는 것 없이 비용을 아껴요. 모델을 작업에 맞춰 고르는 게 원칙이에요. 능력은 공짜가 아니고, 큰 모델이 단순한 작업에서 덜 정확하지도 않아요. 손으로 하는 게 대안도 아니에요."
     },
+    "optionRationales": {
+      "A": {
+        "en": "Capability is not free; using the largest model for formatting adds cost without benefit.",
+        "ko": "능력은 공짜가 아니라서, 서식 작업에 가장 큰 모델을 쓰면 얻는 것 없이 비용만 더 들어요."
+      },
+      "B": {
+        "en": "Larger models are not less accurate on simple tasks; the point is cost, not accuracy.",
+        "ko": "큰 모델이 단순한 작업에서 덜 정확하지는 않아요. 짚을 점은 정확도가 아니라 비용이에요."
+      },
+      "D": {
+        "en": "Manual work is not the alternative; a model matched to the task is.",
+        "ko": "서식 작업의 대안은 손작업이 아니라 작업에 맞는 모델이에요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://claude.com/resources/articles/using-claude-opus-5-5-as-your-daily-driver-for-knowledge-work",
+        "title": "Which Claude model is best to use for knowledge work"
+      }
+    ],
     "source": {
       "name": "Amey-Thakur/CLAUDE-CERTIFICATIONS",
       "url": "https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/blob/8abca40db185a5ff68bec219d3dae4f087cc4823/associate-foundations/mock-exam-3.md",
@@ -4179,7 +5563,21 @@
     ],
     "explanation": {
       "en": "Where adoption or context-supply is the bottleneck, interface dominates. Treating the model as decisive misses that, and neither team size nor cost defines the case",
-      "ko": "도입이나 컨텍스트 제공이 병목이면 인터페이스가 결과를 좌우해요. 모델이 결정적이라고 보면 이 점을 놓치고, 팀 규모나 비용이 이런 경우를 정하지도 않아요."
+      "ko": "걸림돌이 답의 품질이 아니라 사람들이 컨텍스트를 주고 출력을 활용하는 방식에 있어요. 도입이나 컨텍스트 제공이 병목이면 모델보다 인터페이스가 결과를 좌우해요. 모델이 결정한다고 보면 이 점을 놓치고, 팀 규모나 비용으로 이런 경우가 정해지지도 않아요."
+    },
+    "optionRationales": {
+      "A": {
+        "en": "Treating the model as decisive misses cases where adoption or context supply is the bottleneck.",
+        "ko": "결과는 모델이 정한다고 보면, 도입이나 컨텍스트 제공이 병목이라 인터페이스가 결과를 좌우하는 경우를 놓쳐요."
+      },
+      "C": {
+        "en": "Team size does not define the case; the bottleneck in how people supply context and act on output does.",
+        "ko": "인터페이스가 중요해지는 건 팀이 커서가 아니라, 사람들이 컨텍스트를 주고 출력을 활용하는 방식이 병목일 때예요."
+      },
+      "D": {
+        "en": "Cost does not define the case; interface dominates whenever adoption or context supply is the bottleneck.",
+        "ko": "비용이 넉넉해도 도입이나 컨텍스트 제공이 병목이면 인터페이스가 결과를 좌우해요."
+      }
     },
     "source": {
       "name": "Amey-Thakur/CLAUDE-CERTIFICATIONS",
@@ -4239,8 +5637,28 @@
     ],
     "explanation": {
       "en": "Superseded material remains retrievable and contradicts the current version. Storage and speed are minor, and the project does not refuse",
-      "ko": "대체된 자료도 계속 검색될 수 있어서 현행 버전과 모순돼요. 저장과 속도는 사소한 문제이고, Project가 답을 거부하지는 않아요."
+      "ko": "새 문서를 넣고 이전 버전을 지우지 않으면 대체된 자료도 계속 검색될 수 있어요. 그러면 현행 버전과 모순되는 내용이 답에 섞여요. 저장과 속도는 사소한 문제이고, Project가 답을 거부하지는 않아요."
     },
+    "optionRationales": {
+      "B": {
+        "en": "Storage is a minor concern; the real risk is superseded material mixing into answers.",
+        "ko": "저장 비용은 사소하고, 위험은 대체된 버전이 답에 섞여 드는 데 있어요."
+      },
+      "C": {
+        "en": "Speed is a minor concern; superseded material stays retrievable and contradicts the current version.",
+        "ko": "응답이 느려지는 건 사소하고, 대체된 자료가 계속 검색돼 현행 버전과 어긋나는 게 문제예요."
+      },
+      "D": {
+        "en": "The project does not refuse; it answers, drawing on both versions.",
+        "ko": "Project는 답을 거부하지 않고, 두 버전을 모두 참고해 답해요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://academy.claude.com/courses/claude-101/introduction-to-projects",
+        "title": "Introduction to projects"
+      }
+    ],
     "source": {
       "name": "Amey-Thakur/CLAUDE-CERTIFICATIONS",
       "url": "https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/blob/8abca40db185a5ff68bec219d3dae4f087cc4823/associate-foundations/mock-exam-3.md",
@@ -4299,8 +5717,32 @@
     ],
     "explanation": {
       "en": "Recurrence across conversations is what distinguishes shared knowledge from prompt content. Length, recency, and sensitivity are unrelated to that test",
-      "ko": "여러 대화에 걸쳐 반복해서 쓰이는지가 공유 지식과 프롬프트 내용을 가르는 기준이에요. 길이, 최신성, 민감도는 이 기준과 관련이 없어요."
+      "ko": "여러 대화에서 되풀이해 쓰이는지가 Project 지식과 프롬프트 내용을 가르는 기준이에요. 길이, 최근에 만들었는지, 기밀인지는 이 기준과 관계가 없어요."
     },
+    "optionRationales": {
+      "B": {
+        "en": "Length says nothing about whether other conversations would use it.",
+        "ko": "문서가 길어도 다른 대화가 그 자료를 쓸지는 알 수 없어요."
+      },
+      "C": {
+        "en": "A recent document may still matter to only one conversation.",
+        "ko": "최근에 만든 자료라도 대화 하나에만 필요할 수 있어요."
+      },
+      "D": {
+        "en": "Confidentiality is a separate question from whether every conversation needs it.",
+        "ko": "기밀인지는 모든 대화에 필요한지와 다른 문제예요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://support.claude.com/en/articles/9517075-what-are-projects",
+        "title": "What are projects?"
+      },
+      {
+        "url": "https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects",
+        "title": "How can I create and manage projects?"
+      }
+    ],
     "source": {
       "name": "Amey-Thakur/CLAUDE-CERTIFICATIONS",
       "url": "https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/blob/8abca40db185a5ff68bec219d3dae4f087cc4823/associate-foundations/mock-exam-3.md",
@@ -4359,7 +5801,21 @@
     ],
     "explanation": {
       "en": "A behavioral change points to a change in inputs or configuration. Deprecation, network, and limits produce errors rather than shorter answers",
-      "ko": "동작이 바뀌었다면 입력이나 설정이 바뀌었다는 신호예요. 지원 종료, 네트워크, 한도는 짧은 답이 아니라 오류를 일으켜요."
+      "ko": "답이 짧아진 것처럼 동작이 바뀌었다면 입력이나 설정이 바뀌었다는 신호예요. Project에 추가된 것까지 포함해 확인해요. 지원 종료, 네트워크, 한도는 짧은 답이 아니라 오류를 일으켜요."
+    },
+    "optionRationales": {
+      "A": {
+        "en": "Nothing in the stem suggests a deprecated model; a change in answer length points first to changed input or instructions.",
+        "ko": "모델이 지원 종료됐다는 단서는 없고, 답 길이가 바뀌었다면 먼저 입력이나 지시가 바뀌었는지 봐야 해요."
+      },
+      "C": {
+        "en": "Nothing in the stem suggests a slow network; shorter answers are a behaviour change that points to changed input or configuration.",
+        "ko": "네트워크가 느리다는 단서는 없고, 답이 짧아진 건 입력이나 설정이 바뀌었다는 신호예요."
+      },
+      "D": {
+        "en": "Nothing in the stem suggests a limit was hit; answers still arrive, only shorter, which points to changed input or configuration.",
+        "ko": "한도에 걸렸다는 단서는 없고, 답은 그대로 오되 짧아졌으니 입력이나 설정 변화부터 봐야 해요."
+      }
     },
     "source": {
       "name": "Amey-Thakur/CLAUDE-CERTIFICATIONS",
@@ -4419,7 +5875,21 @@
     ],
     "explanation": {
       "en": "The exact exchange is what makes the claim examinable. Model, length, and retrying may matter later but none of them establishes what happened",
-      "ko": "정확한 대화 내용이 있어야 그 주장을 살펴볼 수 있어요. 모델, 대화 길이, 재시도는 나중에 중요할 수 있지만, 무슨 일이 있었는지를 밝혀 주지는 않아요."
+      "ko": "정확히 무엇을 묻고 무엇을 답받았는지 알아야 '틀리게 말한다'는 주장을 따져 볼 수 있어요. 모델, 대화 길이, 재시도는 나중에 중요할 수 있지만, 무슨 일이 있었는지 밝혀 주지는 못해요."
+    },
+    "optionRationales": {
+      "A": {
+        "en": "The model may matter later, but it does not show what was asked or answered.",
+        "ko": "어떤 모델이었는지는 나중에 중요할 수 있어도, 무엇을 묻고 무엇을 답받았는지는 알려 주지 않아요."
+      },
+      "B": {
+        "en": "Conversation length may matter later, but it does not establish what Claude actually said.",
+        "ko": "대화 길이는 나중에 따져 볼 수 있어도, Claude가 실제로 무엇이라고 답했는지는 밝혀 주지 않아요."
+      },
+      "D": {
+        "en": "Retrying produces a new answer without establishing what happened in the reported exchange.",
+        "ko": "다시 시도하면 새 답이 하나 더 생기고, 알려 온 대화에서 무슨 일이 있었는지는 밝혀지지 않아요."
+      }
     },
     "source": {
       "name": "Amey-Thakur/CLAUDE-CERTIFICATIONS",

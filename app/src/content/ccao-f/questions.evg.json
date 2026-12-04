@@ -154,8 +154,28 @@
     ],
     "explanation": {
       "en": "For long documents, asking Claude to extract word-for-word quotes first grounds the summary in actual text. Confidence expressions are unreliable; raising temperature increases variability; removing the system prompt removes useful constraints. [Source: Reduce hallucinations — https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations]",
-      "ko": "긴 문서에서는 Claude에게 원문 그대로의 인용문을 먼저 뽑게 하면 요약이 실제 텍스트에 근거하게 돼요. 신뢰도 표현은 믿을 수 없고, temperature를 높이면 결과가 더 들쭉날쭉해지며, 시스템 프롬프트를 없애면 유용한 제약까지 사라져요. [출처: Reduce hallucinations — https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations]"
+      "ko": "아주 긴 문서라면 Claude에게 원문 그대로의 인용문부터 뽑게 해요. 그러면 요약이 실제 텍스트에 근거해요. 신뢰도 표현은 믿을 수 없고, temperature를 높이면 결과가 더 들쭉날쭉해져요. 시스템 프롬프트를 없애면 쓸모 있는 제약까지 사라져요. [출처: Reduce hallucinations — https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations]"
     },
+    "optionRationales": {
+      "A": {
+        "en": "Expressed confidence is unreliable and does nothing to ground the summary in the text.",
+        "ko": "높은 신뢰도를 표현하게 해도 그 표현은 믿을 수 없고, 요약이 원문에 근거하지도 않아요."
+      },
+      "C": {
+        "en": "Raising temperature increases variability instead of grounding the summary.",
+        "ko": "temperature를 높이면 결과가 더 들쭉날쭉해질 뿐, 요약을 원문에 붙잡아 두지 못해요."
+      },
+      "D": {
+        "en": "Removing the system prompt removes useful constraints.",
+        "ko": "시스템 프롬프트를 없애면 긴 문서를 요약할 때 쓸모 있는 제약까지 사라져요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+        "title": "Reduce hallucinations"
+      }
+    ],
     "source": {
       "name": "evggzzz/ccao-f-guide",
       "url": "https://github.com/evggzzz/ccao-f-guide/blob/8f6641dd91a696e501ab4a77ec384f5a30587d70/guide.md",
@@ -214,8 +234,32 @@
     ],
     "explanation": {
       "en": "Finance/investment advice is a High-Risk Use Case requiring human-in-the-loop review by a qualified professional and AI disclosure. A general disclaimer alone does not satisfy the human-in-the-loop requirement; a disclaimer that the advice \"might be wrong\" is insufficient; switching models does not address the policy requirement. [Source: Usage Policy — https://www.anthropic.com/legal/aup]",
-      "ko": "금융·투자 조언은 고위험 사용 사례(High-Risk Use Case)에 해당해서, 자격을 갖춘 전문가의 사람 개입 검토와 AI 사용 고지가 필요해요. 일반적인 면책 문구만으로는 사람 개입 요건을 충족하지 못하고, 조언이 \"틀릴 수 있다\"는 문구도 충분하지 않으며, 모델을 바꾸는 것은 정책 요건과 상관이 없어요. [출처: Usage Policy — https://www.anthropic.com/legal/aup]"
+      "ko": "투자 조언을 제공하는 고객용 챗봇은 금융 분야의 고위험 사용 사례(High-Risk Use Case)예요. 그래서 자격을 갖춘 전문가가 사람 개입(human in the loop)으로 검토하고, AI를 쓴다는 사실을 고지해야 해요. 일반적인 면책 문구만으로는 사람 개입 요건이 충족되지 않아요. 조언이 \"틀릴 수 있다\"는 문구도 부족하고, 모델을 바꾸는 건 정책 요건과 상관이 없어요. [출처: Usage Policy — https://www.anthropic.com/legal/aup]"
     },
+    "optionRationales": {
+      "A": {
+        "en": "A disclaimer does not provide the qualified human review that high-risk investment advice requires.",
+        "ko": "면책 문구를 넣어도 자격 있는 사람의 검토는 생기지 않는데, 고위험인 투자 조언에는 그 검토가 필요해요."
+      },
+      "C": {
+        "en": "A \"might be wrong\" disclaimer is insufficient; it supplies no review by a qualified professional.",
+        "ko": "\"틀릴 수 있다\"는 문구를 붙여도 자격을 갖춘 전문가의 검토가 빠져 있어서 정책 요건에 못 미쳐요."
+      },
+      "D": {
+        "en": "Changing models does not address the policy's requirements for human review and AI disclosure.",
+        "ko": "Haiku로 바꿔도 정책이 요구하는 사람 개입 검토와 AI 사용 고지는 생기지 않아요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://www.anthropic.com/news/2026-usage-policy-update",
+        "title": "2026 Usage Policy update"
+      },
+      {
+        "url": "https://www.anthropic.com/legal/aup",
+        "title": "Usage Policy"
+      }
+    ],
     "source": {
       "name": "evggzzz/ccao-f-guide",
       "url": "https://github.com/evggzzz/ccao-f-guide/blob/8f6641dd91a696e501ab4a77ec384f5a30587d70/guide.md",
@@ -328,8 +372,28 @@
     ],
     "explanation": {
       "en": "Code execution runs Python in a sandboxed environment with data libraries (pandas, matplotlib), ideal for analyzing a large CSV and producing charts. An artifact can display a chart, but the analysis over the data file needs code execution; Memory persists context; Research searches sources. [Source: Create and edit files with Claude — https://support.claude.com/en/articles/12111783]",
-      "ko": "코드 실행은 데이터 라이브러리(pandas, matplotlib)가 갖춰진 샌드박스 환경에서 Python을 실행하므로, 큰 CSV를 분석하고 차트를 만드는 데 딱 맞아요. Artifact로 차트를 보여 줄 수는 있지만 데이터 파일 분석 자체에는 코드 실행이 필요해요. memory는 맥락을 유지하고, Research는 출처를 검색해요. [출처: Create and edit files with Claude — https://support.claude.com/en/articles/12111783]"
+      "ko": "큰 CSV를 분석하고 차트를 만들려면 코드 실행이 맞아요. 데이터 라이브러리(pandas, matplotlib)가 있는 샌드박스 환경에서 Python을 실행해요. Artifact로 차트를 보여 줄 수는 있지만, 데이터 파일 분석에는 코드 실행이 필요해요. memory는 맥락을 이어 주고, Research는 출처를 검색해요. [출처: Create and edit files with Claude — https://support.claude.com/en/articles/12111783]"
     },
+    "optionRationales": {
+      "A": {
+        "en": "Charts being visual does not make Artifacts the analysis tool; analyzing the CSV needs code execution.",
+        "ko": "차트가 시각 자료라도 큰 CSV를 분석하는 일은 Artifact가 아니라 코드 실행이 맡아요."
+      },
+      "C": {
+        "en": "Memory persists context across sessions but does not analyze the CSV or produce charts.",
+        "ko": "memory는 세션을 넘어 맥락을 이어 줄 뿐, CSV를 분석하거나 차트를 만들지 않아요."
+      },
+      "D": {
+        "en": "Research searches outside sources; it does not analyze the team's CSV.",
+        "ko": "Research는 여러 출처를 검색하는 기능이라, 팀의 CSV를 분석하지 않아요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude",
+        "title": "Create and edit files with Claude"
+      }
+    ],
     "source": {
       "name": "evggzzz/ccao-f-guide",
       "url": "https://github.com/evggzzz/ccao-f-guide/blob/8f6641dd91a696e501ab4a77ec384f5a30587d70/guide.md",
@@ -388,7 +452,21 @@
     ],
     "explanation": {
       "en": "Anthropic's guidance: find the simplest solution that works before adding complexity; start with direct calls and augmentation. Full replacement is premature; a thick harness constrains the model; waiting for a framework delays value. [Source: Building effective agents — https://www.anthropic.com/engineering/building-effective-agents]",
-      "ko": "Anthropic의 가이드는 복잡도를 더하기 전에 작동하는 가장 단순한 방법을 찾으라고 해요. 직접 호출과 보강부터 시작하라는 거예요. 전면 대체는 너무 이르고, 두꺼운 장치는 모델을 옭아매며, 프레임워크를 기다리면 가치가 늦어져요. [출처: Building effective agents — https://www.anthropic.com/engineering/building-effective-agents]"
+      "ko": "기존 워크플로에 Claude를 넣을 때는 작동하는 가장 단순한 방법부터 찾고, 복잡도는 그다음에 더해요. 직접 호출과 증강부터 시작해요. 전면 대체는 너무 이르고, 두꺼운 가드레일 장치는 모델을 옭아매요. 프레임워크를 기다리면 가치가 늦어져요. [출처: Building effective agents — https://www.anthropic.com/engineering/building-effective-agents]"
+    },
+    "optionRationales": {
+      "A": {
+        "en": "Replacing the whole workflow with an autonomous agent at once is premature; start with the simplest solution that works.",
+        "ko": "작동하는 가장 단순한 방법을 찾기도 전에 워크플로 전체를 자율 에이전트로 바꾸면 너무 일러요."
+      },
+      "C": {
+        "en": "A thick harness of guardrails adds complexity before the simplest solution has been tried.",
+        "ko": "쓰기도 전에 두꺼운 가드레일 장치부터 두르면, 가장 단순한 방법을 써 보기도 전에 복잡도를 더해요."
+      },
+      "D": {
+        "en": "Waiting for a custom framework delays the value a simple solution could deliver.",
+        "ko": "맞춤 프레임워크를 기다리는 동안 단순한 방법으로 얻을 수 있는 가치가 늦어져요."
+      }
     },
     "source": {
       "name": "evggzzz/ccao-f-guide",
@@ -557,8 +635,28 @@
     ],
     "explanation": {
       "en": "Commercial Terms state \"Anthropic may not train models on Customer Content from Services.\" The opt-out concern applies to consumer Claude.ai, not commercial API. [Source: Commercial Terms — https://www.anthropic.com/legal/commercial-terms]",
-      "ko": "상용 약관(Commercial Terms)에는 \"Anthropic may not train models on Customer Content from Services\"라고 적혀 있어요. 거부(opt-out) 문제는 상용 API가 아니라 소비자용 Claude.ai에 해당해요. [출처: Commercial Terms — https://www.anthropic.com/legal/commercial-terms]"
+      "ko": "상용 API로 Claude를 쓰는 회사라면, Anthropic은 그 고객 콘텐츠(Customer Content)로 모델을 학습할 수 없어요. 상용 약관(Commercial Terms)에 \"Anthropic may not train models on Customer Content from Services\"라고 적혀 있어요. 거부(opt-out) 문제는 상용 API가 아니라 소비자용 Claude.ai에 해당해요. [출처: Commercial Terms — https://www.anthropic.com/legal/commercial-terms]"
     },
+    "optionRationales": {
+      "A": {
+        "en": "The Commercial Terms bar training on Customer Content from Services, so there is nothing to opt out of.",
+        "ko": "상용 약관이 서비스의 고객 콘텐츠로 학습하는 걸 막고 있어서, 회사가 거부(opt-out)할 대상이 없어요."
+      },
+      "C": {
+        "en": "No deletion schedule is needed; the Commercial Terms already bar training on Customer Content.",
+        "ko": "24시간마다 지우지 않아도 상용 약관이 이미 고객 콘텐츠 학습을 막고 있어요."
+      },
+      "D": {
+        "en": "The Commercial Terms bar training on Customer Content, so no training happens after 30 days either.",
+        "ko": "상용 약관이 고객 콘텐츠로 학습하는 걸 막고 있어서, 30일이 지나도 학습에 쓰이지 않아요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://www.anthropic.com/legal/commercial-terms",
+        "title": "Commercial Terms of Service"
+      }
+    ],
     "source": {
       "name": "evggzzz/ccao-f-guide",
       "url": "https://github.com/evggzzz/ccao-f-guide/blob/8f6641dd91a696e501ab4a77ec384f5a30587d70/guide.md",

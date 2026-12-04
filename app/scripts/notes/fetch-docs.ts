@@ -13,6 +13,7 @@ import { createHash } from 'node:crypto'
 import { execFileSync } from 'node:child_process'
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
+import { htmlTitle } from './html-title.ts'
 
 const APP = resolve(import.meta.dirname, '../..')
 const REPO = resolve(APP, '..')
@@ -32,6 +33,8 @@ export interface IndexEntry {
   source: string
   /** true when this URL is another form of an article stored under a different primary URL */
   alias?: boolean
+  /** the page's own <title>, for HTML pages */
+  title?: string
 }
 
 type Kind = 'md' | 'html' | 'pdf'
@@ -221,11 +224,11 @@ function cachedPath(job: Job): string | undefined {
   return undefined
 }
 
-function record(job: Job, rel: string, content: Buffer | string, fetched = new Date().toISOString()) {
+function record(job: Job, rel: string, content: Buffer | string, fetched = new Date().toISOString(), title?: string) {
   const hash = sha(content)
   const primary = index.get(job.url)
-  index.set(job.url, { url: job.url, path: rel, fetched: primary?.fetched && !refresh ? primary.fetched : fetched, sha256: hash, source: primary?.source ?? job.source })
-  for (const a of job.aliases) if (a !== job.url) index.set(a, { url: a, path: rel, fetched, sha256: hash, source: index.get(a)?.source ?? job.source, alias: true })
+  index.set(job.url, { url: job.url, path: rel, fetched: primary?.fetched && !refresh ? primary.fetched : fetched, sha256: hash, source: primary?.source ?? job.source, ...(title ?? primary?.title ? { title: title ?? primary?.title } : {}) })
+  for (const a of job.aliases) if (a !== job.url) index.set(a, { url: a, path: rel, fetched, sha256: hash, source: index.get(a)?.source ?? job.source, alias: true, ...(title ?? index.get(a)?.title ? { title: title ?? index.get(a)?.title } : {}) })
 }
 
 async function run(job: Job): Promise<string> {
@@ -242,7 +245,7 @@ async function run(job: Job): Promise<string> {
     if (job.optional && (status === 401 || status === 403 || /\/(login|sign-?in)\b/.test(new URL(finalUrl).pathname))) { skipped.push(job.url); return 'skipped' }
     if (status !== 200) throw new Error(`HTTP ${status}`)
     if (job.kind === 'md') { const t = body.toString('utf8'); writeOut(rel, t); record(job, rel, t) }
-    else if (job.kind === 'html') { const t = htmlToText(body.toString('utf8')); writeOut(rel, t); record(job, rel, t) }
+    else if (job.kind === 'html') { const html = body.toString('utf8'); const t = htmlToText(html); writeOut(rel, t); record(job, rel, t, undefined, htmlTitle(html)) }
     else {
       const pdfAbs = join(DEST, rel.replace(/\.pdf\.txt$|\.txt$/, '.pdf'))
       mkdirSync(dirname(pdfAbs), { recursive: true })
