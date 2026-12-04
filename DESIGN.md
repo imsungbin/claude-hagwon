@@ -300,7 +300,8 @@ Registers swap semantic tokens only; components never reference raw palette valu
 - Dark cocoa book cloth up front, warm off-white paper on a warm desk, dark-brown ink, hairline rules, no grain.
 - Honey is the exam's only colour, reserved for time notices and the flagged state.
 - No motion in the exam: every state changes in one step, the time notice included.
-- State restyles, never reflows.
+- State restyles, never reflows. A press is a gesture, not a state: in the book it sinks under the finger and springs back.
+- The book answers a press in the hand (a short buzz, or iOS's tick); the exam is silent.
 
 **Provenance.** The direction comes from the user's reference image and their own words. Where they left a choice open, the builder decided, because the user asked for the work to proceed without questions.
 
@@ -430,6 +431,7 @@ Soft shapes told apart by fill in the book; a printed bordered label in the exam
 - **Quiet:** no fill until hover.
 - **Disabled:** desk fill, ink 3 text, no grain, no shadow.
 - **Transitions** run at `dur-ui` (160ms, expo-out), which the exam sets to zero.
+- **Press (손맛):** while the finger or key is down, a book button sinks `--press-travel` (2px) in `--dur-press` (60ms, expo-out), darkens, and the primary drops its lift; on release it springs back over `dur-base` with `--ease-spring`. It moves with `translate`, so nothing around it reflows. The exam and reduced motion set the travel to 0: a press there is a fill change only. A disabled button never sinks.
 
 ### Inputs / Fields
 - **Style:** book paper fill, 1px tan-deep control border (the one place the book draws a boundary, for WCAG 3:1), 12px corners, 44px minimum height; hover darkens the border to ink 2. In the exam: 2px corners. Selects carry an authored chevron recoloured per theme.
@@ -452,8 +454,19 @@ The review schedule (missed, then 1, 2, 4, 8 and 16 days, then graduated) drawn 
 ### Practice: Answer Tiles and the Dock (signature)
 - **Answer tiles:** desk-coloured tiles on the sheet, 16px corners, 12px gaps, 56px minimum height, no border. The tile is the control: its radio or checkbox stays focusable but visually hidden, and focus rings the tile. Selected is the peach tint with a 2px inset persimmon-deep ring and a persimmon letter; revealed is a leaf (correct) or berry (a miss, with icon and words) tint and ring with a filled letter. The 정답 / 내 선택 badges are pinned on the tile's top edge as paper pills, so checking restyles the tiles and never rewraps them.
 - **The dock:** cocoa book cloth with cream text and `color-scheme: dark`, so Tori and the states take their night set. Before checking: key hints and 정답 확인 (the persimmon pill). After: Tori (happy or sad-soft, 64px), the verdict in Jua with an icon, and one detail (the acorn's fate, or Tori's line), then 해설 보기 with a +2 XP chip until read today, and 다음 문제. A visually hidden status region announces verdict, line and fate; focus moves to 다음 문제. The verdict names the case, not just right or wrong: a graduated question, one missed before and now right, three or more right in a row, three or more misses in a row (slow down, no blame), a multi-select half right, a slip on a question that had been coming up right, a repeat miss; otherwise it rotates through a few plain lines per question, offset from Tori's line so the two never repeat each other. The first-miss fate note rotates the same way.
+- **Tile press:** a choosable tile under the finger gives 1px and scales to 98.5%, darkens, and shows half its ring; the pick lands as the full ring and it springs back. Locked and revealed tiles never give.
+- **Verdict:** the 정답 / 내 선택 badges pop in (300ms, spring) and the verdict's icon pops beside its words, which fade in; the tiles themselves only restyle.
 - **XP toast:** a honey chip rises 10px off the dock, holds, and lifts 6px as it fades by 1.6s; under reduced motion it stays still and fades out.
 - **Keys:** 1–9 or A–E pick by position before checking, Enter checks and then goes on.
+
+### Feel (haptics)
+`app/src/lib/feel.ts` holds every cue; screens call `feel(cue)`. There is no setting: cues are short, rare, and only in the book. One press gives one cue:
+- **tap** `8`: picking an answer tile; 다음 문제 / 마치기.
+- **correct** `10·50·20` or **miss** `28`: 정답 확인 gives only its verdict (a miss is one soft buzz, not a penalty).
+- **goal** `14·70·14·70·44`: today's goal met, as the finished page arrives and its ring thumps (once).
+- **toggle** `10`: a settings switch.
+
+Each cue stays under 300ms and is skipped before the page's first tap. iOS Safari has no vibration API: one hidden native switch and a clear label over each target (`components/Haptic.tsx`) give its system tick, one per tap, on answer tiles, 정답 확인 and 다음 문제; the settings switches are native switches and tick on their own. Nothing in the exam calls a cue. Reduced motion keeps the haptics.
 
 ### The Door into the Exam (signature motion)
 `ExamDoorLink` replaces plain links from book screens into `/exam` or `/exam/session`. Pressing it covers the screen with Tori's warm plate and a tan shelf line: his send-off line in a paper bubble (Jua 20/28), Tori (136px, cheer, held still) hops and steps off to the right (80–420ms, ease-in), the line wipes (280–400ms), and the exam's quiet ground fades in over the plate (180–440ms, expo-out). At 440ms the briefing arrives with a 160ms view-transition crossfade (`html[data-exam-door]`), so a press settles in about 600ms. Any key or pointer skips straight through with no crossfade; arriving at a running exam is always a cut, because the exam never animates; reduced motion goes at once with no overlay. It is never used inside the exam.
@@ -485,7 +498,7 @@ The result report's scale and target (one dashed line at the pass-mark accuracy 
 ### Accessibility and Copy Floor
 - Every token text pair was measured at 4.5:1 or more (WCAG 2.2 AA) in both themes and all registers; state fills and control boundaries at 3:1 or more.
 - Focus is a 2px ring with a 2px offset: ink on paper, honey on cocoa cloth (option rows and answer tiles draw it on the tile).
-- `prefers-reduced-motion` zeroes every duration; the exam already runs without motion.
+- `prefers-reduced-motion` zeroes every duration and the press travel, and stops the verdict and goal pops; haptics stay. The exam already runs without motion.
 - Time notices are also the aria-live text; colour never carries time alone.
 - Review filtering dims cells in place and makes them inert, so the grid never reflows.
 - A miss is always an icon plus words, never colour alone.
@@ -557,7 +570,8 @@ Tori is the study room's squirrel, drawn in the picture-book language of the use
 - **Do** keep the riso grain in drawn fills only: the persimmon pill, book cloth, Tori. The page stays clean.
 - **Do** seat Tori on the two hardcovers with a tan ground shadow on every plate, at one scale and one baseline.
 - **Do** draw new book objects as the system's hardcover: boards, spine, cream page block open at the fore-edge.
-- **Do** restyle state in place: fills, rings, dashes and opacity, never size or position.
+- **Do** restyle state in place: fills, rings, dashes and opacity, never size or position. The press gesture is the one exception: it sinks with `translate` while held and springs back.
+- **Do** add a new haptic as a row in `lib/feel.ts`, under 300ms, at a moment that means something; one press, one cue.
 - **Do** use tabular figures for any digit that changes.
 - **Do** give each state colour one job, with an icon and words.
 - **Do** say each fact once; reuse the facts row instead of restating numbers.
@@ -574,7 +588,8 @@ Tori is the study room's squirrel, drawn in the picture-book language of the use
 - **Don't** bold Jua or set reading text in it.
 - **Don't** sound a red alarm for time: no red clock, no blinking, no shake.
 - **Don't** flood a miss with punishing red; mark it with an icon and words, and call it a miss, not an error.
-- **Don't** show the mascot, celebrations or sound in the exam.
+- **Don't** show the mascot, celebrations, sound or haptics in the exam.
+- **Don't** buzz on every press: navigation, secondary buttons and the exam stay silent in the hand.
 - **Don't** use honey as a text colour on paper.
 - **Don't** reference raw palette values from components.
 - **Don't** let a state change rewrap content: pin badges, keep the dock's height, restyle in place.

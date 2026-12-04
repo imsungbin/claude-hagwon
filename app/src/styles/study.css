@@ -120,6 +120,34 @@
     stroke: var(--color-correct);
   }
 
+  /* Met just now: one thump as the page arrives, and the tick pops in after it. */
+  .goal-ring[data-celebrate] {
+    animation: study-thump 360ms var(--ease-spring) both;
+  }
+
+  .goal-ring[data-celebrate] .goal-ring-check {
+    animation: study-pop 320ms var(--ease-spring) 120ms both;
+  }
+
+  @keyframes study-thump {
+    40% {
+      scale: 1.14;
+    }
+  }
+
+  @keyframes study-pop {
+    from {
+      opacity: 0;
+      scale: 0.8;
+    }
+  }
+
+  @keyframes study-fade {
+    from {
+      opacity: 0;
+    }
+  }
+
   /* ═══ Today's plate (home hub and the study room) ═══════════════════════ */
 
   .today-board {
@@ -1201,6 +1229,26 @@
     border: 0;
     border-radius: var(--radius-book);
     background-color: var(--color-tile);
+    transition:
+      background-color var(--dur-ui) var(--ease-out),
+      translate var(--dur-base) var(--ease-spring),
+      scale var(--dur-base) var(--ease-spring);
+  }
+
+  /* A tile under the finger: it gives a little (a gesture, it springs back) and its ring is
+     half drawn, then the pick lands as the full ring. Choosable tiles only. */
+  .page-practice .question:not([data-reveal]) .option:active:not(:has(input:disabled)) {
+    translate: 0 calc(var(--press-travel) / 2);
+    scale: 0.985;
+    background-color: color-mix(in oklch, var(--color-tile) 80%, var(--color-ink));
+    box-shadow: inset 0 0 0 2px color-mix(in oklch, var(--color-accent-fill) 50%, transparent);
+    transition-duration: var(--dur-press);
+    transition-timing-function: var(--ease-out);
+  }
+
+  .page-practice .question:not([data-reveal]) .option[data-selected='true']:active:not(:has(input:disabled)) {
+    background-color: color-mix(in oklch, var(--color-accent-tint) 86%, var(--color-ink));
+    box-shadow: inset 0 0 0 2px var(--color-accent-fill);
   }
 
   .page-practice .option:has(.option-label:hover):not([data-struck='true'], :has(input:disabled)) {
@@ -1276,6 +1324,8 @@
     padding: 0;
     gap: 0;
     translate: 0 -50%;
+    /* The verdict pins its badges with a small pop (new marks only; the tiles just restyle). */
+    animation: study-pop 300ms var(--ease-spring) both;
   }
 
   .page-practice .option-badge {
@@ -1391,6 +1441,11 @@
     display: grid;
     gap: var(--space-0-5);
     min-width: 0;
+    animation: study-fade var(--dur-fast) var(--ease-out) both;
+  }
+
+  .practice-verdict .icon {
+    animation: study-pop 320ms var(--ease-spring) both;
   }
 
   .practice-verdict {
@@ -2014,6 +2069,19 @@
   @media (prefers-reduced-motion: reduce) {
     .xp-toast {
       animation-name: study-xp-toast-still;
+    }
+
+    /* Reduced motion keeps the haptics and the fills; nothing pops, thumps or gives. */
+    .goal-ring[data-celebrate],
+    .goal-ring[data-celebrate] .goal-ring-check,
+    .page-practice .option-badges,
+    .practice-feedback-text,
+    .practice-verdict .icon {
+      animation: none;
+    }
+
+    .page-practice .question:not([data-reveal]) .option:active:not(:has(input:disabled)) {
+      scale: none;
     }
 
     .practice-dock-rule > span {

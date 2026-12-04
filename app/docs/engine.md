@@ -24,6 +24,7 @@ app/
       day.ts                   local calendar day keys, useToday()
       random.ts                seeded PRNG (mulberry32), shuffle, ids
       hydrated.ts              useHydrated()
+      feel.ts                  haptic cues + feel(cue) (book only; iOS tick via components/Haptic.tsx)
     settings/
       settings.ts              Settings type, defaults, presets, resolveUiLocale, migration (pure)
       pickText.ts              pickText(localized, locale) → { text, locale, isFallback }

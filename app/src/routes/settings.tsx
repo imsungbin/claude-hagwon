@@ -7,6 +7,7 @@ import { KeepTogether } from '../components/KeepTogether'
 import { langName } from '../components/labels'
 import type { ContentLocale } from '../data/types'
 import { formatNumber, m } from '../i18n'
+import { feel } from '../lib/feel'
 import { MAX_BACKUP_CHARS, importProgress, resetAllProgress, type ImportResult } from '../settings/backup'
 import { downloadBackup } from '../settings/download'
 import { chooseExam, useExamSwitch } from '../settings/exam'
@@ -358,7 +359,19 @@ function Toggle({
   return (
     <div className="toggle-field">
       <label htmlFor={id}>{label}</label>
-      <input id={id} type="checkbox" role="switch" checked={checked} aria-describedby={`${id}-hint`} onChange={(e) => onChange(e.target.checked)} />
+      <input
+        id={id}
+        type="checkbox"
+        role="switch"
+        // A native switch: iOS Safari (17.4+) ticks under the finger; elsewhere the cue buzzes.
+        {...{ switch: '' }}
+        checked={checked}
+        aria-describedby={`${id}-hint`}
+        onChange={(e) => {
+          feel('toggle')
+          onChange(e.target.checked)
+        }}
+      />
       <p id={`${id}-hint`} className="field-hint">
         {hint}
       </p>

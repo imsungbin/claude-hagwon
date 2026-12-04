@@ -5,6 +5,7 @@ import { useBank } from '../../bank/load'
 import { BankStatus } from '../../components/BankStatus'
 import { domainName } from '../../components/labels'
 import { ExplanationView } from '../../components/ExplanationView'
+import { HapticHit } from '../../components/Haptic'
 import { Icon } from '../../components/Icon'
 import { QuestionView } from '../../components/QuestionView'
 import { SourceAttribution } from '../../components/SourceAttribution'
@@ -16,6 +17,7 @@ import type { Question } from '../../data/types'
 import { orderedOptions } from '../../exam/assemble'
 import { useAttempts } from '../../exam/store'
 import { formatNumber, m, useUiLocale } from '../../i18n'
+import { feel } from '../../lib/feel'
 import { useToday } from '../../lib/day'
 import { useHydrated } from '../../lib/hydrated'
 import { Tori, ToriSays, toriLine } from '../../mascot'
@@ -257,6 +259,16 @@ function PracticeQuestion({ q, session }: { q: Question; session: PracticeSessio
   // Mount only: this component is keyed by question id.
   useEffect(() => showQuestion(), [])
 
+  // One press, one cue: a pick taps, the check gives only its verdict, going on taps.
+  const pick = (optionId: string) => {
+    feel('tap')
+    practiceSelect(q, optionId)
+  }
+  const next = () => {
+    feel('tap')
+    practiceNext()
+  }
+
   const check = () => {
     if (!canCheck || !today) return
     const before = studyStore.get().cards[q.id]
@@ -264,6 +276,7 @@ function PracticeQuestion({ q, session }: { q: Question; session: PracticeSessio
     const after = studyStore.get().cards[q.id]
     const s = practiceStore.get()
     const ok = s?.answers[q.id]?.correct === true
+    feel(ok ? 'correct' : 'miss')
     const o = acornOutcome(before, after, ok, today)
     setOutcome(o)
     setVerdictKind(
@@ -321,7 +334,7 @@ function PracticeQuestion({ q, session }: { q: Question; session: PracticeSessio
       const option = index >= 0 ? options[index] : undefined
       if (option) {
         e.preventDefault()
-        practiceSelect(q, option.id)
+        pick(option.id)
         return
       }
     }
@@ -329,7 +342,7 @@ function PracticeQuestion({ q, session }: { q: Question; session: PracticeSessio
     e.preventDefault()
     if (!checked) {
       if (canCheck) check()
-    } else practiceNext()
+    } else next()
   })
   useEffect(() => {
     const listener = (e: KeyboardEvent) => onKey(e)
@@ -349,7 +362,8 @@ function PracticeQuestion({ q, session }: { q: Question; session: PracticeSessio
             options={options}
             locale={settings.question}
             selected={selected}
-            onSelect={(o) => practiceSelect(q, o)}
+            onSelect={pick}
+            tapTick
             reveal={checked}
             rationaleLocale={showExplanation ? settings.explanation : undefined}
             scenarioName={scenario}
@@ -382,6 +396,7 @@ function PracticeQuestion({ q, session }: { q: Question; session: PracticeSessio
               </p>
               <button type="button" className="cta practice-check" data-variant="primary" disabled={!canCheck} onClick={check}>
                 {m.practice_check()}
+                <HapticHit />
               </button>
             </>
           ) : (
@@ -411,9 +426,10 @@ function PracticeQuestion({ q, session }: { q: Question; session: PracticeSessio
                   {showExplanation ? m.practice_dock_explain_hide() : m.practice_dock_explain()}
                   {!showExplanation && explanationXpLeft && <span className="xp-chip">{m.practice_xp_gained({ xp: XP_EXPLANATION })}</span>}
                 </button>
-                <button type="button" ref={nextRef} className="cta practice-next" data-variant="primary" onClick={practiceNext}>
+                <button type="button" ref={nextRef} className="cta practice-next" data-variant="primary" onClick={next}>
                   {isLast ? m.practice_dock_finish() : m.practice_dock_next()}
                   <Icon name="arrow-right" />
+                  <HapticHit />
                 </button>
               </div>
             </>
@@ -442,6 +458,13 @@ function PracticeDone({ session }: { session: PracticeSession }) {
   const review = session.mode === 'review'
   const graduated = review ? session.questionIds.filter((id) => session.answers[id]?.correct && study.cards[id]?.mastered).length : 0
   const goalJustMet = summary ? crossedGoal(summary.todayAnswered, t.answered, summary.dailyGoal) : false
+  // The ring closes as the page arrives: the goal's cue lands with it, once per finished session.
+  const goalFelt = useRef(false)
+  useEffect(() => {
+    if (!goalJustMet || goalFelt.current) return
+    goalFelt.current = true
+    feel('goal')
+  }, [goalJustMet])
   const mood = goalJustMet ? 'celebrate' : missed === 0 && t.answered > 0 ? 'happy' : 'cheer'
   const line = goalJustMet
     ? toriLine('goal', { seed: daySeed(today) })
@@ -493,7 +516,7 @@ function PracticeDone({ session }: { session: PracticeSession }) {
         </div>
         {summary && (
           <p className="done-board-ledge" data-goal-met={summary.goalMet ? 'true' : 'false'}>
-            <GoalRing progress={summary.goalProgress} met={summary.goalMet} />
+            <GoalRing progress={summary.goalProgress} met={summary.goalMet} celebrate={goalJustMet} />
             <span>
               {m.today_goal_label()}{' '}
               <strong>{m.today_goal_value({ done: formatNumber(summary.todayAnswered), goal: formatNumber(summary.dailyGoal) })}</strong>

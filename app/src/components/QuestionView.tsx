@@ -1,6 +1,7 @@
 import { useId, type ReactNode } from 'react'
 import type { ContentLocale, LocalizedText, Question, QuestionOption } from '../data/types'
 import { m } from '../i18n'
+import { HapticHit } from './Haptic'
 import { Icon } from './Icon'
 import { positionLetter } from './labels'
 import { Localized } from './Localized'
@@ -25,6 +26,8 @@ export interface QuestionViewProps {
   scenarioName?: LocalizedText
   /** Show each option's rationale under the option itself (with `reveal`). */
   rationaleLocale?: ContentLocale
+  /** Lay iOS's tap tick over each choosable tile (components/Haptic.tsx). Book only: the exam is silent. */
+  tapTick?: boolean
 }
 
 /**
@@ -47,6 +50,7 @@ export function QuestionView({
   header,
   scenarioName,
   rationaleLocale,
+  tapTick = false,
 }: QuestionViewProps) {
   const uid = useId()
   const stemId = `${uid}-stem`
@@ -76,6 +80,7 @@ export function QuestionView({
             const isSelected = selected.includes(o.id)
             const isStruck = struck.includes(o.id)
             const isCorrect = q.correctOptionIds.includes(o.id)
+            const disabled = readOnly || (atLimit && !isSelected)
             return (
               <li
                 key={o.id}
@@ -91,13 +96,15 @@ export function QuestionView({
                     name={`${uid}-option`}
                     value={o.id}
                     checked={isSelected}
-                    disabled={readOnly || (atLimit && !isSelected)}
+                    disabled={disabled}
                     onChange={() => onSelect?.(o.id)}
                   />
                   <span className="option-letter">{letter}</span>{' '}
                   <Localized className="option-text" text={o.text} locale={locale} />
                   {isStruck && <span className="visually-hidden"> ({m.option_struck()})</span>}
                 </label>
+                {/* Over the tile's own label, so it picks the option itself: a radio stays picked, a checkbox flips. */}
+                {tapTick && !disabled && !(isSelected && !multiple) && <HapticHit onClick={() => onSelect?.(o.id)} />}
                 {onToggleStrike && !reveal && (
                   <button
                     type="button"
