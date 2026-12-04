@@ -43,7 +43,7 @@ CI(`.github/workflows/ci.yml`)도 같은 순서로 돌린다. 작업을 끝냈�
 - **의존성**: 정확한 버전으로 고정한다. 공급망 설정은 `app/pnpm-workspace.yaml`에 있다.
 - **dev 서버를 여러 에이전트가 동시에 띄울 때**: `app/node_modules/.vite` 캐시를 공유하면 서로의 사전 번들을 무효화해서 504 "Outdated Optimize Dep"가 난다. 에이전트마다 자기 `cacheDir`와 포트를 쓴다(예: Vite API `createServer({ configFile: 'vite.config.ts', cacheDir: <개인 경로>, server: { port: <개인 포트>, strictPort: true } })`). `:3000`은 쓰지 않는다. `pnpm typecheck`는 `src/paraglide/`를 다시 생성하므로 실행 중인 dev 서버가 리로드된다.
 - **자료 정리**: `resources.md`에는 직접 확인한 링크와 날짜만 적는다.
-- **문항**: 라이선스가 확인된 공개 자료(MIT, CC BY 4.0)만 출처와 함께 쓴다. 실제 시험 유출 문항은 절대 쓰지 않는다.
+- **문항**: 라이선스가 확인된 공개 자료(MIT, CC BY 4.0)만 출처와 함께 가져온다. 문항이 부족한 과제에는 공식 문서를 근거로 직접 쓴 문항을 더할 수 있다(`app/README.md`의 Original questions). 실제 시험 유출 문항과 시험 가이드의 예시 문항은 절대 쓰지 않는다.
 - **UI 작업**: `app-design` 스킬(`.agents/skills/app-design/`)을 따른다.
 - **시안**: 결정용 HTML은 `design-proposal` 스킬대로 `design-proposals/`(git 무시)에 만든다. 시안 파일은 커밋하지 않고, 고른 방향만 앱과 `DESIGN.md`에 반영한다.
 

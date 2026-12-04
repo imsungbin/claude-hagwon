@@ -66,7 +66,7 @@ for (const f of files) {
   }
 }
 console.log(`merged ${entries.size} translation(s); ${changed} question file(s) changed`)
-report('coverage', loadQuestionFiles(exam).flatMap((f) => f.questions))
+report('coverage', loadQuestionFiles(exam, true).flatMap((f) => f.questions))
 
 const v = spawnSync(process.execPath, [join(import.meta.dirname, 'validate-content.ts')], { stdio: 'inherit' })
 if (changed) console.log('question files changed: refresh the precounted bank stats with `UPDATE_BANK_STATS=1 pnpm test src/bank/stats.test.ts` (from app/)')

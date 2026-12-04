@@ -81,11 +81,20 @@ export async function loadExamDefinition(exam: string): Promise<ExamDefinition |
 
 export interface QuestionFile { path: string; slug: string; questions: Question[] }
 
-/** Question files of an exam's bank, ordered by slug; questions keep their file order. */
-export function loadQuestionFiles(exam: string = DEFAULT_EXAM): QuestionFile[] {
+/**
+ * Slug of the questions we write ourselves (`questions.own.json`, scripts/add-own-questions.ts). They carry their
+ * Korean in the file, have no overlay and no importer, and are never rewritten by merge-translations.ts.
+ */
+export const OWN_SLUG = 'own'
+
+/**
+ * Question files of an exam's bank, ordered by slug; questions keep their file order. The `own` file is left out
+ * unless `includeOwn` is set: translation, overlay and batch tools work on imported questions only.
+ */
+export function loadQuestionFiles(exam: string = DEFAULT_EXAM, includeOwn = false): QuestionFile[] {
   const { bank } = examPaths(exam)
   return readdirSync(bank)
-    .filter((f) => /^questions\.[a-z0-9-]+\.json$/.test(f))
+    .filter((f) => /^questions\.[a-z0-9-]+\.json$/.test(f) && (includeOwn || f !== `questions.${OWN_SLUG}.json`))
     .sort()
     .map((f) => ({
       path: join(bank, f),

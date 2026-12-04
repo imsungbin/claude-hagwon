@@ -1,0 +1,2212 @@
+[
+  {
+    "id": "ccao-f-own-0001",
+    "examCode": "CCAO-F",
+    "domainId": "D2",
+    "taskId": "2.4",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "During a planning call, a delivery lead asked Claude to sketch the project's phase timeline, and Claude drew it as a custom visual inside its chat reply. Next week the sponsor and two workstream leads need to open the same timeline and keep refining it. What should the delivery lead do?",
+      "ko": "기획 회의 중에 딜리버리 리드가 Claude에게 프로젝트 단계별 일정표를 그려 달라고 했어요. Claude는 채팅 답 안에 custom visual로 그려 줬어요. 다음 주에는 스폰서와 워크스트림 리드 두 명이 같은 일정표를 열어 계속 다듬어야 해요. 딜리버리 리드는 어떻게 해야 하나요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Leave the timeline in this chat, since inline visuals stay saved there for others to open",
+          "ko": "채팅 답 안의 비주얼은 저장돼 있어 다른 사람도 열 수 있으니 이 채팅에 그대로 둔다."
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Ask Claude to turn the timeline into an artifact and share it with the three of them",
+          "ko": "일정표를 Artifact로 만들어 달라고 해서 세 사람에게 공유한다."
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Take a screenshot of the visual and email the image to the three of them",
+          "ko": "비주얼을 캡처해 이미지로 세 사람에게 메일로 보낸다."
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Ask Claude to describe the timeline in a detailed text reply they can read",
+          "ko": "일정표를 자세한 글로 풀어 채팅 답으로 달라고 해서 읽게 한다."
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "en": "The sponsor and the two leads must open the timeline next week and keep working on it, so it has to last and be shareable. Custom visuals are ephemeral by default and are not saved separately once the conversation moves on, while artifacts are persistent and shareable from the start.",
+      "ko": "스폰서와 리드 두 명이 다음 주에 일정표를 열어 계속 고쳐야 하니, 일정표가 남아 있고 공유할 수 있어야 해요. custom visual은 남기기로 고르지 않으면 그 자리에서 쓰고 지나가요. 대화가 넘어가면 따로 저장되지 않아요. Artifact는 처음부터 남아 있고 공유할 수 있어요."
+    },
+    "optionRationales": {
+      "A": {
+        "en": "Custom visuals are ephemeral by default and are not saved separately when the conversation moves on.",
+        "ko": "custom visual은 남기기로 고르지 않으면 대화가 넘어갈 때 따로 저장되지 않아요."
+      },
+      "C": {
+        "en": "An image can be looked at but not refined, and the team needs something it can keep editing, which is what an artifact is for.",
+        "ko": "이미지는 볼 수만 있고 다듬을 수 없어요. 계속 고칠 결과물은 Artifact로 받아요."
+      },
+      "D": {
+        "en": "A chat reply suits something read once; this timeline will be edited and reused by three people.",
+        "ko": "채팅 답은 한 번 읽고 끝낼 때 맞아요. 이 일정표는 세 사람이 계속 고치고 다시 써요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://support.claude.com/en/articles/13979539-custom-visuals-in-chat-and-cowork",
+        "title": "Custom visuals in chat and Cowork"
+      },
+      {
+        "url": "https://academy.claude.com/courses/claude-101/creating-with-artifacts",
+        "title": "Creating with artifacts"
+      }
+    ],
+    "source": {
+      "name": "claude-hagwon",
+      "url": "https://github.com/imsungbin/claude-hagwon",
+      "license": "original",
+      "author": "claude-hagwon contributors"
+    },
+    "review": {
+      "status": "verified"
+    }
+  },
+  {
+    "id": "ccao-f-own-0002",
+    "examCode": "CCAO-F",
+    "domainId": "D2",
+    "taskId": "2.4",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "A consultant built a ten-slide client update as a deck artifact in Claude. The client's team works in Google Slides and wants to edit the slides themselves before their board meeting. What is the most direct way to hand the deck over?",
+      "ko": "컨설턴트가 Claude에서 고객 보고용 슬라이드 10장을 덱 Artifact로 만들었어요. 고객 팀은 Google Slides로 일하고, 이사회 전에 슬라이드를 직접 고치고 싶어 해요. 덱을 고객 팀에 가장 곧바로 넘기는 방법은 무엇인가요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Export the deck to PDF and email the file to the client's team",
+          "ko": "덱을 PDF로 내보내 고객 팀에 메일로 보낸다."
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Share the artifact link so the client's team edits the deck inside Claude",
+          "ko": "Artifact 링크를 공유해 고객 팀이 Claude 안에서 덱을 고치게 한다."
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Ask Claude to paste each slide's text into chat so the team can rebuild the deck in Google Slides",
+          "ko": "슬라이드마다 글을 채팅에 붙여 달라고 해서 고객 팀이 Google Slides에서 덱을 다시 만들게 한다."
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Send the deck to Google Slides as an editable file",
+          "ko": "덱을 편집할 수 있는 파일로 Google Slides에 보낸다."
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "D"
+    ],
+    "explanation": {
+      "en": "The client's team wants to edit the slides in Google Slides, and a deck artifact can go straight to Google Slides as an editable file. Artifacts export to the formats people work in: docs to Word, PDF, Markdown and Google Docs, and decks to PowerPoint and PDF or straight to Google Slides.",
+      "ko": "고객 팀은 Google Slides에서 슬라이드를 고치려 해요. 덱 Artifact는 편집할 수 있는 파일로 Google Slides에 바로 보낼 수 있어요. Artifact는 사람들이 일하는 형식으로 내보내요. 문서는 Word, PDF, Markdown, Google Docs로 내보내요. 덱은 PowerPoint와 PDF로 내보내거나 Google Slides로 바로 보내요."
+    },
+    "optionRationales": {
+      "A": {
+        "en": "The team wants editable slides in Google Slides, and the editable route the deck offers is sending it straight to Google Slides, not a PDF.",
+        "ko": "고객 팀은 Google Slides에서 고칠 슬라이드가 필요해요. 덱을 편집 가능한 파일로 넘기는 길은 PDF가 아니라 Google Slides로 바로 보내기예요."
+      },
+      "B": {
+        "en": "The client's team works in Google Slides, while an artifact link keeps the deck opening inside Claude.",
+        "ko": "고객 팀은 Google Slides로 일해요. Artifact 링크로 공유하면 덱은 Claude 안에서 열려요."
+      },
+      "C": {
+        "en": "Rebuilding slides by hand is a detour when the deck can go to Google Slides as an editable file.",
+        "ko": "덱을 편집 가능한 파일로 Google Slides에 바로 보낼 수 있는데, 손으로 다시 만들면 돌아가는 길이에요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them",
+        "title": "What are artifacts and how do I use them?"
+      },
+      {
+        "url": "https://academy.claude.com/courses/claude-101/creating-with-artifacts",
+        "title": "Creating with artifacts"
+      }
+    ],
+    "source": {
+      "name": "claude-hagwon",
+      "url": "https://github.com/imsungbin/claude-hagwon",
+      "license": "original",
+      "author": "claude-hagwon contributors"
+    },
+    "review": {
+      "status": "verified"
+    }
+  },
+  {
+    "id": "ccao-f-own-0003",
+    "examCode": "CCAO-F",
+    "domainId": "D2",
+    "taskId": "2.4",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "A program manager keeps the monthly status report as a doc artifact with a budget table and an embedded bar chart of spend by workstream. She asked Claude to replace the table's figures with this month's numbers. The table is now right, but the chart still shows last month's bars. What should she do before sharing the link?",
+      "ko": "프로그램 매니저는 월간 현황 보고서를 문서 Artifact로 관리해요. 안에는 예산 표와 워크스트림별 지출 막대 차트가 들어 있어요. Claude에게 표의 수치를 이번 달 숫자로 바꿔 달라고 했더니 표는 맞게 바뀌었는데, 차트는 지난달 막대 그대로예요. 링크를 공유하기 전에 무엇을 해야 하나요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Ask Claude to update the chart from the new figures, then check it against the table",
+          "ko": "새 수치로 차트도 고쳐 달라고 한 뒤 표와 맞는지 확인한다."
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Share the link now, since the chart redraws itself when readers open the doc",
+          "ko": "읽는 사람이 문서를 열면 차트가 다시 그려지니 지금 링크를 공유한다."
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Ask Claude to recheck the table's figures against the budget source before sharing",
+          "ko": "공유하기 전에 표의 수치를 예산 원자료와 다시 대조해 달라고 한다."
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Remove the chart, since a chart in a doc artifact cannot be changed once created",
+          "ko": "문서 Artifact 안의 차트는 한번 만들면 고칠 수 없으니 차트를 뺀다."
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "A"
+    ],
+    "explanation": {
+      "en": "The table changed because she asked for it, but charts and diagrams embedded in a doc don't update on their own. She has to ask for the chart to be updated from the new figures and check that it matches the table before sharing. An artifact opens and updates right in Claude, so this is a quick request.",
+      "ko": "표는 고쳐 달라고 했으니 바뀌었어요. 하지만 문서에 넣은 차트와 도표는 저절로 바뀌지 않아요. 그래서 새 수치로 차트도 고쳐 달라고 하고, 공유하기 전에 표와 맞는지 확인해야 해요. Artifact는 Claude 안에서 바로 열고 고칠 수 있어서 금방 끝나요."
+    },
+    "optionRationales": {
+      "B": {
+        "en": "Charts embedded in a doc don't update on their own, so readers would see last month's bars.",
+        "ko": "문서에 넣은 차트는 저절로 바뀌지 않아요. 읽는 사람에게는 지난달 막대가 보여요."
+      },
+      "C": {
+        "en": "The table is already right; checking it again leaves the chart on last month's bars, because embedded charts don't update on their own.",
+        "ko": "표는 이미 맞아요. 다시 대조해도 차트는 지난달 막대 그대로예요. 문서에 넣은 차트는 저절로 바뀌지 않아요."
+      },
+      "D": {
+        "en": "An artifact opens and updates right in Claude, so the chart can be updated on request instead of dropped.",
+        "ko": "Artifact는 Claude 안에서 바로 고칠 수 있어요. 차트를 뺄 필요 없이 고쳐 달라고 하면 돼요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://academy.claude.com/courses/claude-101/creating-with-artifacts",
+        "title": "Creating with artifacts"
+      }
+    ],
+    "source": {
+      "name": "claude-hagwon",
+      "url": "https://github.com/imsungbin/claude-hagwon",
+      "license": "original",
+      "author": "claude-hagwon contributors"
+    },
+    "review": {
+      "status": "verified"
+    }
+  },
+  {
+    "id": "ccao-f-own-0004",
+    "examCode": "CCAO-F",
+    "domainId": "D2",
+    "taskId": "2.4",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "A consulting firm uses a Skill that applies its brand style guidelines to documents and presentations, and a consultant has it available in her account. She asks Claude for a client report as a Word document and wonders what she has to do for the brand to be applied. Which statement is correct?",
+      "ko": "한 컨설팅 회사는 문서와 발표 자료에 회사 브랜드 스타일 지침을 입히는 Skill을 써요. 컨설턴트의 계정에서도 이 Skill을 쓸 수 있어요. 컨설턴트는 Claude에게 고객 보고서를 Word 문서로 요청하면서, 브랜드가 적용되려면 무엇을 해야 하는지 궁금해해요. 맞는 설명은 무엇인가요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "She must start every request with the Skill's name, or Claude will not load it",
+          "ko": "요청마다 Skill 이름으로 시작해야 하고, 그러지 않으면 Claude가 Skill을 불러오지 않는다."
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "She must ask for an artifact instead, because Skills cannot produce Word documents",
+          "ko": "Skill은 Word 문서를 만들 수 없으니 Artifact로 요청해야 한다."
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "She must make sure code execution is enabled; Claude then loads the Skill when relevant",
+          "ko": "코드 실행이 켜져 있는지 확인해야 하고, 그러면 Claude가 관련 있을 때 Skill을 알아서 불러온다."
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "She must paste the style guide into the chat, because Skills only shape chat replies",
+          "ko": "Skill은 채팅 답에만 적용되니 스타일 가이드를 채팅에 붙여 넣어야 한다."
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "C"
+    ],
+    "explanation": {
+      "en": "Skills are folders of instructions, scripts and resources that Claude loads dynamically, so she can simply ask for the Word report and Claude uses the brand Skill when it applies. What Skills do need is code execution: this feature requires code execution to be enabled.",
+      "ko": "Skill은 지시, 스크립트, 리소스를 담은 폴더이고, Claude가 필요할 때 불러와요. 그래서 Word 보고서를 그냥 요청하면 Claude가 브랜드 Skill을 알아서 써요. 다만 Skill은 코드 실행이 켜져 있어야 동작해요."
+    },
+    "optionRationales": {
+      "A": {
+        "en": "Claude loads Skills dynamically and invokes them when relevant, so naming the Skill is not a required step.",
+        "ko": "Skill은 Claude가 필요할 때 알아서 불러와요. 이름을 붙이는 단계는 따로 없어요."
+      },
+      "B": {
+        "en": "Claude can create Word documents, and its file creation is itself powered by Skills.",
+        "ko": "Claude는 Word 문서를 만들 수 있어요. 파일 생성 자체도 Skill로 돌아가요."
+      },
+      "D": {
+        "en": "Applying brand guidelines to documents and presentations is exactly the kind of work Skills do.",
+        "ko": "브랜드 지침을 문서와 발표 자료에 입히는 일이 바로 Skill이 하는 일이에요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://support.claude.com/en/articles/12512176-what-are-skills",
+        "title": "What are skills?"
+      },
+      {
+        "url": "https://academy.claude.com/courses/claude-101/working-with-skills",
+        "title": "Working with skills"
+      }
+    ],
+    "source": {
+      "name": "claude-hagwon",
+      "url": "https://github.com/imsungbin/claude-hagwon",
+      "license": "original",
+      "author": "claude-hagwon contributors"
+    },
+    "review": {
+      "status": "verified"
+    }
+  },
+  {
+    "id": "ccao-f-own-0005",
+    "examCode": "CCAO-F",
+    "domainId": "D2",
+    "taskId": "2.4",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "A delivery lead pasted 23 fee line items for a proposal into chat and asked Claude for the total. Claude restated every line item correctly, but its total is $1,200 lower than the sum of those same 23 items in the finance team's spreadsheet. Which change addresses this failure?",
+      "ko": "딜리버리 리드가 제안서의 수수료 항목 23개를 채팅에 붙여 넣고 합계를 물었어요. Claude는 항목을 모두 정확히 옮겨 적었지만, 합계가 같은 23개 항목을 더한 재무팀 스프레드시트의 합보다 1,200달러 적어요. 이 실패를 바로잡는 조치는 무엇인가요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Have Claude calculate the total with code execution",
+          "ko": "Claude가 코드 실행으로 합계를 계산하게 한다."
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Paste the 23 line items again so Claude has the full context",
+          "ko": "맥락이 빠지지 않도록 23개 항목을 다시 붙여 넣는다."
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Ask Claude to check each line item against the source proposal",
+          "ko": "항목 하나하나를 원래 제안서와 대조해 달라고 한다."
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Ask Claude to point out any fee it thinks is set too high",
+          "ko": "너무 높게 잡힌 것 같은 수수료를 짚어 달라고 한다."
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "A"
+    ],
+    "explanation": {
+      "en": "Every line item came through correctly and only the sum is off, so this is brittle arithmetic, a characteristic failure. Naming the property points to the fix: offload the calculation to code execution, rather than re-supplying context, verifying specifics or inviting pushback.",
+      "ko": "항목은 모두 정확히 들어왔고 합계만 틀렸어요. 계산에서 흔들린 경우이고, Claude가 자주 무너지는 곳이에요. 어떤 성질이 문제인지 짚으면 고칠 방법이 바로 나와요. 이번에는 맥락을 다시 주거나 세부를 확인하거나 반대 의견을 물을 일이 아니에요. 계산을 코드 실행에 맡겨야 해요."
+    },
+    "optionRationales": {
+      "B": {
+        "en": "Claude already restated every item correctly, so the context is there; the error is in the arithmetic.",
+        "ko": "Claude는 이미 항목을 모두 정확히 적었어요. 맥락은 들어와 있고, 틀린 곳은 계산이에요."
+      },
+      "C": {
+        "en": "The line items are already correct, so checking them again does not fix the sum.",
+        "ko": "항목은 이미 맞아요. 다시 대조해도 합계는 고쳐지지 않아요."
+      },
+      "D": {
+        "en": "Inviting pushback on the fees leaves the faulty addition untouched.",
+        "ko": "수수료를 두고 Claude에게 반대 의견을 물어도 잘못된 덧셈은 그대로 남아요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://academy.claude.com/courses/ai-capabilities-and-limitations/when-properties-collide",
+        "title": "When Properties Collide · AI capabilities and limitations"
+      },
+      {
+        "url": "https://academy.claude.com/courses/ai-capabilities-and-limitations/steerability",
+        "title": "Steerability"
+      }
+    ],
+    "source": {
+      "name": "claude-hagwon",
+      "url": "https://github.com/imsungbin/claude-hagwon",
+      "license": "original",
+      "author": "claude-hagwon contributors"
+    },
+    "review": {
+      "status": "verified"
+    }
+  },
+  {
+    "id": "ccao-f-own-0006",
+    "examCode": "CCAO-F",
+    "domainId": "D2",
+    "taskId": "2.4",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "Five minutes before a client call, an engagement manager asks Claude what the client meant by \"RACI\" in an email. She will read the answer once and then join the call. Which form should the answer take?",
+      "ko": "고객과 통화하기 5분 전, 인게이지먼트 매니저가 고객 메일에 나온 \"RACI\"가 무슨 뜻인지 Claude에게 물어요. 답은 한 번 읽고 바로 통화에 들어갈 거예요. 답은 어떤 형태로 받아야 하나요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "A doc artifact, so the answer is kept in case she needs it later",
+          "ko": "나중에 쓸지 모르니 문서 Artifact로 받는다."
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "A Word document she downloads and opens before the call",
+          "ko": "통화 전에 내려받아 여는 Word 문서로 받는다."
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "A one-slide deck artifact that lays out the roles",
+          "ko": "역할을 정리한 한 장짜리 덱 Artifact로 받는다."
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "A short chat reply she reads before the call",
+          "ko": "통화 전에 읽을 짧은 채팅 답으로 받는다."
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "D"
+    ],
+    "explanation": {
+      "en": "She needs one answer to read once before the call, so a chat reply fits. Claude makes an artifact when the request stands on its own as something to edit, reuse or share rather than read once: \"Summarize our Q3 results\" gets a chat reply, while a one-page doc for the leadership team gets an artifact.",
+      "ko": "통화 전에 한 번 읽을 답 하나만 있으면 돼서 채팅 답이 맞아요. Artifact는 한 번 읽고 끝낼 답이 아니라 고치거나 다시 쓰거나 공유할 결과물을 요청할 때 만들어요. \"3분기 실적 요약해 줘\"는 채팅 답이 되고, 경영진용 한 페이지 문서는 Artifact가 돼요."
+    },
+    "optionRationales": {
+      "A": {
+        "en": "She will read the answer once; artifacts are for content she will edit, reuse or share.",
+        "ko": "답은 한 번 읽고 끝나요. Artifact는 고치거나 다시 쓰거나 공유할 내용에 맞아요."
+      },
+      "B": {
+        "en": "File creation hands over a file to open in other apps, which a definition read once does not need.",
+        "ko": "파일 생성은 다른 앱에서 열 파일을 줘요. 한 번 읽을 뜻풀이에는 필요 없어요."
+      },
+      "C": {
+        "en": "A deck is something to put in front of others, but she only needs to read the answer herself.",
+        "ko": "덱은 다른 사람 앞에 내놓을 결과물이에요. 매니저는 답을 혼자 읽기만 하면 돼요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://academy.claude.com/courses/claude-101/creating-with-artifacts",
+        "title": "Creating with artifacts"
+      }
+    ],
+    "source": {
+      "name": "claude-hagwon",
+      "url": "https://github.com/imsungbin/claude-hagwon",
+      "license": "original",
+      "author": "claude-hagwon contributors"
+    },
+    "review": {
+      "status": "verified"
+    }
+  },
+  {
+    "id": "ccao-f-own-0007",
+    "examCode": "CCAO-F",
+    "domainId": "D2",
+    "taskId": "2.4",
+    "type": "multiple",
+    "selectCount": 2,
+    "stem": {
+      "en": "A consultant must turn an internal findings memo into two pieces: a short post for the firm's LinkedIn page and an email to the client's executive sponsor. Which two approaches fit how she should work with Claude on this?",
+      "ko": "컨설턴트가 내부 분석 메모를 글 두 편으로 바꿔야 해요. 하나는 회사 LinkedIn 페이지에 올릴 짧은 게시물이고, 다른 하나는 고객사 경영진 스폰서에게 보낼 메일이에요. Claude와 이 일을 할 때 맞는 방식은 무엇인가요? (2개 선택)"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Set the key messages herself and let Claude adapt format and tone per channel",
+          "ko": "핵심 메시지는 직접 정하고, 채널마다 형식과 톤은 Claude가 맞추게 한다."
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Let Claude decide which of the findings each audience should hear about",
+          "ko": "독자마다 어떤 분석 결과를 전할지는 Claude가 정하게 한다."
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Use the same text for both pieces so the message stays consistent",
+          "ko": "메시지가 어긋나지 않도록 두 편에 같은 글을 쓴다."
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Describe in plain language the tone she wants for each piece",
+          "ko": "글마다 원하는 톤을 쉬운 말로 설명한다."
+        }
+      },
+      {
+        "id": "E",
+        "text": {
+          "en": "Send both of Claude's versions as written, since they come from her memo",
+          "ko": "자기 메모에서 나온 글이니 Claude가 쓴 두 편을 그대로 보낸다."
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "A",
+      "D"
+    ],
+    "explanation": {
+      "en": "The two pieces carry the same findings to different channels, so she brings the core ideas and strategic thinking while Claude helps adjust format and tone for each. She describes the tone she wants for each piece in plain language, and the final decisions on what to keep, modify or discard stay with her.",
+      "ko": "두 편은 같은 분석 결과를 서로 다른 채널로 전해요. 핵심 생각과 전략은 컨설턴트가 내고, 채널마다 형식과 톤을 맞추는 일은 Claude가 도와요. 원하는 톤은 글마다 쉬운 말로 설명해요. 무엇을 남기고 고치고 버릴지는 마지막에 컨설턴트가 정해요."
+    },
+    "optionRationales": {
+      "B": {
+        "en": "Choosing what each audience hears is the strategic thinking she brings; Claude helps with format and tone.",
+        "ko": "독자마다 무엇을 전할지 고르는 일은 컨설턴트가 낼 전략이에요. Claude는 형식과 톤을 도와요."
+      },
+      "C": {
+        "en": "A LinkedIn post and a sponsor email are different channels, and each needs its own format and tone.",
+        "ko": "LinkedIn 게시물과 스폰서 메일은 채널이 달라요. 채널마다 형식과 톤을 맞춰야 해요."
+      },
+      "E": {
+        "en": "She still makes the final decisions about what to keep, modify or discard before anything goes out.",
+        "ko": "내보내기 전에 무엇을 남기고 고치고 버릴지는 컨설턴트가 마지막에 정해요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://academy.claude.com/use-cases/adapt-content-across-platforms",
+        "title": "Adapt content across platforms"
+      },
+      {
+        "url": "https://academy.claude.com/courses/claude-101/getting-better-results",
+        "title": "Getting better results · Claude 101"
+      },
+      {
+        "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations/the-description-discernment-loop",
+        "title": "The Description-Discernment loop · AI Fluency: Framework and foundations"
+      }
+    ],
+    "source": {
+      "name": "claude-hagwon",
+      "url": "https://github.com/imsungbin/claude-hagwon",
+      "license": "original",
+      "author": "claude-hagwon contributors"
+    },
+    "review": {
+      "status": "verified"
+    }
+  },
+  {
+    "id": "ccao-f-own-0008",
+    "examCode": "CCAO-F",
+    "domainId": "D2",
+    "taskId": "2.4",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "A client's finance team wants a three-year cost model for a proposed rollout. They will keep it in their own Excel workbooks and change the headcount and price assumptions themselves to see how the totals move. What should the consultant ask Claude for?",
+      "ko": "고객사 재무팀이 도입 계획의 3년 비용 모델을 원해요. 모델은 자기 팀 Excel 통합 문서에 두고, 인원과 단가 가정을 직접 바꿔 가며 합계가 어떻게 달라지는지 볼 거예요. 컨설턴트는 Claude에게 무엇을 요청해야 하나요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "A doc artifact that explains each formula so the team can build the model in Excel",
+          "ko": "재무팀이 Excel에서 모델을 만들 수 있게 수식마다 설명한 문서 Artifact를 달라고 한다."
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "An interactive calculator artifact that the team opens by link",
+          "ko": "재무팀이 링크로 여는 대화형 계산기 Artifact를 달라고 한다."
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "An Excel file with working formulas, made through file creation",
+          "ko": "파일 생성으로 수식이 작동하는 Excel 파일을 만들어 달라고 한다."
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "A PDF report with charts of the totals under each assumption",
+          "ko": "가정별 합계를 차트로 보여 주는 PDF 보고서를 달라고 한다."
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "C"
+    ],
+    "explanation": {
+      "en": "The finance team will change assumptions in its own Excel workbooks and watch the totals move, so it needs an Excel file with working formulas, which Claude can create. File creation hands over a file to open in other apps, while an artifact opens in Claude and is shared by link. The team may still need to review and refine the model to meet its exact requirements.",
+      "ko": "재무팀은 자기 Excel 통합 문서에서 가정을 바꾸고 합계가 달라지는 걸 볼 거예요. 그래서 수식이 작동하는 Excel 파일이 필요하고, Claude는 이런 파일을 만들 수 있어요. 파일 생성은 다른 앱에서 열 파일을 넘겨주고, Artifact는 Claude 안에서 열리고 링크로 공유돼요. 정확한 요구에 맞추려면 받은 모델을 검토하고 다듬어야 할 수 있어요."
+    },
+    "optionRationales": {
+      "A": {
+        "en": "The team would still rebuild the model by hand, while Claude can create the Excel model with working formulas itself.",
+        "ko": "재무팀이 모델을 손으로 다시 만들어야 해요. Claude는 수식이 작동하는 Excel 모델을 직접 만들 수 있어요."
+      },
+      "B": {
+        "en": "An artifact opens in Claude and is shared by link, but the team will keep the model in its own Excel workbooks.",
+        "ko": "Artifact는 Claude 안에서 열리고 링크로 공유돼요. 재무팀은 모델을 자기 Excel 통합 문서에 둘 거예요."
+      },
+      "D": {
+        "en": "A PDF shows fixed results; the team needs a workbook where it can change the assumptions itself.",
+        "ko": "PDF는 정해진 결과만 보여 줘요. 재무팀에게는 가정을 직접 바꿀 통합 문서가 필요해요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude",
+        "title": "Create and edit files with Claude"
+      },
+      {
+        "url": "https://academy.claude.com/courses/claude-101/creating-with-artifacts",
+        "title": "Creating with artifacts"
+      }
+    ],
+    "source": {
+      "name": "claude-hagwon",
+      "url": "https://github.com/imsungbin/claude-hagwon",
+      "license": "original",
+      "author": "claude-hagwon contributors"
+    },
+    "review": {
+      "status": "verified"
+    }
+  },
+  {
+    "id": "ccao-f-own-0009",
+    "examCode": "CCAO-F",
+    "domainId": "D3",
+    "taskId": "3.3",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "A consultant discussed a confidential client restructuring in a chat and now wants nothing about it left in Claude's memory. Apart from this, the consultant finds memory useful and wants to keep the rest of it. What should the consultant do?",
+      "ko": "컨설턴트가 고객사의 기밀 구조조정을 채팅에서 다뤘어요. 이제 Claude의 memory에 그 내용이 하나도 남지 않기를 바라요. 그 밖의 memory는 쓸모가 있어서 그대로 두고 싶어요. 컨설턴트는 무엇을 해야 할까요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Reset memory, so that nothing about the restructuring remains",
+          "ko": "구조조정 흔적이 남지 않도록 memory를 초기화한다"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Find the restructuring under Topics and delete that memory",
+          "ko": "Topics에서 구조조정 memory를 찾아 삭제한다"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Pause memory, so that Claude stops drawing on what it already has",
+          "ko": "Claude가 기존 memory를 쓰지 않도록 memory를 일시 중지한다"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Delete that chat, so the memory generated from it goes with it",
+          "ko": "그 채팅을 지워 거기서 생긴 memory도 함께 없앤다"
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "en": "Deleting the chat would not remove the memory entries generated from it. Everything Claude remembers is listed under Topics, so deleting the restructuring memory there removes it and leaves the memory the consultant finds useful. When a conversation is deleted, its memory entries remain, but individual memories can be deleted while memory is on.",
+      "ko": "채팅을 지워도 그 채팅에서 생긴 memory는 지워지지 않아요. Claude가 기억하는 내용은 모두 Topics에 있어요. 거기서 구조조정 memory만 지우면 쓸모 있는 나머지 memory는 그대로 남아요. memory가 켜져 있으면 memory를 하나씩 지울 수 있어요."
+    },
+    "optionRationales": {
+      "A": {
+        "en": "Reset permanently deletes all memories, including project memories, and the consultant wants to keep the rest.",
+        "ko": "초기화하면 Project memory까지 모든 memory가 영구히 지워져요. 컨설턴트는 나머지를 지키고 싶어 해요."
+      },
+      "C": {
+        "en": "Pausing keeps the restructuring in memory and stops Claude using the memory the consultant finds useful.",
+        "ko": "일시 중지해도 구조조정 memory는 남아요. 쓸모 있던 memory도 Claude가 쓰지 않아요."
+      },
+      "D": {
+        "en": "Memory entries generated from a chat are not removed when the chat is deleted.",
+        "ko": "채팅을 지워도 거기서 생긴 memory는 지워지지 않아요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context",
+        "title": "Use Claude's chat search and memory to build on previous context"
+      }
+    ],
+    "source": {
+      "name": "claude-hagwon",
+      "url": "https://github.com/imsungbin/claude-hagwon",
+      "license": "original",
+      "author": "claude-hagwon contributors"
+    },
+    "review": {
+      "status": "verified"
+    }
+  },
+  {
+    "id": "ccao-f-own-0010",
+    "examCode": "CCAO-F",
+    "domainId": "D3",
+    "taskId": "3.3",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "A team lead wants Claude's help drafting an early reorganization announcement that only two people may know about yet. The lead wants this conversation kept out of the chat history and out of Claude's memory, while keeping all existing memories for daily work. The task does not need a Project. Which approach meets all of this?",
+      "ko": "팀 리드가 아직 두 사람만 알아야 하는 조직 개편 공지 초안을 Claude와 쓰려고 해요. 이 대화는 채팅 기록에도 Claude의 memory에도 남기고 싶지 않아요. 평소 업무에 쓰는 기존 memory는 모두 지키고 싶어요. 이 작업에는 Project가 필요 없어요. 이 조건을 모두 채우는 방식은 무엇인가요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Turn memory off for that chat before sending the first message",
+          "ko": "첫 메시지를 보내기 전에 그 채팅의 memory를 끈다"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Use a regular chat, then delete it once the draft is finished",
+          "ko": "일반 채팅으로 쓰고, 초안이 끝나면 채팅을 지운다"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Use a regular chat, then reset memory once the draft is finished",
+          "ko": "일반 채팅으로 쓰고, 초안이 끝나면 memory를 초기화한다"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Start an incognito chat outside any Project for the draft",
+          "ko": "Project 밖에서 incognito chat(시크릿 채팅)을 열어 초안을 쓴다"
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "D"
+    ],
+    "explanation": {
+      "en": "An incognito chat is a temporary conversation that is not saved to the chat history or to Claude's memory, and nothing has to be deleted, so the existing memories stay. Incognito is only available for chats outside Projects, which fits a task that needs no Project.",
+      "ko": "incognito chat(시크릿 채팅)은 채팅 기록에도 Claude의 memory에도 저장되지 않는 임시 대화예요. 아무것도 지우지 않으니 기존 memory도 그대로 남아요. incognito chat은 Project 밖에서만 쓸 수 있어요. 이 작업은 Project가 필요 없어서 조건에 맞아요."
+    },
+    "optionRationales": {
+      "A": {
+        "en": "With memory off, the chat still stays in the chat history and can be found when searching past chats.",
+        "ko": "memory를 꺼도 채팅은 기록에 남고, 다른 대화에서 지난 채팅을 검색하면 찾을 수 있어요."
+      },
+      "B": {
+        "en": "Deleting the chat does not remove the memory entries generated from it.",
+        "ko": "채팅을 지워도 거기서 생긴 memory는 지워지지 않아요."
+      },
+      "C": {
+        "en": "Reset permanently deletes all memories, including the ones the lead wants for daily work.",
+        "ko": "초기화하면 평소 업무에 쓰던 memory까지 모두 영구히 지워져요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://support.claude.com/en/articles/12260368-use-incognito-chats",
+        "title": "Use incognito chats"
+      },
+      {
+        "url": "https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context",
+        "title": "Use Claude's chat search and memory to build on previous context"
+      }
+    ],
+    "source": {
+      "name": "claude-hagwon",
+      "url": "https://github.com/imsungbin/claude-hagwon",
+      "license": "original",
+      "author": "claude-hagwon contributors"
+    },
+    "review": {
+      "status": "verified"
+    }
+  },
+  {
+    "id": "ccao-f-own-0011",
+    "examCode": "CCAO-F",
+    "domainId": "D3",
+    "taskId": "3.3",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "A consultant serves two competing clients and keeps each in its own Project, working on each client only inside its Project. In the second client's Project, the consultant wants Claude to keep using the general writing preferences built up in chats outside Projects. The worry is that Claude's memory from the first client's Project will carry into the second. What should the consultant do?",
+      "ko": "컨설턴트가 서로 경쟁하는 고객 두 곳을 맡아 고객마다 Project를 따로 두었어요. 고객 일은 각자의 Project 안에서만 해요. 두 번째 고객 Project에서도 Project 밖 채팅에서 쌓인 글쓰기 선호는 계속 쓰고 싶어요. 첫 번째 고객 Project의 memory가 두 번째 Project로 넘어갈까 걱정돼요. 컨설턴트는 무엇을 해야 할까요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Keep working as is, without changing any memory setting",
+          "ko": "memory 설정은 바꾸지 않고 지금처럼 작업한다"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Turn off Use account memory on the second client's Project page",
+          "ko": "두 번째 고객 Project 페이지에서 Use account memory를 끈다"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Reset memory before starting work in the second client's Project",
+          "ko": "두 번째 고객 Project에서 일하기 전에 memory를 초기화한다"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Use incognito chats for all the work in the first client's Project",
+          "ko": "첫 번째 고객 Project의 작업은 모두 incognito chat으로 한다"
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "A"
+    ],
+    "explanation": {
+      "en": "Each Project has its own memory, and inside a Project Claude uses that Project's memory alongside memory from chats outside Projects, but not memory from other Projects. Because the consultant keeps each client's work inside its own Project, the first client's Project memory does not carry into the second, while the writing preferences still come through. No setting needs to change.",
+      "ko": "Project마다 memory가 따로 있어요. Project 안에서 Claude는 그 Project의 memory와 Project 밖 채팅의 memory를 함께 써요. 다른 Project의 memory는 쓰지 않아요. 고객 일을 각 Project 안에서만 하니 첫 번째 고객 Project의 memory는 두 번째로 넘어가지 않아요. 글쓰기 선호는 그대로 이어져요. 따로 바꿀 설정은 없어요."
+    },
+    "optionRationales": {
+      "B": {
+        "en": "That setting cuts off memory from chats outside Projects, which holds the writing preferences the consultant wants.",
+        "ko": "이 설정을 끄면 Project 밖 채팅의 memory가 끊겨요. 컨설턴트가 쓰고 싶은 글쓰기 선호가 거기 있어요."
+      },
+      "C": {
+        "en": "Reset permanently deletes all memories, including both Projects' memories and the writing preferences.",
+        "ko": "초기화하면 두 Project의 memory와 글쓰기 선호까지 모두 영구히 지워져요."
+      },
+      "D": {
+        "en": "Incognito is only available for chats outside Projects, so it cannot be used inside the first client's Project.",
+        "ko": "incognito chat은 Project 밖에서만 쓸 수 있어서, 첫 번째 고객 Project 안에서는 열 수 없어요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context",
+        "title": "Use Claude's chat search and memory to build on previous context"
+      },
+      {
+        "url": "https://support.claude.com/en/articles/12260368-use-incognito-chats",
+        "title": "Use incognito chats"
+      }
+    ],
+    "source": {
+      "name": "claude-hagwon",
+      "url": "https://github.com/imsungbin/claude-hagwon",
+      "license": "original",
+      "author": "claude-hagwon contributors"
+    },
+    "review": {
+      "status": "verified"
+    }
+  },
+  {
+    "id": "ccao-f-own-0012",
+    "examCode": "CCAO-F",
+    "domainId": "D4",
+    "taskId": "4.1",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "A strategy consultant drafts a market-entry memo with Claude by sending one instruction at a time: first the country, then the format, then the readers. Claude fills each gap with its own assumptions, and at one point picks a pricing tier that the consultant meant to settle with the client. What should the consultant change in the first message of the next memo?",
+      "ko": "전략 컨설턴트가 시장 진출 메모를 Claude와 쓰면서 지시를 하나씩 보냈어요. 국가를 먼저 알려 주고, 다음에 형식, 그다음에 읽을 사람을 알려 줬어요. Claude는 빈 곳마다 스스로 가정해 채웠고, 컨설턴트가 고객과 정하려던 가격 등급까지 골랐어요. 다음 메모를 쓸 때 첫 메시지에서 무엇을 바꿔야 할까요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Ask for a shorter memo, so there are fewer assumptions to check",
+          "ko": "검토할 가정이 줄도록 메모를 더 짧게 써 달라고 한다"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Turn on Research, so Claude can look up the client's pricing first",
+          "ko": "Claude가 고객의 가격 정보를 먼저 찾도록 Research를 켠다"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "State the goal, the finished memo, and when Claude should stop and ask",
+          "ko": "목표, 완성된 메모의 모습, Claude가 멈추고 물어볼 때를 적는다"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Keep one instruction per message, and correct each assumption as it appears",
+          "ko": "지시는 메시지마다 하나씩 보내고, 가정이 보일 때마다 바로잡는다"
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "C"
+    ],
+    "explanation": {
+      "en": "The instructions arrived one at a time, so Claude had to guess at everything not yet said, including a pricing tier the consultant meant to decide with the client. Saying in the first message what the goal is, what the finished memo looks like, and when Claude should stop and ask puts that decision back with the consultant. Describing what done looks like up front works better than prompting with instructions one at a time.",
+      "ko": "지시가 하나씩 와서 Claude는 아직 듣지 못한 부분을 모두 짐작해야 했어요. 그러다 컨설턴트가 고객과 정하려던 가격 등급까지 골랐어요. 첫 메시지에 목표, 완성된 메모의 모습, Claude가 멈추고 물어볼 때를 적으면 그 결정이 컨설턴트에게 돌아와요. 지시를 하나씩 던지기보다 끝난 모습을 처음에 말하는 편이 나아요."
+    },
+    "optionRationales": {
+      "A": {
+        "en": "A shorter memo still leaves Claude guessing, and nothing tells it to stop before choosing the pricing tier.",
+        "ko": "메모가 짧아져도 Claude는 빈 곳을 짐작해야 해요. 가격 등급을 고르기 전에 멈추라는 말도 없어요."
+      },
+      "B": {
+        "en": "Looking up pricing only helps Claude choose a tier, and the consultant wanted to make that choice with the client.",
+        "ko": "가격 정보를 찾으면 Claude가 등급을 고르기 쉬워질 뿐이에요. 컨설턴트는 그 선택을 고객과 하려고 했어요."
+      },
+      "D": {
+        "en": "Sending instructions one at a time is what caused the guessing, so correcting afterwards keeps the same problem.",
+        "ko": "지시를 하나씩 보낸 탓에 Claude가 짐작했어요. 나중에 바로잡아도 같은 문제가 되풀이돼요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://claude.com/resources/articles/using-claude-opus-5-5-as-your-daily-driver-for-knowledge-work",
+        "title": "Which Claude model is best to use for knowledge work"
+      }
+    ],
+    "source": {
+      "name": "claude-hagwon",
+      "url": "https://github.com/imsungbin/claude-hagwon",
+      "license": "original",
+      "author": "claude-hagwon contributors"
+    },
+    "review": {
+      "status": "verified"
+    }
+  },
+  {
+    "id": "ccao-f-own-0013",
+    "examCode": "CCAO-F",
+    "domainId": "D4",
+    "taskId": "4.1",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "A delivery lead must brief a steering committee on how eight peer firms handle hybrid-work policy. The evidence sits on those firms' public websites and in the lead's interview notes in Google Docs, which is connected to Claude. The committee wants every claim in the report to be traceable to a source. Which approach fits best?",
+      "ko": "딜리버리 리드가 동종 업계 8개 회사의 하이브리드 근무 정책을 운영위원회에 보고해야 해요. 근거는 8개 회사의 공개 웹사이트와, Claude에 연결된 Google Docs의 인터뷰 메모에 있어요. 운영위원회는 보고서의 모든 주장을 출처까지 따라가 볼 수 있기를 원해요. 가장 알맞은 방식은 무엇인가요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Use Research across the web and the connected Google Docs",
+          "ko": "웹과 연결된 Google Docs를 Research로 함께 조사한다"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Ask Claude in a plain chat to write the report from what it already knows",
+          "ko": "일반 채팅에서 Claude가 이미 아는 내용으로 보고서를 쓰게 한다"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Upload one firm's policy page and ask Claude to extend its findings to all eight",
+          "ko": "한 회사의 정책 페이지를 올리고, 그 결과를 8개 회사 전체로 넓혀 달라고 한다"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Use code execution on the interview notes to compute a score for each firm",
+          "ko": "인터뷰 메모에 코드 실행을 돌려 회사별 점수를 계산한다"
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "A"
+    ],
+    "explanation": {
+      "en": "The lead has to gather evidence from many websites and from connected Google Docs, then synthesize it into one report, which is the kind of comprehensive, multi-source work Research is for. Research covers the web and connected tools such as Google Workspace, and it returns easy-to-check citations, so the committee can trace each claim.",
+      "ko": "리드는 여러 웹사이트와 연결된 Google Docs에서 근거를 모아 보고서 하나로 종합해야 해요. 여러 출처를 모아 깊이 있는 보고서를 만드는 일에는 Research가 맞아요. Research는 웹과 Google Workspace 같은 연결된 도구를 함께 조사해요. 결과에는 확인하기 쉬운 인용이 붙어요. 그래서 운영위원회가 주장마다 출처를 따라가 볼 수 있어요."
+    },
+    "optionRationales": {
+      "B": {
+        "en": "Writing from what Claude already knows uses neither the firms' sites nor the interview notes, so no claim can be traced to a source.",
+        "ko": "Claude가 이미 아는 내용으로 쓰면 회사 웹사이트도 인터뷰 메모도 보지 않아요. 그래서 주장을 출처까지 따라갈 수 없어요."
+      },
+      "C": {
+        "en": "Seven of the eight firms would rest on a guess drawn from one page, not on their own sources.",
+        "ko": "8개 회사 중 7곳은 자기 출처 없이 한 페이지에서 끌어낸 짐작에 기대요."
+      },
+      "D": {
+        "en": "The job is gathering and synthesizing sources from the web and the notes, and scores computed from the notes alone do not do that.",
+        "ko": "여기서는 웹과 메모에서 자료를 모아 종합해야 해요. 메모만으로 점수를 계산해서는 그 보고서가 나오지 않아요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://support.claude.com/en/articles/11095361-when-should-i-use-web-search-extended-thinking-and-research",
+        "title": "When should I use web search, extended thinking, and research?"
+      },
+      {
+        "url": "https://support.claude.com/en/articles/11088861-use-research-on-claude",
+        "title": "Use research on Claude"
+      },
+      {
+        "url": "https://academy.claude.com/courses/claude-101/research-mode-for-deep-dives",
+        "title": "Research for deep dives"
+      }
+    ],
+    "source": {
+      "name": "claude-hagwon",
+      "url": "https://github.com/imsungbin/claude-hagwon",
+      "license": "original",
+      "author": "claude-hagwon contributors"
+    },
+    "review": {
+      "status": "verified"
+    }
+  },
+  {
+    "id": "ccao-f-own-0014",
+    "examCode": "CCAO-F",
+    "domainId": "D4",
+    "taskId": "4.1",
+    "type": "multiple",
+    "selectCount": 2,
+    "stem": {
+      "en": "A consultant's Research report on a client's three main competitors will feed a pricing recommendation. Every claim in the report carries a citation, but two of the competitors' price figures come from pages that may be a year old. Which two steps should the consultant take before the figures go into the client memo?",
+      "ko": "컨설턴트가 고객의 주요 경쟁사 세 곳을 Research로 조사했고, 이 보고서로 가격 권고안을 만들 거예요. 보고서의 모든 주장에 인용이 붙어 있지만, 경쟁사 가격 수치 두 개는 1년 전 페이지에서 왔을 수 있어요. 수치를 고객 메모에 넣기 전에 컨설턴트가 해야 할 일은 무엇인가요? (2개 선택)"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Rely on the citations, since each claim has already been matched to a source",
+          "ko": "주장마다 출처가 이미 붙어 있으니 인용을 그대로 믿는다"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Open the cited pages and check each price figure against the original",
+          "ko": "인용된 페이지를 열어 가격 수치를 원문과 하나씩 맞춰 본다"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Ask Claude to shorten the section so the client memo reads more cleanly",
+          "ko": "고객 메모가 깔끔하게 읽히도록 Claude에게 그 부분을 줄여 달라고 한다"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Flag the price figures as claims to verify, and check how recent each one is",
+          "ko": "가격 수치를 확인할 주장으로 표시하고, 각 수치가 얼마나 최신인지 따진다"
+        }
+      },
+      {
+        "id": "E",
+        "text": {
+          "en": "Remove the citations from the memo so the client sees only the recommendation",
+          "ko": "고객이 권고만 보도록 메모에서 인용을 뺀다"
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "B",
+      "D"
+    ],
+    "explanation": {
+      "en": "The price figures will drive a pricing recommendation and may be a year old, so accuracy matters here. Opening the cited pages shows the original, which may hold context or details that Claude's synthesis left out. Flagging the figures for verification and questioning their recency goes straight at the weakness in this report. Citations make checking easy; they do not do the checking.",
+      "ko": "가격 권고안이 이 수치에 기대고, 수치가 1년 전 것일 수 있어서 정확해야 해요. 인용된 페이지를 열면 Claude가 종합하면서 빠뜨린 맥락이나 세부 내용까지 원문에서 볼 수 있어요. 가격 수치를 확인할 주장으로 표시하고 얼마나 최신인지 따지면 이 보고서의 약점을 직접 짚어요. 인용은 확인을 쉽게 해 줄 뿐 확인을 대신하지 않아요."
+    },
+    "optionRationales": {
+      "A": {
+        "en": "A citation shows where a claim came from, and the original page may hold context or details the synthesis left out.",
+        "ko": "인용은 주장이 어디서 왔는지 알려 줄 뿐이에요. 원문에는 종합에서 빠진 맥락이나 세부 내용이 있을 수 있어요."
+      },
+      "C": {
+        "en": "Shortening the section changes how it reads but checks neither the figures nor how recent they are.",
+        "ko": "줄이면 읽기는 편해져도 수치가 맞는지, 얼마나 최신인지는 확인하지 않아요."
+      },
+      "E": {
+        "en": "Removing the citations hides the trail that makes the figures easy to check, and verifies nothing.",
+        "ko": "인용을 빼면 수치를 쉽게 확인할 길이 사라져요. 확인한 것도 하나 없어요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on",
+        "title": "Claude is providing incorrect or misleading responses. What’s going on?"
+      },
+      {
+        "url": "https://academy.claude.com/courses/ai-fluency-for-nonprofits/researching-with-ai",
+        "title": "Researching with AI (AI Fluency for nonprofits)"
+      },
+      {
+        "url": "https://academy.claude.com/courses/claude-101/research-mode-for-deep-dives",
+        "title": "Research for deep dives"
+      }
+    ],
+    "source": {
+      "name": "claude-hagwon",
+      "url": "https://github.com/imsungbin/claude-hagwon",
+      "license": "original",
+      "author": "claude-hagwon contributors"
+    },
+    "review": {
+      "status": "verified"
+    }
+  },
+  {
+    "id": "ccao-f-own-0015",
+    "examCode": "CCAO-F",
+    "domainId": "D4",
+    "taskId": "4.1",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "A finance analyst plans to have Claude analyze this quarter's subscription data with code execution to find the churn rate behind next year's retention plan. No one on the team has used Claude for this kind of analysis before. Last year's data is on hand, and finance has already published last year's churn rate. What should the analyst do before trusting the new result?",
+      "ko": "재무 분석가가 내년 고객 유지 계획의 근거가 될 이탈률을 구하려고 해요. 이번 분기 구독 데이터를 Claude의 코드 실행으로 분석할 계획이에요. 팀에서 이런 분석에 Claude를 써 본 사람은 아직 없어요. 작년 데이터가 있고, 작년 이탈률은 재무팀이 이미 발표했어요. 새 결과를 믿기 전에 무엇을 해야 할까요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Ask Claude to explain its method and confirm that the method is sound",
+          "ko": "Claude에게 분석 방법을 설명하고 그 방법이 맞는지 확인해 달라고 한다"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Run the analysis on this quarter's data twice and accept it if both agree",
+          "ko": "이번 분기 데이터로 분석을 두 번 돌리고, 두 결과가 같으면 받아들인다"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Describe the data to Claude and ask for an estimated churn rate in writing",
+          "ko": "데이터를 Claude에게 설명하고 이탈률 추정치를 글로 받는다"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Run it on last year's data and compare it with the published rate",
+          "ko": "작년 데이터로 같은 분석을 돌려 발표된 이탈률과 비교한다"
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "D"
+    ],
+    "explanation": {
+      "en": "Finance already published last year's churn rate, so last year's data is a case where the analyst knows the right answer. Running the same analysis on it shows whether Claude's approach reproduces that number before the team relies on this quarter's figure. Before trusting AI with new analysis, validate it on past data where the correct results are known.",
+      "ko": "작년 이탈률은 재무팀이 이미 발표해서 정답을 알아요. 이번 분기 수치에 기대기 전에 작년 데이터로 같은 분석을 돌려 봐요. Claude의 분석이 그 숫자를 다시 내는지 볼 수 있어요. 새 분석을 믿기 전에는 정답을 아는 과거 데이터로 먼저 확인해요."
+    },
+    "optionRationales": {
+      "A": {
+        "en": "Claude's own account of its method is not a test against a result the analyst already knows.",
+        "ko": "Claude가 자기 방법을 설명해도, 이미 아는 결과와 맞춰 본 것은 아니에요."
+      },
+      "B": {
+        "en": "Two matching runs can repeat the same error, because neither is compared with a known correct result.",
+        "ko": "두 번 같은 결과가 나와도 같은 오류가 되풀이됐을 수 있어요. 정답과는 비교하지 않았어요."
+      },
+      "C": {
+        "en": "A written estimate is not computed from the data and is not checked against a known result.",
+        "ko": "글로 받은 추정치는 데이터에서 계산한 값이 아니고, 아는 결과와 맞춰 보지도 않았어요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://academy.claude.com/courses/ai-fluency-for-nonprofits/data-analysis-with-ai",
+        "title": "Data analysis with AI (AI Fluency for nonprofits)"
+      }
+    ],
+    "source": {
+      "name": "claude-hagwon",
+      "url": "https://github.com/imsungbin/claude-hagwon",
+      "license": "original",
+      "author": "claude-hagwon contributors"
+    },
+    "review": {
+      "status": "verified"
+    }
+  },
+  {
+    "id": "ccao-f-own-0016",
+    "examCode": "CCAO-F",
+    "domainId": "D4",
+    "taskId": "4.1",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "An operations manager validated Claude's code-executed analysis on last year's warehouse data, and it matched the known results. Run on this year's data, the same analysis shows overtime costs down 60% while order volume doubled. The manager is about to present the figure to the leadership team. What should the manager do?",
+      "ko": "운영 매니저가 Claude의 코드 실행 분석을 작년 창고 데이터로 확인했고, 결과가 이미 아는 값과 맞았어요. 같은 분석을 올해 데이터에 돌렸더니 주문량은 두 배가 됐는데 초과 근무 비용은 60% 줄었다고 나와요. 매니저는 이 수치를 곧 경영진에게 보고하려 해요. 무엇을 해야 할까요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Present it as is, since last year's validation showed the analysis is reliable",
+          "ko": "작년 데이터로 확인했으니 분석을 믿고 그대로 보고한다"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Check whether the drop makes sense, and tell leadership how Claude was used",
+          "ko": "감소폭이 말이 되는지 점검하고, Claude를 어떻게 썼는지 경영진에게 밝힌다"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Ask Claude to add a sentence explaining why overtime costs fell",
+          "ko": "초과 근무 비용이 왜 줄었는지 설명하는 문장을 Claude에게 덧붙이게 한다"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Present the figure as the team's own calculation to avoid questions about AI",
+          "ko": "AI에 관한 질문을 피하려고 팀이 직접 계산한 수치로 보고한다"
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "en": "Passing the check on last year's data built confidence, but a 60% cost drop while volume doubled is a result the manager still has to sense-check. The manager is also accountable for being open about Claude's role in the analysis. Validation builds confidence but does not remove the responsibility to check that results make sense and to be transparent about AI's role.",
+      "ko": "작년 데이터로 확인해서 믿을 근거는 생겼어요. 그래도 주문량이 두 배인데 비용이 60% 줄었다면 말이 되는지 매니저가 직접 점검해야 해요. 분석에서 Claude가 맡은 역할을 밝힐 책임도 매니저에게 있어요. 확인을 거쳐도 결과를 점검하고 AI의 역할을 밝힐 책임은 사라지지 않아요."
+    },
+    "optionRationales": {
+      "A": {
+        "en": "Validation builds confidence but leaves the manager responsible for checking that this year's result makes sense.",
+        "ko": "확인은 믿을 근거를 줄 뿐이에요. 올해 결과가 말이 되는지 점검할 책임은 매니저에게 남아요."
+      },
+      "C": {
+        "en": "An explanation written to fit the figure does not check whether the figure makes sense.",
+        "ko": "수치에 맞춰 쓴 설명으로는 수치가 말이 되는지 점검할 수 없어요."
+      },
+      "D": {
+        "en": "Hiding Claude's role breaks the duty to be transparent about AI's part in the analysis.",
+        "ko": "Claude의 역할을 숨기면, 분석에서 AI가 맡은 부분을 밝혀야 하는 책임을 어겨요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://academy.claude.com/courses/ai-fluency-for-nonprofits/data-analysis-with-ai",
+        "title": "Data analysis with AI (AI Fluency for nonprofits)"
+      }
+    ],
+    "source": {
+      "name": "claude-hagwon",
+      "url": "https://github.com/imsungbin/claude-hagwon",
+      "license": "original",
+      "author": "claude-hagwon contributors"
+    },
+    "review": {
+      "status": "verified"
+    }
+  },
+  {
+    "id": "ccao-f-own-0017",
+    "examCode": "CCAO-F",
+    "domainId": "D4",
+    "taskId": "4.1",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "A delivery lead needs a cost model for a three-year rollout to show at Friday's steering committee. Committee members will want to change the headcount and license assumptions during the meeting and see the totals update. The lead plans to ask Claude for an outline of the spreadsheet's tabs and columns and then build the model by hand. What should the lead ask Claude for instead?",
+      "ko": "딜리버리 리드가 금요일 운영위원회에 3년짜리 도입 비용 모델을 보여 줘야 해요. 운영위원은 회의 중에 인원과 라이선스 가정을 바꿔 보고, 합계가 따라 바뀌는지 보고 싶어 해요. 리드는 Claude에게 스프레드시트의 탭과 열 구성을 개요로 받은 뒤 모델은 직접 만들 생각이에요. 대신 Claude에게 무엇을 요청해야 할까요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "The Excel model itself, with working formulas",
+          "ko": "작동하는 수식이 든 Excel 모델 파일"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "A written summary of the three-year totals to read out",
+          "ko": "회의에서 읽을 3년 합계 요약문"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "A more detailed outline listing every formula to type in",
+          "ko": "입력할 수식을 모두 적은 더 자세한 개요"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "A slide with a chart of the totals for each year",
+          "ko": "연도별 합계를 차트로 담은 슬라이드"
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "A"
+    ],
+    "explanation": {
+      "en": "Members want to change assumptions during the meeting and watch the totals move, which takes a working model, not a plan for one. Claude can create Excel financial models with working formulas, so asking for the finished file saves the lead the manual build. The lead still reviews it before Friday, since Claude's output may need refining. Ask for the finished file rather than an outline to build from.",
+      "ko": "운영위원이 회의 중에 가정을 바꾸고 합계가 움직이는 걸 보려면 개요가 아니라 작동하는 모델이 있어야 해요. Claude는 수식이 작동하는 Excel 재무 모델을 만들 수 있어요. 완성된 파일을 달라고 하면 리드가 손으로 만들 필요가 없어요. 결과물은 다듬어야 할 수 있으니 금요일 전에 검토해요. 개요 말고 완성된 파일을 요청해요."
+    },
+    "optionRationales": {
+      "B": {
+        "en": "A summary read aloud cannot take new headcount or license figures during the meeting.",
+        "ko": "읽어 주는 요약문에는 회의 중에 인원이나 라이선스 숫자를 새로 넣을 수 없어요."
+      },
+      "C": {
+        "en": "A more detailed outline is still an outline, and the lead would still build the model by hand.",
+        "ko": "더 자세해도 개요예요. 모델은 그대로 리드가 손으로 만들어야 해요."
+      },
+      "D": {
+        "en": "A chart shows fixed totals, so members cannot change the assumptions and watch the totals update.",
+        "ko": "차트는 정해진 합계만 보여 줘요. 운영위원이 가정을 바꿔도 합계가 따라 바뀌지 않아요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://claude.com/resources/articles/using-claude-opus-5-5-as-your-daily-driver-for-knowledge-work",
+        "title": "Which Claude model is best to use for knowledge work"
+      },
+      {
+        "url": "https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude",
+        "title": "Create and edit files with Claude"
+      }
+    ],
+    "source": {
+      "name": "claude-hagwon",
+      "url": "https://github.com/imsungbin/claude-hagwon",
+      "license": "original",
+      "author": "claude-hagwon contributors"
+    },
+    "review": {
+      "status": "verified"
+    }
+  },
+  {
+    "id": "ccao-f-own-0018",
+    "examCode": "CCAO-F",
+    "domainId": "D4",
+    "taskId": "4.1",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "Claude has produced a first draft of a 12-month change plan for a client's finance team. The timeline and the owner for each action are sound, but the training section assumes all 40 staff work in one office, when they are split across three sites. The project lead reviews the plan with the client in two days. What is the best next step?",
+      "ko": "Claude가 고객사 재무팀의 12개월 변화 관리 계획 초안을 만들었어요. 일정과 조치별 담당자는 잘 짜였는데, 교육 부분은 직원 40명이 모두 한 사무실에서 일한다고 가정했어요. 실제로는 세 곳에 나뉘어 있어요. 프로젝트 리드는 이틀 뒤 고객과 계획을 검토해요. 다음에 무엇을 해야 할까요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Send the draft as is, since it answers the request that was given",
+          "ko": "받은 요청에 답한 초안이니 그대로 보낸다"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Give Claude the same request again and hope the next draft comes out better",
+          "ko": "같은 요청을 Claude에게 다시 주고 다음 초안이 더 낫기를 기대한다"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Keep what works and have Claude fix the training section for three sites",
+          "ko": "잘된 부분은 두고, Claude에게 교육 부분을 세 곳 기준으로 고치게 한다"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Send the draft with a note that the training section may not fit",
+          "ko": "교육 부분이 맞지 않을 수 있다는 메모를 붙여 보낸다"
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "C"
+    ],
+    "explanation": {
+      "en": "The timeline and owners already work, and the training section is wrong only because the draft lacks the three-site fact. Keeping what works and refining that section with the missing detail fixes the problem without losing the good parts. Treat a first draft as a starting point: review it, identify what is working and what is not, then refine.",
+      "ko": "일정과 담당자는 잘 짜였고, 교육 부분은 세 곳에 나뉘어 있다는 사실이 빠져서 틀렸어요. 잘된 부분은 두고 빠진 사실을 넣어 그 부분만 다듬으면, 좋은 부분을 잃지 않고 문제를 고쳐요. 첫 초안은 출발점이에요. 무엇이 되고 무엇이 안 되는지 보고 다듬어요."
+    },
+    "optionRationales": {
+      "A": {
+        "en": "The draft carries a known error about where staff work, and Claude's output may need refining to meet the real requirements.",
+        "ko": "직원이 일하는 곳을 잘못 안 초안이에요. Claude의 결과물은 실제 요구에 맞게 다듬어야 할 수 있어요."
+      },
+      "B": {
+        "en": "The same request still lacks the three-site fact and throws away the timeline and owners that already work.",
+        "ko": "같은 요청에는 세 곳이라는 사실이 그대로 빠져 있어요. 이미 잘된 일정과 담당자도 버려요."
+      },
+      "D": {
+        "en": "A note warns the client but leaves the plan wrong, when the fix is known and there are two days to make it.",
+        "ko": "메모는 경고일 뿐 계획은 틀린 채로 남아요. 고칠 내용을 알고 있고 시간도 이틀이 있어요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://academy.claude.com/courses/claude-101/getting-better-results",
+        "title": "Getting better results · Claude 101"
+      },
+      {
+        "url": "https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude",
+        "title": "Create and edit files with Claude"
+      }
+    ],
+    "source": {
+      "name": "claude-hagwon",
+      "url": "https://github.com/imsungbin/claude-hagwon",
+      "license": "original",
+      "author": "claude-hagwon contributors"
+    },
+    "review": {
+      "status": "verified"
+    }
+  },
+  {
+    "id": "ccao-f-own-0019",
+    "examCode": "CCAO-F",
+    "domainId": "D4",
+    "taskId": "4.1",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "A consultant new to hospital procurement has a week to recommend three vendors for a client's shortlist. In one afternoon, Claude helped the consultant learn the market's terms and main players, then proposed a shortlist with reasons. A colleague suggests sending Claude's shortlist to the client unchanged, since Claude has read more about the market than the consultant has. How should the consultant treat the shortlist?",
+      "ko": "병원 구매 분야가 처음인 컨설턴트가 일주일 안에 고객의 후보 명단에 올릴 공급사 세 곳을 권고해야 해요. Claude 덕분에 오후 한나절 만에 시장 용어와 주요 업체를 익혔어요. Claude는 이유를 붙인 후보 명단도 내놓았어요. 동료는 Claude가 이 시장을 더 많이 읽었으니 명단을 그대로 고객에게 보내자고 해요. 컨설턴트는 이 명단을 어떻게 다뤄야 할까요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "As the final answer, since Claude's wider reading makes its judgment stronger",
+          "ko": "Claude가 더 많이 읽었으니 판단도 낫다고 보고 최종안으로 쓴다"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "As unreliable, and restart the market research without Claude",
+          "ko": "믿을 수 없다고 보고 Claude 없이 시장 조사를 다시 한다"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "As final once it has been put into the firm's report template",
+          "ko": "회사 보고서 양식에 옮겨 담으면 최종안으로 쓴다"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "As input, with the consultant judging which three vendors to recommend",
+          "ko": "참고 자료로 쓰고, 권고할 세 곳은 컨설턴트가 직접 판단한다"
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "D"
+    ],
+    "explanation": {
+      "en": "Claude got the consultant oriented quickly, but the recommendation is a deliverable the consultant owns. The consultant remains the decision-maker and has to apply professional judgment to the shortlist before it goes to the client. AI speeds up research; it does not replace expertise.",
+      "ko": "Claude 덕분에 컨설턴트는 시장을 빠르게 파악했어요. 그래도 권고안은 컨설턴트가 맡은 결과물이라서, 고객에게 보내기 전에 결정권자로서 전문가의 판단을 거쳐야 해요. AI는 조사를 빠르게 해 주지만 전문 지식을 대신하지 않아요."
+    },
+    "optionRationales": {
+      "A": {
+        "en": "Reading more does not make Claude the decision-maker, because the consultant owns the recommendation.",
+        "ko": "더 많이 읽었다고 Claude가 결정권자가 되지는 않아요. 권고안은 컨설턴트가 맡은 결과물이에요."
+      },
+      "B": {
+        "en": "Getting oriented quickly was real help from Claude, so the fix is to judge its output, not to discard it.",
+        "ko": "시장을 빠르게 파악한 건 Claude가 준 실제 도움이에요. 버리지 말고 판단해서 써야 해요."
+      },
+      "C": {
+        "en": "Putting the list into a template changes how it looks, not whether anyone has judged it.",
+        "ko": "양식에 옮기면 모양만 바뀌어요. 내용을 판단한 사람은 아직 없어요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://academy.claude.com/courses/ai-fluency-for-nonprofits/researching-with-ai",
+        "title": "Researching with AI (AI Fluency for nonprofits)"
+      }
+    ],
+    "source": {
+      "name": "claude-hagwon",
+      "url": "https://github.com/imsungbin/claude-hagwon",
+      "license": "original",
+      "author": "claude-hagwon contributors"
+    },
+    "review": {
+      "status": "verified"
+    }
+  },
+  {
+    "id": "ccao-f-own-0020",
+    "examCode": "CCAO-F",
+    "domainId": "D4",
+    "taskId": "4.1",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "A project lead asked Claude for a plan to roll out a new expense tool. The draft is written for the IT team, uses technical terms throughout, and proposes a budget twice the approved amount. The plan is actually for the regional office managers who must sign it off, and the approved budget is fixed. What should the lead add when asking for the revision?",
+      "ko": "프로젝트 리드가 Claude에게 새 경비 도구 도입 계획을 요청했어요. 초안은 IT팀을 독자로 삼아 기술 용어로 가득하고, 예산은 승인된 금액의 두 배로 잡았어요. 실제로 이 계획을 읽고 승인할 사람은 지역 사무소 관리자들이고, 승인된 예산은 바꿀 수 없어요. 수정을 요청할 때 무엇을 덧붙여야 할까요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "A request to make the plan longer and more detailed",
+          "ko": "계획을 더 길고 자세하게 써 달라는 요청"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "A request to write for the regional office managers within the approved budget",
+          "ko": "지역 사무소 관리자가 읽을 계획으로, 승인된 예산 안에서 써 달라는 요청"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "A request to use Research to find typical rollout budgets",
+          "ko": "Research로 흔히 쓰는 도입 예산을 찾아 달라는 요청"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "A request to start over without looking at the first draft",
+          "ko": "첫 초안은 보지 말고 처음부터 다시 써 달라는 요청"
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "en": "Both defects trace to missing details: Claude wrote for the wrong readers and did not know the budget limit. Telling it that the regional office managers are the audience and giving the approved budget as a constraint fixes both. Adding details about the audience, your role or the constraints improves what Claude produces.",
+      "ko": "두 문제 모두 빠진 정보에서 나왔어요. Claude는 읽을 사람을 잘못 짐작했고 예산 한도를 몰랐어요. 지역 사무소 관리자가 읽는다는 점과 승인된 예산을 제약으로 알려 주면 둘 다 고쳐요. 읽을 사람, 내 역할, 제약을 덧붙이면 결과가 나아져요."
+    },
+    "optionRationales": {
+      "A": {
+        "en": "A longer plan keeps the wrong readers and the wrong budget.",
+        "ko": "길어져도 읽을 사람과 예산은 그대로 틀려요."
+      },
+      "C": {
+        "en": "Typical budgets do not tell Claude the approved amount this plan must stay within.",
+        "ko": "흔히 쓰는 예산을 찾아도 이 계획이 지켜야 할 승인 금액은 알 수 없어요."
+      },
+      "D": {
+        "en": "Starting over adds neither the readers nor the budget limit, which is what the draft lacked.",
+        "ko": "처음부터 다시 써도 초안에 빠졌던 독자와 예산 한도는 그대로 빠져 있어요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://academy.claude.com/courses/claude-101/getting-better-results",
+        "title": "Getting better results · Claude 101"
+      }
+    ],
+    "source": {
+      "name": "claude-hagwon",
+      "url": "https://github.com/imsungbin/claude-hagwon",
+      "license": "original",
+      "author": "claude-hagwon contributors"
+    },
+    "review": {
+      "status": "verified"
+    }
+  },
+  {
+    "id": "ccao-f-own-0021",
+    "examCode": "CCAO-F",
+    "domainId": "D4",
+    "taskId": "4.4",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "An HR director with little AI experience asks whether Claude can tell her team what changed in a labor regulation that was amended last month, so they can update the employee handbook. Which description of what Claude can do is accurate?",
+      "ko": "AI 경험이 많지 않은 HR 이사가 물어요. 지난달 개정된 노동 규정에서 무엇이 바뀌었는지 Claude가 팀에 알려 줄 수 있냐고요. 그 내용으로 직원 핸드북을 고칠 생각이에요. Claude가 할 수 있는 일을 정확히 설명한 것은 무엇인가요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Claude keeps up with current regulations, so its summary of the change can go straight into the handbook.",
+          "ko": "Claude는 현행 규정을 꿰고 있으니 바뀐 내용을 요약한 답을 그대로 핸드북에 넣어도 된다."
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Its knowledge has a cutoff, but web search lets it use current information, with the team reviewing cited sources.",
+          "ko": "학습 데이터 기준 시점이 있지만 웹 검색으로 최신 정보를 쓸 수 있고, 인용한 출처는 팀이 검토한다."
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Claude cannot help with anything that changed after its training, so the team should research this on its own.",
+          "ko": "Claude는 학습 이후에 바뀐 일은 도울 수 없으니 팀이 따로 조사해야 한다."
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Claude can answer reliably once the team instructs it to rely only on information that is up to date.",
+          "ko": "최신 정보만 쓰라고 지시하면 Claude가 믿을 만하게 답할 수 있다."
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "en": "A change made last month may fall after Claude's knowledge cutoff, which is one of its current limitations. Web search expands Claude's knowledge with real-time data, and when working with search results the team should review the cited sources. Saying both parts states the capability without overstating or understating it.",
+      "ko": "지난달 바뀐 내용은 Claude의 학습 데이터 기준 시점보다 뒤일 수 있어요. 학습 데이터 기준 시점은 지금 Claude의 한계 가운데 하나예요. 웹 검색은 실시간 데이터로 Claude의 지식을 넓혀 줘요. 검색 결과를 쓸 때는 Claude가 인용한 출처를 검토해야 해요. 두 가지를 함께 말해야 능력을 부풀리지도 깎아내리지도 않아요."
+    },
+    "optionRationales": {
+      "A": {
+        "en": "This overstates Claude: its knowledge has a cutoff date, and answers used for a handbook need scrutiny.",
+        "ko": "능력을 부풀려요. Claude에게는 학습 데이터 기준 시점이 있고, 핸드북에 쓸 답은 꼼꼼히 따져 봐야 해요."
+      },
+      "C": {
+        "en": "This understates Claude: web search lets it draw on current information.",
+        "ko": "능력을 깎아내려요. 웹 검색을 쓰면 Claude가 최신 정보를 가져올 수 있어요."
+      },
+      "D": {
+        "en": "An instruction does not move the knowledge cutoff; current information comes from web search, and its sources still need review.",
+        "ko": "지시한다고 학습 데이터 기준 시점이 바뀌지 않아요. 최신 정보는 웹 검색으로 얻고, 그 출처도 검토해야 해요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations/capabilities-limitations",
+        "title": "Capabilities & limitations (AI Fluency)"
+      },
+      {
+        "url": "https://support.claude.com/en/articles/10684626-enable-and-use-web-search",
+        "title": "Enable and use web search"
+      },
+      {
+        "url": "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on",
+        "title": "Claude is providing incorrect or misleading responses. What's going on?"
+      }
+    ],
+    "source": {
+      "name": "claude-hagwon",
+      "url": "https://github.com/imsungbin/claude-hagwon",
+      "license": "original",
+      "author": "claude-hagwon contributors"
+    },
+    "review": {
+      "status": "verified"
+    }
+  },
+  {
+    "id": "ccao-f-own-0022",
+    "examCode": "CCAO-F",
+    "domainId": "D4",
+    "taskId": "4.4",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "A head of engineering saw a demo in which Claude drafted strong marketing copy in seconds. He now expects the same first-draft quality for his team's internal runbooks, which use the company's own system names and procedures. What should you tell him?",
+      "ko": "엔지니어링 책임자가 Claude가 몇 초 만에 훌륭한 마케팅 문구를 쓰는 데모를 봤어요. 그래서 팀의 내부 런북도 같은 수준의 초안이 나올 거라고 기대해요. 런북에는 회사 고유의 시스템 이름과 절차가 들어가요. 책임자에게 무엇이라고 말해야 하나요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Runbook drafts will match the demo's quality, since Claude does equally well on any kind of writing task.",
+          "ko": "Claude는 어떤 글이든 똑같이 잘 쓰니 런북 초안도 데모만큼 잘 나온다."
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Claude cannot handle technical documentation, so runbooks should remain a manual task for the team.",
+          "ko": "Claude는 기술 문서를 다루지 못하니 런북은 계속 팀이 손으로 쓴다."
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Run one runbook through Claude and, if that draft is good, promise the demo's quality.",
+          "ko": "런북 하나를 Claude로 써 보고, 초안이 좋으면 데모 수준을 약속한다."
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "His domain may need more guidance; collect 5 to 10 past runbooks as examples and judge from trying them.",
+          "ko": "그 분야에는 안내가 더 필요할 수 있으니 지난 런북 5~10개를 예시로 모아 직접 해 보고 판단한다."
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "D"
+    ],
+    "explanation": {
+      "en": "His runbooks rely on the company's own systems and procedures, and Claude might excel at marketing copy but need more guidance for technical documentation in a specific domain. Collecting 5 to 10 examples of the task he does regularly and trying them lets him state realistic expected outcomes for his own work, not a borrowed demo.",
+      "ko": "런북에는 회사 고유의 시스템과 절차가 들어가요. Claude가 마케팅 문구는 잘 써도, 특정 분야의 기술 문서에는 안내가 더 필요할 수 있어요. 자주 하는 작업의 예시를 5~10개 모아 직접 해 봐야, 남의 데모가 아니라 그 팀의 일을 두고 현실에 맞는 기대 성과를 말할 수 있어요."
+    },
+    "optionRationales": {
+      "A": {
+        "en": "This overstates Claude: strong marketing copy does not mean the same result on domain-specific technical documentation.",
+        "ko": "능력을 부풀려요. 마케팅 문구를 잘 쓴다고 특정 분야의 기술 문서도 똑같이 나오지는 않아요."
+      },
+      "B": {
+        "en": "This understates Claude: the documentation says it may need more guidance in such a domain, not that it cannot do the work.",
+        "ko": "능력을 깎아내려요. 그런 분야에서는 안내가 더 필요할 수 있다는 뜻이지, 못 한다는 뜻이 아니에요."
+      },
+      "C": {
+        "en": "One draft is a thin basis; collect 5 to 10 examples of the task he does regularly before setting expectations.",
+        "ko": "초안 하나로는 근거가 부족해요. 자주 하는 작업의 예시를 5~10개 모아 해 본 뒤 기대치를 정해요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://academy.claude.com/courses/claude-101/getting-better-results",
+        "title": "Getting better results"
+      },
+      {
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+        "title": "Claude Certified Associate – Foundations Exam Guide"
+      }
+    ],
+    "source": {
+      "name": "claude-hagwon",
+      "url": "https://github.com/imsungbin/claude-hagwon",
+      "license": "original",
+      "author": "claude-hagwon contributors"
+    },
+    "review": {
+      "status": "verified"
+    }
+  },
+  {
+    "id": "ccao-f-own-0023",
+    "examCode": "CCAO-F",
+    "domainId": "D4",
+    "taskId": "4.4",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "A COO who is new to AI asks for a yes-or-no answer: can her teams trust Claude's output or not? They plan to use it both for internal meeting summaries and for advice that feeds into regulatory filings. Which answer serves her best?",
+      "ko": "AI가 처음인 COO가 팀들이 Claude의 결과물을 믿어도 되는지 예, 아니요로 답해 달라고 해요. 팀들은 Claude를 내부 회의 요약에도 쓰고, 규제 신고에 들어갈 조언에도 쓸 계획이에요. 어떤 답이 COO에게 가장 도움이 될까요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Trust is a dial: scrutiny rises with the stakes, so the filing advice gets careful checking.",
+          "ko": "신뢰는 다이얼과 같아서 위험이 클수록 더 따져 보고, 신고에 들어갈 조언은 꼼꼼히 확인한다."
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Yes: once a team has tried Claude, it can trust the output equally for both kinds of use.",
+          "ko": "믿어도 된다. 팀이 한번 써 봤다면 두 용도 모두 같은 정도로 믿으면 된다."
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "No: Claude can be wrong, so neither use is appropriate for her teams at this stage.",
+          "ko": "믿으면 안 된다. Claude는 틀릴 수 있으니 지금은 두 용도 모두 맞지 않다."
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Yes: answers that sound authoritative and convincing can be taken as grounded in fact.",
+          "ko": "믿어도 된다. 권위 있고 설득력 있게 들리는 답은 사실에 근거한다고 봐도 된다."
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "A"
+    ],
+    "explanation": {
+      "en": "The two uses carry very different stakes, so a single yes or no would mislead her. Trust in AI is a dial you turn, not a switch you flip, and users should carefully scrutinize any high-stakes advice from Claude, such as advice that feeds regulatory filings.",
+      "ko": "두 용도는 위험의 크기가 많이 달라서, 예나 아니요 하나로 답하면 COO를 잘못 이끌어요. AI를 믿는 일은 켜고 끄는 스위치가 아니라 돌려서 맞추는 다이얼이에요. 규제 신고에 들어갈 조언처럼 위험이 큰 조언은 꼼꼼히 따져 봐야 해요."
+    },
+    "optionRationales": {
+      "B": {
+        "en": "Trust is not one setting for every use; high-stakes advice such as filing input needs careful scrutiny.",
+        "ko": "신뢰는 모든 용도에 한 가지로 정하지 않아요. 신고에 들어갈 조언처럼 위험이 큰 조언은 꼼꼼히 따져 봐야 해요."
+      },
+      "C": {
+        "en": "This understates Claude: occasional errors call for scrutiny matched to the stakes, not for ruling out both uses.",
+        "ko": "능력을 깎아내려요. 가끔 틀린다면 위험에 맞게 따져 보면 되지, 두 용도를 다 막을 일은 아니에요."
+      },
+      "D": {
+        "en": "Claude can occasionally produce responses that are incorrect or misleading, and even convincing quotes may not be grounded in fact.",
+        "ko": "Claude는 가끔 틀리거나 오해를 부르는 답을 내요. 설득력 있게 들리는 인용도 사실에 근거하지 않을 수 있어요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://academy.claude.com/tutorials/can-you-trust-what-ai-tells-you",
+        "title": "Can you trust what AI tells you?"
+      },
+      {
+        "url": "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on",
+        "title": "Claude is providing incorrect or misleading responses. What's going on?"
+      }
+    ],
+    "source": {
+      "name": "claude-hagwon",
+      "url": "https://github.com/imsungbin/claude-hagwon",
+      "license": "original",
+      "author": "claude-hagwon contributors"
+    },
+    "review": {
+      "status": "verified"
+    }
+  },
+  {
+    "id": "ccao-f-own-0024",
+    "examCode": "CCAO-F",
+    "domainId": "D4",
+    "taskId": "4.4",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "A finance lead ran Claude on last quarter's expense data, where the team already knew the correct results, and every figure matched. He now plans to tell the CFO that the team can stop checking Claude's monthly analyses. How should you help him reframe the message?",
+      "ko": "재무 리드가 정답을 이미 아는 지난 분기 비용 데이터로 Claude를 돌려 봤더니 수치가 모두 맞았어요. 그래서 이제 Claude의 월간 분석은 확인하지 않아도 된다고 CFO에게 말하려 해요. 이 메시지를 어떻게 고쳐 말하도록 도와야 하나요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Say the test on past data proves nothing, so the team should not use Claude for the monthly analyses.",
+          "ko": "지난 데이터로 한 시험은 아무것도 증명하지 못하니 월간 분석에 Claude를 쓰지 말자고 말한다."
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Keep the message as it is, since a full match on past data shows that checks are no longer needed.",
+          "ko": "지난 데이터에서 모두 맞았으니 확인은 더 필요 없다는 메시지를 그대로 둔다."
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Say the test builds confidence, but the team stays accountable for checking results and disclosing Claude's role.",
+          "ko": "시험으로 믿음은 생겼지만, 결과를 점검하고 Claude의 역할을 밝힐 책임은 팀에 남는다고 말한다."
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Say the team will rerun last quarter's test every month instead of checking each new analysis.",
+          "ko": "새 분석을 하나하나 확인하는 대신 지난 분기 시험을 매달 다시 돌리겠다고 말한다."
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "C"
+    ],
+    "explanation": {
+      "en": "Testing on data with known answers is the right way to build trust, and the full match is real evidence. But validation builds confidence without eliminating responsibility: the team is still accountable for checking that each month's results make sense and for being transparent about AI's role.",
+      "ko": "정답을 아는 데이터로 시험해 보는 방법은 옳고, 모두 맞았다는 결과도 실제 근거예요. 하지만 검증은 믿음을 키울 뿐 책임을 없애지 않아요. 팀은 매달 결과가 말이 되는지 점검하고, AI가 맡은 역할을 투명하게 밝힐 책임이 그대로 있어요."
+    },
+    "optionRationales": {
+      "A": {
+        "en": "This understates the result: validating on data with known answers is how confidence is built.",
+        "ko": "결과를 깎아내려요. 정답을 아는 데이터로 검증하면 실제로 믿음이 쌓여요."
+      },
+      "B": {
+        "en": "Validation does not eliminate responsibility; the team must still check that results make sense.",
+        "ko": "검증한다고 책임이 없어지지 않아요. 결과가 말이 되는지는 계속 점검해야 해요."
+      },
+      "D": {
+        "en": "Rerunning an old test does not check whether each new month's results make sense.",
+        "ko": "예전 시험을 다시 돌려도 새로 나온 달의 결과가 말이 되는지는 확인되지 않아요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://academy.claude.com/courses/ai-fluency-for-nonprofits/data-analysis-with-ai",
+        "title": "Data analysis with AI · AI Fluency for nonprofits"
+      }
+    ],
+    "source": {
+      "name": "claude-hagwon",
+      "url": "https://github.com/imsungbin/claude-hagwon",
+      "license": "original",
+      "author": "claude-hagwon contributors"
+    },
+    "review": {
+      "status": "verified"
+    }
+  },
+  {
+    "id": "ccao-f-own-0025",
+    "examCode": "CCAO-F",
+    "domainId": "D4",
+    "taskId": "4.4",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "A sales director with little AI experience is pleased that Claude's draft pitch includes three quotations attributed to named industry analysts. She asks whether the quotations can go into the client deck as they are. What should you tell her?",
+      "ko": "AI 경험이 많지 않은 영업 이사가 Claude가 쓴 제안 초안을 보고 만족해해요. 초안에 업계 애널리스트 이름을 단 인용문이 세 개 들어 있거든요. 이 인용문을 그대로 고객용 덱에 넣어도 되냐고 물어요. 무엇이라고 말해야 하나요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Yes: Claude only shows quotations that it has taken word for word from real, published sources.",
+          "ko": "넣어도 된다. Claude는 실제로 발표된 출처에서 그대로 가져온 인용문만 보여 준다."
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Not yet: quotes can look authoritative yet be ungrounded, so each is checked against its source.",
+          "ko": "아직은 안 된다. 인용문은 권위 있어 보여도 근거가 없을 수 있으니 하나씩 출처와 대조한다."
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "No: Claude's drafts are unreliable, so the team should write the whole pitch without using it.",
+          "ko": "안 된다. Claude의 초안은 믿을 수 없으니 제안서 전체를 Claude 없이 쓴다."
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Yes, as long as the deck clearly notes that Claude helped the team draft the pitch.",
+          "ko": "Claude가 초안 작성을 도왔다고 덱에 분명히 밝히기만 하면 넣어도 된다."
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "en": "The quotations are about to reach a client under analysts' names, and Claude can display quotes that look authoritative or sound convincing but are not grounded in fact. Users should not rely on Claude as a single source of truth, so each quotation is checked against its original source before it goes in the deck.",
+      "ko": "이 인용문은 애널리스트 이름을 달고 고객에게 나가요. Claude는 권위 있어 보이거나 설득력 있게 들려도 사실에 근거하지 않은 인용을 낼 수 있어요. Claude를 하나뿐인 사실의 출처로 삼으면 안 되니, 덱에 넣기 전에 인용문마다 원래 출처와 대조해요."
+    },
+    "optionRationales": {
+      "A": {
+        "en": "This overstates Claude: its quotes can look authoritative and still not be grounded in fact.",
+        "ko": "능력을 부풀려요. Claude의 인용은 권위 있어 보여도 사실에 근거하지 않을 수 있어요."
+      },
+      "C": {
+        "en": "This understates Claude: the problem is unverified quotations, and drafting is a task Claude can take on with human checking.",
+        "ko": "능력을 깎아내려요. 문제는 확인하지 않은 인용이에요. 초안은 사람이 확인하는 조건으로 Claude에게 맡길 수 있어요."
+      },
+      "D": {
+        "en": "Being transparent about AI's role does not make an ungrounded quotation true.",
+        "ko": "AI의 역할을 밝혀도 근거 없는 인용문이 사실이 되지는 않아요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on",
+        "title": "Claude is providing incorrect or misleading responses. What's going on?"
+      },
+      {
+        "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-diligence",
+        "title": "A closer look at Diligence · AI Fluency: Framework and foundations"
+      }
+    ],
+    "source": {
+      "name": "claude-hagwon",
+      "url": "https://github.com/imsungbin/claude-hagwon",
+      "license": "original",
+      "author": "claude-hagwon contributors"
+    },
+    "review": {
+      "status": "verified"
+    }
+  },
+  {
+    "id": "ccao-f-own-0026",
+    "examCode": "CCAO-F",
+    "domainId": "D5",
+    "taskId": "5.3",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "A firm on a Team plan has set this organization instruction: \"Respond in formal English. Don't use contractions, slang, or emojis.\" A consultant's own instructions say: \"Use a casual, friendly tone and end with the action items as a bulleted list.\" What should she expect from Claude's replies?",
+      "ko": "Team 요금제를 쓰는 회사가 \"격식 있는 영어로 답한다. 축약형, 속어, 이모지는 쓰지 않는다.\"라는 조직 지시를 정해 뒀어요. 한 컨설턴트의 개인 지시에는 \"편하고 친근한 말투로 쓰고, 마지막에 할 일을 글머리 목록으로 정리한다.\"라고 적혀 있어요. 컨설턴트는 Claude의 답이 어떨 거라고 예상해야 하나요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "A casual tone with the bulleted action list, since her own instructions are more specific",
+          "ko": "개인 지시가 더 구체적이니 편한 말투로 답하고 할 일 글머리 목록을 붙인다."
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Formal English without the action list, since organization instructions replace hers entirely",
+          "ko": "조직 지시가 개인 지시를 통째로 대신하니 격식 있는 영어로 답하고 할 일 목록은 없다."
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Whichever tone was saved most recently, since later settings override earlier ones",
+          "ko": "나중에 저장한 설정이 앞선 설정을 덮으니 가장 최근에 저장한 말투로 답한다."
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Formal English, with the action items still listed as bullets at the end",
+          "ko": "격식 있는 영어로 답하고, 마지막의 할 일 글머리 목록은 그대로 붙인다."
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "D"
+    ],
+    "explanation": {
+      "en": "Her casual tone directly contradicts the organization's formal-English rule, and in that case Claude favors the organization-level instruction. The organization instruction says nothing about action items, so her bulleted list still applies. Prioritization relies on prompt-level instructions and may vary in rare contradictory cases, so it is worth testing that the replies come out as expected.",
+      "ko": "편한 말투는 격식 있는 영어로 답하라는 조직 지시와 정면으로 어긋나요. 이럴 때 Claude는 조직 지시를 따라요. 조직 지시는 할 일 목록을 다루지 않으니, 그 부분에는 개인 지시가 그대로 적용돼요. 다만 우선순위는 프롬프트 수준의 지시에 기대고 있어서, 드물게 정면으로 어긋날 때는 동작이 달라질 수 있어요. 결과가 예상대로 나오는지 시험해 봐요."
+    },
+    "optionRationales": {
+      "A": {
+        "en": "When an individual instruction directly contradicts an organization instruction, Claude favors the organization's.",
+        "ko": "개인 지시가 조직 지시와 정면으로 어긋나면 Claude는 조직 지시를 따라요."
+      },
+      "B": {
+        "en": "Individual instructions still apply to anything the organization instructions don't address, such as the action list.",
+        "ko": "조직 지시가 다루지 않는 부분에는 개인 지시가 그대로 적용돼요. 할 일 목록이 그래요."
+      },
+      "C": {
+        "en": "Precedence follows the level of the instruction, with organization instructions first, not the order in which they were saved.",
+        "ko": "어느 쪽이 앞서는지는 저장 순서가 아니라 지시의 수준으로 정해져요. 조직 지시가 먼저예요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://support.claude.com/en/articles/14546867-set-organization-instructions",
+        "title": "Set organization instructions"
+      }
+    ],
+    "source": {
+      "name": "claude-hagwon",
+      "url": "https://github.com/imsungbin/claude-hagwon",
+      "license": "original",
+      "author": "claude-hagwon contributors"
+    },
+    "review": {
+      "status": "verified"
+    }
+  },
+  {
+    "id": "ccao-f-own-0027",
+    "examCode": "CCAO-F",
+    "domainId": "D5",
+    "taskId": "5.3",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "A consulting firm drafts bids inside each client's own Project, about 40 Projects in all. Every bid must follow the firm's fixed proposal format, but the same Projects are also used for meeting notes and status emails, which must not take that format. Where should the proposal format live?",
+      "ko": "한 컨설팅 회사는 고객마다 Project를 두고 그 안에서 입찰 제안서를 써요. Project는 모두 40개쯤이에요. 제안서는 회사가 정한 형식을 꼭 따라야 하지만, 같은 Project에서 쓰는 회의록과 현황 메일에는 그 형식이 들어가면 안 돼요. 제안서 형식은 어디에 두어야 하나요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "In an organization instruction set by the firm's owners",
+          "ko": "회사 소유자가 정하는 조직 지시에 둔다."
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "In a Skill for drafting the firm's bids",
+          "ko": "회사 입찰 제안서 작성용 Skill에 둔다."
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "In the Project instructions of each of the 40 client Projects",
+          "ko": "고객 Project 40개의 Project 지시에 각각 넣는다."
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "In the account instructions of each consultant who writes bids",
+          "ko": "제안서를 쓰는 컨설턴트마다 계정 지시에 넣는다."
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "en": "The format has to shape bids but stay out of the meeting notes and status emails in the same Projects. Custom instructions apply broadly, while Skills are task-specific and only load when relevant, which makes them better for specialized workflows. Skills are also the tool for customizing how Claude formats and delivers its responses.",
+      "ko": "제안서 형식은 제안서에만 들어가고, 같은 Project의 회의록과 현황 메일에는 들어가면 안 돼요. 맞춤 지시는 대화 전반에 넓게 적용돼요. Skill은 특정 작업용이라 관련 있을 때만 불러와서, 이런 전문 작업 흐름에 더 잘 맞아요. 응답의 형식과 전달 방식을 맞출 때도 Skill을 써요."
+    },
+    "optionRationales": {
+      "A": {
+        "en": "Organization instructions apply uniformly across every conversation, so meeting notes and status emails would take the format too.",
+        "ko": "조직 지시는 모든 대화에 똑같이 적용돼요. 회의록과 현황 메일에도 제안서 형식이 들어가요."
+      },
+      "C": {
+        "en": "Project instructions are used for all the chats within each Project, so the format would sit in every meeting-note and status-email chat across 40 Projects; a task-specific format fits a Skill, which loads only when relevant.",
+        "ko": "Project 지시는 그 Project의 모든 채팅에 쓰여요. 그러면 40개 Project의 회의록과 현황 메일 채팅에도 제안서 형식이 들어가요. 특정 작업용 형식은 관련 있을 때만 불러오는 Skill에 맞아요."
+      },
+      "D": {
+        "en": "Account instructions apply to all of a consultant's conversations, not only to bids.",
+        "ko": "계정 지시는 그 컨설턴트의 모든 대화에 적용돼요. 제안서에만 쓰이지 않아요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://support.claude.com/en/articles/12512176-what-are-skills",
+        "title": "What are skills?"
+      },
+      {
+        "url": "https://support.claude.com/en/articles/10185728-understanding-claude-s-personalization-features",
+        "title": "Understanding Claude's personalization features"
+      },
+      {
+        "url": "https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects",
+        "title": "How can I create and manage projects?"
+      }
+    ],
+    "source": {
+      "name": "claude-hagwon",
+      "url": "https://github.com/imsungbin/claude-hagwon",
+      "license": "original",
+      "author": "claude-hagwon contributors"
+    },
+    "review": {
+      "status": "verified"
+    }
+  }
+]

@@ -22,9 +22,10 @@ import { spawnSync } from 'node:child_process'
 import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { parseArgs } from 'node:util'
-import { applyPlan, checkBatch, urlKey, type Checked, type Ctx, type LedgerInfo, type State } from './lib/explanations.ts'
+import { applyPlan, checkBatch, type Checked, type Ctx, type State } from './lib/explanations.ts'
+import { ledgerLoader, loadExtraTitles } from './lib/ledger.ts'
 import type { PatchEntry } from './lib/review-patch.ts'
-import { examArg, examPaths, loadOverlays, loadQuestionFiles, type KoOverlayEntry } from './i18n/overlay.ts'
+import { examArg, loadOverlays, loadQuestionFiles, type KoOverlayEntry } from './i18n/overlay.ts'
 
 const HERE = import.meta.dirname
 const { values } = parseArgs({
@@ -72,28 +73,8 @@ for (const o of overlays.overlays) Object.assign(overlay, o.data)
 const reviewPath = join(HERE, `import-${exam}/data/review.json`)
 const reviewOriginal = existsSync(reviewPath) ? readFileSync(reviewPath, 'utf8') : '{}\n'
 const review = JSON.parse(reviewOriginal) as Record<string, PatchEntry>
-const titlesPath = join(HERE, 'notes/ref-titles.json')
-const extraTitles = new Map(Object.entries(existsSync(titlesPath) ? (JSON.parse(readFileSync(titlesPath, 'utf8')) as Record<string, string>) : {}).map(([u, t]) => [urlKey(u), t]))
-
-const ledgerCache = new Map<string, LedgerInfo | undefined>()
-function ledger(task: string): LedgerInfo | undefined {
-  if (ledgerCache.has(task)) return ledgerCache.get(task)
-  const f = join(HERE, 'notes/ledger', exam, `${task}.json`)
-  let info: LedgerInfo | undefined
-  if (existsSync(f)) {
-    const d = JSON.parse(readFileSync(f, 'utf8')) as { facts?: { id: string; url?: string }[]; reading?: { url?: string; title?: string }[] }
-    const titles = new Map<string, string>()
-    const note = join(examPaths(exam).bank, 'notes', `${task}.ko.md`)
-    if (existsSync(note)) {
-      const fm = /^---\n([\s\S]*?)\n---/.exec(readFileSync(note, 'utf8'))?.[1] ?? ''
-      for (const m of fm.matchAll(/-\s+url:\s*(\S+)\s*\n\s+title:\s*(.+)/g)) titles.set(urlKey(m[1]!), m[2]!.trim().replace(/^"(.*)"$/, '$1'))
-    }
-    for (const r of d.reading ?? []) if (r.url && r.title && !titles.has(urlKey(r.url))) titles.set(urlKey(r.url), r.title)
-    info = { facts: new Map((d.facts ?? []).filter((x) => x.url).map((x) => [x.id, x.url!])), titles }
-  }
-  ledgerCache.set(task, info)
-  return info
-}
+const extraTitles = loadExtraTitles()
+const ledger = ledgerLoader(exam)
 const ctx: Ctx = { exam, questions, ledger, extraTitles }
 
 if (values.resolutions) await runResolutions()
