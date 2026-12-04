@@ -1,6 +1,6 @@
 # CCAR-F question bank: sources and licences
 
-Every question in `questions.<slug>.json` comes from one of the openly licensed community repositories below. Each question's `source` field records the repository, a permalink to the file at the commit we imported, the licence, the copyright holder, and the question's id in the source. The full licence text of each repository is in [`licenses/`](licenses/).
+Every question in `questions.<slug>.json` comes from one of the openly licensed community repositories below, except the original questions described under "Original questions". Each question's `source` field records the repository, a permalink to the file at the commit we imported, the licence, the copyright holder, and the question's id in the source. The full licence text of each repository is in [`licenses/`](licenses/).
 
 None of these repositories is affiliated with Anthropic, and neither is this app. Each repository says its questions are original practice material, not real exam content.
 
@@ -91,6 +91,14 @@ On 2026-12-05 we made further changes across the bank, in addition to the fact-c
   - `ccar-f-aid-0378`: added that `--bare` also skips CLAUDE.md and auto memory (https://code.claude.com/docs/en/headless.md). The key is unchanged.
   - `ccar-f-aid-0390`: option B and the explanation said batch results stay downloadable for 29 days after the batch ends; it is 29 days after the batch is created (https://platform.claude.com/docs/en/build-with-claude/batch-processing). The key is unchanged.
 - Later edits (2026-12-05): 15 questions got English option rationales the source did not have, 183 questions had their English explanation or an existing option rationale edited, 539 questions got official documentation links (`refs`), and 5 are marked `needs-fix` (this count includes the ones marked at import, described above). The exact wording of every English change is recorded per question under the key `aid:<original id>` in `app/scripts/import-ccar-f/data/review.json` (`rationales` for added rationales, `edits` or `explanation` and `optionRationales` for edited text, `refs` for links). No stem, option text or answer key was changed in this pass.
+
+## Original questions
+
+`questions.own.json` holds questions written for this app, not taken from any repository above. They cover task statements where the imported questions are thin. They are written from the official documentation and the exam guide's task statements, are not real exam content, and do not copy or closely paraphrase the guide's sample questions or any question above. Each one carries its Korean text in the file, and its `refs` name the documentation pages it rests on.
+
+- Source name: `claude-hagwon`, https://github.com/imsungbin/claude-hagwon
+- Licence: MIT, the licence of this repository ([`LICENSE`](../../../../LICENSE) at the repository root). `source.license` is `"original"` and `source.author` is `claude-hagwon contributors`.
+- Ids: `ccar-f-own-NNNN`. Add or update them with `node app/scripts/add-own-questions.ts --exam ccar-f --dir <folder>` (see `app/README.md`); the file is never rewritten by an importer or by `merge-translations.ts`.
 
 ## How duplicates were found
 
