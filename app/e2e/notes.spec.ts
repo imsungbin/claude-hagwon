@@ -7,10 +7,24 @@ import { test, expect } from './fixtures'
  * draws only its questions, so every question here links to it.
  */
 
-/** Answer with the first option until one is missed (practice draws at random). */
+/**
+ * Choose options from the top until the answer can be checked. Practice draws at random, and a
+ * multiple-response question needs as many options as it asks for before "check" is enabled.
+ */
+async function pick(page: Page) {
+  const check = page.locator('.practice-check')
+  await expect(page.locator('.option-label').first()).toBeVisible()
+  await expect(check).toBeDisabled()
+  for (const option of await page.locator('.option-label').all()) {
+    if (await check.isEnabled()) return
+    await option.click()
+  }
+}
+
+/** Answer from the top until a question is missed (practice draws at random). */
 async function missOne(page: Page) {
   for (let i = 0; i < 10; i++) {
-    await page.locator('.option-label').first().click()
+    await pick(page)
     await page.locator('.practice-check').click()
     const dock = page.locator('.practice-dock')
     await expect(dock).not.toHaveAttribute('data-state', 'answering')
@@ -55,7 +69,7 @@ test('a miss leads to its concept note, back to the explanation, and on to task 
 
   // Finishing the task practice offers the note again, beside going again.
   for (let i = 0; i < 20 && !(await page.locator('.done-board').isVisible()); i++) {
-    await page.locator('.option-label').first().click()
+    await pick(page)
     await page.locator('.practice-check').click()
     await page.locator('.practice-next').click()
   }
@@ -69,7 +83,7 @@ test('a miss leads to its concept note, back to the explanation, and on to task 
 test('only task practice with a note ends with a way to the note', async ({ page }) => {
   await page.goto('/study/session?start=random&exam=CCAR-F')
   for (let i = 0; i < 20 && !(await page.locator('.done-board').isVisible()); i++) {
-    await page.locator('.option-label').first().click()
+    await pick(page)
     await page.locator('.practice-check').click()
     await page.locator('.practice-next').click()
   }
@@ -148,7 +162,7 @@ test('with English explanations, Korean notes say so once, the same way everywhe
 
   // The row under an explanation: the same marker beside the title.
   await page.goto('/study/session?start=task&task=1.1&exam=CCAR-F')
-  await page.locator('.option-label').first().click()
+  await pick(page)
   await page.locator('.practice-check').click()
   await page.locator('.practice-explain').click()
   const row = page.locator('.note-link')

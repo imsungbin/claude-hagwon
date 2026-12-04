@@ -256,10 +256,10 @@ export const RULES: readonly Rule[] = [
     id: 'classic-calque',
     title: '번역 문어체 연결: 통해, 의해, 인해, 부터, 있어서, 으로써, 불구하고, 뿐만 아니라, 중 하나',
     hint: '"~를 통해" 대신 "~로", "~에 의해" 대신 능동문, "~함으로써" 대신 "~해서", "~중 하나예요" 대신 "~도 그래요".',
-    find: all(/(?:을|를) 통해(?:서)?|에 의(?:해|한)|(?:으로|로) 인(?:해|한)|(?:으로|로)부터|(?:에|데) 있어(?:서|서는)?(?!요)|함으로써|에도 불구하고|뿐만 아니라|(?:가장 [가-힣]+ )?[가-힣]+ 중 하나(?:예요|이에요|입니다)/g),
+    find: all(/(?:을|를) 통해(?:서)?|에 의(?:해|한)|(?:으로|로) 인(?:해|한)|(?:으로|로)부터|(?:에|데) 있어(?:서는|서)?(?![가-힣])|함으로써|에도 불구하고|뿐만 아니라|(?:가장 [가-힣]+ )?[가-힣]+ 중 하나(?:예요|이에요|입니다)/g),
     examples: {
       flag: ['버전 관리를 통해 공유되지 않아요.', '모델에 의해 생성돼요.', '도입에 있어서 중요해요.', '사람이 확인함으로써 막아요.'],
-      pass: ['버전 관리로 공유되지 않아요.', '파일이 저장소에 있어요.'],
+      pass: ['버전 관리로 공유되지 않아요.', '파일이 저장소에 있어요.', '담당자가 현장에 있어야 해요.'],
     },
   },
   {
@@ -286,10 +286,11 @@ export const RULES: readonly Rule[] = [
     id: 'written-connective',
     title: '해요체 글에 섞인 문어 접속어: 및, 또는, 따라서, 그러므로',
     hint: '"및" 대신 "와/과", "또는" 대신 "나", "따라서" 대신 "그래서".',
-    find: all(/(?:^|\s)(?:및|또는|따라서|그러므로|그러나)(?=\s|,)/g),
+    // 따라서 only as a sentence-opening connective; mid-sentence "책임이 따라서" is the verb 따르다.
+    find: all(/(?:^|\s)(?:및|또는|그러므로|그러나)(?=\s|,)|(?:^|,\s)따라서(?=\s|,)/g),
     examples: {
       flag: ['권한 및 훅으로 막아요.', '따라서 훅이 맞아요.'],
-      pass: ['권한과 훅으로 막아요.', '그래서 훅이 맞아요.'],
+      pass: ['권한과 훅으로 막아요.', '그래서 훅이 맞아요.', '책임이 따라서 움직여요.'],
     },
   },
 
@@ -459,7 +460,7 @@ export function unitsFromMarkdown(text: string, file: string, group: string): Un
     const prose = line.replace(/\s*\{(?:\d+\.\d+:)?f\d+(?:\s+(?:\d+\.\d+:)?f\d+)*\}/g, '')
     // A bold label that opens a bullet ("- **이름.** 이유") is its own unit, not part of the first sentence.
     const label = prose.match(/^(\s*[-*+]\s+)\*\*([^*]+)\*\*\s*(.*)$/)
-    const cells = label ? [label[2], label[3]] : /^\s*\|/.test(prose) ? prose.split('|').slice(1, -1) : [prose]
+    const cells: string[] = label ? [label[2] ?? '', label[3] ?? ''] : /^\s*\|/.test(prose) ? prose.split('|').slice(1, -1) : [prose]
     for (const cell of cells) if (/[가-힣]/.test(cell)) units.push({ file, group, where: `line ${i + 1}`, text: cell.trim() })
   }
   return units

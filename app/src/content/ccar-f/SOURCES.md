@@ -8,7 +8,7 @@ Imported 2026-12-02 with `app/scripts/import-ccar-f/main.ts`. Validate with `nod
 
 ## Edits after import
 
-Explanations, option rationales and, in a few listed cases, stems, options or answer keys were edited after import so that they match current Claude documentation. We also add up to three official documentation links (`refs`) and option rationales the source did not have. Every such edit is kept in `app/scripts/import-ccar-f/data/review.json` and re-applied by the importer, so the bank can be rebuilt from the sources plus that file; an edit that no longer applies makes the import fail. The edits are changes to the sources' text for the purposes of their licences, and the affected question ids are listed in each source's section below. Korean text, review status and domain or task corrections are kept in `i18n/ko/chunk-1…4.json`.
+On 2026-12-05 we made further changes across the bank, in addition to the fact-check edits listed under each source. We rewrote the Korean explanation and option rationales of every eligible question. We added English option rationales where the source had none, edited some English explanations and existing option rationales so that they match current Claude documentation, added up to three official documentation links (`refs`) per question, and marked more questions `needs-fix`. No stem, option text or answer key was changed in this pass; the few earlier changes to those are listed under each source below. Every English change to a source's text is kept per question in `app/scripts/import-ccar-f/data/review.json` (the fields `rationales`, `edits`, `explanation`, `optionRationales` and `refs`, under the key `<source>:<original id>`), so a reader can see the exact edit, and the importer re-applies it, so the bank can be rebuilt from the sources plus that file; an edit that no longer applies makes the import fail. The English edits are changes to the sources' text for the purposes of their licences; each source's section below gives its counts. Korean text, review status and domain or task corrections are kept in `i18n/ko/chunk-1…4.json`.
 
 ## utk: utkarsh1agarwal/claude-architect-exam-guide
 
@@ -28,6 +28,7 @@ Explanations, option rationales and, in a few listed cases, stems, options or an
     - `ccar-f-utk-0028` and `ccar-f-utk-0076`: added a sentence that the current docs call the subagent tool Agent (Task is an alias) and treat `allowedTools` as an auto-approve list. The key is unchanged (it follows the exam guide).
     - `ccar-f-utk-0044` and `ccar-f-utk-0112`: the explanation said vague "be conservative" instructions do not work; the current docs say a recent model may follow them and report less (precision tends to rise, recall can fall) (https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5). The key is unchanged.
     - `ccar-f-utk-0346`: the stem put the token in an `auth_token` field, which `.mcp.json` does not define and where `${VAR}` is not expanded; it now uses `headers` (expansion works in command, args, env, url and headers, https://code.claude.com/docs/en/mcp). The key is unchanged.
+- Later edits (2026-12-05): 342 questions got English option rationales the source did not have, 61 questions had their English explanation or an existing option rationale edited, 306 questions got official documentation links (`refs`), and 25 are marked `needs-fix` (this count includes the ones marked at import, described above). The exact wording of every English change is recorded per question under the key `utk:<original id>` in `app/scripts/import-ccar-f/data/review.json` (`rationales` for added rationales, `edits` or `explanation` and `optionRationales` for edited text, `refs` for links). No stem, option text or answer key was changed in this pass.
 
 ## avi: avidevelops/claude-architect-exam-prep
 
@@ -45,7 +46,7 @@ Explanations, option rationales and, in a few listed cases, stems, options or an
   - Any Korean translation added later goes in a `ko` field and counts as a further change.
   - The question wording is unchanged.
   - Q3 is marked `needs-fix` because the README keys A and the contrib JSON keys D.
-  - Explanations and rationales may be edited later for accuracy, and documentation links added, as described under "Edits after import". We list each affected question here when we do; none so far.
+- Later edits (2026-12-05): 31 questions had their English explanation or an existing option rationale edited, 23 questions got official documentation links (`refs`), and 2 are marked `needs-fix` (this count includes the ones marked at import, described above). The exact wording of every English change is recorded per question under the key `avi:<original id>` in `app/scripts/import-ccar-f/data/review.json` (`rationales` for added rationales, `edits` or `explanation` and `optionRationales` for edited text, `refs` for links). No stem, option text or answer key was changed in this pass.
 
 ## ham: hamzafarooq/claude-certified-architect
 
@@ -64,6 +65,7 @@ Explanations, option rationales and, in a few listed cases, stems, options or an
     - `ccar-f-ham-0056`: the explanation gave the import syntax as `@import path/to/file.md`; it is `@path/to/file.md` (https://code.claude.com/docs/en/memory#import-additional-files). Also corrected the claim that imports load only when relevant: imported files load with the importing CLAUDE.md and do not reduce context cost.
     - `ccar-f-ham-0005`: added the same Agent / `allowedTools` sentence as utk-0028. The key is unchanged.
     - `ccar-f-ham-0026`: the explanation said "high-confidence" instructions do not change what is flagged; it now says a recent model may report less (precision up, recall down) and that criteria still decide what to report. The key is unchanged.
+- Later edits (2026-12-05): 37 questions got English option rationales the source did not have, 12 questions had their English explanation or an existing option rationale edited, 36 questions got official documentation links (`refs`), and 5 are marked `needs-fix` (this count includes the ones marked at import, described above). The exact wording of every English change is recorded per question under the key `ham:<original id>` in `app/scripts/import-ccar-f/data/review.json` (`rationales` for added rationales, `edits` or `explanation` and `optionRationales` for edited text, `refs` for links). No stem, option text or answer key was changed in this pass.
 
 ## aid: AidenHiew/ccar-f-claude-architect-mock-exams
 
@@ -88,6 +90,7 @@ Explanations, option rationales and, in a few listed cases, stems, options or an
   - `ccar-f-aid-0355`: the explanation said PostToolUse can only inject context; it can also replace the output Claude sees (https://code.claude.com/docs/en/agent-sdk/hooks.md). The key is unchanged.
   - `ccar-f-aid-0378`: added that `--bare` also skips CLAUDE.md and auto memory (https://code.claude.com/docs/en/headless.md). The key is unchanged.
   - `ccar-f-aid-0390`: option B and the explanation said batch results stay downloadable for 29 days after the batch ends; it is 29 days after the batch is created (https://platform.claude.com/docs/en/build-with-claude/batch-processing). The key is unchanged.
+- Later edits (2026-12-05): 15 questions got English option rationales the source did not have, 183 questions had their English explanation or an existing option rationale edited, 539 questions got official documentation links (`refs`), and 5 are marked `needs-fix` (this count includes the ones marked at import, described above). The exact wording of every English change is recorded per question under the key `aid:<original id>` in `app/scripts/import-ccar-f/data/review.json` (`rationales` for added rationales, `edits` or `explanation` and `optionRationales` for edited text, `refs` for links). No stem, option text or answer key was changed in this pass.
 
 ## How duplicates were found
 
