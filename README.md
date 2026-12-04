@@ -4,9 +4,9 @@
 
 # claude-hagwon
 
-**실전처럼 풀고, 한국어로 이해해요**
+**실전처럼 풀고 한국어로 이해하는 Claude 인증 모의시험**
 
-Claude 인증(CCAR-F · CCAO-F)을 준비하는 한국어 사용자를 위한 **비공식** 모의시험 앱과 학습 자료
+CCAR-F · CCAO-F 준비용 **비공식** 모의시험 앱과 학습 자료
 
 [![CI](https://github.com/imsungbin/claude-hagwon/actions/workflows/ci.yml/badge.svg)](https://github.com/imsungbin/claude-hagwon/actions/workflows/ci.yml)
 [![Pages](https://github.com/imsungbin/claude-hagwon/actions/workflows/pages.yml/badge.svg)](https://github.com/imsungbin/claude-hagwon/actions/workflows/pages.yml)
@@ -17,7 +17,7 @@ Claude 인증(CCAR-F · CCAO-F)을 준비하는 한국어 사용자를 위한 **
 
 ### [▶ 바로 풀어 보기](https://imsungbin.github.io/claude-hagwon/)
 
-[특징](#특징) · [다루는 인증](#다루는-인증) · [빠른 시작](#빠른-시작) · [학습 자료](#학습-자료) · [문서](#문서)
+[특징](#특징) · [지원 인증](#지원-인증) · [빠른 시작](#빠른-시작) · [학습 자료](#학습-자료) · [문서](#문서)
 
 <a href="https://imsungbin.github.io/claude-hagwon/"><img src=".github/assets/home.png" width="820" alt="홈 화면: 학습실과 모의시험" /></a>
 
@@ -33,15 +33,15 @@ Claude 인증(CCAR-F · CCAO-F)을 준비하는 한국어 사용자를 위한 **
 | ⏱️ **실전 모의시험** | 실제와 같은 문항 수, 120분, 1000점 환산. Flag, 검토 화면, 보기 지우기, 메모 |
 | 🌰 **학습실** | 문항마다 바로 채점, 틀린 문제 간격 복습, 연속 학습일, 하루 목표 |
 | 🇰🇷 **한국어 해설** | 문제는 영어 원문 그대로, 해설은 한국어 기본(영어 전환 가능) |
-| 📚 **문제은행 약 1,500문항** | 문항마다 출처와 라이선스 기록, CI에서 계약 검사 |
+| 📚 **문제은행 약 1,500문항** | 문항마다 출처와 라이선스 기록 |
 | 🔒 **계정·서버 없음** | 진행 기록은 브라우저에만 저장 |
-| ⌨️ **어디서나** | 키보드 단축키, 어두운 화면, 모바일 지원 |
+| ⌨️ **어디서나** | 키보드 단축키, 다크 모드, 모바일 지원 |
 
 | 학습실 | 모의시험 |
 |---|---|
 | <img src=".github/assets/study.png" alt="학습실: 정답 확인과 토리의 피드백" /> | <img src=".github/assets/exam.png" alt="모의시험: 타이머, 표시, 검토 화면" /> |
 
-## 다루는 인증
+## 지원 인증
 
 | 인증 | 코드 | 대상 | 모의시험 |
 |---|---|---|---|
