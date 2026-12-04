@@ -10,7 +10,7 @@ import { QuestionView } from '../../components/QuestionView'
 import { SourceAttribution } from '../../components/SourceAttribution'
 import { PAGE_BUBBLE, daySeed } from '../../components/study/bubble'
 import { GoalRing } from '../../components/study/GoalRing'
-import { practiceModeLabel } from '../../components/study/labels'
+import { buriedText, practiceModeLabel, verdictText } from '../../components/study/labels'
 import { revealDelta } from '../../components/study/reveal'
 import type { Question } from '../../data/types'
 import { orderedOptions } from '../../exam/assemble'
@@ -25,6 +25,7 @@ import { useStudySummary } from '../../study/hooks'
 import { acornOutcome, crossedGoal, type AcornOutcome } from '../../study/next'
 import { PRACTICE_MODES, practiceStartExam, practiceTally, type PracticeMode, type PracticeSession } from '../../study/practice'
 import { XP_EXPLANATION } from '../../study/progress'
+import { sameResultRun, verdictCase, type VerdictCase } from '../../study/verdict'
 import {
   endPractice,
   markExplanationRead,
@@ -194,11 +195,11 @@ function PracticeBar({ session }: { session: PracticeSession }) {
   )
 }
 
-function fateText(o: AcornOutcome | null): string | null {
+function fateText(o: AcornOutcome | null, seed: number): string | null {
   if (!o) return null
   switch (o.kind) {
     case 'buried':
-      return m.practice_fate_buried()
+      return buriedText(seed)
     case 'reburied':
       return m.practice_fate_reburied()
     case 'moved':
@@ -224,6 +225,7 @@ function PracticeQuestion({ q, session }: { q: Question; session: PracticeSessio
   const nextRef = useRef<HTMLButtonElement>(null)
   const expRef = useRef<HTMLDivElement>(null)
   const [outcome, setOutcome] = useState<AcornOutcome | null>(null)
+  const [verdictKind, setVerdictKind] = useState<VerdictCase | null>(null)
   const [showExplanation, setShowExplanation] = useState(false)
   const [toast, setToast] = useState<{ key: number; xp: number } | null>(null)
   // A new key remounts the toast, which restarts its animation.
@@ -239,9 +241,12 @@ function PracticeQuestion({ q, session }: { q: Question; session: PracticeSessio
   const canCheck = !checked && selected.length === q.selectCount && !!today
   const explanationXpLeft = !!today && !(study.days[today]?.explanationsRead.includes(q.id) ?? false)
   const answered = Object.values(session.answers).filter((a) => a.checked).length
-  const line = checked ? toriLine(correct ? 'correct' : 'wrong', { seed: session.index + daySeed(today) }) : ''
-  const fate = checked ? fateText(outcome) : null
-  const verdict = correct ? m.practice_verdict_correct() : m.practice_verdict_missed()
+  const seed = session.index + daySeed(today)
+  const line = checked ? toriLine(correct ? 'correct' : 'wrong', { seed }) : ''
+  const fate = checked ? fateText(outcome, seed) : null
+  // Without a case (the page was reloaded after checking), fall back to a plain right/missed.
+  // Offset by 2 so a plain headline never repeats Tori's line under it ("맞았어요" twice).
+  const verdict = checked ? verdictText(verdictKind ?? { kind: correct ? 'correct' : 'missed' }, seed + 2) : ''
 
   // A new question: put focus on its sheet (screen readers start reading it, keys work at
   // once) and bring the top of the page back into view after a long explanation.
@@ -257,8 +262,20 @@ function PracticeQuestion({ q, session }: { q: Question; session: PracticeSessio
     const before = studyStore.get().cards[q.id]
     const gained = practiceCheck(q, today) // writes stores: event handler only
     const after = studyStore.get().cards[q.id]
-    const ok = practiceStore.get()?.answers[q.id]?.correct === true
-    setOutcome(acornOutcome(before, after, ok, today))
+    const s = practiceStore.get()
+    const ok = s?.answers[q.id]?.correct === true
+    const o = acornOutcome(before, after, ok, today)
+    setOutcome(o)
+    setVerdictKind(
+      verdictCase({
+        correct: ok,
+        before,
+        mastered: o.kind === 'mastered',
+        selected: s?.answers[q.id]?.selected ?? [],
+        correctOptionIds: q.correctOptionIds,
+        run: s ? sameResultRun(s) : 1,
+      }),
+    )
     if (gained > 0) showToast(gained)
     requestAnimationFrame(() => {
       // The dock is sticky: moving focus must not nudge the page under it.
