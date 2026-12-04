@@ -1,0 +1,276 @@
+{
+  "examCode": "CCAR-F",
+  "taskId": "4.3",
+  "facts": [
+    {
+      "id": "f1",
+      "claim": "Without structured outputs Claude can produce malformed JSON or invalid tool inputs that break applications.",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs",
+      "checked": "2026-12-05",
+      "point": 0
+    },
+    {
+      "id": "f2",
+      "claim": "Structured outputs use constrained decoding to guarantee schema-compliant responses: no JSON parsing errors and guaranteed field types and required fields.",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs",
+      "checked": "2026-12-05",
+      "point": 0
+    },
+    {
+      "id": "f3",
+      "claim": "Structured outputs have two parts: JSON outputs via output_config.format, and strict tool use via strict: true, which validates tool names and inputs.",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs",
+      "checked": "2026-12-05",
+      "point": 0
+    },
+    {
+      "id": "f4",
+      "claim": "Setting strict: true on a tool definition guarantees tool inputs match the JSON Schema by constraining token sampling.",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use",
+      "checked": "2026-12-05",
+      "point": 0
+    },
+    {
+      "id": "f5",
+      "claim": "Without strict mode Claude might return wrong types or omit required fields in tool inputs, so the schema guarantee comes from strict: true, not from tool use alone.",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use",
+      "checked": "2026-12-05",
+      "point": 0
+    },
+    {
+      "id": "f6",
+      "claim": "A tool schema is how you get a guaranteed-shape JSON object with specific fields instead of prose that happens to contain the information.",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works",
+      "checked": "2026-12-05",
+      "point": 4
+    },
+    {
+      "id": "f7",
+      "claim": "In the Agent SDK, validated structured output is read from structured_output on the result message, not from a tool_use block.",
+      "url": "https://code.claude.com/docs/en/agent-sdk/structured-outputs",
+      "checked": "2026-12-05",
+      "point": 4
+    },
+    {
+      "id": "f8",
+      "claim": "tool_choice has four options: auto (Claude decides whether to call a tool, the default when tools are given), any (must use one of the tools but not a particular one), tool (always use a particular tool) and none.",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools",
+      "checked": "2026-12-05",
+      "point": 1
+    },
+    {
+      "id": "f9",
+      "claim": "With tool_choice any or tool the response starts with a tool call, so Claude writes no natural-language text before the tool_use block even if asked.",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools",
+      "checked": "2026-12-05",
+      "point": 1
+    },
+    {
+      "id": "f10",
+      "claim": "A forced tool call also skips thinking on every model that accepts forced tool use; to let the model think first, use auto with a prompt instruction.",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools",
+      "checked": "2026-12-05",
+      "point": 6
+    },
+    {
+      "id": "f11",
+      "claim": "Claude Fable 5.2, Mythos 5.2, Opus 5.5, Sonnet 5.5, Fable 5.1 and Mythos 5.1 do not support forced tool use, so tool_choice any or tool fails on them.",
+      "url": "https://platform.claude.com/docs/en/api/errors",
+      "checked": "2026-12-05",
+      "point": 5
+    },
+    {
+      "id": "f12",
+      "claim": "On those models only auto and none are accepted; the docs say to use auto with strict tool use for schema-valid inputs, or structured outputs for a fixed JSON response.",
+      "url": "https://platform.claude.com/docs/en/api/errors",
+      "checked": "2026-12-05",
+      "point": 5
+    },
+    {
+      "id": "f13",
+      "claim": "On models that support forced tool use, tool_choice any combined with strict tool use guarantees that one of your tools is called and that its inputs follow your schema.",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools",
+      "checked": "2026-12-05",
+      "point": 5
+    },
+    {
+      "id": "f14",
+      "claim": "Structured outputs do not always match the schema: a refusal (stop_reason refusal) can return output that does not match because the refusal message takes precedence.",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs",
+      "checked": "2026-12-05",
+      "point": 2
+    },
+    {
+      "id": "f15",
+      "claim": "If a response stops at max_tokens, the structured output may be incomplete and not match the schema; the fix is a higher max_tokens.",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs",
+      "checked": "2026-12-05",
+      "point": 2
+    },
+    {
+      "id": "f16",
+      "claim": "Enum capitalization is not guaranteed in structured outputs: a value may differ from the schema only in capitalization, so compare enums case-insensitively.",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs",
+      "checked": "2026-12-05",
+      "point": 3
+    },
+    {
+      "id": "f17",
+      "claim": "On Claude Sonnet 5.5, a JSON answer to a task needing a few steps of working out, such as totaling figures, can be less accurate when the model skips thinking, even with structured outputs.",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-5",
+      "checked": "2026-12-05",
+      "point": 2
+    },
+    {
+      "id": "f18",
+      "claim": "The Agent SDK docs advise making fields optional when the task may not have all the information the schema requires.",
+      "url": "https://code.claude.com/docs/en/agent-sdk/structured-outputs",
+      "checked": "2026-12-05",
+      "point": 7
+    },
+    {
+      "id": "f19",
+      "claim": "In the SDK's example schema, fields such as author and date are optional because the information may not be available; the agent fills in what it finds and omits the rest.",
+      "url": "https://code.claude.com/docs/en/agent-sdk/structured-outputs",
+      "checked": "2026-12-05",
+      "point": 7
+    },
+    {
+      "id": "f20",
+      "claim": "Strict schemas have a limit on optional parameters (24 in total across all strict schemas in a request), and each parameter not listed in required counts toward it.",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs",
+      "checked": "2026-12-05",
+      "point": 3
+    },
+    {
+      "id": "f21",
+      "claim": "Parameters using anyOf or type arrays such as [\"string\", \"null\"] count toward a separate limit of 16 across strict schemas and are costly to compile.",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs",
+      "checked": "2026-12-05",
+      "point": 3
+    },
+    {
+      "id": "f22",
+      "claim": "Each optional parameter roughly doubles part of the grammar's state space, so the docs advise making parameters required where possible.",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs",
+      "checked": "2026-12-05",
+      "point": 3
+    },
+    {
+      "id": "f23",
+      "claim": "Structured-output schemas support enum and const for strings, numbers, booleans or nulls.",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs",
+      "checked": "2026-12-05",
+      "point": 3
+    },
+    {
+      "id": "f24",
+      "claim": "The exam guide calls tool use with JSON schemas the most reliable approach for guaranteed schema-compliant output.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 0
+    },
+    {
+      "id": "f25",
+      "claim": "The exam guide distinguishes tool_choice auto (may return text), any (must call a tool, chooses which) and forced selection (must call a named tool).",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 1
+    },
+    {
+      "id": "f26",
+      "claim": "The exam guide says strict JSON schemas via tool use eliminate syntax errors but do not prevent semantic errors such as line items that do not sum to the total or values in wrong fields.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 2
+    },
+    {
+      "id": "f27",
+      "claim": "The exam guide says to set tool_choice any to guarantee structured output when several extraction schemas exist and the document type is unknown.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 5
+    },
+    {
+      "id": "f28",
+      "claim": "The exam guide says to force a specific named tool so a particular extraction runs before enrichment steps.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 6
+    },
+    {
+      "id": "f29",
+      "claim": "The exam guide says to make fields optional (nullable) when source documents may not contain the information, to stop the model fabricating values to satisfy required fields.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 7
+    },
+    {
+      "id": "f30",
+      "claim": "The exam guide says to add enum values like \"unclear\" for ambiguous cases and \"other\" plus a detail field for extensible categories.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 8
+    },
+    {
+      "id": "f31",
+      "claim": "The exam guide says to include format normalization rules in prompts alongside strict output schemas to handle inconsistent source formatting.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 9
+    },
+    {
+      "id": "f32",
+      "claim": "JSON outputs are requested with output_config.format and return Claude's response in a specific JSON format.",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs.md",
+      "checked": "2026-12-05",
+      "point": 0
+    },
+    {
+      "id": "f33",
+      "claim": "The request carries the JSON schema in output_config.format with type json_schema.",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs.md",
+      "checked": "2026-12-05",
+      "point": 0
+    },
+    {
+      "id": "f34",
+      "claim": "Claude 4.6 and later models and Claude Mythos Preview do not support prefilling assistant messages; a prefilled last assistant message returns a 400 invalid_request_error.",
+      "url": "https://platform.claude.com/docs/en/api/errors.md",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f35",
+      "claim": "The docs say most prefill use cases no longer need it because model intelligence and instruction following have advanced.",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/long-context-tips.md",
+      "checked": "2026-12-05"
+    }
+  ],
+  "reading": [
+    {
+      "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs",
+      "title": "Structured outputs",
+      "why": "What the guarantee covers (syntax, types, required fields), invalid-output cases, schema limits."
+    },
+    {
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools",
+      "title": "Define tools",
+      "why": "The tool_choice options and the forced-tool-use model restrictions."
+    },
+    {
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use",
+      "title": "Strict tool use",
+      "why": "strict: true and what it guarantees for tool inputs."
+    },
+    {
+      "url": "https://code.claude.com/docs/en/agent-sdk/structured-outputs",
+      "title": "Get structured output from agents",
+      "why": "Optional fields and the retry limit in the Agent SDK."
+    },
+    {
+      "url": "https://platform.claude.com/docs/en/api/errors",
+      "title": "API errors",
+      "why": "The 'Forced tool use not supported' error for current models."
+    }
+  ]
+}

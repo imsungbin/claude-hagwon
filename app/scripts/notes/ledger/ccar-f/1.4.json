@@ -1,0 +1,238 @@
+{
+  "examCode": "CCAR-F",
+  "taskId": "1.4",
+  "facts": [
+    {
+      "id": "f1",
+      "claim": "Hooks give deterministic control: certain actions always happen rather than relying on the LLM to choose to run them.",
+      "url": "https://code.claude.com/docs/en/hooks-guide.md",
+      "checked": "2026-12-05",
+      "point": 0
+    },
+    {
+      "id": "f2",
+      "claim": "A PreToolUse hook runs before a tool call executes and can block it.",
+      "url": "https://code.claude.com/docs/en/hooks.md",
+      "checked": "2026-12-05",
+      "point": 3
+    },
+    {
+      "id": "f3",
+      "claim": "PostToolUse fires after the tool has run, so it cannot undo what the tool already did; updatedToolOutput only changes what Claude sees.",
+      "url": "https://code.claude.com/docs/en/hooks.md",
+      "checked": "2026-12-05",
+      "point": 0
+    },
+    {
+      "id": "f4",
+      "claim": "Hooks can block dangerous operations before they execute.",
+      "url": "https://code.claude.com/docs/en/agent-sdk/hooks.md",
+      "checked": "2026-12-05",
+      "point": 3
+    },
+    {
+      "id": "f5",
+      "claim": "Hooks can require human approval for sensitive actions.",
+      "url": "https://code.claude.com/docs/en/agent-sdk/hooks.md",
+      "checked": "2026-12-05",
+      "point": 3
+    },
+    {
+      "id": "f6",
+      "claim": "A PreToolUse deny decision stops the tool call.",
+      "url": "https://code.claude.com/docs/en/agent-sdk/hooks.md",
+      "checked": "2026-12-05",
+      "point": 3
+    },
+    {
+      "id": "f7",
+      "claim": "permissionDecisionReason tells the model why a call was denied.",
+      "url": "https://code.claude.com/docs/en/agent-sdk/hooks.md",
+      "checked": "2026-12-05",
+      "point": 3
+    },
+    {
+      "id": "f8",
+      "claim": "Each hook callback receives the tool name, its arguments, the session ID and other event details, so it can apply checks before returning a decision.",
+      "url": "https://code.claude.com/docs/en/agent-sdk/hooks.md",
+      "checked": "2026-12-05",
+      "point": 3
+    },
+    {
+      "id": "f9",
+      "claim": "A hook that returns allow does not skip the deny-rule and ask-rule steps; those are evaluated regardless of the hook result.",
+      "url": "https://code.claude.com/docs/en/agent-sdk/permissions.md",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f10",
+      "claim": "Among multiple PreToolUse hook decisions, deny wins over defer, ask and allow.",
+      "url": "https://code.claude.com/docs/en/agent-sdk/hooks.md",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f11",
+      "claim": "If a PreToolUse guard callback crashes, the tool call goes on to the normal permission flow by default; on_failure block makes it fail closed.",
+      "url": "https://code.claude.com/docs/en/agent-sdk/hooks.md",
+      "checked": "2026-12-05",
+      "point": 3
+    },
+    {
+      "id": "f12",
+      "claim": "To make a failing hook block the action, onFailure is set to block on the matcher.",
+      "url": "https://code.claude.com/docs/en/agent-sdk/hooks.md",
+      "checked": "2026-12-05",
+      "point": 3
+    },
+    {
+      "id": "f13",
+      "claim": "For PostToolUse, onFailure block cannot stop the action because the tool already ran, and Claude still reads the original output.",
+      "url": "https://code.claude.com/docs/en/agent-sdk/hooks.md",
+      "checked": "2026-12-05",
+      "point": 0
+    },
+    {
+      "id": "f14",
+      "claim": "For decisions requiring judgment rather than deterministic rules, hooks can be prompt-based and use a Claude model to decide.",
+      "url": "https://code.claude.com/docs/en/hooks-guide.md",
+      "checked": "2026-12-05",
+      "point": 0
+    },
+    {
+      "id": "f15",
+      "claim": "When the agentic loop ends, a ResultMessage subtype records how it ended (success, error_max_turns, error_max_budget_usd, error_during_execution).",
+      "url": "https://code.claude.com/docs/en/agent-sdk/agent-loop.md",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f16",
+      "claim": "After a session crash the final result is error_during_execution with a null stop_reason, and the process exits after emitting it.",
+      "url": "https://code.claude.com/docs/en/agent-sdk/agent-loop.md",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f17",
+      "claim": "The Messages API loop exits on stop reasons such as max_tokens and refusal as well as end_turn, which the application must handle.",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works.md",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f18",
+      "claim": "Agents can pause for human feedback at checkpoints or when they hit blockers.",
+      "url": "https://www.anthropic.com/engineering/building-effective-agents",
+      "checked": "2026-12-05",
+      "point": 2
+    },
+    {
+      "id": "f19",
+      "claim": "Sectioning splits a task into independent subtasks run in parallel.",
+      "url": "https://www.anthropic.com/engineering/building-effective-agents",
+      "checked": "2026-12-05",
+      "point": 4
+    },
+    {
+      "id": "f20",
+      "claim": "For tasks with multiple considerations, handling each in a separate LLM call lets the model focus attention on each aspect.",
+      "url": "https://www.anthropic.com/engineering/building-effective-agents",
+      "checked": "2026-12-05",
+      "point": 4
+    },
+    {
+      "id": "f21",
+      "claim": "Fan-out of independent subtasks with the coordinating agent synthesizing the results is a documented multiagent pattern.",
+      "url": "https://platform.claude.com/docs/en/managed-agents/multiagent-orchestration.md",
+      "checked": "2026-12-05",
+      "point": 4
+    },
+    {
+      "id": "f22",
+      "claim": "Escalation efficiency is a support metric for how well Claude recognises when a query needs human intervention and escalates correctly.",
+      "url": "https://platform.claude.com/docs/en/about-claude/use-case-guides/customer-support-chat.md",
+      "checked": "2026-12-05",
+      "point": 2
+    },
+    {
+      "id": "f23",
+      "claim": "Only a subagent's final message returns to the parent; its intermediate tool calls and results stay inside the subagent.",
+      "url": "https://code.claude.com/docs/en/agent-sdk/subagents.md",
+      "checked": "2026-12-05",
+      "point": 4
+    },
+    {
+      "id": "f24",
+      "claim": "Anthropic combines the adaptability of Claude-based agents with deterministic safeguards such as retry logic and regular checkpoints.",
+      "url": "https://www.anthropic.com/engineering/multi-agent-research-system",
+      "checked": "2026-12-05",
+      "point": 0
+    },
+    {
+      "id": "f25",
+      "claim": "The exam guide states that when deterministic compliance is required (for example identity verification before financial operations), prompt instructions alone have a non-zero failure rate.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 1
+    },
+    {
+      "id": "f26",
+      "claim": "The exam guide states that structured handoff protocols for mid-process escalation should include customer details, root cause analysis and recommended actions.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 2
+    },
+    {
+      "id": "f27",
+      "claim": "The exam guide states that programmatic prerequisites should block downstream tool calls until prerequisite steps have completed, for example blocking process_refund until get_customer has returned a verified customer ID.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 3
+    },
+    {
+      "id": "f28",
+      "claim": "The exam guide states that multi-concern customer requests should be decomposed into distinct items and investigated in parallel using shared context before synthesizing a unified resolution.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 4
+    },
+    {
+      "id": "f29",
+      "claim": "The exam guide states that structured handoff summaries (customer ID, root cause, refund amount, recommended action) should be compiled when escalating to human agents who lack access to the conversation transcript.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 5
+    },
+    {
+      "id": "f30",
+      "claim": "The exam guide contrasts programmatic enforcement (hooks, prerequisite gates) with prompt-based guidance for workflow ordering.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 0
+    }
+  ],
+  "reading": [
+    {
+      "url": "https://code.claude.com/docs/en/hooks-guide.md",
+      "title": "Automate workflows with hooks",
+      "why": "Why hooks give guaranteed behaviour that instructions cannot."
+    },
+    {
+      "url": "https://code.claude.com/docs/en/agent-sdk/hooks.md",
+      "title": "Intercept and control agent behavior with hooks (SDK)",
+      "why": "PreToolUse deny, decision reasons and fail-closed behaviour."
+    },
+    {
+      "url": "https://code.claude.com/docs/en/agent-sdk/permissions.md",
+      "title": "Configure permissions (SDK)",
+      "why": "Order in which hooks, deny rules and allow rules are evaluated."
+    },
+    {
+      "url": "https://code.claude.com/docs/en/hooks.md",
+      "title": "Hooks reference",
+      "why": "What PreToolUse and PostToolUse can and cannot change."
+    },
+    {
+      "url": "https://code.claude.com/docs/en/agent-sdk/agent-loop.md",
+      "title": "How the agent loop works",
+      "why": "Result subtypes and why loop-level exits need handling outside the model."
+    }
+  ]
+}

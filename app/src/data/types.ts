@@ -67,6 +67,14 @@ export interface QuestionSource {
   originalId?: string
 }
 
+/** An official documentation page a question rests on (docs, help centre, Anthropic pages). */
+export interface QuestionRef {
+  /** https URL on an official host (see scripts/validate-content.ts for the list). */
+  url: string
+  /** The page's own title, in English, as the page shows it. */
+  title: string
+}
+
 export type ReviewStatus =
   /** Normalized from the source, answer not yet independently checked. */
   | 'imported'
@@ -93,6 +101,11 @@ export interface Question {
   explanation: LocalizedText
   /** Optional per-option rationale, keyed by option id (why a distractor is wrong). */
   optionRationales?: Record<string, LocalizedText>
+  /**
+   * Optional official pages to read after the explanation, at most 3, most relevant first.
+   * Shown under the explanation as "공식 문서"; nothing is shown when absent.
+   */
+  refs?: QuestionRef[]
   source: QuestionSource
   review: {
     status: ReviewStatus

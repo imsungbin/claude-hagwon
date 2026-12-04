@@ -21,6 +21,7 @@ export interface Draft {
   correctOptionIds: string[]
   explanation: string
   optionRationales?: Record<string, string>
+  refs?: { url: string; title: string }[]
   notes: string[]
   status: 'imported' | 'needs-fix'
 }
@@ -95,6 +96,7 @@ export function toQuestion(d: Draft, id: string, src: SourceConfig): Question {
     ...(d.optionRationales && Object.keys(d.optionRationales).length
       ? { optionRationales: Object.fromEntries(Object.entries(d.optionRationales).map(([k, v]) => [k, en(v)])) }
       : {}),
+    ...(d.refs?.length ? { refs: d.refs.map((r) => ({ url: r.url, title: r.title })) } : {}),
     source: {
       name: src.name,
       url: `${repoUrl(src)}/blob/${src.sha}/${d.file}`,

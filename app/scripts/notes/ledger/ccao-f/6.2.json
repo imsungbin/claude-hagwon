@@ -1,0 +1,219 @@
+{
+  "examCode": "CCAO-F",
+  "taskId": "6.2",
+  "facts": [
+    {
+      "id": "f1",
+      "claim": "The guide's sample rationale: when policy requires de-identification, the data must be transformed before it is shared, and free-text comments can hide identifying detail that must be reviewed.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f2",
+      "claim": "The guide's sample rationale: incognito controls retention and memory but not what is disclosed, and restricting a Project controls who sees results but still uploads identifiable data.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f3",
+      "claim": "The guide's sample rationale: asking Claude to anonymize after upload shares the confidential data before any protection is applied.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f4",
+      "claim": "Academy: identifying information can often be removed entirely for pattern analysis, working back from the goal to the data truly needed.",
+      "url": "https://academy.claude.com/courses/ai-fluency-for-nonprofits/understanding-privacy-and-data",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f5",
+      "claim": "Academy: different tools and plans have different data rules, so the tool should match the sensitivity of the task.",
+      "url": "https://academy.claude.com/courses/ai-fluency-for-nonprofits/understanding-privacy-and-data",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f6",
+      "claim": "Anthropic recommends being thoughtful about sharing highly sensitive personal details even with protections in place.",
+      "url": "https://support.claude.com/en/articles/8325621-i-would-like-to-input-sensitive-data-into-my-chats-with-claude-who-can-view-my-conversations",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f7",
+      "claim": "The help centre names financial information, health records, passwords and confidential documents as highly sensitive examples.",
+      "url": "https://support.claude.com/en/articles/8325621-i-would-like-to-input-sensitive-data-into-my-chats-with-claude-who-can-view-my-conversations",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f8",
+      "claim": "Incognito chats are not used to improve Claude even if Model Improvement is on.",
+      "url": "https://support.claude.com/en/articles/8325621-i-would-like-to-input-sensitive-data-into-my-chats-with-claude-who-can-view-my-conversations",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f9",
+      "claim": "Incognito chats are temporary and are not saved to chat history or memory.",
+      "url": "https://support.claude.com/en/articles/12260368-use-incognito-chats",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f10",
+      "claim": "Incognito chats are still retained, by default for 30 days or longer under an organization's retention setting.",
+      "url": "https://support.claude.com/en/articles/12260368-use-incognito-chats",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f11",
+      "claim": "On Team and Enterprise plans incognito chats are included in organizational data exports available to owners.",
+      "url": "https://support.claude.com/en/articles/12260368-use-incognito-chats",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f12",
+      "claim": "Incognito chats on Team and Enterprise plans are included in the Compliance API for Enterprise plans.",
+      "url": "https://support.claude.com/en/articles/12260368-use-incognito-chats",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f13",
+      "claim": "Incognito is only available for chats outside projects; inside a project, memory can be turned off for a single chat instead.",
+      "url": "https://support.claude.com/en/articles/12260368-use-incognito-chats",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f14",
+      "claim": "Claude can still use profile information such as custom styles and personal preferences in an incognito chat.",
+      "url": "https://support.claude.com/en/articles/12260368-use-incognito-chats",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f15",
+      "claim": "With the new Claude experience, Claude cannot create files or run code in incognito chats.",
+      "url": "https://support.claude.com/en/articles/12260368-use-incognito-chats",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f16",
+      "claim": "Turning memory off for one chat differs from incognito: the chat stays in history and can be found by search.",
+      "url": "https://support.claude.com/en/articles/12260368-use-incognito-chats",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f17",
+      "claim": "By default Claude does not store memory about topics such as health, race, religion, politics or gender identity.",
+      "url": "https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f18",
+      "claim": "Some information is never saved to memory even if asked: government ID numbers, criminal history, financial account numbers and immigration status.",
+      "url": "https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f19",
+      "claim": "Deleting a conversation does not remove the memory entries generated from it.",
+      "url": "https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f20",
+      "claim": "Resetting memory permanently deletes all memories including project memories.",
+      "url": "https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f21",
+      "claim": "Enabling memory for an organization does not enable sensitive topics; each user must opt in.",
+      "url": "https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f22",
+      "claim": "On Enterprise, projects are retained indefinitely by default, so chats inside projects are not deleted by the chat retention period.",
+      "url": "https://support.claude.com/en/articles/10440198-configure-custom-data-retention-controls-for-enterprise-plans",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f23",
+      "claim": "On Team and Enterprise plans the Consumer Terms and Privacy Policy do not apply; the organization's agreement governs and the organization may have its own usage policies.",
+      "url": "https://support.claude.com/en/articles/9265372-who-owns-and-manages-the-data-of-my-team",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f24",
+      "claim": "Under the Commercial Terms, Anthropic may not train models on Customer Content from the Services.",
+      "url": "https://www.anthropic.com/legal/commercial-terms",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f25",
+      "claim": "Anthropic states customer content from Team, Enterprise, the Platform and the API is by default not used to train its models.",
+      "url": "https://support.claude.com/en/articles/15707726-using-claude-for-legal-work-privilege-confidentiality-and-how-to-think-about-configuration",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f26",
+      "claim": "Disabling network access stops sandboxed code from sending data out, but connectors can still send data.",
+      "url": "https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f27",
+      "claim": "With network access on, prompt injection could in theory trick Claude into sending data to external servers.",
+      "url": "https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f28",
+      "claim": "Anyone given access to a shared Project can see its contents and knowledge, so access must match who may see the documents.",
+      "url": "https://support.claude.com/en/articles/9519189-manage-project-visibility-and-sharing",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f29",
+      "claim": "Sensitivity-label blocking does not cover every file or surface and should not replace the organization's own access controls.",
+      "url": "https://support.claude.com/en/articles/18549037-block-files-and-email-from-claude-by-sensitivity-label",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f30",
+      "claim": "On Team and Enterprise plans artifacts stay inside the organization by default; an owner decides whether users can share outside it.",
+      "url": "https://support.claude.com/en/articles/9547008-share-artifacts",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f31",
+      "claim": "The guide's skill statement covers classification, redaction and anonymization, upload judgment for code-executed analysis, and memory and incognito controls, consistent with organizational policy.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+      "checked": "2026-12-05"
+    }
+  ],
+  "reading": [
+    {
+      "url": "https://support.claude.com/en/articles/8325621-i-would-like-to-input-sensitive-data-into-my-chats-with-claude-who-can-view-my-conversations",
+      "title": "I would like to input sensitive data into my chats with Claude",
+      "why": "Anthropic's own caution on sensitive details and which chats are not used for training."
+    },
+    {
+      "url": "https://support.claude.com/en/articles/12260368-use-incognito-chats",
+      "title": "Use incognito chats",
+      "why": "What incognito does and does not do, including retention and admin visibility."
+    },
+    {
+      "url": "https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context",
+      "title": "Use Claude's chat search and memory",
+      "why": "Memory controls: per-chat off, pause, reset, sensitive topics, org controls."
+    },
+    {
+      "url": "https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude",
+      "title": "Create and edit files with Claude",
+      "why": "Code execution, network egress and the data-exfiltration risk."
+    },
+    {
+      "url": "https://academy.claude.com/courses/ai-fluency-for-nonprofits/understanding-privacy-and-data",
+      "title": "Understanding privacy and data (AI Fluency for nonprofits)",
+      "why": "Practical anonymisation and platform-awareness guidance."
+    }
+  ]
+}

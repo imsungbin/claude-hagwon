@@ -1,0 +1,355 @@
+{
+ "aid:d23b/P19": {
+  "edits": [
+   {
+    "field": "explanation",
+    "from": "Claude Code doesn't read AGENTS.md. An @ import",
+    "to": "Claude Code reads AGENTS.md only when no CLAUDE.md is present, and this repo already has a root CLAUDE.md. An @ import"
+   }
+  ]
+ },
+ "aid:gauntlet/G24": {
+  "edits": [
+   {
+    "field": "explanation",
+    "from": "Claude Code reads CLAUDE.md, not AGENTS.md. The documented",
+    "to": "By default Claude Code reads AGENTS.md only when there is no CLAUDE.md in the working directory or above it, so once a CLAUDE.md exists, AGENTS.md is skipped. The documented"
+   }
+  ]
+ },
+ "ham:quick-quiz #9": {
+  "stem": "Your CLAUDE.md has grown to over 400 lines mixing coding standards, testing conventions, a PR review checklist, deployment instructions, and database migration procedures. You want Claude to always apply the coding standards and testing conventions, but reference PR review, deployment, and migration guidance only when actually performing those tasks. What's the most effective restructuring approach?",
+  "options": {
+   "A": "Move always-apply sections to the top of CLAUDE.md and add a comment: \"Only read the section relevant to your current task\"",
+   "B": "Split into topic-specific markdown modules and use Claude Code's `@import` syntax — root CLAUDE.md imports always-apply files, task-specific files are imported only from relevant command prompts or subdirectory CLAUDE.md files",
+   "C": "Delete task-specific sections from CLAUDE.md and paste them directly into task prompts at runtime",
+   "D": "Use markdown headers to clearly section the file, then instruct Claude to self-select which sections to follow"
+  },
+  "explanation": "**Modular imports split the file by topic without losing single-source-of-truth.** Claude Code supports `@path/to/file.md` imports in CLAUDE.md, so you can split content into focused modules. Imported files load into context together with the CLAUDE.md that imports them, so an import organises the content but does not reduce its context cost. Whether a module loads only when relevant depends on where it is imported from: a subdirectory CLAUDE.md loads once Claude reads, writes or edits a file in that subdirectory. Root CLAUDE.md imports the always-apply standards; task-specific modules are imported only from the places that apply to those tasks. Ordering with comments (A) and self-selection instructions (D) still load everything into context every session — no selective application. Pasting at runtime (C) creates maintenance burden and breaks discoverability.",
+  "correctOptionIds": [
+   "B"
+  ]
+ },
+ "aid:gauntlet/G23": {
+  "edits": [
+   {
+    "field": "explanation",
+    "from": "keeping CLAUDE.md under roughly 200 lines. A file",
+    "to": "keeping CLAUDE.md under roughly 200 lines. Imports organise the content but do not reduce its context cost, because imported files load together with the CLAUDE.md that imports them; path-scoped rules are the ones that defer loading. A file"
+   }
+  ]
+ },
+ "aid:d23/F19": {
+  "edits": [
+   {
+    "field": "explanation",
+    "from": "It's the built-in switch for this exact need.",
+    "to": "It's the built-in switch for this exact need. In the current Claude Code docs, argument-hint is described as a hint shown in autocomplete for the expected arguments; text typed after the skill name arrives through $ARGUMENTS."
+   },
+   {
+    "field": "optionRationales.C",
+    "from": "allowed-tools restricts which tools the skill may use.",
+    "to": "allowed-tools pre-approves the tools it lists."
+   }
+  ]
+ },
+ "utk:exam-5#16": {
+  "edits": [
+   {
+    "field": "explanation",
+    "from": "would require something like `disallowedTools` or a blocking hook",
+    "to": "would require something like the skill's `disallowed-tools` field or a blocking hook"
+   }
+  ]
+ },
+ "aid:fresh1/F09": {
+  "edits": [
+   {
+    "field": "explanation",
+    "from": " emits several Task calls in one response, not one per turn.",
+    "to": " emits several Task calls in one response, not one per turn. The current docs call this tool Agent (Task still works as an alias) and treat allowedTools as an auto-approve list, so an unlisted tool stays available; omitting Agent from an agent's tools list is what stops it spawning subagents."
+   }
+  ]
+ },
+ "ham:practice-exam D1 #8": {
+  "edits": [
+   {
+    "field": "explanation",
+    "from": "mpts (B) don't affect whether the coordinator can call them.",
+    "to": "mpts (B) don't affect whether the coordinator can call them. The current docs call this tool Agent (Task still works as an alias) and treat allowedTools as an auto-approve list, so an unlisted tool stays available; omitting Agent from an agent's tools list is what stops it spawning subagents."
+   }
+  ]
+ },
+ "utk:exam-1#28": {
+  "edits": [
+   {
+    "field": "explanation",
+    "from": " `allowedTools` for a coordinator to spawn subagents at all.",
+    "to": " `allowedTools` for a coordinator to spawn subagents at all. The current docs call this tool Agent (Task still works as an alias) and treat allowedTools as an auto-approve list, so an unlisted tool stays available; omitting Agent from an agent's tools list is what stops it spawning subagents."
+   }
+  ]
+ },
+ "utk:exam-2#16": {
+  "edits": [
+   {
+    "field": "explanation",
+    "from": "context, or plan mode is a real prerequisite for delegation.",
+    "to": "context, or plan mode is a real prerequisite for delegation. The current docs call this tool Agent (Task still works as an alias) and treat allowedTools as an auto-approve list, so an unlisted tool stays available; omitting Agent from an agent's tools list is what stops it spawning subagents."
+   }
+  ]
+ },
+ "aid:sim2/M03": {
+  "edits": [
+   {
+    "field": "explanation",
+    "from": "g, no description or prompt rule can make delegation happen.",
+    "to": "g, no description or prompt rule can make delegation happen. The current docs call this tool Agent (Task still works as an alias) and treat allowedTools as an auto-approve list, so an unlisted tool stays available; omitting Agent from an agent's tools list is what stops it spawning subagents."
+   }
+  ]
+ },
+ "aid:gauntlet/G09": {
+  "edits": [
+   {
+    "field": "explanation",
+    "from": "PostToolUse fires after the command has executed and can only inject context — the commit already exists.",
+    "to": "PostToolUse fires after the command has executed, so it can add context or replace the output Claude sees, but the commit already exists."
+   }
+  ]
+ },
+ "ham:practice-exam D4 #1": {
+  "edits": [
+   {
+    "field": "explanation",
+    "from": "**Specific categorical criteria obliterate vague confidence-based instructions.** \"High-confidence\" has no operational definition.",
+    "to": "**Specific categorical criteria beat a vague confidence instruction.** \"Only report high-confidence findings\" gives no operational definition of what to report. A recent model may investigate just as thoroughly and then not report what it judges below the bar, so precision tends to rise but recall can fall. It still does not say which kinds of issue to report."
+   }
+  ]
+ },
+ "utk:exam-1#44": {
+  "edits": [
+   {
+    "field": "explanation",
+    "from": "Vague instructions like \"be conservative\" don't meaningfully reduce false positives; explicit categorical criteria do, and",
+    "to": "Vague instructions like \"be conservative\" name no issue types, and a recent model may simply report less (precision tends to rise, recall can fall); explicit categorical criteria define what to report, and"
+   }
+  ]
+ },
+ "utk:exam-2#52": {
+  "edits": [
+   {
+    "field": "explanation",
+    "from": "\"Only report high-confidence findings\" is already vague, and 40% false positives shows vague conservatism instructions don't work; the fix",
+    "to": "\"Only report high-confidence findings\" is vague: it does not say what counts as a style issue, and a recent model may simply report less (precision tends to rise, recall can fall). The fix"
+   }
+  ]
+ },
+ "aid:gauntlet/G32": {
+  "edits": [
+   {
+    "field": "explanation",
+    "from": "and --bare skips auto-discovery of local hooks, skills and MCP that a CI run should not depend on.",
+    "to": "and --bare skips auto-discovery of local hooks, skills, MCP servers, auto memory and CLAUDE.md, which this run does not need. A CI run that relies on CLAUDE.md for project context should leave --bare out."
+   }
+  ]
+ },
+ "utk:exam-4#13": {
+  "stem": "A `.claude/settings.json` hook is configured with `matcher: \"Bash\"`, `type: \"command\"`, intended to block any Bash invocation that references production credentials. The hook's script correctly detects and prints the matched credential key name in logs, but Bash commands referencing those credentials still execute anyway. What's the most likely fix?",
+  "options": {
+   "A": "Change the matcher from `\"Bash\"` to a regex like `\"Bash.*\"` so it matches the tool name correctly",
+   "B": "Make sure the hook's script actually exits with exit code 2 when it detects a match — printing a log line alone does not block the tool call",
+   "C": "Move the hook from `PreToolUse` to `PostToolUse`, since that's when the final decision on the Bash call is made",
+   "D": "Add a separate `{\"type\": \"approval\"}` hook entry alongside the existing command hook"
+  },
+  "explanation": "A command hook only blocks a tool call if its script exits with code 2 or returns a JSON deny decision (other non-zero codes such as 1 are non-blocking errors); printing a detection message to logs has no effect on the tool-use decision itself. The matcher syntax is fine as written (A), `PostToolUse` (C) would run after the Bash command has already executed, and `\"approval\"` isn't a valid hook type (D).",
+  "correctOptionIds": [
+   "B"
+  ]
+ },
+ "utk:exam-6#11": {
+  "stem": "Your `.claude/settings.json` has a `PreToolUse` hook matching the `Write` tool that runs a validation script — exit code 0 for a valid file, exit code 2 for an invalid one. A developer's edit would produce a configuration file that fails that validation. What happens?",
+  "options": {
+   "A": "The file is written first, and the validation failure is only reported afterward",
+   "B": "The write is blocked outright — the hook's exit code 2 prevents the tool call from executing at all",
+   "C": "The hook only applies to `Bash`-style commands, so a `Write` call bypasses it entirely",
+   "D": "The write proceeds regardless, since hooks are advisory rather than enforced"
+  },
+  "explanation": "A `PreToolUse` hook that exits with code 2 blocks the tool call outright, before it ever executes — that's the entire point of the mechanism, not an advisory suggestion layered on top of it. The hook fires for the `Write` call regardless of file type (ruling out C), and the block happens before, not after, anything gets written (ruling out A and D).",
+  "correctOptionIds": [
+   "B"
+  ]
+ },
+ "utk:exam-5#15": {
+  "stem": "A project has two `PostToolUse` hooks configured in `.claude/settings.json` for the same `Edit|Write` matcher: one runs a formatter, the other validates the edited file against the team's linter. After an edit, the formatter reformats the code, but the linter — which ran moments earlier, before the formatter — reports a false violation based on the pre-formatted version of the file. What's the most likely cause, and the fix?",
+  "options": {
+   "A": "Multiple hooks on the same matcher fire in a nondeterministic order; the fix is to combine both actions into a single hook script so ordering can't vary",
+   "B": "The hooks are configured to run in an order where the linter executes before the formatter; the fix is to reorder them (or have the linter re-read the file after the formatter has run) so validation happens against the final, formatted version",
+   "C": "Hooks always run concurrently regardless of configuration, so this failure is unavoidable",
+   "D": "This is expected; the linter should be configured to tolerate whatever formatting prettier-style tools produce"
+  },
+  "explanation": "Claude Code runs all hooks that match an event in parallel, so there is no configurable order between the formatter and the linter: the linter can read the file before the formatter has rewritten it, producing a false violation against formatting that's about to change anyway. Combining both steps into one hook script that formats first and then lints makes the sequence explicit. Reordering the entries (B) can't help because no order is guaranteed, running concurrently doesn't make the failure unavoidable (C), and loosening the linter (D) only hides a sequencing problem.",
+  "correctOptionIds": [
+   "A"
+  ]
+ },
+ "utk:exam-3#59": {
+  "stem": "A document-extraction pipeline needs to guarantee some structured output happens across three possible schemas, without the model ever responding with plain conversational text instead of calling a tool. Which `tool_choice` value should NOT be used here?",
+  "options": {
+   "A": "`\"auto\"`",
+   "B": "Both `\"any\"` and a forced specific tool name are acceptable depending on certainty about document type",
+   "C": "`\"any\"`",
+   "D": "A forced specific tool name, if the document type is already known"
+  },
+  "explanation": "`\"auto\"` explicitly permits the model to answer with plain text instead of calling any tool, which is the one outcome this pipeline must prevent; `\"any\"` and a forced tool name both guarantee a tool call happens. The \"both are acceptable depending on certainty\" option is a distractor implying conditionality where none exists — either \"any\" or a forced name alone already satisfies the guarantee.",
+  "correctOptionIds": [
+   "A"
+  ]
+ },
+ "utk:exam-4#49": {
+  "stem": "A team's multi-file PR reviews show inconsistent depth (some files get thorough analysis, others superficial), the same pattern flagged in one file but waved through in another, and missed cross-file dependencies. Which TWO changes address this without ballooning API cost or gutting review depth?",
+  "options": {
+   "A": "Consolidate everything into one large single-pass prompt covering the whole PR, to force consistent standards",
+   "B": "Split into per-file local-analysis passes for focused precision, followed by a dedicated cross-file integration pass to catch consistency and cross-file issues",
+   "C": "Reuse one Claude Code session across multiple PRs' reviews to build up consistent standards over time and save on session startup cost",
+   "D": "Run each PR's review as an independent Claude Code invocation, so no prior PR's reasoning carries over and biases the current one"
+  },
+  "explanation": "Per-file passes plus a separate integration pass directly address inconsistent depth and missed cross-file issues (B); independent instances per PR prevent one PR's reasoning from biasing the next (D). Consolidating into one big pass (A) reintroduces the attention-dilution problem, and reusing a session across PRs (C) is exactly the cross-PR contamination that independent invocations (D) avoid.",
+  "correctOptionIds": [
+   "B",
+   "D"
+  ]
+ },
+ "utk:exam-6#46": {
+  "stem": "A review job's MCP tool config in `.mcp.json` includes `\"headers\": {\"Authorization\": \"Bearer ${COMPLIANCE_API_TOKEN}\"}`. The CI runner's job definition sets `COMPLIANCE_API_TOKEN` as an environment variable for the job overall, but the Claude Code invocation inside that job still fails to authenticate against the compliance tool. What's the most likely cause?",
+  "options": {
+   "A": "`.mcp.json` doesn't actually support `${VAR}`-style expansion at all; the token needs to be hardcoded instead",
+   "B": "The variable is set at the CI job level, but the specific process Claude Code runs in doesn't automatically inherit it unless it's actually exported into that process's own environment before Claude Code starts",
+   "C": "The MCP server's URL is misconfigured",
+   "D": "Claude Code's permission system is independently blocking this specific MCP tool"
+  },
+  "explanation": "Setting an environment variable at the CI job level doesn't guarantee every process spawned within that job automatically inherits it — if Claude Code is invoked from a context that never actually received that variable in its own process environment, expansion will fail even though the syntax and the job-level setting are both correct. This is a process/environment-scoping issue, not a syntax limitation (A), a server misconfiguration (C), or a permissions block (D).",
+  "correctOptionIds": [
+   "B"
+  ]
+ },
+ "ham:quick-quiz #8": {
+  "stem": "You're creating a custom `/explore-alternatives` skill that your team uses to brainstorm and evaluate competing implementation approaches before committing to one. Developers report that after running this skill, Claude's subsequent responses are influenced by the exploration — sometimes referencing abandoned approaches or maintaining exploratory context that confuses actual implementation work. What's the most effective way to configure this skill?",
+  "options": {
+   "A": "Add a closing instruction to the skill prompt: \"Disregard all exploration context once this skill completes\"",
+   "B": "Add `context: fork` to the skill's frontmatter so exploration runs in an isolated subagent and doesn't contaminate the main session context",
+   "C": "Create a separate CLAUDE.md file for the exploration context that overrides the main project one",
+   "D": "Have the skill output a summary that developers paste into a new session when ready to implement"
+  },
+  "explanation": "**`context: fork` is designed exactly for this.** It runs the skill in an isolated forked subagent, so exploration findings — abandoned approaches, divergent reasoning — don't leak back into the main session context. Prompt instructions (A) are unreliable for preventing context contamination; the conversation history still persists. A separate CLAUDE.md (C) changes project configuration, not session context. Manual summaries (D) are friction-heavy and don't prevent contamination during the exploration itself.",
+  "correctOptionIds": [
+   "B"
+  ]
+ },
+ "aid:sim2/M42": {
+  "stem": "The agent must list every integration test file. By convention they end in IntegrationTests.cs and sit in 20 different project folders. It ran Grep for 'IntegrationTests' and got 900 matches, mostly using statements and references in other files. Which call answers the question directly?",
+  "options": {
+   "A": "Grep for 'IntegrationTests', listing only matching file names",
+   "B": "Glob with the pattern **/*IntegrationTests.cs",
+   "C": "Read the solution file and each project's file list",
+   "D": "Glob with the pattern **/IntegrationTests/**/*.cs"
+  },
+  "explanation": "Finding files by name pattern is Glob's job. **/*IntegrationTests.cs returns exactly the test files, wherever they sit; Grep searches file contents, which is why it returned references.",
+  "correctOptionIds": [
+   "B"
+  ],
+  "optionRationales": {
+   "A": "Listing file names still searches content: any file that mentions IntegrationTests, such as one with a using statement, is listed.",
+   "C": "Walking project files reads many files to answer a file-name question.",
+   "D": "Right tool, wrong pattern: it matches files inside a folder named IntegrationTests, and the files sit in 20 project folders."
+  }
+ },
+ "aid:gauntlet/G08": {
+  "stem": "A coordinator spends 12 turns gathering findings, then spawns a synthesis subagent via the Task tool with the prompt 'Write the report from the findings above.' The synthesis output ignores every finding, and the subagent's transcript shows it never saw them. The synthesis subagent uses the same model as the coordinator. What is the cause and the fix?",
+  "options": {
+   "A": "The synthesis model is weaker at long-context recall; switch it to the largest model available",
+   "B": "Non-fork subagents start fresh with no parent conversation; pass the findings explicitly in the spawning prompt, or fork the conversation when the subagent needs the whole history",
+   "C": "The subagent's allowedTools omitted the search tool, so it could not re-fetch the findings itself",
+   "D": "Repeat the instruction twice in the prompt so the subagent is more likely to consult the findings"
+  },
+  "explanation": "A subagent that is not forked receives only its system prompt, the task message, CLAUDE.md and preloaded skills — no parent conversation and no earlier tool outputs. 'The findings above' refers to context it does not have. Pass them explicitly, or fork when full history is genuinely required.",
+  "correctOptionIds": [
+   "B"
+  ],
+  "optionRationales": {
+   "A": "Blames model capability for context that was never delivered; the stem says the same model is in use.",
+   "C": "Tool access governs what the subagent can do, not what context it was handed.",
+   "D": "No instruction can make a model consult findings that are not in its context."
+  }
+ },
+ "aid:gauntlet/G15": {
+  "stem": "An extraction service forces its output schema with tool_choice of type tool naming record_invoice. After moving to Claude Fable 5.1, every request fails with HTTP 400 and the pipeline has been down for 3 hours. The schema itself is unchanged. What is the correct fix?",
+  "options": {
+   "A": "Catch the 400, retry with tool_choice auto, and rely on the system prompt instructing the model to always call record_invoice",
+   "B": "Roll back to the previous model in production until the schema can be rewritten",
+   "C": "Switch to native structured outputs — output_config.format with the JSON schema — or strict tool use under tool_choice auto, since forced any/tool is rejected on Fable 5.1",
+   "D": "Drop tool use entirely and wrap each request in a validation loop that parses free-text output, checks it against the schema with a validator library, and re-prompts up to five times until the JSON conforms"
+  },
+  "explanation": "On Fable 5.1 (as on Mythos 5.1, Fable 5.2, Mythos 5.2, Opus 5.5 and Sonnet 5.5) tool_choice any and tool return 400. The designed replacements are native structured outputs — a schema-guaranteed text block via constrained decoding — or strict: true tool definitions with tool_choice auto. Retrying and hoping, or hand-rolling a parse-validate-retry loop, gives up the guarantee the API now provides directly.",
+  "correctOptionIds": [
+   "C"
+  ],
+  "optionRationales": {
+   "A": "auto leaves the call optional; the prompt raises the odds but no longer guarantees the schema.",
+   "B": "The schema was never the problem; rollback postpones a one-parameter migration.",
+   "D": "Rebuilds by hand the guarantee that structured outputs provide at the API layer."
+  }
+ },
+ "aid:gauntlet/G16": {
+  "stem": "A team shares a GitHub MCP server through the project's .mcp.json so all 14 engineers get the same tools. A security scan finds a personal access token committed in that file's env block. The team still needs the server shared with everyone. What is the right change?",
+  "options": {
+   "A": "Move the server to user scope in each engineer's ~/.claude.json so the token is never in the repository",
+   "B": "Keep the project .mcp.json but reference the token as ${GITHUB_TOKEN} so each engineer supplies it from their environment",
+   "C": "Stand up a shared proxy service that holds the token, and point the project's .mcp.json at the proxy's URL with a per-user login flow in front of it",
+   "D": "Rotate the token, add .mcp.json to .gitignore, and circulate the file to the team through the internal wiki instead of the repository"
+  },
+  "explanation": "Project scope is the right scope for a team-shared server; the secret is the only thing that should not be in the file. .mcp.json supports ${VAR} and ${VAR:-default} expansion in command, args, env, url and headers, so the file stays committed and each engineer provides the token locally.",
+  "correctOptionIds": [
+   "B"
+  ],
+  "optionRationales": {
+   "A": "Removes the secret by removing the sharing — every engineer now maintains their own copy of the server config.",
+   "C": "New infrastructure to distribute one token that environment expansion already handles.",
+   "D": "Stops committing the file instead of fixing what is in it; the token is still shared in plaintext by another channel."
+  }
+ },
+ "aid:gauntlet/G29": {
+  "stem": "A CI job runs Claude Code headlessly to review pull requests. Last month it modified 2 files in a reviewed branch despite the system prompt saying never edit files, and the change reached a release. The team needs a guarantee that review runs cannot write. Which setting provides it?",
+  "options": {
+   "A": "Run with --permission-mode plan plus --permission-prompts none so every write is denied",
+   "B": "Move the never-edit instruction to the top of the system prompt and repeat it in CLAUDE.md so the model weights it more heavily",
+   "C": "Write PreToolUse hooks for Edit, Write, NotebookEdit and Bash that inspect every call and reject anything that could touch the filesystem",
+   "D": "Run the review inside a fresh git worktree so any edits land in a disposable checkout instead of the branch"
+  },
+  "explanation": "Plan mode routes every file edit to the approval step even when an allow rule matches, and in a headless run with --permission-prompts none anything unresolved is denied — a deterministic guarantee. A prompt instruction is advice; per-tool hooks work but re-implement what the mode already does; a worktree contains the damage rather than preventing the write.",
+  "correctOptionIds": [
+   "A"
+  ],
+  "optionRationales": {
+   "B": "The instruction already existed and was ignored once; repetition changes odds, not guarantees.",
+   "C": "Four hooks to reproduce a built-in mode.",
+   "D": "Lets the write happen somewhere else instead of preventing it; the review's output is still wrong."
+  }
+ },
+ "aid:gauntlet/G44": {
+  "stem": "A monthly compliance pipeline submits a batch on the 1st and downloads the results on the 5th of the following month when the auditors ask. This month the results endpoint returns nothing for a batch that completed successfully 35 days earlier, while the batch record itself is still visible. What happened, and how should the pipeline change?",
+  "options": {
+   "A": "The batch's 24-hour processing window expired before results were fetched; request a longer window when submitting",
+   "B": "Results are downloadable for 29 days after the batch is created; download and persist them within that window, then serve the auditors from storage",
+   "C": "Resubmit the batch on the 1st of every month with the same inputs and keep three rolling copies so a result is always available whenever the auditors ask",
+   "D": "Set retention to 90 days on the batch so results persist through the audit cycle"
+  },
+  "explanation": "A batch's results remain downloadable for 29 days after it is created; after that the batch record is still visible but the results are gone. The 24-hour window is the processing limit, not retention, and there is no configurable retention. Fetch within the window and persist.",
+  "correctOptionIds": [
+   "B"
+  ],
+  "optionRationales": {
+   "A": "Confuses the 24-hour processing expiry with result retention; the batch completed fine.",
+   "C": "Re-running the work every month to avoid saving a file.",
+   "D": "No retention setting exists on batches."
+  }
+ }
+}

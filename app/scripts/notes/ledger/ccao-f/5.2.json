@@ -1,0 +1,213 @@
+{
+  "examCode": "CCAO-F",
+  "taskId": "5.2",
+  "facts": [
+    {
+      "id": "f1",
+      "claim": "Connectors let Claude access apps and services, retrieve data and take actions in them.",
+      "url": "https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f2",
+      "claim": "A connector inherits each person's permissions from the connected service.",
+      "url": "https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f3",
+      "claim": "A custom connector that uses a shared credential reaches whatever that credential can access.",
+      "url": "https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f4",
+      "claim": "Connecting a service grants Claude permission to access and possibly modify its data, so only trusted, needed services should be connected.",
+      "url": "https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f5",
+      "claim": "Custom connectors can point at services Anthropic has not verified, so only trusted servers should be connected and authentication permissions reviewed.",
+      "url": "https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f6",
+      "claim": "On Team and Enterprise plans an owner must enable a connector, and each person still authenticates individually.",
+      "url": "https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f7",
+      "claim": "Owners can limit which actions a connected service can take, for example read but not write, and individual users cannot override this.",
+      "url": "https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f8",
+      "claim": "Connected services process data on their own infrastructure under their own terms.",
+      "url": "https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f9",
+      "claim": "Disconnecting services that are no longer needed is recommended.",
+      "url": "https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f10",
+      "claim": "Each connector takes up space in a conversation, which matters as the connector library grows.",
+      "url": "https://support.claude.com/en/articles/13730515-manage-claude-s-tool-access",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f11",
+      "claim": "In On demand tool access mode, connectors are not loaded until Claude searches for the right one.",
+      "url": "https://support.claude.com/en/articles/13730515-manage-claude-s-tool-access",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f12",
+      "claim": "The Google Workspace connectors cover Gmail, Google Calendar and Google Drive.",
+      "url": "https://support.claude.com/en/articles/10166901-use-google-workspace-connectors",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f13",
+      "claim": "Google Docs added to chats and projects sync from Drive, so Claude works with the latest version.",
+      "url": "https://support.claude.com/en/articles/10166901-use-google-workspace-connectors",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f14",
+      "claim": "The Drive option for adding files to a project is available only in private projects, not shared ones.",
+      "url": "https://support.claude.com/en/articles/10166901-use-google-workspace-connectors",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f15",
+      "claim": "Reading a Drive file extracts text only; embedded images are not processed.",
+      "url": "https://support.claude.com/en/articles/10166901-use-google-workspace-connectors",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f16",
+      "claim": "Files added from Drive to a chat must fit in the conversation's context window.",
+      "url": "https://support.claude.com/en/articles/10166901-use-google-workspace-connectors",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f17",
+      "claim": "Claude mirrors a person's Google permissions and retrieves the minimum information needed.",
+      "url": "https://support.claude.com/en/articles/10166901-use-google-workspace-connectors",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f18",
+      "claim": "Data retrieved through the connectors is retained with its chat, so deleting the chat deletes it.",
+      "url": "https://support.claude.com/en/articles/10166901-use-google-workspace-connectors",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f19",
+      "claim": "Anthropic states it does not train on Gmail, Drive or Calendar connector data.",
+      "url": "https://support.claude.com/en/articles/10166901-use-google-workspace-connectors",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f20",
+      "claim": "Files can be uploaded to a single chat, or to a project's Files section for persistent reference across conversations.",
+      "url": "https://support.claude.com/en/articles/8241126-upload-files-to-claude",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f21",
+      "claim": "Project files are processed by text extraction, except for multimodal PDFs.",
+      "url": "https://support.claude.com/en/articles/8241126-upload-files-to-claude",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f22",
+      "claim": "On paid plans, when project knowledge nears the context limit Claude switches to RAG mode, which expands capacity.",
+      "url": "https://support.claude.com/en/articles/11473015-retrieval-augmented-generation-rag-for-projects",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f23",
+      "claim": "With RAG, Claude uses a project knowledge search tool to retrieve only the relevant parts instead of loading all content.",
+      "url": "https://support.claude.com/en/articles/11473015-retrieval-augmented-generation-rag-for-projects",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f24",
+      "claim": "Descriptive filenames help Claude retrieve the right information, and questions can name a specific document.",
+      "url": "https://support.claude.com/en/articles/11473015-retrieval-augmented-generation-rag-for-projects",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f25",
+      "claim": "The RAG page advises asking questions that name specific documents to focus the search.",
+      "url": "https://support.claude.com/en/articles/11473015-retrieval-augmented-generation-rag-for-projects",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f26",
+      "claim": "Academy: outdated documents lead to outdated responses, so project knowledge should be reviewed periodically.",
+      "url": "https://academy.claude.com/courses/claude-101/introduction-to-projects",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f27",
+      "claim": "Academy suggests clear, dated file names and keeping related files in one project.",
+      "url": "https://academy.claude.com/courses/claude-101/introduction-to-projects",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f28",
+      "claim": "Academy: web connectors link to cloud services; desktop extensions run locally for local files.",
+      "url": "https://academy.claude.com/courses/claude-101/connecting-your-tools",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f29",
+      "claim": "MCP connectors give access to external services and data; Skills give the procedure for using them.",
+      "url": "https://support.claude.com/en/articles/12512176-what-are-skills",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f30",
+      "claim": "The guide's skill statement covers upload-versus-connector trade-offs, curating uploads, and keeping connected knowledge current, relevant and free of noise.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+      "checked": "2026-12-05"
+    }
+  ],
+  "reading": [
+    {
+      "url": "https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities",
+      "title": "Use connectors to extend Claude's capabilities",
+      "why": "Permissions, org enablement, action limits and trust warnings for connectors."
+    },
+    {
+      "url": "https://support.claude.com/en/articles/10166901-use-google-workspace-connectors",
+      "title": "Use Google Workspace connectors",
+      "why": "What Gmail and Drive connectors do and how Drive files enter chats and projects."
+    },
+    {
+      "url": "https://support.claude.com/en/articles/8241126-upload-files-to-claude",
+      "title": "Upload files to Claude",
+      "why": "Chat uploads versus project files."
+    },
+    {
+      "url": "https://support.claude.com/en/articles/11473015-retrieval-augmented-generation-rag-for-projects",
+      "title": "Retrieval augmented generation (RAG) for projects",
+      "why": "How large project knowledge is searched, and naming advice."
+    },
+    {
+      "url": "https://academy.claude.com/courses/claude-101/introduction-to-projects",
+      "title": "Introduction to projects (Claude 101)",
+      "why": "Best practices for curating and refreshing project knowledge."
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { inlineText, parseInline, parseMarkdown, type Block, type Inline } from './markdown'
+import { inlineText, parseInline, parseMarkdown, stripFactMarkers, type Block, type Inline } from './markdown'
 
 const kinds = (nodes: Inline[]) => nodes.map((n) => n.t)
 
@@ -69,5 +69,63 @@ describe('block markdown', () => {
       { t: 'p', lines: [[{ t: 'text', v: 'After' }]] },
     ])
     expect(parseMarkdown('```\nno end').map((b) => b.t)).toEqual(['p'])
+  })
+})
+
+describe('concept-note extensions (opt-in)', () => {
+  it('leave question text exactly as before', () => {
+    const text = '## Not a heading\n- one item\nSee [x](note:1.4) {f3}'
+    expect(parseMarkdown(text)).toEqual([
+      { t: 'p', lines: [[{ t: 'text', v: '## Not a heading' }], [{ t: 'text', v: '- one item' }], [{ t: 'text', v: 'See [x](note:1.4) {f3}' }]] },
+    ])
+  })
+
+  it('in notes: headings, one-line lists, note links only, and fact markers dropped', () => {
+    expect(parseMarkdown('## 핵심 개념\n\n### 둘째 {f1}\n\n- 하나 {f2 f3}\n\n문장. {2.1:f4} 다음. [문서](https://x.y) [과제 1.4](note:1.4)', { note: true })).toEqual([
+      { t: 'h', level: 2, c: [{ t: 'text', v: '핵심 개념' }] },
+      { t: 'h', level: 3, c: [{ t: 'text', v: '둘째' }] },
+      { t: 'ul', items: [[{ t: 'text', v: '하나' }]] },
+      {
+        t: 'p',
+        lines: [[{ t: 'text', v: '문장. 다음. [문서](https://x.y) ' }, { t: 'link', task: '1.4', c: [{ t: 'text', v: '과제 1.4' }] }]],
+      },
+    ])
+  })
+
+  it('drop markers only outside code spans and only after a space', () => {
+    expect(parseInline('값은 `a {f2} b` 예요. {f3}', { note: true })).toEqual([
+      { t: 'text', v: '값은 ' },
+      { t: 'code', v: 'a {f2} b' },
+      { t: 'text', v: ' 예요.' },
+    ])
+    expect(parseInline('붙은x{f1} 그대로', { note: true })).toEqual([{ t: 'text', v: '붙은x{f1} 그대로' }])
+    expect(stripFactMarkers('`a {f2} b` 끝 {f2}')).toBe('`a {f2} b` 끝')
+  })
+
+  it('render a note link inside bold, and leave one inside a code span as code', () => {
+    expect(parseInline('**자세한 건 [과제 1.2](note:1.2)에 있어요**', { note: true })).toEqual([
+      {
+        t: 'strong',
+        c: [
+          { t: 'text', v: '자세한 건 ' },
+          { t: 'link', task: '1.2', c: [{ t: 'text', v: '과제 1.2' }] },
+          { t: 'text', v: '에 있어요' },
+        ],
+      },
+    ])
+    expect(parseInline('`[과제 1.2](note:1.2)` 형식', { note: true })).toEqual([
+      { t: 'code', v: '[과제 1.2](note:1.2)' },
+      { t: 'text', v: ' 형식' },
+    ])
+    expect(parseInline('[`stop_reason` 노트](note:1.1)', { note: true })).toEqual([
+      { t: 'link', task: '1.1', c: [{ t: 'code', v: 'stop_reason' }, { t: 'text', v: ' 노트' }] },
+    ])
+    // Question text never gets note links.
+    expect(parseInline('**a [x](note:1.2)**')).toEqual([{ t: 'strong', c: [{ t: 'text', v: 'a [x](note:1.2)' }] }])
+  })
+
+  it('keep code blocks and code spans intact in notes', () => {
+    expect(parseMarkdown('```\nif x {f1}\n```', { note: true })).toEqual([{ t: 'pre', lang: '', v: 'if x {f1}' }])
+    expect(stripFactMarkers('`{a}` 값 {f1}')).toBe('`{a}` 값')
   })
 })

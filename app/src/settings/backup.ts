@@ -1,7 +1,7 @@
 import { STORAGE_PREFIX, decodeVersionedResult, isEnvelope, listKeys, readRaw, removeRaw, writeRaw } from '../lib/storage'
 import type { PersistentStore } from '../lib/store'
 import { activeExamStore, attemptsStore } from '../exam/store'
-import { practiceStore, studyStore } from '../study/store'
+import { practiceStore, studyStore, taskRecordStore } from '../study/store'
 import { settingsStore } from './store'
 
 /** Export / import / reset of everything the app keeps in localStorage. */
@@ -14,6 +14,7 @@ const STORES: Record<string, PersistentStore<unknown>> = {
   settings: settingsStore as PersistentStore<unknown>,
   study: studyStore as PersistentStore<unknown>,
   'study.practice': practiceStore as PersistentStore<unknown>,
+  'study.tasks': taskRecordStore as PersistentStore<unknown>,
   'exam.active': activeExamStore as PersistentStore<unknown>,
   'exam.attempts': attemptsStore as PersistentStore<unknown>,
 }
@@ -75,7 +76,10 @@ export function importProgress(text: string): ImportResult {
     if (status !== 'ok') return { ok: false, error: 'invalid-data' }
   }
   for (const k of keys) writeRaw(k, JSON.stringify(b.entries[k]))
-  for (const k of keys) STORES[k]!.reload()
+  // A backup from before the per-task record replaces the history it counted: start it over,
+  // and the stored attempts are counted again on the next backfill.
+  if (keys.includes('exam.attempts') && !keys.includes('study.tasks')) removeRaw('study.tasks')
+  for (const k of Object.keys(STORES)) if (keys.includes(k) || k === 'study.tasks') STORES[k]!.reload()
   return { ok: true, keys }
 }
 

@@ -1,0 +1,219 @@
+{
+  "examCode": "CCAR-F",
+  "taskId": "4.1",
+  "facts": [
+    {
+      "id": "f1",
+      "claim": "Anthropic's prompting guide says Claude responds well to clear, explicit instructions and that specificity about the wanted output improves results.",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+      "checked": "2026-12-05",
+      "point": 0
+    },
+    {
+      "id": "f2",
+      "claim": "If you want Claude to do more or less than a vague prompt implies, the guide says to ask for it explicitly rather than rely on the model to infer it.",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+      "checked": "2026-12-05",
+      "point": 0
+    },
+    {
+      "id": "f3",
+      "claim": "The guide's key test for a prompt is to hand it to a colleague with minimal context; if they would be confused, Claude will be too.",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+      "checked": "2026-12-05",
+      "point": 0
+    },
+    {
+      "id": "f4",
+      "claim": "With a review prompt that says 'only report high-severity issues', 'be conservative' or 'don't nitpick', a recent Claude model may investigate just as thoroughly and then simply not report findings it judges below the stated bar.",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5",
+      "checked": "2026-12-05",
+      "point": 1
+    },
+    {
+      "id": "f5",
+      "claim": "For such conservative review prompts, the docs say precision typically rises but measured recall can fall, even though bug-finding ability is unchanged or better (so the instruction trades recall for precision rather than making the model more accurate).",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5",
+      "checked": "2026-12-05",
+      "point": 1
+    },
+    {
+      "id": "f6",
+      "claim": "For Claude Opus 5 the docs say a review prompt such as 'only report high-severity issues' or 'be conservative' may be followed literally so the model reports less, and recommend asking for everything and filtering in a separate pass.",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5",
+      "checked": "2026-12-05",
+      "point": 1
+    },
+    {
+      "id": "f7",
+      "claim": "If you want the model to filter in a single pass, the docs say to state a concrete reporting threshold rather than qualitative words such as 'important'.",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5",
+      "checked": "2026-12-05",
+      "point": 3
+    },
+    {
+      "id": "f8",
+      "claim": "The docs give an example of a concrete threshold: report bugs that could cause incorrect behavior, a test failure or a misleading result, and omit only nits such as pure style or naming preferences.",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5",
+      "checked": "2026-12-05",
+      "point": 3
+    },
+    {
+      "id": "f9",
+      "claim": "The recommended finding-stage prompt moves confidence filtering out of the finding step: it asks for coverage and leaves filtering to a separate verification step.",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5",
+      "checked": "2026-12-05",
+      "point": 3
+    },
+    {
+      "id": "f10",
+      "claim": "Claude Code's REVIEW.md file is for review-only instructions: what the team wants flagged, at what severity, and what to skip.",
+      "url": "https://code.claude.com/docs/en/code-review-customize",
+      "checked": "2026-12-05",
+      "point": 3
+    },
+    {
+      "id": "f11",
+      "claim": "By default, Claude Code Review focuses on correctness, meaning bugs that would break production.",
+      "url": "https://code.claude.com/docs/en/code-review",
+      "checked": "2026-12-05",
+      "point": 3
+    },
+    {
+      "id": "f12",
+      "claim": "To stop noisy comments, REVIEW.md can list paths and finding categories to skip, such as generated code, lockfiles, vendored dependencies and anything CI already enforces like linting.",
+      "url": "https://code.claude.com/docs/en/code-review-customize",
+      "checked": "2026-12-05",
+      "point": 4
+    },
+    {
+      "id": "f13",
+      "claim": "Claude Code Review's guidance on a wrong-severity problem is to state which classes of finding are Important and which are Nit at most.",
+      "url": "https://code.claude.com/docs/en/code-review-customize",
+      "checked": "2026-12-05",
+      "point": 5
+    },
+    {
+      "id": "f14",
+      "claim": "The default severity calibration in Claude Code Review targets production code, so a docs, config or prototype repository may want a narrower definition of Important.",
+      "url": "https://code.claude.com/docs/en/code-review-customize",
+      "checked": "2026-12-05",
+      "point": 5
+    },
+    {
+      "id": "f15",
+      "claim": "The example REVIEW.md defines Important by named classes of problem: incorrect logic, unscoped database queries, PII in logs, and non-backward-compatible migrations, with style, naming and refactoring suggestions as Nit at most.",
+      "url": "https://code.claude.com/docs/en/code-review-customize",
+      "checked": "2026-12-05",
+      "point": 5
+    },
+    {
+      "id": "f16",
+      "claim": "For too many nits, REVIEW.md can cap how many Nit comments one review posts, for example at most five.",
+      "url": "https://code.claude.com/docs/en/code-review-customize",
+      "checked": "2026-12-05",
+      "point": 3
+    },
+    {
+      "id": "f17",
+      "claim": "Claude Code's best-practices page warns that a reviewer asked to find problems will always find something, which is why a review prompt should say what to skip (its example says to skip style).",
+      "url": "https://code.claude.com/docs/en/best-practices",
+      "checked": "2026-12-05",
+      "point": 3
+    },
+    {
+      "id": "f18",
+      "claim": "Claude Code Review adds a verification step that checks candidate findings against the code and filters out false positives before ranking and posting.",
+      "url": "https://code.claude.com/docs/en/code-review",
+      "checked": "2026-12-05",
+      "point": 2
+    },
+    {
+      "id": "f19",
+      "claim": "The exam guide prefers explicit criteria over vague instructions, contrasting \"flag comments only when claimed behavior contradicts actual code behavior\" with \"check that comments are accurate\".",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 0
+    },
+    {
+      "id": "f20",
+      "claim": "The exam guide says general instructions such as \"be conservative\" or \"only report high-confidence findings\" fail to improve precision compared to specific categorical criteria.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 1
+    },
+    {
+      "id": "f21",
+      "claim": "The exam guide says high false positive categories undermine developer confidence in accurate categories.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 2
+    },
+    {
+      "id": "f22",
+      "claim": "The exam guide says to write criteria defining what to report (bugs, security) and what to skip (minor style, local patterns) rather than relying on confidence-based filtering.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 3
+    },
+    {
+      "id": "f23",
+      "claim": "The exam guide lists temporarily disabling high false-positive categories to restore trust while the prompts for those categories are improved.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 4
+    },
+    {
+      "id": "f24",
+      "claim": "The exam guide says to define explicit severity criteria with concrete code examples for each level to get consistent classification.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 5
+    },
+    {
+      "id": "f25",
+      "claim": "Even with temperature set to 0 the results are not fully deterministic, and identical inputs might produce different outputs across API calls.",
+      "url": "https://platform.claude.com/docs/en/about-claude/glossary.md",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f26",
+      "claim": "For Claude Opus 5.5, temperature, top_p and top_k should be omitted; prompting is recommended for guiding behavior, and temperature = 0 never guaranteed identical outputs on prior models.",
+      "url": "https://platform.claude.com/docs/en/models/opus-5-5/migration-guide.md",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f27",
+      "claim": "On the listed current models, including Fable 5.2, Opus 5.5, Sonnet 5.5 and Haiku 5.5, non-default temperature, top_p or top_k values return a 400 error on every request.",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/thinking.md",
+      "checked": "2026-12-05"
+    }
+  ],
+  "reading": [
+    {
+      "url": "https://code.claude.com/docs/en/code-review-customize",
+      "title": "Customize Code Review (REVIEW.md)",
+      "why": "The most concrete official example of explicit report/skip/severity criteria: severity redefinition, nit caps, a Do-not-report list."
+    },
+    {
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5",
+      "title": "Prompting Claude Sonnet 5",
+      "why": "The 'Code review harnesses' section explains why 'be conservative' style instructions trade recall for precision and what to write instead."
+    },
+    {
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+      "title": "Prompting best practices",
+      "why": "Be clear and direct; the general case for explicit over vague instructions."
+    },
+    {
+      "url": "https://code.claude.com/docs/en/code-review",
+      "title": "Code Review",
+      "why": "Shows the find, verify, rank pipeline that sits behind the criteria."
+    },
+    {
+      "url": "https://code.claude.com/docs/en/best-practices",
+      "title": "Best practices for Claude Code",
+      "why": "Why a review prompt needs a 'skip' clause."
+    }
+  ]
+}

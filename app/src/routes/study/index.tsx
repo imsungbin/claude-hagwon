@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from '@tanstack/react-router'
+import { examTasks } from '../../bank/tasks'
 import { ExamSwitch } from '../../components/ExamSwitch'
 import { Icon } from '../../components/Icon'
 import { langName } from '../../components/labels'
@@ -9,6 +10,7 @@ import { TodayBoard } from '../../components/study/TodayBoard'
 import { useActiveExam, useAttempts } from '../../exam/store'
 import { formatNumber, m, useUiLocale } from '../../i18n'
 import { Tori } from '../../mascot'
+import { notedTasks } from '../../notes/load'
 import { useActiveExamDefinition } from '../../settings/exam'
 import { useSettings } from '../../settings/store'
 import { useStudySummary } from '../../study/hooks'
@@ -68,6 +70,18 @@ function StudyRoom() {
                 <span className="study-way-text">
                   <span className="study-way-title">{m.study_random_title({ count: PRACTICE_SIZE })}</span>
                   <span className="study-way-desc">{m.study_random_desc()}</span>
+                </span>
+                <Icon name="arrow-right" className="study-way-go" />
+              </Link>
+            </li>
+            <li>
+              <Link to="/study/notes" className="study-way">
+                <Icon name="study" className="study-way-icon" />
+                <span className="study-way-text">
+                  <span className="study-way-title">{m.study_notes_title()}</span>
+                  <span className="study-way-desc">
+                    {m.study_notes_desc({ notes: formatNumber(notedTasks(exam.code).size), tasks: formatNumber(examTasks(exam.code).length) })}
+                  </span>
                 </span>
                 <Icon name="arrow-right" className="study-way-go" />
               </Link>

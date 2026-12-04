@@ -9,6 +9,12 @@ import { GENERATED_BANK_STATS } from './stats.generated'
  * Keeps the precounted bank sizes (shown on home without loading the bank) honest.
  * UPDATE_BANK_STATS=1 rewrites stats.generated.ts from the real content instead of failing.
  */
+function taskCounts(ids: string[]): Record<string, number> {
+  const out: Record<string, number> = {}
+  for (const id of ids.sort((a, b) => a.localeCompare(b, 'en', { numeric: true }))) out[id] = (out[id] ?? 0) + 1
+  return out
+}
+
 async function count(): Promise<Record<string, BankStats>> {
   const out: Record<string, BankStats> = {}
   for (const exam of EXAMS) {
@@ -18,6 +24,7 @@ async function count(): Promise<Record<string, BankStats>> {
       total: bank.questions.length,
       eligible: bank.eligible.length,
       verified: bank.questions.filter((q) => q.review.status === 'verified').length,
+      tasks: taskCounts(bank.eligible.flatMap((q) => (q.taskId ? [q.taskId] : []))),
     }
   }
   return out
@@ -28,7 +35,12 @@ describe('precounted bank stats', () => {
     const actual = await count()
     if (process.env.UPDATE_BANK_STATS) {
       const body = Object.entries(actual)
-        .map(([code, s]) => `  '${code}': { total: ${s.total}, eligible: ${s.eligible}, verified: ${s.verified} },`)
+        .map(
+          ([code, s]) =>
+            `  '${code}': {\n    total: ${s.total},\n    eligible: ${s.eligible},\n    verified: ${s.verified},\n    tasks: { ${Object.entries(s.tasks)
+              .map(([t, n]) => `'${t}': ${n}`)
+              .join(', ')} },\n  },`,
+        )
         .join('\n')
       writeFileSync(
         new URL('./stats.generated.ts', import.meta.url),

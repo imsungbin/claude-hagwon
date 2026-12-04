@@ -1,0 +1,187 @@
+{
+  "examCode": "CCAR-F",
+  "taskId": "5.6",
+  "facts": [
+    {
+      "id": "f1",
+      "claim": "The exam guide says source attribution is lost during summarization when findings are compressed without preserving claim-source mappings.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 0
+    },
+    {
+      "id": "f2",
+      "claim": "The exam guide says the synthesis agent must preserve and merge structured claim-source mappings when combining findings.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 1
+    },
+    {
+      "id": "f3",
+      "claim": "The exam guide says to annotate conflicting statistics from credible sources with their attribution instead of arbitrarily picking one value.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 2
+    },
+    {
+      "id": "f4",
+      "claim": "The exam guide says publication or collection dates are required in structured outputs so that temporal differences are not read as contradictions.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 3
+    },
+    {
+      "id": "f5",
+      "claim": "The exam guide says subagents output structured claim-source mappings (source URLs, document names, relevant excerpts) that downstream agents preserve through synthesis.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 4
+    },
+    {
+      "id": "f6",
+      "claim": "The exam guide says reports should separate well-established from contested findings and keep original source characterizations and methodological context.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 5
+    },
+    {
+      "id": "f7",
+      "claim": "The exam guide says document analysis should finish with conflicting values included and annotated, so the coordinator decides how to reconcile them before synthesis.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 6
+    },
+    {
+      "id": "f8",
+      "claim": "The exam guide says to render content types appropriately: financial data as tables, news as prose, technical findings as structured lists, not one uniform format.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 8
+    },
+    {
+      "id": "f9",
+      "claim": "The Citations feature returns the exact passages that support each claim, so answers can be verified and sources shown to users.",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/citations.md",
+      "checked": "2026-12-05",
+      "point": 4
+    },
+    {
+      "id": "f10",
+      "claim": "Search result blocks let Claude cite your own content the way it cites web search results: each citation carries the source and title you provided.",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/search-results.md",
+      "checked": "2026-12-05",
+      "point": 4
+    },
+    {
+      "id": "f11",
+      "claim": "A search result's source can be any stable string, such as a URL or an internal identifier like kb://article-1234.",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/search-results.md",
+      "checked": "2026-12-05",
+      "point": 4
+    },
+    {
+      "id": "f12",
+      "claim": "For multi-document prompts, wrap each document with a source subtag and other metadata so Claude can tell documents apart.",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/long-context-tips.md",
+      "checked": "2026-12-05",
+      "point": 4
+    },
+    {
+      "id": "f13",
+      "claim": "Anthropic says to make a response auditable by having Claude cite quotes and sources for each of its claims.",
+      "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations.md",
+      "checked": "2026-12-05",
+      "point": 1
+    },
+    {
+      "id": "f14",
+      "claim": "If Claude cannot find a supporting quote for a claim, it must retract the claim.",
+      "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations.md",
+      "checked": "2026-12-05",
+      "point": 1
+    },
+    {
+      "id": "f15",
+      "claim": "For research tasks, Anthropic advises asking Claude to verify information across multiple sources.",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md",
+      "checked": "2026-12-05",
+      "point": 2
+    },
+    {
+      "id": "f16",
+      "claim": "For complex research, Anthropic suggests keeping a hypothesis tree or research notes file to persist information and provide transparency.",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md",
+      "checked": "2026-12-05",
+      "point": 2
+    },
+    {
+      "id": "f17",
+      "claim": "The parent agent receives a subagent's final report but may summarize it in its own response; preserving it verbatim needs an explicit instruction.",
+      "url": "https://code.claude.com/docs/en/agent-sdk/subagents.md",
+      "checked": "2026-12-05",
+      "point": 0
+    },
+    {
+      "id": "f18",
+      "claim": "A subagent's intermediate tool results stay inside it and only its final message returns, so the claim-source detail has to be in that final message.",
+      "url": "https://code.claude.com/docs/en/agent-sdk/subagents.md",
+      "checked": "2026-12-05",
+      "point": 4
+    },
+    {
+      "id": "f19",
+      "claim": "The only thing a non-fork subagent receives from its parent is the Agent tool's prompt string, so output requirements such as required fields must be written there.",
+      "url": "https://code.claude.com/docs/en/agent-sdk/subagents.md",
+      "checked": "2026-12-05",
+      "point": 4
+    },
+    {
+      "id": "f20",
+      "claim": "In structured outputs, all non-nullable schema properties become required fields.",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs.md",
+      "checked": "2026-12-05",
+      "point": 3
+    },
+    {
+      "id": "f21",
+      "claim": "Anthropic's guide to long inputs advises asking Claude to extract word-for-word quotes first, grounding the later analysis in the actual text.",
+      "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations.md",
+      "checked": "2026-12-05",
+      "point": 1
+    },
+    {
+      "id": "f22",
+      "claim": "The exam guide lists requiring subagents to include publication or data-collection dates in structured outputs so time can be interpreted correctly.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 7
+    }
+  ],
+  "reading": [
+    {
+      "url": "https://platform.claude.com/docs/en/build-with-claude/citations.md",
+      "title": "Citations",
+      "why": "How Claude returns the exact passages that support each claim."
+    },
+    {
+      "url": "https://platform.claude.com/docs/en/build-with-claude/search-results.md",
+      "title": "Search results",
+      "why": "Source attribution for content you supply."
+    },
+    {
+      "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations.md",
+      "title": "Reduce hallucinations",
+      "why": "Quote-grounded and citation-checked answers."
+    },
+    {
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/long-context-tips.md",
+      "title": "Long context prompting tips",
+      "why": "Putting source metadata on each document in a multi-document prompt."
+    },
+    {
+      "url": "https://code.claude.com/docs/en/agent-sdk/subagents.md",
+      "title": "Subagents in the SDK",
+      "why": "What reaches the parent and how a final report may be summarized."
+    }
+  ]
+}

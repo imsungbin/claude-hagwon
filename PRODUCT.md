@@ -11,7 +11,7 @@ TanStack Start (SPA 모드, Vite 8 기반) + React 19 + TypeScript, 패키지 �
 - 위치: 이 레포의 `app/` 단일 패키지. 제품·디자인 문서(PRODUCT.md, DESIGN.md)는 레포 루트에서 관리하고 `app/`이 물려받음. 패키지가 둘 이상 필요해지면 pnpm workspace로 전환.
 - 런타임: Node 26.14.0 정확한 버전 고정 (`.nvmrc`, Active LTS). `engines.node`는 최신 보안 릴리스(26.13.1) 이상. 보안 릴리스가 나오면 올림. Renovate로 `.nvmrc` 갱신 자동화.
 - pnpm 12.25.1을 `packageManager`로 고정 (Node 25+에는 Corepack이 없음). 공급망 보호 설정(minimumReleaseAge 등)은 `app/pnpm-workspace.yaml`.
-- 배포: Cloudflare Pages 정적 호스팅 (추천안 채택, 2026-12-02). 빌드 명령 `pnpm build`, 루트 `app/`, 출력 `dist/client`. `index.html`은 미리 렌더한 홈 페이지이고, SPA 셸은 위치 중립 `_shell.html`로 따로 둠: 없는 경로는 셸 사본 `404.html`(상태 404), 모의시험 결과 `/exam/result/*`는 `_redirects`의 200 재작성으로 셸을 받음 (2026-12-02, 하이드레이션 불일치 수정). 캐시와 보안 헤더는 `app/public/_headers`. 서버 함수와 서버 라우트는 쓰지 않음.
+- 배포: GitHub Pages 정적 호스팅 (`.github/workflows/pages.yml`, `main`에 push할 때마다). 빌드 명령 `pnpm build`, 루트 `app/`, 출력 `dist/client`. `index.html`은 미리 렌더한 홈 페이지이고, SPA 셸은 위치 중립 `_shell.html`로 따로 둠: 없는 경로와 모의시험 결과 `/exam/result/*`는 셸 사본 `404.html`(상태 404)을 받아 앱이 맞는 화면을 그림. 서버 함수와 서버 라우트는 쓰지 않음. 호스팅별 세부 사항(Cloudflare Pages로 옮길 때의 `_redirects`, `_headers` 포함)은 `app/README.md`가 기준.
 
 ## Users
 
@@ -79,6 +79,13 @@ Claude 인증 시험 준비를 위한 두 가지 경험을 한 곳에서 제공�
 없는 것 (만들어 내지 말 것):
 - 실제 시험 문항 화면의 스크린샷이나 공식 UI 명세. Pearson 화면 세부(리뷰 화면 모양, 보기 지우기 기능 유무)는 미확인.
 - 사용자 후기, 합격률, 점수 예측 정확도 같은 실적 데이터
+
+## Voice
+
+- 해설, 보기별 설명, 개념 노트는 해요체로 짧게 쓴다. 차분하게 쓰고 귀엽게 꾸미지 않는다.
+- 시험장과 설정 화면 문구는 합니다체로 쓴다.
+- 감탄과 농담은 마스코트 토리의 대사에만 둔다.
+- 한국어는 영어 문장을 옮기지 않고 사실에서 바로 쓴다. 문장 규칙, 예시, 검토 체크리스트는 [`app/docs/writing-ko.md`](app/docs/writing-ko.md).
 
 ## Product Principles
 

@@ -634,7 +634,7 @@
       "C": "대화마다 새 Project를 만들고, 각각에 같은 지시를 손으로 붙여 넣는다",
       "D": "더 짧은 비밀번호"
     },
-    "explanation": "계정 수준의 선호 설정이나 Style은 모든 채팅에 적용돼서 반복하지 않아도 말투가 일관돼요. Project를 복제하는 것은 번거롭고, 비밀번호나 브라우저는 글의 스타일에 영향을 주지 않아요.",
+    "explanation": "계정 수준의 선호 설정이나 Style은 모든 채팅에 적용돼서 반복하지 않아도 말투가 일관돼요. 고객센터는 계정 전체에 적용되는 이 설정을 Instructions라고 부르고, Academy는 예전 Use style 메뉴가 더 이상 쓰이지 않으며 Skills가 그 역할을 한다고 설명해요. Project를 복제하는 것은 번거롭고, 비밀번호나 브라우저는 글의 스타일에 영향을 주지 않아요.",
     "review": {
       "status": "verified",
       "notes": "현재 UI에서는 Settings > Your Claude의 'Instructions for Claude'가 모든 대화에 적용되고, custom style도 계속 지원됨: https://support.claude.com/en/articles/10185728-understanding-claude-s-personalization-features"

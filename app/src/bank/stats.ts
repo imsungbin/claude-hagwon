@@ -13,6 +13,8 @@ export interface BankStats {
   eligible: number
   /** Questions whose answer was checked against official docs (`review.status: verified`). */
   verified: number
+  /** Eligible questions per exam-guide task id (questions without one are not counted). */
+  tasks: Readonly<Record<string, number>>
 }
 
 export function bankStats(examCode: string): BankStats | undefined {

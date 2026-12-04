@@ -112,6 +112,7 @@ function canonical(q: Question): Question {
     correctOptionIds: q.correctOptionIds,
     explanation: lt(q.explanation),
     ...(q.optionRationales ? { optionRationales: Object.fromEntries(Object.entries(q.optionRationales).map(([k, t]) => [k, lt(t)])) } : {}),
+    ...(q.refs ? { refs: q.refs.map((r) => ({ url: r.url, title: r.title })) } : {}),
     source: {
       name: q.source.name,
       url: q.source.url,

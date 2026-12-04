@@ -1,0 +1,236 @@
+{
+  "examCode": "CCAR-F",
+  "taskId": "5.4",
+  "facts": [
+    {
+      "id": "f1",
+      "claim": "The exam guide describes context degradation in long sessions: the model gives inconsistent answers and cites 'typical patterns' instead of the specific classes it found earlier.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 0
+    },
+    {
+      "id": "f2",
+      "claim": "As token count grows, accuracy and recall degrade, which the docs call context rot.",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows.md",
+      "checked": "2026-12-05",
+      "point": 0
+    },
+    {
+      "id": "f3",
+      "claim": "The API's compaction page says response quality degrades as a conversation grows, so compaction keeps the active context small.",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/compaction.md",
+      "checked": "2026-12-05",
+      "point": 0
+    },
+    {
+      "id": "f4",
+      "claim": "The exam guide lists scratchpad files for persisting key findings across context boundaries.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 1
+    },
+    {
+      "id": "f5",
+      "claim": "For tasks spanning several context windows, Anthropic's prompting guide suggests tracking work in a structured format such as tests.json.",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md",
+      "checked": "2026-12-05",
+      "point": 1
+    },
+    {
+      "id": "f6",
+      "claim": "The same guidance says freeform text works well for tracking general progress and context.",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md",
+      "checked": "2026-12-05",
+      "point": 1
+    },
+    {
+      "id": "f7",
+      "claim": "When a context window is cleared, a fresh window can be better than compaction, because current models are effective at discovering state from the local filesystem.",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md",
+      "checked": "2026-12-05",
+      "point": 3
+    },
+    {
+      "id": "f8",
+      "claim": "The memory tool lets an agent record what it learns in files and read them back on demand, keeping the active context focused.",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool.md",
+      "checked": "2026-12-05",
+      "point": 1
+    },
+    {
+      "id": "f9",
+      "claim": "A subagent is for side work that would flood the main conversation with search results, logs or file contents; it works in its own context and returns only the summary.",
+      "url": "https://code.claude.com/docs/en/sub-agents.md",
+      "checked": "2026-12-05",
+      "point": 2
+    },
+    {
+      "id": "f10",
+      "claim": "Verbose output from running tests, fetching documentation or processing logs stays in the subagent's context, and only the relevant summary returns to the main conversation.",
+      "url": "https://code.claude.com/docs/en/sub-agents.md",
+      "checked": "2026-12-05",
+      "point": 2
+    },
+    {
+      "id": "f11",
+      "claim": "Subagents cost mostly tokens, and a fresh subagent must gather context the main conversation already had, so it can be slower than doing the task in place.",
+      "url": "https://code.claude.com/docs/en/best-practices.md",
+      "checked": "2026-12-05",
+      "point": 2
+    },
+    {
+      "id": "f12",
+      "claim": "Claude Opus 4.6 tends to spawn subagents for code exploration where a direct grep call would be faster and sufficient.",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md",
+      "checked": "2026-12-05",
+      "point": 4
+    },
+    {
+      "id": "f13",
+      "claim": "The only thing passed from parent to a non-fork subagent is the Agent tool's prompt string, so needed paths, errors and decisions must be written into it.",
+      "url": "https://code.claude.com/docs/en/agent-sdk/subagents.md",
+      "checked": "2026-12-05",
+      "point": 6
+    },
+    {
+      "id": "f14",
+      "claim": "The exam guide lists summarizing key findings from one exploration phase before spawning subagents for the next, injecting the summaries into their initial context.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 6
+    },
+    {
+      "id": "f15",
+      "claim": "The Agent SDK writes the session history (prompts, tool calls, results, responses) to disk automatically so you can return to it later.",
+      "url": "https://code.claude.com/docs/en/agent-sdk/sessions.md",
+      "checked": "2026-12-05",
+      "point": 3
+    },
+    {
+      "id": "f16",
+      "claim": "In the Agent SDK, resume takes a specific session ID, which the caller must track.",
+      "url": "https://code.claude.com/docs/en/agent-sdk/sessions.md",
+      "checked": "2026-12-05",
+      "point": 7
+    },
+    {
+      "id": "f17",
+      "claim": "The exam guide describes crash recovery in which each agent exports state to a known location and the coordinator loads a manifest on resume.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 7
+    },
+    {
+      "id": "f18",
+      "claim": "After compaction, Claude Code re-reads up to five of the files Claude read or edited, most recently modified first.",
+      "url": "https://code.claude.com/docs/en/context-window.md",
+      "checked": "2026-12-05",
+      "point": 8
+    },
+    {
+      "id": "f19",
+      "claim": "Nested CLAUDE.md files and path-scoped rules load into message history when their trigger file is read, so compaction summarizes them away with everything else.",
+      "url": "https://code.claude.com/docs/en/context-window.md",
+      "checked": "2026-12-05",
+      "point": 8
+    },
+    {
+      "id": "f20",
+      "claim": "The plan Claude writes in plan mode is re-injected from disk after compaction.",
+      "url": "https://code.claude.com/docs/en/context-window.md",
+      "checked": "2026-12-05",
+      "point": 8
+    },
+    {
+      "id": "f21",
+      "claim": "Running /compact with a focus makes the summary keep what you choose instead of what the automatic pass guesses is important.",
+      "url": "https://code.claude.com/docs/en/context-window.md",
+      "checked": "2026-12-05",
+      "point": 8
+    },
+    {
+      "id": "f22",
+      "claim": "/context shows what is using space in the context window.",
+      "url": "https://code.claude.com/docs/en/how-claude-code-works.md",
+      "checked": "2026-12-05",
+      "point": 8
+    },
+    {
+      "id": "f23",
+      "claim": "If one file or tool output is so large that context refills right after each summary, Claude Code stops auto-compacting after a few attempts and shows an error.",
+      "url": "https://code.claude.com/docs/en/how-claude-code-works.md",
+      "checked": "2026-12-05",
+      "point": 8
+    },
+    {
+      "id": "f24",
+      "claim": "The exam guide lists crash recovery using structured agent state exports (manifests) that the coordinator loads on resume and injects into agent prompts (full sentence).",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 7
+    },
+    {
+      "id": "f25",
+      "claim": "The exam guide describes structured state persistence for crash recovery: each agent exports state to a known location and the coordinator loads a manifest on resume.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 3
+    },
+    {
+      "id": "f26",
+      "claim": "The exam guide lists agents keeping scratchpad files of key findings and referencing them for later questions to counteract context degradation.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 5
+    },
+    {
+      "id": "f27",
+      "claim": "The exam guide lists spawning subagents to investigate specific questions while the main agent keeps high-level coordination.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 4
+    },
+    {
+      "id": "f28",
+      "claim": "The exam guide lists using /compact to reduce context usage in long exploration sessions when context fills with verbose discovery output.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 8
+    },
+    {
+      "id": "f29",
+      "claim": "The exam guide lists subagent delegation to isolate verbose exploration output while the main agent coordinates high-level understanding.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 2
+    }
+  ],
+  "reading": [
+    {
+      "url": "https://code.claude.com/docs/en/context-window.md",
+      "title": "Explore the context window",
+      "why": "What survives compaction and how to compact with a focus."
+    },
+    {
+      "url": "https://code.claude.com/docs/en/sub-agents.md",
+      "title": "Create custom subagents",
+      "why": "Isolating high-volume exploration in a subagent's own context."
+    },
+    {
+      "url": "https://code.claude.com/docs/en/best-practices.md",
+      "title": "Best practices for Claude Code",
+      "why": "What subagents cost and when /clear beats /compact."
+    },
+    {
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md",
+      "title": "Prompting best practices",
+      "why": "Progress notes, structured state files and fresh windows across contexts."
+    },
+    {
+      "url": "https://code.claude.com/docs/en/agent-sdk/sessions.md",
+      "title": "Work with sessions",
+      "why": "Continue and resume a session after a restart."
+    }
+  ]
+}

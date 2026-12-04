@@ -1,0 +1,213 @@
+{
+  "examCode": "CCAO-F",
+  "taskId": "3.3",
+  "facts": [
+    {
+      "id": "f1",
+      "claim": "The exam guide defines this task as applying context and memory management to long or multi-session work, including restart, summarize, persist to a Project, rely on memory, and memory review, edits, deletion and incognito chats.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f2",
+      "claim": "Claude can attend only to what is inside the fixed-size context window.",
+      "url": "https://academy.claude.com/courses/ai-capabilities-and-limitations/working-memory",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f3",
+      "claim": "Running out of context is a cliff: truncation is silent and the user is not always warned.",
+      "url": "https://academy.claude.com/courses/ai-capabilities-and-limitations/working-memory",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f4",
+      "claim": "The model does not learn from corrections; it only responds to what is in context.",
+      "url": "https://academy.claude.com/courses/ai-capabilities-and-limitations/working-memory",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f5",
+      "claim": "Memory features, compaction, projects and larger windows exist to push the context limit further out.",
+      "url": "https://academy.claude.com/courses/ai-capabilities-and-limitations/working-memory",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f6",
+      "claim": "Outside the models listed on the page, the context window is 200K tokens on a paid plan (about 500 pages of text or more).",
+      "url": "https://support.claude.com/en/articles/8606394-how-large-is-the-context-window-on-paid-claude-plans",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f7",
+      "claim": "On paid plans with code execution enabled, Claude summarises earlier messages automatically as a conversation nears the context limit.",
+      "url": "https://support.claude.com/en/articles/8606394-how-large-is-the-context-window-on-paid-claude-plans",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f8",
+      "claim": "Automatic context management needs code execution enabled.",
+      "url": "https://support.claude.com/en/articles/8606394-how-large-is-the-context-window-on-paid-claude-plans",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f9",
+      "claim": "Long conversations that trigger automatic context management use more of the usage limit.",
+      "url": "https://support.claude.com/en/articles/8606394-how-large-is-the-context-window-on-paid-claude-plans",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f10",
+      "claim": "Projects use RAG so only relevant content is loaded into the context window.",
+      "url": "https://support.claude.com/en/articles/8606394-how-large-is-the-context-window-on-paid-claude-plans",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f11",
+      "claim": "Active tools and connectors are token-intensive, so keeping fewer active preserves context.",
+      "url": "https://support.claude.com/en/articles/8606394-how-large-is-the-context-window-on-paid-claude-plans",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f12",
+      "claim": "When a conversation has gone off track it can be faster to open a new chat with a clearer prompt than to redirect it.",
+      "url": "https://academy.claude.com/courses/claude-101/getting-better-results",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f13",
+      "claim": "Context is not shared across chats in a project unless it is added to the project knowledge base.",
+      "url": "https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f14",
+      "claim": "Anything uploaded to project knowledge is used across all chats in that project.",
+      "url": "https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f15",
+      "claim": "On paid plans project knowledge switches to RAG mode as it approaches the context limit, expanding capacity.",
+      "url": "https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f16",
+      "claim": "Memory is on by default for Free, Pro, Max and Ultra plans on web, desktop and mobile.",
+      "url": "https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f17",
+      "claim": "Each project has its own memory; Claude uses it alongside non-project memory but not memory from other projects.",
+      "url": "https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f18",
+      "claim": "To keep a project's memory fully separate, turn off \"Use account memory\" on the project's Memory section.",
+      "url": "https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f19",
+      "claim": "Memory is a list of topics that the user can open, edit or delete in Settings.",
+      "url": "https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f20",
+      "claim": "Users can tell Claude in a chat what to remember, change or forget, and it applies from the next conversation.",
+      "url": "https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f21",
+      "claim": "Pause memory keeps existing memory but stops using and adding to it.",
+      "url": "https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f22",
+      "claim": "Reset memory permanently deletes all memories, including project memories, and cannot be undone.",
+      "url": "https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f23",
+      "claim": "Deleting a conversation does not remove memory entries generated from it; individual memories can be deleted while memory is on.",
+      "url": "https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f24",
+      "claim": "Memory can be turned off for a single chat from the \"+\" menu, but only before the first message is sent.",
+      "url": "https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f25",
+      "claim": "A chat with memory off stays in chat history and can still be found by search from other chats, unlike an incognito chat.",
+      "url": "https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f26",
+      "claim": "By default Claude does not store sensitive topics such as health, religion or politics unless the user opts in.",
+      "url": "https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f27",
+      "claim": "Incognito chats are temporary conversations not saved to chat history or memory.",
+      "url": "https://support.claude.com/en/articles/12260368-use-incognito-chats",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f28",
+      "claim": "Incognito chats are retained for 30 days by default, or longer under an organisation's retention setting.",
+      "url": "https://support.claude.com/en/articles/12260368-use-incognito-chats",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f29",
+      "claim": "Incognito mode is currently available only for chats outside of projects; there is no ghost icon inside a project.",
+      "url": "https://support.claude.com/en/articles/12260368-use-incognito-chats",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f30",
+      "claim": "An incognito chat cannot be converted to a regular chat.",
+      "url": "https://support.claude.com/en/articles/12260368-use-incognito-chats",
+      "checked": "2026-12-05"
+    }
+  ],
+  "reading": [
+    {
+      "url": "https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context",
+      "title": "Use Claude's chat search and memory to build on previous context",
+      "why": "The authoritative page on memory scope, project memory, per-chat off switch, incognito and edit/delete controls."
+    },
+    {
+      "url": "https://support.claude.com/en/articles/12260368-use-incognito-chats",
+      "title": "Use incognito chats",
+      "why": "What incognito does and does not do, including retention and the in-project limitation."
+    },
+    {
+      "url": "https://support.claude.com/en/articles/8606394-how-large-is-the-context-window-on-paid-claude-plans",
+      "title": "How large is the context window on paid Claude plans?",
+      "why": "Context size and automatic context management."
+    },
+    {
+      "url": "https://academy.claude.com/courses/ai-capabilities-and-limitations/working-memory",
+      "title": "Working Memory (AI capabilities and limitations)",
+      "why": "Why context is a hard-edged limit and what to do about it."
+    },
+    {
+      "url": "https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects",
+      "title": "How can I create and manage projects?",
+      "why": "What goes into a project and the note that context is not shared across its chats."
+    }
+  ]
+}

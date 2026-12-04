@@ -6,9 +6,12 @@ import { dueCards, type Card } from './leitner'
 
 /** Study-mode practice: a short queue of questions with immediate feedback per question. */
 
-/** `missed`: a fixed list, e.g. the questions missed in one mock exam (practised right after submitting). */
-export type PracticeMode = 'review' | 'domain' | 'random' | 'missed'
-export const PRACTICE_MODES: readonly PracticeMode[] = ['review', 'domain', 'random', 'missed']
+/**
+ * `missed`: a fixed list, e.g. the questions missed in one mock exam (practised right after submitting).
+ * `task`: questions of one exam-guide task (started from that task's concept note).
+ */
+export type PracticeMode = 'review' | 'domain' | 'random' | 'missed' | 'task'
+export const PRACTICE_MODES: readonly PracticeMode[] = ['review', 'domain', 'random', 'missed', 'task']
 export const PRACTICE_SIZE = 10
 export const REVIEW_MAX = 20
 
@@ -23,6 +26,8 @@ export interface PracticeSession {
   examCode: string
   mode: PracticeMode
   domainId?: string
+  /** For `task`: the exam-guide task id ("1.1"). */
+  taskId?: string
   questionIds: string[]
   /** Option display order per question (seeded at start); null = source order. */
   optionOrder: Record<string, string[]> | null
@@ -41,12 +46,13 @@ export interface QueueOptions {
   today: DayKey
   seed: number
   domainId?: string
+  taskId?: string
   size?: number
   /** For `missed`: the questions to practise, in this order (unknown or ineligible ids are skipped). */
   questionIds?: readonly string[]
 }
 
-export function buildPracticeQueue({ mode, questions, cards, today, seed, domainId, size, questionIds }: QueueOptions): string[] {
+export function buildPracticeQueue({ mode, questions, cards, today, seed, domainId, taskId, size, questionIds }: QueueOptions): string[] {
   const ids = new Set(questions.map((q) => q.id))
   if (mode === 'missed') {
     const picked = [...new Set(questionIds ?? [])].filter((id) => ids.has(id))
@@ -58,7 +64,8 @@ export function buildPracticeQueue({ mode, questions, cards, today, seed, domain
       .slice(0, size ?? REVIEW_MAX)
       .map((c) => c.questionId)
   }
-  const pool = mode === 'domain' ? questions.filter((q) => q.domainId === domainId) : questions
+  const pool =
+    mode === 'domain' ? questions.filter((q) => q.domainId === domainId) : mode === 'task' ? questions.filter((q) => !!taskId && q.taskId === taskId) : questions
   const sorted = pool.map((q) => q.id).sort()
   return shuffle(sorted, mulberry32(seed)).slice(0, size ?? PRACTICE_SIZE)
 }

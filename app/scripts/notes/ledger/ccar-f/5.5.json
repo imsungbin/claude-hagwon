@@ -1,0 +1,194 @@
+{
+  "examCode": "CCAR-F",
+  "taskId": "5.5",
+  "facts": [
+    {
+      "id": "f1",
+      "claim": "The exam guide lists the risk that aggregate accuracy (for example 97% overall) can mask poor performance on specific document types or fields.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 0
+    },
+    {
+      "id": "f2",
+      "claim": "The exam guide lists stratified random sampling to measure error rates in high-confidence extractions and to detect novel error patterns.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 1
+    },
+    {
+      "id": "f3",
+      "claim": "The exam guide lists field-level confidence scores calibrated on labeled validation sets, used to route review attention.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 2
+    },
+    {
+      "id": "f4",
+      "claim": "The exam guide says accuracy should be validated by document type and field segment before high-confidence extractions are automated.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 3
+    },
+    {
+      "id": "f5",
+      "claim": "The exam guide says to implement stratified random sampling of high-confidence extractions for ongoing error-rate measurement and novel-pattern detection.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 4
+    },
+    {
+      "id": "f6",
+      "claim": "The exam guide says to analyze accuracy by document type and field to confirm consistent performance across segments before reducing human review.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 5
+    },
+    {
+      "id": "f7",
+      "claim": "The exam guide says to have models output field-level confidence scores and then calibrate review thresholds on labeled validation sets.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 6
+    },
+    {
+      "id": "f8",
+      "claim": "The exam guide says to route extractions with low confidence or ambiguous or contradictory sources to human review, prioritizing limited reviewer capacity.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 7
+    },
+    {
+      "id": "f9",
+      "claim": "Anthropic's eval guidance says to design evals that mirror the real task distribution and to include edge cases.",
+      "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests.md",
+      "checked": "2026-12-05",
+      "point": 3
+    },
+    {
+      "id": "f10",
+      "claim": "Anthropic's eval guidance says success criteria should be measurable, using quantitative metrics or well-defined qualitative scales.",
+      "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests.md",
+      "checked": "2026-12-05",
+      "point": 5
+    },
+    {
+      "id": "f11",
+      "claim": "Anthropic's eval guidance says human grading is the most flexible and highest quality but slow and expensive, and to avoid it if possible.",
+      "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests.md",
+      "checked": "2026-12-05",
+      "point": 7
+    },
+    {
+      "id": "f12",
+      "claim": "For LLM-based grading, Anthropic says to test that it is reliable first and then scale it.",
+      "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests.md",
+      "checked": "2026-12-05",
+      "point": 2
+    },
+    {
+      "id": "f13",
+      "claim": "Anthropic's research-task prompt suggests tracking confidence levels in progress notes to improve calibration.",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md",
+      "checked": "2026-12-05",
+      "point": 2
+    },
+    {
+      "id": "f14",
+      "claim": "Anthropic's Sonnet 5 guidance for a review-style task says not to filter by importance or confidence at the finding stage, because a separate verification step does that.",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5.md",
+      "checked": "2026-12-05",
+      "point": 2
+    },
+    {
+      "id": "f15",
+      "claim": "The same guidance says moving confidence filtering out of the finding step often helps when a separate verification, deduplication or ranking stage exists.",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5.md",
+      "checked": "2026-12-05",
+      "point": 7
+    },
+    {
+      "id": "f16",
+      "claim": "Anthropic's support-chat guide treats correct escalation as a measurable rate, to be tracked against conversations that should have been escalated but were not.",
+      "url": "https://platform.claude.com/docs/en/about-claude/use-case-guides/customer-support-chat.md",
+      "checked": "2026-12-05",
+      "point": 7
+    },
+    {
+      "id": "f17",
+      "claim": "Anthropic says human review remains crucial for ensuring solutions align with broader system requirements.",
+      "url": "https://www.anthropic.com/engineering/building-effective-agents",
+      "checked": "2026-12-05",
+      "point": 7
+    },
+    {
+      "id": "f18",
+      "claim": "One way to check for hallucination is best-of-N: run the same prompt several times and compare; inconsistent outputs can indicate hallucinations.",
+      "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations.md",
+      "checked": "2026-12-05",
+      "point": 2
+    },
+    {
+      "id": "f19",
+      "claim": "A prompt can tell Claude to say it lacks enough information when it is unsure or the report lacks the necessary information.",
+      "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations.md",
+      "checked": "2026-12-05",
+      "point": 7
+    },
+    {
+      "id": "f20",
+      "claim": "The hallucination guide says to make Claude's response auditable by having it cite quotes and sources for each claim.",
+      "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations.md",
+      "checked": "2026-12-05",
+      "point": 7
+    },
+    {
+      "id": "f21",
+      "claim": "The exam guide lists the risk that aggregate accuracy (e.g. 97% overall) may mask poor performance on specific document types or fields (full sentence).",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 0
+    },
+    {
+      "id": "f22",
+      "claim": "The exam guide lists stratified random sampling for measuring error rates in high-confidence extractions and detecting novel error patterns (full sentence).",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 1
+    },
+    {
+      "id": "f23",
+      "claim": "The exam guide lists implementing stratified random sampling of high-confidence extractions for ongoing error-rate measurement and novel pattern detection (full sentence).",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 4
+    }
+  ],
+  "reading": [
+    {
+      "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests.md",
+      "title": "Define success criteria and build evaluations",
+      "why": "Measurable criteria and evals that mirror the real task distribution."
+    },
+    {
+      "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations.md",
+      "title": "Reduce hallucinations",
+      "why": "Letting Claude say it is unsure, and verification checks."
+    },
+    {
+      "url": "https://platform.claude.com/docs/en/about-claude/use-case-guides/customer-support-chat.md",
+      "title": "Customer support agent",
+      "why": "Treating escalation to humans as a measured rate."
+    },
+    {
+      "url": "https://www.anthropic.com/engineering/building-effective-agents",
+      "title": "Building effective agents",
+      "why": "Human review and checkpoints alongside automated checks."
+    },
+    {
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "title": "Claude Certified Architect - Foundations Exam Guide",
+      "why": "Where the exam expects stratified sampling and calibration (coverage only, not product behavior)."
+    }
+  ]
+}

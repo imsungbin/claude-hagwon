@@ -1822,6 +1822,469 @@
 
   /* ═══ Responsive ════════════════════════════════════════════════════════ */
 
+  /* ═══ Concept notes ═══════════════════════════════════════════════════════
+     One note per exam-guide task (DESIGN.md → Concept Notes). The note is a reading sheet with
+     a rail; the index is the domain meters' scale per task; under an explanation a note is one
+     study-way row, repainted by the exam register's tokens on the result page. */
+
+  /* Under an explanation (practice and result review): one study-way row between hairlines. */
+  .note-link-row {
+    border-block: 1px solid var(--color-rule);
+  }
+
+  .note-link .study-way-title code {
+    font-size: 0.85em;
+  }
+
+  .note-link-go {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    color: var(--color-act-ink, var(--color-ink));
+    font-size: var(--text-sm);
+    line-height: var(--leading-sm);
+    font-weight: var(--weight-strong);
+    white-space: nowrap;
+  }
+
+  /* The result review is the test sheet: the same row in ink, on the neutral selected fill. */
+  [data-mode='exam'] .note-link .study-way-icon {
+    border-radius: var(--radius);
+    background-color: var(--color-selected);
+    color: var(--color-ink);
+  }
+
+  [data-mode='exam'] .note-link-go {
+    color: var(--color-ink);
+  }
+
+  /* The way back (to the study room, the index, practice or a result question). */
+  .note-back {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: 2.5rem;
+    margin: 0 0 var(--space-4) calc(-1 * var(--space-3));
+    padding: 0 var(--space-3);
+    border-radius: var(--radius-button);
+    color: var(--color-ink-2);
+    font-size: var(--text-sm);
+    line-height: var(--leading-sm);
+    font-weight: var(--weight-strong);
+    text-decoration: none;
+    transition: background-color var(--dur-ui) var(--ease-out);
+  }
+
+  .note-back:hover {
+    color: var(--color-ink);
+    background-color: var(--color-hover);
+  }
+
+  /* ── The note page ── */
+  .page-note {
+    padding-top: var(--space-6);
+  }
+
+  .note-layout {
+    display: grid;
+    gap: var(--space-8);
+  }
+
+  .note-sheet {
+    display: grid;
+    gap: var(--space-10);
+    min-width: 0;
+    padding: var(--space-10);
+    border-radius: var(--radius-book-lg);
+    background-color: var(--color-paper);
+    box-shadow: var(--shadow-ground);
+  }
+
+  .note-head {
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  .note-meta {
+    margin: 0;
+  }
+
+  .note-task {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .note-title {
+    font-family: var(--font-display);
+    font-weight: var(--weight-regular);
+    font-size: var(--text-3xl);
+    line-height: var(--leading-3xl);
+    text-wrap: balance;
+  }
+
+  .note-title code {
+    font-size: 0.78em;
+    vertical-align: 0.08em;
+  }
+
+  /* The guide's own wording of the task, in English, under the note's Korean title. */
+  .note-statement {
+    max-width: var(--measure);
+    color: var(--color-ink-2);
+    font-size: var(--text-sm);
+    line-height: var(--leading-sm);
+  }
+
+  .note-summary {
+    max-width: var(--measure);
+    margin-top: var(--space-1);
+    font-size: var(--text-lg);
+    line-height: var(--leading-lg);
+  }
+
+  .note-section {
+    display: grid;
+    gap: var(--space-4);
+    max-width: var(--measure);
+  }
+
+  .note-section > h2 {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--text-xl);
+    line-height: var(--leading-xl);
+    scroll-margin-top: calc(var(--bar-height) + var(--space-4));
+  }
+
+  .note-section-body {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .note-section-body h3 {
+    margin-top: var(--space-2);
+    font-size: var(--text-md);
+    line-height: var(--leading-md);
+  }
+
+  .note-section-body h3 code {
+    font-weight: var(--weight-regular);
+  }
+
+  .note-section-body :where(p, li) {
+    line-height: var(--leading-prose);
+  }
+
+  .note-section-body:lang(en) :where(p, li) {
+    line-height: 1.625rem;
+  }
+
+  .note-section-body :where(ul, ol) {
+    display: grid;
+    gap: var(--space-2);
+    padding-inline-start: 1.25rem;
+  }
+
+  .note-section-body li::marker {
+    color: var(--color-ink-3);
+  }
+
+  .note-section-body pre {
+    max-width: 100%;
+  }
+
+  /* 시험이 묻는 것: the exam's questions on a desk-coloured panel. */
+  .note-section[data-section='asks'] ul {
+    padding: var(--space-4) var(--space-5) var(--space-4) calc(var(--space-5) + 1.25rem);
+    border-radius: var(--radius-book);
+    background-color: var(--color-desk);
+  }
+
+  /* 자주 나오는 함정: ruled rows, each trap's name on its own line. */
+  .note-section[data-section='traps'] ul {
+    gap: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--color-rule);
+  }
+
+  .note-section[data-section='traps'] li {
+    padding: var(--space-4) 0;
+    border-bottom: 1px solid var(--color-rule);
+  }
+
+  .note-section[data-section='traps'] li > strong:first-child {
+    display: block;
+    margin-bottom: var(--space-1);
+    line-height: var(--leading-md);
+  }
+
+  /* 시험 가이드와 지금 문서: where the exam guide and today's docs differ. The same heading as
+     the other sections with the info icon, and the points on the sky tint: a note, not a
+     warning. */
+  .note-section-icon {
+    flex: none;
+    color: var(--color-info);
+  }
+
+  .note-section[data-section='guide-diff'] .note-section-body {
+    padding: var(--space-4) var(--space-5);
+    border-radius: var(--radius-book);
+    background-color: var(--color-info-tint);
+  }
+
+  .note-section[data-section='guide-diff'] ul {
+    padding-inline-start: 1.25rem;
+  }
+
+  /* 공식 문서: the note's official pages, ruled rows with the host under each title. */
+  .note-refs {
+    display: grid;
+    border-top: 1px solid var(--color-rule);
+  }
+
+  .note-refs > li {
+    display: grid;
+    gap: var(--space-0-5);
+    padding: var(--space-3) 0;
+    border-bottom: 1px solid var(--color-rule);
+  }
+
+  .note-refs a {
+    justify-self: start;
+    font-weight: var(--weight-strong);
+  }
+
+  /* The rail: contents, the learner's record on this task, the one persimmon action. */
+  .note-rail {
+    display: grid;
+    gap: var(--space-6);
+    align-content: start;
+    min-width: 0;
+  }
+
+  :is(.note-toc, .note-practice) h2 {
+    color: var(--color-ink-2);
+    font-size: var(--text-sm);
+    line-height: var(--leading-sm);
+  }
+
+  .note-toc ol {
+    display: grid;
+    gap: var(--space-0-5);
+    margin-top: var(--space-2);
+  }
+
+  .note-toc a {
+    display: block;
+    padding: var(--space-1-5) var(--space-3);
+    border-radius: var(--radius-sm);
+    color: var(--color-ink-2);
+    font-size: var(--text-sm);
+    line-height: var(--leading-sm);
+    text-decoration: none;
+    transition: background-color var(--dur-ui) var(--ease-out);
+  }
+
+  .note-toc a:hover {
+    color: var(--color-ink);
+    background-color: var(--color-hover);
+  }
+
+  .note-practice {
+    display: grid;
+    gap: var(--space-4);
+    padding: var(--space-6);
+    border-radius: var(--radius-book-lg);
+    background-color: var(--color-paper);
+    box-shadow: var(--shadow-ground);
+  }
+
+  /* Holds its height while the record loads (hydration), so the action below never moves. */
+  .note-record {
+    display: grid;
+    gap: var(--space-2);
+    min-height: 3rem;
+    align-content: start;
+  }
+
+  .note-record-figure {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-1) var(--space-2);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .note-record-figure .domain-meter-pct {
+    font-size: var(--text-2xl);
+    line-height: var(--leading-2xl);
+  }
+
+  .note-record .domain-meter-track {
+    grid-area: auto;
+    display: block;
+  }
+
+  .note-record-empty {
+    color: var(--color-ink-2);
+    font-size: var(--text-sm);
+    line-height: var(--leading-sm);
+  }
+
+  .note-practice .cta {
+    width: 100%;
+  }
+
+  .note-practice-desc {
+    color: var(--color-ink-2);
+    font-size: var(--text-xs);
+    line-height: var(--leading-xs);
+  }
+
+  .note-pager {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-3);
+    margin-top: var(--space-8);
+  }
+
+  .note-pager a {
+    display: grid;
+    gap: var(--space-0-5);
+    padding: var(--space-3) var(--space-4);
+    border-radius: var(--radius-book);
+    background-color: var(--color-desk);
+    color: inherit;
+    text-decoration: none;
+    transition: background-color var(--dur-ui) var(--ease-out);
+  }
+
+  .note-pager a:hover {
+    background-color: color-mix(in oklch, var(--color-desk) 86%, var(--color-ink));
+  }
+
+  .note-pager a[data-dir='next'] {
+    grid-column: 2;
+    text-align: end;
+  }
+
+  .note-pager-dir {
+    color: var(--color-ink-2);
+    font-size: var(--text-xs);
+    line-height: var(--leading-xs);
+  }
+
+  .note-pager-title {
+    font-weight: var(--weight-strong);
+  }
+
+  @media (min-width: 64rem) {
+    .note-layout {
+      grid-template-columns: minmax(0, var(--paper-max)) 16rem;
+      gap: var(--space-12);
+      justify-content: center;
+    }
+
+    .note-rail {
+      position: sticky;
+      top: calc(var(--bar-height) + var(--space-6));
+    }
+
+    .page-note > :is(.note-top, .note-pager) {
+      max-width: calc(var(--paper-max) + 16rem + var(--space-12));
+      margin-inline: auto;
+    }
+  }
+
+  /* Narrower, the rail follows the sheet: the record and the action stay, the contents go. */
+  @media (max-width: 63.99rem) {
+    .note-toc {
+      display: none;
+    }
+
+    .page-note > :is(.note-top, .note-layout, .note-pager) {
+      max-width: var(--paper-max);
+      margin-inline: auto;
+    }
+  }
+
+  /* ── The index (/study/notes) ── */
+  .page-notes .page-exam-switch {
+    margin: var(--space-6) 0 var(--space-8);
+  }
+
+  .notes-tools {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3) var(--space-6);
+    max-width: 52rem;
+    margin: var(--space-8) 0 var(--space-4);
+  }
+
+  .notes-tools .domain-meters-key {
+    margin: 0;
+  }
+
+  .notes-sheet {
+    display: grid;
+    gap: var(--space-10);
+    max-width: 52rem;
+    padding: var(--space-8);
+    border-radius: var(--radius-book-lg);
+    background-color: var(--color-paper);
+    box-shadow: var(--shadow-ground);
+  }
+
+  .notes-domain > h2 {
+    margin-bottom: var(--space-3);
+    font-size: var(--text-xl);
+    line-height: var(--leading-xl);
+  }
+
+  .notes-weight {
+    color: var(--color-ink-2);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-regular);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .note-row .domain-id {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .note-row-title[data-coming] {
+    color: var(--color-ink-2);
+  }
+
+  .note-row-coming {
+    align-self: center;
+    color: var(--color-ink-2);
+    background-color: var(--color-desk);
+  }
+
+  .note-row-summary {
+    flex-basis: 100%;
+    color: var(--color-ink-2);
+    font-size: var(--text-sm);
+    line-height: var(--leading-sm);
+  }
+
+  .note-row-domain {
+    font-size: var(--text-xs);
+  }
+
+  /* A task without a note yet is a row of figures, not a link. */
+  div.note-row:hover {
+    background-color: transparent;
+  }
+
+  .note-row .domain-meter-go[data-hidden] {
+    visibility: hidden;
+  }
+
   @media (max-width: 64rem) {
     .home-hub {
       grid-template-columns: minmax(0, 1fr);
@@ -1873,6 +2336,60 @@
     .mascot-slot[data-mascot-slot='result'] {
       width: 100%;
       margin-top: var(--space-6);
+    }
+  }
+
+  @media (max-width: 40rem) {
+    .note-link-go-label {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+    }
+
+    .page-note {
+      padding-top: var(--space-3);
+    }
+
+    .note-sheet {
+      gap: var(--space-8);
+      padding: var(--space-5) var(--space-4) var(--space-6);
+      border-radius: var(--radius-book);
+    }
+
+    .note-practice {
+      padding: var(--space-5) var(--space-4);
+      border-radius: var(--radius-book);
+    }
+
+    .note-section[data-section='asks'] ul {
+      padding: var(--space-3) var(--space-4) var(--space-3) calc(var(--space-4) + 1.25rem);
+    }
+
+    .note-section[data-section='guide-diff'] .note-section-body {
+      padding: var(--space-3) var(--space-4);
+    }
+
+    /* Code blocks run to the sheet's edges on a phone. */
+    .note-section-body pre {
+      margin-inline: calc(-1 * var(--space-4));
+      border-inline: 0;
+      border-radius: 0;
+    }
+
+    .note-pager {
+      grid-template-columns: 1fr;
+    }
+
+    .note-pager a[data-dir='next'] {
+      grid-column: 1;
+    }
+
+    .notes-sheet {
+      padding: var(--space-5) var(--space-4);
+      border-radius: var(--radius-book);
     }
   }
 
@@ -1974,6 +2491,13 @@
         'name name go'
         'track figure go';
       column-gap: var(--space-3);
+    }
+
+    /* The figure shares the track's line here, so it gets one width: every track, and its
+       dashed target, ends at the same place whether the row reads 기록 없음 or 100% 120/130. */
+    .domain-meter-figure {
+      min-width: 6.5rem;
+      justify-content: flex-end;
     }
 
     .practice-bar-inner {

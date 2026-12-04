@@ -1,5 +1,5 @@
-import { useMemo, useState, type CSSProperties } from 'react'
-import { createFileRoute, Link } from '@tanstack/react-router'
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
+import { createFileRoute, Link, useRouterState } from '@tanstack/react-router'
 import { getExam, getScenario } from '../../bank/exams'
 import { useBank, type Bank } from '../../bank/load'
 import { BankStatus } from '../../components/BankStatus'
@@ -14,8 +14,10 @@ import { orderedOptions } from '../../exam/assemble'
 import { useAttempt } from '../../exam/store'
 import type { Attempt, AttemptItem } from '../../exam/types'
 import { formatDateTime, formatDuration, formatNumber, formatPercent, m, useUiLocale } from '../../i18n'
+import { focusNonControl } from '../../lib/focus'
 import { useHydrated } from '../../lib/hydrated'
 import { useSettings } from '../../settings/store'
+import { useTaskBackfill } from '../../study/hooks'
 
 export const Route = createFileRoute('/exam/result/$attemptId')({
   head: () => ({ meta: [{ title: m.meta_result() }] }),
@@ -54,7 +56,20 @@ function Result({ attempt: a }: { attempt: Attempt }) {
   const ui = useUiLocale()
   const bankState = useBank(a.examCode)
   const bank = bankState.bank
+  useTaskBackfill(bank)
   const [wrongOnly, setWrongOnly] = useState(false)
+  // Arriving at one question (`#result-q-12`, the way back from its concept note): the
+  // questions render only once the bank has loaded, so bring that one into view then.
+  const hash = useRouterState({ select: (s) => s.location.hash.replace(/^#/, '') })
+  const arrived = useRef(false)
+  useEffect(() => {
+    if (!bank || arrived.current || !/^result-q-\d+$/.test(hash)) return
+    arrived.current = true
+    const target = document.getElementById(hash)
+    if (!target) return
+    target.scrollIntoView({ block: 'start' })
+    focusNonControl(target)
+  }, [bank, hash])
   const wrongCount = a.items.filter((i) => !i.correct).length
   // Items served but not scored (exams with unscored items, e.g. CCAO-F 10 of 70): revealed
   // here, never during the exam. Old attempts have none.
@@ -412,7 +427,7 @@ function ResultQuestion({ item, number, bank, attempt, scored }: { item: Attempt
         <span>{m.result_your_answer({ answer: letters(item.selected) })}</span>
         <span>{m.result_correct_answer({ answer: letters(q.correctOptionIds) })}</span>
       </p>
-      <ExplanationView question={q} options={options} locale={settings.explanation} />
+      <ExplanationView question={q} options={options} locale={settings.explanation} noteFrom={{ kind: 'result', attemptId: attempt.id, number }} />
       <SourceAttribution source={q.source} />
     </li>
   )

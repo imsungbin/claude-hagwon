@@ -1,0 +1,213 @@
+{
+  "examCode": "CCAO-F",
+  "taskId": "6.1",
+  "facts": [
+    {
+      "id": "f1",
+      "claim": "For uses that affect health, legal rights, finances, livelihood or essential services, Anthropic requires a qualified human in the loop and that affected individuals are told AI was used.",
+      "url": "https://www.anthropic.com/news/2026-usage-policy-update",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f2",
+      "claim": "The Usage Policy says that in high-risk uses a qualified person must be responsible for what is provided or decided, and affected individuals must know AI was involved (Korean page).",
+      "url": "https://www.anthropic.com/legal/aup",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f3",
+      "claim": "Responsibility for the accuracy and suitability of what is delivered or decided rests with the qualified person (Korean page).",
+      "url": "https://www.anthropic.com/legal/aup",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f4",
+      "claim": "A qualified person is someone trained or experienced enough in the field to evaluate the output, and licensed where law requires a license (Korean page).",
+      "url": "https://www.anthropic.com/legal/aup",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f5",
+      "claim": "Disclosure to the affected individual is required, but it need not name Anthropic, Claude or the model (Korean page).",
+      "url": "https://www.anthropic.com/legal/aup",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f6",
+      "claim": "Employment decisions, such as screening, ranking, rejecting candidates, hiring, promotion or discipline, are a listed high-risk domain (Korean page).",
+      "url": "https://www.anthropic.com/legal/aup",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f7",
+      "claim": "Individual legal advice and preparing legal documents a person will sign or file are a listed high-risk domain (Korean page).",
+      "url": "https://www.anthropic.com/legal/aup",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f8",
+      "claim": "Personalised investment recommendations are a listed high-risk domain under finance (Korean page).",
+      "url": "https://www.anthropic.com/legal/aup",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f9",
+      "claim": "General or educational information not applied to an individual's situation is not a high-risk recommendation (Korean page).",
+      "url": "https://www.anthropic.com/legal/aup",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f10",
+      "claim": "Internal drafting, research, summarising or analysis that is not itself the final high-risk recommendation is outside the requirements (Korean page).",
+      "url": "https://www.anthropic.com/legal/aup",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f11",
+      "claim": "Using Claude to make or suggest decisions in law enforcement or criminal justice is prohibited under the general standard (Korean page).",
+      "url": "https://www.anthropic.com/legal/aup",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f12",
+      "claim": "The high-risk requirements do not replace local law; where local law conflicts or adds requirements, local law governs (Korean page).",
+      "url": "https://www.anthropic.com/legal/aup",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f13",
+      "claim": "Impersonating real people or organisations, or making people believe they deal with a human when they do not, is prohibited; parody, satire and fiction are not (Korean page).",
+      "url": "https://www.anthropic.com/legal/aup",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f14",
+      "claim": "Fake reviews and bots claiming to be human are named examples of prohibited deceptive activity (Korean page).",
+      "url": "https://www.anthropic.com/legal/aup",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f15",
+      "claim": "Monitoring a person's location, online activity or communications to target or track them without their consent is prohibited (Korean page).",
+      "url": "https://www.anthropic.com/legal/aup",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f16",
+      "claim": "Any consumer-facing chatbot or AI agent that talks directly to external users must disclose that the user is interacting with an AI (Korean page).",
+      "url": "https://www.anthropic.com/legal/aup",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f17",
+      "claim": "People who build or deploy agents are responsible for making them comply with the Usage Policy, including actions taken through tools, browsers and connected systems (Korean page).",
+      "url": "https://www.anthropic.com/legal/aup",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f18",
+      "claim": "The updated Usage Policy takes effect on November 12.",
+      "url": "https://www.anthropic.com/news/2026-usage-policy-update",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f19",
+      "claim": "The update rewrote the high-risk section to list which kinds of recommendations are covered and which are not.",
+      "url": "https://www.anthropic.com/news/2026-usage-policy-update",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f20",
+      "claim": "Skills can include executable code, so custom Skills should come from trusted sources and external ones should be reviewed before use.",
+      "url": "https://academy.claude.com/courses/claude-101/working-with-skills",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f21",
+      "claim": "Only install custom Skills from trusted sources; review the contents of an externally sourced Skill first.",
+      "url": "https://academy.claude.com/courses/claude-101/working-with-skills",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f22",
+      "claim": "If a Skill comes from an external source its contents should be reviewed before use.",
+      "url": "https://academy.claude.com/courses/claude-101/working-with-skills",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f23",
+      "claim": "A Skill or plugin that looks helpful could be built to quietly misuse the access it is given.",
+      "url": "https://support.claude.com/en/articles/15927065-get-started-with-skill-and-plugin-scanning",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f24",
+      "claim": "A passing security scan is not a guarantee of safety; Anthropic advises installing Skills and plugins only from trusted sources.",
+      "url": "https://support.claude.com/en/articles/15927065-get-started-with-skill-and-plugin-scanning",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f25",
+      "claim": "Skills shared through a connected MCP server follow the same trust model as other MCP tools and are not covered by scanning.",
+      "url": "https://support.claude.com/en/articles/15927065-get-started-with-skill-and-plugin-scanning",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f26",
+      "claim": "Skills downloaded from elsewhere should be reviewed before enabling.",
+      "url": "https://support.claude.com/en/articles/12512198-how-to-create-custom-skills",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f27",
+      "claim": "Custom connectors can reach services Anthropic has not verified, so only trusted servers should be connected.",
+      "url": "https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f28",
+      "claim": "Claude acting through a connector can modify data in the connected service based on the user's permissions.",
+      "url": "https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f29",
+      "claim": "Anthropic says users should not treat Claude as a single source of truth and should scrutinise high-stakes advice.",
+      "url": "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f30",
+      "claim": "The guide's skill statement includes trust in third-party Skills and connectors and the Anthropic Usage Policy, and classifying a use case as appropriate, appropriate with safeguards, or inappropriate with documented rationale.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+      "checked": "2026-12-05"
+    }
+  ],
+  "reading": [
+    {
+      "url": "https://www.anthropic.com/news/2026-usage-policy-update",
+      "title": "2026 Usage Policy update",
+      "why": "English summary of the high-risk requirements (human in the loop and disclosure)."
+    },
+    {
+      "url": "https://www.anthropic.com/legal/aup",
+      "title": "Usage Policy (cached in Korean)",
+      "why": "The full policy: high-risk domains, what is not covered, deception, surveillance, chatbot disclosure."
+    },
+    {
+      "url": "https://academy.claude.com/courses/claude-101/working-with-skills",
+      "title": "Working with skills (Claude 101)",
+      "why": "Trust guidance for custom and third-party Skills."
+    },
+    {
+      "url": "https://support.claude.com/en/articles/15927065-get-started-with-skill-and-plugin-scanning",
+      "title": "Get started with skill and plugin scanning",
+      "why": "What scanning checks and what a pass does not guarantee."
+    },
+    {
+      "url": "https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities",
+      "title": "Use connectors to extend Claude's capabilities",
+      "why": "Trust, permissions and unverified custom connectors."
+    }
+  ]
+}

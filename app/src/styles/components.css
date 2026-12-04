@@ -790,6 +790,60 @@
     color: var(--color-ink);
   }
 
+  /* ── After an explanation: its concept note and its official pages ───── */
+  /* ExplanationView: the note row (styled with the study ways in study.css), then "공식 문서". */
+  .explanation-next {
+    display: grid;
+    gap: var(--space-5);
+    max-width: var(--measure);
+    margin-top: var(--space-3);
+  }
+
+  .question-refs {
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .question-refs-title {
+    color: var(--color-ink-2);
+    font-size: var(--text-sm);
+    line-height: var(--leading-sm);
+    font-weight: var(--weight-strong);
+  }
+
+  .question-refs ul {
+    display: grid;
+    gap: var(--space-3);
+    padding: 0;
+    list-style: none;
+  }
+
+  /* Title, then the host under it, as in the note's 공식 문서: one shape at every width. */
+  .question-refs li {
+    display: grid;
+    justify-items: start;
+    gap: var(--space-0-5);
+  }
+
+  /* An official page: its English title, the external mark, and the host as a caption. */
+  :is(.question-refs, .note-refs) a {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1-5);
+    overflow-wrap: anywhere;
+  }
+
+  :is(.question-refs, .note-refs) a .icon {
+    flex: none;
+    color: var(--color-ink-3);
+  }
+
+  .ref-host {
+    color: var(--color-ink-2);
+    font-size: var(--text-xs);
+    line-height: var(--leading-xs);
+  }
+
   /* ── Keyboard help ────────────────────────────────────────────────────── */
   .keyboard-help {
     display: grid;

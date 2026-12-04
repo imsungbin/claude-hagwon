@@ -5460,8 +5460,8 @@
       "A"
     ],
     "explanation": {
-      "en": "argument-hint in SKILL.md frontmatter prompts the developer for the required parameter when the skill is invoked without it. It's the built-in switch for this exact need.",
-      "ko": "SKILL.md 프런트매터의 argument-hint는 필수 매개변수 없이 스킬을 호출했을 때 개발자에게 그 값을 입력하라고 안내해요. 바로 이런 필요를 위한 내장 설정이에요."
+      "en": "argument-hint in SKILL.md frontmatter prompts the developer for the required parameter when the skill is invoked without it. It's the built-in switch for this exact need. In the current Claude Code docs, argument-hint is described as a hint shown in autocomplete for the expected arguments; text typed after the skill name arrives through $ARGUMENTS.",
+      "ko": "SKILL.md 프런트매터의 argument-hint는 필수 매개변수 없이 스킬을 호출했을 때 개발자에게 그 값을 입력하라고 안내해요. 바로 이런 필요를 위한 내장 설정이에요. 현재 Claude Code 문서는 argument-hint를 자동 완성 중에 기대하는 인자를 보여 주는 힌트로 설명해요. 스킬 이름 뒤에 입력한 내용은 $ARGUMENTS로 전달돼요."
     },
     "optionRationales": {
       "B": {
@@ -5469,8 +5469,8 @@
         "ko": "같은 지시를 더 크게 말하는 것뿐이에요. 이미 비율을 바꾸지 못했어요."
       },
       "C": {
-        "en": "allowed-tools restricts which tools the skill may use. It has no condition on arguments, and it can't prompt for a missing one.",
-        "ko": "allowed-tools는 스킬이 쓸 수 있는 도구를 제한해요. 인자에 대한 조건은 없고, 빠진 인자를 요청할 수도 없어요."
+        "en": "allowed-tools pre-approves the tools it lists. It has no condition on arguments, and it can't prompt for a missing one.",
+        "ko": "allowed-tools는 나열한 도구를 미리 승인해 둬요. 인자에 대한 조건은 없고, 빠진 인자를 요청할 수도 없어요."
       },
       "D": {
         "en": "context: fork isolates the skill's output from the main conversation. It has nothing to do with missing arguments.",
@@ -7687,8 +7687,8 @@
       "A"
     ],
     "explanation": {
-      "en": "Claude Code doesn't read AGENTS.md. An @ import in CLAUDE.md pulls in the file as it stands: one source, nothing to copy, and it loads in each session like the rest of CLAUDE.md.",
-      "ko": "Claude Code는 AGENTS.md를 읽지 않아요. CLAUDE.md의 @ import는 파일을 있는 그대로 가져와요. 원본은 하나이고 복사할 것도 없으며, CLAUDE.md의 나머지처럼 세션마다 로드돼요."
+      "en": "Claude Code reads AGENTS.md only when no CLAUDE.md is present, and this repo already has a root CLAUDE.md. An @ import in CLAUDE.md pulls in the file as it stands: one source, nothing to copy, and it loads in each session like the rest of CLAUDE.md.",
+      "ko": "Claude Code는 CLAUDE.md가 없을 때만 AGENTS.md를 읽는데, 이 저장소에는 루트 CLAUDE.md가 이미 있어요. CLAUDE.md의 @ import는 파일을 있는 그대로 가져와요. 원본은 하나이고 복사할 것도 없으며, CLAUDE.md의 나머지처럼 세션마다 로드돼요."
     },
     "optionRationales": {
       "B": {
@@ -15929,8 +15929,8 @@
       "C"
     ],
     "explanation": {
-      "en": "Two facts decide it. A coordinator can spawn subagents only if \"Task\" is in its allowedTools. Subagents run in parallel when the coordinator emits several Task calls in one response, not one per turn.",
-      "ko": "두 가지 사실이 답을 정해요. 코디네이터는 allowedTools에 \"Task\"가 있어야만 서브에이전트를 띄울 수 있어요. 서브에이전트는 코디네이터가 턴마다 하나씩이 아니라 한 응답에서 여러 Task 호출을 내보낼 때 병렬로 실행돼요."
+      "en": "Two facts decide it. A coordinator can spawn subagents only if \"Task\" is in its allowedTools. Subagents run in parallel when the coordinator emits several Task calls in one response, not one per turn. The current docs call this tool Agent (Task still works as an alias) and treat allowedTools as an auto-approve list, so an unlisted tool stays available; omitting Agent from an agent's tools list is what stops it spawning subagents.",
+      "ko": "두 가지 사실이 답을 정해요. 코디네이터는 allowedTools에 \"Task\"가 있어야만 서브에이전트를 띄울 수 있어요. 서브에이전트는 코디네이터가 턴마다 하나씩이 아니라 한 응답에서 여러 Task 호출을 내보낼 때 병렬로 실행돼요. 현재 문서는 이 도구를 Agent라고 부르고(Task는 별칭으로 계속 동작해요) allowedTools를 자동 승인 목록으로 설명해요. 그래서 목록에 없는 도구도 계속 쓸 수 있어요. 에이전트가 서브에이전트를 띄우지 못하게 하는 건 그 에이전트의 tools 목록에서 Agent를 빼는 쪽이에요."
     },
     "optionRationales": {
       "A": {
@@ -22928,8 +22928,8 @@
       "A"
     ],
     "explanation": {
-      "en": "'No exceptions' is a deterministic guarantee, and only PreToolUse can block a tool call before it runs; PostToolUse fires after the command has executed and can only inject context — the commit already exists. CLAUDE.md arrives as a user message after the system prompt, so stronger wording raises probability, not certainty.",
-      "ko": "'예외 없이'는 결정론적 보장이고, 도구 호출을 실행 전에 막을 수 있는 건 PreToolUse뿐이에요. PostToolUse는 명령이 실행된 뒤에 돌고 컨텍스트를 주입할 수만 있어서, 그때는 이미 커밋이 존재해요. CLAUDE.md는 시스템 프롬프트 뒤에 사용자 메시지로 들어가니, 문구를 강하게 해도 확률이 오를 뿐 확실해지지는 않아요."
+      "en": "'No exceptions' is a deterministic guarantee, and only PreToolUse can block a tool call before it runs; PostToolUse fires after the command has executed, so it can add context or replace the output Claude sees, but the commit already exists. CLAUDE.md arrives as a user message after the system prompt, so stronger wording raises probability, not certainty.",
+      "ko": "'예외 없이'는 결정론적 보장이고, 도구 호출을 실행 전에 막을 수 있는 건 PreToolUse뿐이에요. PostToolUse는 명령이 실행된 뒤에 돌아요. 컨텍스트를 덧붙이거나 Claude가 보는 출력을 바꿀 수는 있지만, 그때는 이미 커밋이 존재해요. CLAUDE.md는 시스템 프롬프트 뒤에 사용자 메시지로 들어가니, 문구를 강하게 해도 확률이 오를 뿐 확실해지지는 않아요."
     },
     "optionRationales": {
       "B": {
@@ -23966,8 +23966,8 @@
       "C"
     ],
     "explanation": {
-      "en": "Modular organization is the documented remedy: topic files in .claude/rules/ (loaded at launch, or lazily when a paths: glob matches) and @import from a short root file, keeping CLAUDE.md under roughly 200 lines. A file in every directory scatters rules and loads most of them lazily anyway; a summary leaves the 640 lines in place.",
-      "ko": "문서화된 해결책은 모듈화예요. .claude/rules/에 주제별 파일을 두고(시작할 때 로드되거나, paths: glob이 일치할 때 지연 로드), 짧은 루트 파일에서 @import해서 CLAUDE.md를 대략 200줄 미만으로 유지해요. 모든 디렉터리에 파일을 두면 규칙이 흩어지고 어차피 대부분 지연 로드돼요. 요약은 640줄을 그대로 둬요."
+      "en": "Modular organization is the documented remedy: topic files in .claude/rules/ (loaded at launch, or lazily when a paths: glob matches) and @import from a short root file, keeping CLAUDE.md under roughly 200 lines. Imports organise the content but do not reduce its context cost, because imported files load together with the CLAUDE.md that imports them; path-scoped rules are the ones that defer loading. A file in every directory scatters rules and loads most of them lazily anyway; a summary leaves the 640 lines in place.",
+      "ko": "문서화된 해결책은 모듈화예요. .claude/rules/에 주제별 파일을 두고(시작할 때 로드되거나, paths: glob이 일치할 때 지연 로드), 짧은 루트 파일에서 @import해서 CLAUDE.md를 대략 200줄 미만으로 유지해요. import는 내용을 정리해 줄 뿐 컨텍스트 비용을 줄이지는 않아요. import한 파일은 그 파일을 import하는 CLAUDE.md와 함께 로드되기 때문이에요. 로드를 미루는 건 paths가 있는 규칙이에요. 모든 디렉터리에 파일을 두면 규칙이 흩어지고 어차피 대부분 지연 로드돼요. 요약은 640줄을 그대로 둬요."
     },
     "optionRationales": {
       "A": {
@@ -24040,8 +24040,8 @@
       "B"
     ],
     "explanation": {
-      "en": "Claude Code reads CLAUDE.md, not AGENTS.md. The documented pattern is a one-line CLAUDE.md that imports @AGENTS.md, or a symlink — one source, no copies. There is no settings key that redirects the instructions file.",
-      "ko": "Claude Code는 AGENTS.md가 아니라 CLAUDE.md를 읽어요. 문서화된 패턴은 @AGENTS.md를 import하는 한 줄짜리 CLAUDE.md나 심볼릭 링크예요. 원본은 하나, 사본은 없어요. 지시 파일을 다른 파일로 돌리는 설정 키는 없어요."
+      "en": "By default Claude Code reads AGENTS.md only when there is no CLAUDE.md in the working directory or above it, so once a CLAUDE.md exists, AGENTS.md is skipped. The documented pattern is a one-line CLAUDE.md that imports @AGENTS.md, or a symlink — one source, no copies. There is no settings key that redirects the instructions file.",
+      "ko": "Claude Code는 기본적으로 작업 디렉터리나 그 위에 CLAUDE.md가 없을 때만 AGENTS.md를 읽어요. CLAUDE.md가 있으면 AGENTS.md는 건너뛰어요. 문서화된 패턴은 @AGENTS.md를 import하는 한 줄짜리 CLAUDE.md나 심볼릭 링크예요. 원본은 하나, 사본은 없어요. 지시 파일을 다른 파일로 돌리는 설정 키는 없어요."
     },
     "optionRationales": {
       "A": {
@@ -24633,8 +24633,8 @@
       "B"
     ],
     "explanation": {
-      "en": "Non-interactive CI is what -p (print mode) is for; --output-format json with --json-schema returns machine-readable findings in a structured_output field (an invalid schema now fails hard rather than being ignored), and --bare skips auto-discovery of local hooks, skills and MCP that a CI run should not depend on. There is no CLAUDE_HEADLESS variable.",
-      "ko": "비대화형 CI가 바로 -p(print 모드)의 용도예요. --output-format json에 --json-schema를 주면 structured_output 필드로 기계가 읽을 수 있는 결과가 돌아오고(이제 잘못된 스키마는 무시되지 않고 바로 실패해요), --bare는 CI 실행이 의존하면 안 되는 로컬 훅, 스킬, MCP의 자동 탐색을 건너뛰어요. CLAUDE_HEADLESS 변수는 없어요."
+      "en": "Non-interactive CI is what -p (print mode) is for; --output-format json with --json-schema returns machine-readable findings in a structured_output field (an invalid schema now fails hard rather than being ignored), and --bare skips auto-discovery of local hooks, skills, MCP servers, auto memory and CLAUDE.md, which this run does not need. A CI run that relies on CLAUDE.md for project context should leave --bare out. There is no CLAUDE_HEADLESS variable.",
+      "ko": "비대화형 CI가 바로 -p(print 모드)의 용도예요. --output-format json에 --json-schema를 주면 structured_output 필드로 기계가 읽을 수 있는 결과가 돌아오고(이제 잘못된 스키마는 무시되지 않고 바로 실패해요), --bare는 로컬 훅, 스킬, MCP 서버, 자동 메모리, CLAUDE.md의 자동 탐색을 건너뛰어요. 이 실행에는 그것들이 필요 없어요. CI 실행이 프로젝트 맥락을 CLAUDE.md에 기대고 있다면 --bare를 빼야 해요. CLAUDE_HEADLESS 변수는 없어요."
     },
     "optionRationales": {
       "A": {
@@ -30783,8 +30783,8 @@
       "B"
     ],
     "explanation": {
-      "en": "Subagents are spawned through the Task tool, and a coordinator can only invoke them if its allowedTools includes \"Task\". With Task missing, no description or prompt rule can make delegation happen.",
-      "ko": "서브에이전트는 Task 도구로 띄우고, 코디네이터는 allowedTools에 \"Task\"가 있어야만 서브에이전트를 호출할 수 있어요. Task가 없으면 어떤 설명이나 프롬프트 규칙으로도 위임이 일어나지 않아요."
+      "en": "Subagents are spawned through the Task tool, and a coordinator can only invoke them if its allowedTools includes \"Task\". With Task missing, no description or prompt rule can make delegation happen. The current docs call this tool Agent (Task still works as an alias) and treat allowedTools as an auto-approve list, so an unlisted tool stays available; omitting Agent from an agent's tools list is what stops it spawning subagents.",
+      "ko": "서브에이전트는 Task 도구로 띄우고, 코디네이터는 allowedTools에 \"Task\"가 있어야만 서브에이전트를 호출할 수 있어요. Task가 없으면 어떤 설명이나 프롬프트 규칙으로도 위임이 일어나지 않아요. 현재 문서는 이 도구를 Agent라고 부르고(Task는 별칭으로 계속 동작해요) allowedTools를 자동 승인 목록으로 설명해요. 그래서 목록에 없는 도구도 계속 쓸 수 있어요. 에이전트가 서브에이전트를 띄우지 못하게 하는 건 그 에이전트의 tools 목록에서 Agent를 빼는 쪽이에요."
     },
     "optionRationales": {
       "A": {
@@ -38011,6 +38011,7 @@
     "id": "ccar-f-aid-0587",
     "examCode": "CCAR-F",
     "domainId": "D1",
+    "taskId": "1.3",
     "type": "single",
     "selectCount": 1,
     "stem": {
@@ -38070,6 +38071,7 @@
     "id": "ccar-f-aid-0588",
     "examCode": "CCAR-F",
     "domainId": "D1",
+    "taskId": "1.5",
     "type": "single",
     "selectCount": 1,
     "stem": {
@@ -38129,6 +38131,7 @@
     "id": "ccar-f-aid-0589",
     "examCode": "CCAR-F",
     "domainId": "D1",
+    "taskId": "1.2",
     "type": "single",
     "selectCount": 1,
     "stem": {
@@ -38188,6 +38191,7 @@
     "id": "ccar-f-aid-0590",
     "examCode": "CCAR-F",
     "domainId": "D2",
+    "taskId": "2.3",
     "type": "single",
     "selectCount": 1,
     "stem": {
@@ -38247,6 +38251,7 @@
     "id": "ccar-f-aid-0591",
     "examCode": "CCAR-F",
     "domainId": "D2",
+    "taskId": "2.2",
     "type": "single",
     "selectCount": 1,
     "stem": {
@@ -38306,6 +38311,7 @@
     "id": "ccar-f-aid-0592",
     "examCode": "CCAR-F",
     "domainId": "D2",
+    "taskId": "2.4",
     "type": "single",
     "selectCount": 1,
     "stem": {
@@ -38365,6 +38371,7 @@
     "id": "ccar-f-aid-0593",
     "examCode": "CCAR-F",
     "domainId": "D3",
+    "taskId": "3.2",
     "type": "single",
     "selectCount": 1,
     "stem": {
@@ -38424,6 +38431,7 @@
     "id": "ccar-f-aid-0594",
     "examCode": "CCAR-F",
     "domainId": "D3",
+    "taskId": "3.4",
     "type": "single",
     "selectCount": 1,
     "stem": {
@@ -38483,6 +38491,7 @@
     "id": "ccar-f-aid-0595",
     "examCode": "CCAR-F",
     "domainId": "D3",
+    "taskId": "3.6",
     "type": "single",
     "selectCount": 1,
     "stem": {
@@ -38542,6 +38551,7 @@
     "id": "ccar-f-aid-0596",
     "examCode": "CCAR-F",
     "domainId": "D4",
+    "taskId": "4.1",
     "type": "single",
     "selectCount": 1,
     "stem": {
@@ -38601,6 +38611,7 @@
     "id": "ccar-f-aid-0597",
     "examCode": "CCAR-F",
     "domainId": "D4",
+    "taskId": "4.3",
     "type": "single",
     "selectCount": 1,
     "stem": {
@@ -38660,6 +38671,7 @@
     "id": "ccar-f-aid-0598",
     "examCode": "CCAR-F",
     "domainId": "D4",
+    "taskId": "4.5",
     "type": "single",
     "selectCount": 1,
     "stem": {
@@ -38719,6 +38731,7 @@
     "id": "ccar-f-aid-0599",
     "examCode": "CCAR-F",
     "domainId": "D5",
+    "taskId": "5.2",
     "type": "single",
     "selectCount": 1,
     "stem": {
@@ -38778,6 +38791,7 @@
     "id": "ccar-f-aid-0600",
     "examCode": "CCAR-F",
     "domainId": "D5",
+    "taskId": "5.6",
     "type": "single",
     "selectCount": 1,
     "stem": {
@@ -38837,6 +38851,7 @@
     "id": "ccar-f-aid-0601",
     "examCode": "CCAR-F",
     "domainId": "D5",
+    "taskId": "5.4",
     "type": "single",
     "selectCount": 1,
     "stem": {
@@ -39483,7 +39498,8 @@
       "originalId": "d3-exam-quiz-2026-10-16/Q8"
     },
     "review": {
-      "status": "verified"
+      "status": "needs-fix",
+      "notes": "ko-review: needs-fix: 문서(3.4 f15)에 따르면 플랜 모드에서 Claude는 조사를 Plan 서브에이전트에 위임해 탐색 출력이 별도 컨텍스트에 남아요. 그래서 플랜 모드 보기도 맞을 수 있고, 해설과 오답 설명(\"출력은 여전히 메인 컨텍스트에 쌓여요\")이 문서와 어긋나요."
     }
   },
   {

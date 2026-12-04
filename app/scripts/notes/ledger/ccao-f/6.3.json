@@ -1,0 +1,231 @@
+{
+  "examCode": "CCAO-F",
+  "taskId": "6.3",
+  "facts": [
+    {
+      "id": "f1",
+      "claim": "Diligence is the AI Fluency competency for responsible and ethical collaboration; the other competencies mainly address effectiveness and efficiency.",
+      "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-diligence",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f2",
+      "claim": "AI Fluency is defined as engaging with AI in ways that are effective, efficient, ethical and safe.",
+      "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations/the-4d-framework",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f3",
+      "claim": "Creation Diligence means being thoughtful about which AI systems you choose and how you work with them.",
+      "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-diligence",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f4",
+      "claim": "Transparency Diligence means being open about AI's role in your work.",
+      "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-diligence",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f5",
+      "claim": "Deployment Diligence means taking ownership of AI-assisted outputs you share.",
+      "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-diligence",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f6",
+      "claim": "Deployment Diligence includes verifying and vouching for outputs you use or share.",
+      "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-diligence",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f7",
+      "claim": "Disclosure and verification expectations differ between personal, academic and professional contexts.",
+      "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-diligence",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f8",
+      "claim": "A Compliance API partner integration is described as giving visibility into the AI tools employees use, including shadow AI.",
+      "url": "https://support.claude.com/en/articles/15167101-get-started-with-claude-compliance-api-integrations",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f9",
+      "claim": "An AI diligence statement acknowledges AI's role in the work and commits to responsibility for the final output.",
+      "url": "https://claude.com/resources/tutorials/writing-an-ai-diligence-statement",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f10",
+      "claim": "A strong diligence statement is specific about AI use, describes human review, and says who is accountable.",
+      "url": "https://claude.com/resources/tutorials/writing-an-ai-diligence-statement",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f11",
+      "claim": "The tutorial says norms on disclosure are still forming, and in regulated industries transparency is increasingly expected or required.",
+      "url": "https://claude.com/resources/tutorials/writing-an-ai-diligence-statement",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f12",
+      "claim": "The guide's sample rationale: the person who sends an external deliverable remains accountable for it.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f13",
+      "claim": "The guide's sample rationale: asking Claude to confirm its own output is not independent confirmation.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f14",
+      "claim": "High-risk uses require a qualified human in the loop with authority to review and change Claude's recommendations, and the affected person to be told AI was used.",
+      "url": "https://www.anthropic.com/news/2026-usage-policy-update",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f15",
+      "claim": "In high-risk uses, responsibility for the accuracy and suitability of what is delivered rests with the qualified person (Korean page).",
+      "url": "https://www.anthropic.com/legal/aup",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f16",
+      "claim": "Consumer-facing chatbots and agents must tell external users they are interacting with an AI (Korean page).",
+      "url": "https://www.anthropic.com/legal/aup",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f17",
+      "claim": "Builders and deployers of agents are responsible for making them comply with the Usage Policy (Korean page).",
+      "url": "https://www.anthropic.com/legal/aup",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f18",
+      "claim": "Anthropic is adding machine-readable marks to Claude-generated content: watermarks in text and Content Credentials (C2PA) in files where supported.",
+      "url": "https://support.claude.com/en/articles/16266773-how-claude-marks-ai-generated-content",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f19",
+      "claim": "Anthropic warns Claude can produce incorrect or misleading responses and should not be the single source of truth for high-stakes advice.",
+      "url": "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f20",
+      "claim": "Academy lists inherited bias among the characteristic knowledge failures of AI models.",
+      "url": "https://academy.claude.com/courses/ai-capabilities-and-limitations/knowledge",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f21",
+      "claim": "Academy poses bias as the question of when AI might reinforce narrow perspectives, stereotypes or existing inequities.",
+      "url": "https://academy.claude.com/courses/ai-fluency-for-k-12-educators/ethics-responsible-use",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f22",
+      "claim": "Academy: instructions are followed by pattern-matching rather than understanding, which limits how far they control behavior.",
+      "url": "https://academy.claude.com/courses/ai-capabilities-and-limitations/steerability",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f23",
+      "claim": "Instruction priority is prompt-level and may vary in rare edge cases, so instructions should be tested rather than assumed to hold.",
+      "url": "https://support.claude.com/en/articles/14546867-set-organization-instructions",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f24",
+      "claim": "Organization instructions can carry compliance guidance and communication standards for all conversations.",
+      "url": "https://support.claude.com/en/articles/14546867-set-organization-instructions",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f25",
+      "claim": "Governance concern: customizations can spread untested to teams that assume they were reviewed, or expose sensitive data by organization-wide sharing.",
+      "url": "https://academy.claude.com/courses/deploying-claude-enterprise-with-confidence/governing-customizations",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f26",
+      "claim": "When Skill publishing is set to Open, anything a user publishes reaches the organization library without review.",
+      "url": "https://support.claude.com/en/articles/13119606-provision-and-manage-skills-for-your-organization",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f27",
+      "claim": "On Team and Enterprise plans an owner must enable connectors for the organization before members can use them.",
+      "url": "https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f28",
+      "claim": "On Team and Enterprise plans the organization's own agreement and internal policies apply, and the Consumer Terms do not.",
+      "url": "https://support.claude.com/en/articles/9265372-who-owns-and-manages-the-data-of-my-team",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f29",
+      "claim": "Enterprise audit logs record organization activity and export for the past 180 days, but chat and project content is not in them.",
+      "url": "https://support.claude.com/en/articles/9970975-access-audit-logs",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f30",
+      "claim": "Users own the Outputs generated from their Inputs, but there are restrictions on using Outputs to train AI models.",
+      "url": "https://support.claude.com/en/articles/12326764-can-i-use-my-outputs-to-train-an-ai-model",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f31",
+      "claim": "The guide's skill statement: analyze observed usage against organizational AI policies, including compliance gaps, ethical risks such as bias and transparency failures, and Diligence lapses.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f32",
+      "claim": "The guide's skill statement: distinguish a policy gap from a training gap and determine the corrective action that closes the gap.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f33",
+      "claim": "The guide's sample rationale: independent verification against the uploaded sources or an authoritative external source separates verified claims from unverified ones.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+      "checked": "2026-12-05"
+    }
+  ],
+  "reading": [
+    {
+      "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-diligence",
+      "title": "A closer look at Diligence (AI Fluency)",
+      "why": "Creation, Transparency and Deployment Diligence, the competency the task names."
+    },
+    {
+      "url": "https://claude.com/resources/tutorials/writing-an-ai-diligence-statement",
+      "title": "Writing an AI diligence statement",
+      "why": "What a good disclosure statement contains."
+    },
+    {
+      "url": "https://www.anthropic.com/news/2026-usage-policy-update",
+      "title": "2026 Usage Policy update",
+      "why": "Human in the loop and disclosure requirements for high-risk uses."
+    },
+    {
+      "url": "https://support.claude.com/en/articles/14546867-set-organization-instructions",
+      "title": "Set organization instructions",
+      "why": "What instruction-level controls can and cannot enforce."
+    },
+    {
+      "url": "https://academy.claude.com/courses/deploying-claude-enterprise-with-confidence/governing-customizations",
+      "title": "Governing customizations (Deploying Claude Enterprise)",
+      "why": "Why customizations need governance and how spread is controlled."
+    }
+  ]
+}
