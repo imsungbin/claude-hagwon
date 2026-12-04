@@ -2,7 +2,7 @@
 
 <img src="app/public/icon-512.png" width="96" alt="마스코트 토리" />
 
-# claude-hagwon
+# Claude 학원(hagwon)
 
 **실전처럼 풀고 한국어로 이해하는 Claude 인증 모의시험**
 
