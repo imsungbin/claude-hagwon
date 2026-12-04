@@ -44,6 +44,7 @@ CI(`.github/workflows/ci.yml`)도 같은 순서로 돌린다. 작업을 끝냈�
 - **자료 정리**: `resources.md`에는 직접 확인한 링크와 날짜만 적는다.
 - **문항**: 라이선스가 확인된 공개 자료(MIT, CC BY 4.0)만 출처와 함께 쓴다. 실제 시험 유출 문항은 절대 쓰지 않는다.
 - **UI 작업**: `app-design` 스킬(`.agents/skills/app-design/`)을 따른다.
+- **시안**: 결정용 HTML은 `design-proposal` 스킬대로 `design-proposals/`(git 무시)에 만든다. 시안 파일은 커밋하지 않고, 고른 방향만 앱과 `DESIGN.md`에 반영한다.
 
 ## 에이전트 하네스
 
