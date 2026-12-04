@@ -1,0 +1,2340 @@
+[
+  {
+    "id": "ccar-f-avi-0001",
+    "examCode": "CCAR-F",
+    "domainId": "D4",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "An automated invoice extraction pipeline occasionally outputs structured JSON where the extracted line items do not add up to the total amount extracted from the invoice. What is the best architectural approach to handle this semantic error?",
+      "ko": "자동 송장 추출 파이프라인이 가끔 추출한 품목 합계가 송장에서 추출한 총액과 맞지 않는 구조화 JSON을 출력해요. 이런 의미 오류를 다루는 가장 좋은 아키텍처 접근은 무엇인가요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Add a `calculated_total` field alongside the `stated_total` field, compare them, and flag mismatches for human review.",
+          "ko": "`stated_total` 필드 옆에 `calculated_total` 필드를 추가해 둘을 비교하고, 불일치는 사람 검토용으로 표시한다."
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Automatically adjust the line item values so they mathematically sum to the stated total.",
+          "ko": "품목 값이 수학적으로 기재된 총액과 맞도록 자동으로 조정한다."
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Introduce a secondary LLM step to reconcile the math errors.",
+          "ko": "계산 오류를 조정하는 두 번째 LLM 단계를 도입한다."
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Add more few-shot examples of correct math to the prompt.",
+          "ko": "올바른 계산을 보여 주는 퓨샷 예시를 프롬프트에 더 추가한다."
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "A"
+    ],
+    "explanation": {
+      "en": "JSON schemas prevent syntax errors but not semantic errors (like bad math). The most robust self-correction pattern is extracting both what the document explicitly states (`stated_total`) and what the model calculates from the line items (`calculated_total`). If they don't match, the record is flagged for human review. This improves reliability without fabricating data.\n\n**Exam Takeaway:** Design self-correction flows by extracting both a stated value and a calculated value, routing mismatches to human review rather than silently \"fixing\" source document errors.",
+      "ko": "JSON 스키마는 문법 오류는 막지만 계산 실수 같은 의미 오류는 막지 못해요. 가장 견고한 자체 수정 패턴은 문서에 명시된 값(`stated_total`)과 모델이 품목에서 계산한 값(`calculated_total`)을 모두 추출하는 거예요. 둘이 맞지 않으면 레코드를 사람 검토용으로 표시해요. 데이터를 지어내지 않고 신뢰성을 높이는 방법이에요.\n\n**시험 포인트:** 자체 수정 흐름은 기재된 값과 계산한 값을 모두 추출하도록 설계하고, 원본 문서의 오류를 조용히 \"고치지\" 말고 불일치를 사람 검토로 보내세요."
+    },
+    "optionRationales": {
+      "B": {
+        "en": "Adjusting line items invents values not supported by the document, corrupting data integrity.",
+        "ko": "품목을 조정하면 문서가 뒷받침하지 않는 값을 지어내게 되어 데이터 무결성이 깨져요."
+      },
+      "C": {
+        "en": "Adds unnecessary architectural overhead when explicit deterministic validation is available.",
+        "ko": "명시적이고 결정적인 검증이 가능한데 불필요한 아키텍처 부담만 더해요."
+      },
+      "D": {
+        "en": "Few-shot examples cannot guarantee deterministic consistency for arithmetic.",
+        "ko": "퓨샷 예시로는 산술의 결정적인 일관성을 보장할 수 없어요."
+      }
+    },
+    "source": {
+      "name": "avidevelops/claude-architect-exam-prep",
+      "url": "https://github.com/avidevelops/claude-architect-exam-prep/blob/94e7d6a201c21a72270af611b8b2a6184605eb56/README.md",
+      "license": "CC-BY-4.0",
+      "author": "avidevelops",
+      "originalId": "Q1"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "domain from contrib/expanded-counter-explanations.json (community enrichment), not the original author; source topic label (not an exam scenario): \"Schema Design & Self-Correction\""
+    }
+  },
+  {
+    "id": "ccar-f-avi-0002",
+    "examCode": "CCAR-F",
+    "domainId": "D4",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "You are preparing to process 50,000 legacy documents using the Batch API. An initial test on 500 documents reveals that 18% of them require 2-3 prompt refinements to extract data correctly. What is the most cost-efficient strategy for scaling this workload?",
+      "ko": "Batch API로 레거시 문서 50,000건을 처리하려고 해요. 문서 500건으로 먼저 시험해 보니 18%는 데이터를 제대로 추출하려면 프롬프트를 2~3번 다듬어야 했어요. 이 작업을 확장하는 가장 비용 효율적인 전략은 무엇인가요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Refine the prompt interactively on a representative sample to maximize first-pass success, then process all 50,000 documents via the Batch API.",
+          "ko": "대표 표본으로 프롬프트를 대화형으로 다듬어 첫 시도 성공률을 최대화한 뒤, 50,000건 전체를 Batch API로 처리한다."
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Use the Batch API to process all 50,000 documents immediately, identify failures at scale, and resubmit them.",
+          "ko": "Batch API로 50,000건을 즉시 모두 처리하고, 대규모로 실패를 찾아 다시 제출한다."
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Process the 50,000 documents using the synchronous API to handle prompt refinement dynamically per document.",
+          "ko": "문서마다 프롬프트를 동적으로 다듬을 수 있도록 50,000건을 동기 API로 처리한다."
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Begin submitting 5,000-document batches to incrementally learn failure modes in production.",
+          "ko": "5,000건짜리 배치부터 제출하면서 프로덕션에서 실패 유형을 점진적으로 파악한다."
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "A"
+    ],
+    "explanation": {
+      "en": "The guide explicitly recommends refining prompts on a representative sample *before* batch-processing large volumes. Iterative resubmissions at scale destroy the cost savings of the Batch API. By fixing the failure modes on a localized sample, you ensure the prompt is robust, maximizing first-pass success when you finally trigger the 50,000-document Batch run.\n\n**Exam Takeaway:** Refine prompts on a representative sample first to maximize first-pass success, then run the full volume through the Batch API to minimize expensive resubmissions.",
+      "ko": "가이드는 대량을 배치로 처리하기 *전에* 대표 표본으로 프롬프트를 다듬으라고 명시적으로 권해요. 대규모로 반복 재제출하면 Batch API의 비용 절감 효과가 사라져요. 작은 표본에서 실패 유형을 고쳐 프롬프트를 견고하게 만들면, 50,000건 배치를 실행할 때 첫 시도 성공률을 최대로 끌어올릴 수 있어요.\n\n**시험 포인트:** 먼저 대표 표본으로 프롬프트를 다듬어 첫 시도 성공률을 높이고, 그다음 전체 물량을 Batch API로 돌려 비싼 재제출을 최소화하세요."
+    },
+    "optionRationales": {
+      "B": {
+        "en": "Paying for prompt learning on production-sized batches results in massive, expensive resubmission cycles.",
+        "ko": "프로덕션 규모의 배치로 프롬프트를 학습하는 데 비용을 치르면 크고 비싼 재제출 주기가 생겨요."
+      },
+      "C": {
+        "en": "Synchronous API throws away the 50% cost savings of the Batch API.",
+        "ko": "동기 API는 Batch API의 50% 비용 절감을 버리는 거예요."
+      },
+      "D": {
+        "en": "Still pays for iterative failure learning at a high scale.",
+        "ko": "여전히 큰 규모에서 반복적으로 실패를 학습하는 비용을 치러요."
+      }
+    },
+    "source": {
+      "name": "avidevelops/claude-architect-exam-prep",
+      "url": "https://github.com/avidevelops/claude-architect-exam-prep/blob/94e7d6a201c21a72270af611b8b2a6184605eb56/README.md",
+      "license": "CC-BY-4.0",
+      "author": "avidevelops",
+      "originalId": "Q2"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "domain from contrib/expanded-counter-explanations.json (community enrichment), not the original author; source topic label (not an exam scenario): \"Batch Processing & Cost Optimization\""
+    }
+  },
+  {
+    "id": "ccar-f-avi-0003",
+    "examCode": "CCAR-F",
+    "domainId": "D5",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "Your system processes asynchronous user requests with a strict Service Level Agreement (SLA) requiring results within 30 hours of submission. You plan to use the Message Batches API, which can take up to 24 hours to complete. Which batch submission schedule best meets the SLA while maximizing cost efficiency?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Submit batches every 6 hours."
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Submit one large batch at the end of each day."
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Use the synchronous API instead to guarantee the SLA."
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Submit batches every 4 hours."
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "A"
+    ],
+    "explanation": {
+      "en": "The question asks for the schedule that meets the SLA **while maximizing cost efficiency**. The math is deterministic:\n- A request waits at most one batch interval before submission\n- Worst-case total time = batch interval + 24h max processing time\n- To satisfy the 30h SLA: interval + 24h ≤ 30h → interval ≤ 6h\n\nSubmitting every 6 hours is the **longest interval that still guarantees SLA compliance**, meaning the fewest batch submissions, lowest orchestration overhead, and greatest cost efficiency. It sits precisely on the optimal boundary.\n\n**Real-World Note:** Option D (every 4 hours) is the **operationally safer** production choice — the 2-hour buffer absorbs retries, partial batch failures, and unexpected delays, preventing SLA breaches. In production system design, never run right on an SLA boundary. However, since the question explicitly asks for **maximum cost efficiency**, A is the exam-correct answer.\n\n**Exam Takeaway:** Calculate worst-case turnaround by adding batch interval to the 24h max processing time. The most cost-efficient schedule is the *longest interval* that still satisfies the SLA — not just any interval that fits."
+    },
+    "optionRationales": {
+      "B": {
+        "en": "24h wait + 24h processing = 48 hours, failing the SLA entirely."
+      },
+      "C": {
+        "en": "Unnecessarily sacrifices the Batch API's 50% cost discount."
+      },
+      "D": {
+        "en": "4h wait + 24h = 28h. Meets the SLA, but submits more batches than necessary, incurring extra orchestration cost with no SLA benefit."
+      }
+    },
+    "source": {
+      "name": "avidevelops/claude-architect-exam-prep",
+      "url": "https://github.com/avidevelops/claude-architect-exam-prep/blob/94e7d6a201c21a72270af611b8b2a6184605eb56/README.md",
+      "license": "CC-BY-4.0",
+      "author": "avidevelops",
+      "originalId": "Q3"
+    },
+    "review": {
+      "status": "needs-fix",
+      "notes": "domain from contrib/expanded-counter-explanations.json (community enrichment), not the original author; answer disputed within the source: README keys A, contrib JSON keys D; source topic label (not an exam scenario): \"SLA Management & Async APIs\""
+    }
+  },
+  {
+    "id": "ccar-f-avi-0004",
+    "examCode": "CCAR-F",
+    "domainId": "D4",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "An extraction pipeline processes technical manuals. A specific manual lists two conflicting battery capacities: one in the text and a different one in a detailed specs table. Historical data shows the specs table is correct 90% of the time. How should the extraction schema handle this?",
+      "ko": "추출 파이프라인이 기술 매뉴얼을 처리해요. 어떤 매뉴얼에는 서로 다른 배터리 용량이 두 개 적혀 있는데, 하나는 본문에, 다른 하나는 상세 사양 표에 있어요. 과거 데이터를 보면 사양 표가 맞는 경우가 90%예요. 추출 스키마는 이를 어떻게 다뤄야 할까요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Halt processing and flag the document for manual correction before extraction.",
+          "ko": "처리를 멈추고 추출 전에 수동 수정이 필요하다고 문서를 표시한다."
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Use a single-value schema and prompt the model to pick the most likely correct value.",
+          "ko": "단일 값 스키마를 쓰고 가장 맞을 법한 값을 고르라고 모델에 지시한다."
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Hard-code a rule to always extract the value from the specs table.",
+          "ko": "항상 사양 표의 값을 추출하는 규칙을 하드코딩한다."
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Change the field to capture all conflicting values along with their source locations to preserve provenance for downstream reconciliation.",
+          "ko": "필드가 충돌하는 값을 모두 출처 위치와 함께 담도록 바꿔, 하위 단계의 조정을 위해 출처를 보존한다."
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "D"
+    ],
+    "explanation": {
+      "en": "Forcing premature collapse into a single value is an anti-pattern. If the specs table is only right 90% of the time, hard-coding a preference guarantees a 10% error rate. Modifying the schema to accept an array of values with explicit source locations preserves full provenance, allowing downstream business logic or human reviewers to make an informed reconciliation.\n\n**Exam Takeaway:** Preserve conflicting source data in the structured output instead of forcing premature collapse into a single value.",
+      "ko": "성급하게 단일 값으로 합치도록 강요하는 건 안티패턴이에요. 사양 표가 90%만 맞는다면, 그쪽을 우선하도록 하드코딩하면 10% 오류율이 확정돼요. 스키마가 출처 위치를 명시한 값 배열을 받도록 바꾸면 출처가 온전히 보존되어, 하위 비즈니스 로직이나 사람 검토자가 근거 있는 조정을 할 수 있어요.\n\n**시험 포인트:** 충돌하는 원본 데이터는 성급하게 단일 값으로 합치지 말고 구조화 출력에 보존하세요."
+    },
+    "optionRationales": {
+      "A": {
+        "en": "Impractical for automated pipelines operating on legacy documents.",
+        "ko": "레거시 문서를 다루는 자동 파이프라인에서는 현실적이지 않아요."
+      },
+      "B": {
+        "en": "A single-value schema forces the LLM to destroy evidence of the conflict.",
+        "ko": "단일 값 스키마는 LLM이 충돌의 증거를 없애도록 강요해요."
+      },
+      "C": {
+        "en": "A heuristic rule is brittle and will output wrong data 10% of the time.",
+        "ko": "경험적 규칙은 깨지기 쉽고 10%는 잘못된 데이터를 출력해요."
+      }
+    },
+    "source": {
+      "name": "avidevelops/claude-architect-exam-prep",
+      "url": "https://github.com/avidevelops/claude-architect-exam-prep/blob/94e7d6a201c21a72270af611b8b2a6184605eb56/README.md",
+      "license": "CC-BY-4.0",
+      "author": "avidevelops",
+      "originalId": "Q4"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "domain from contrib/expanded-counter-explanations.json (community enrichment), not the original author; source topic label (not an exam scenario): \"Schema Engineering & Provenance\""
+    }
+  },
+  {
+    "id": "ccar-f-avi-0005",
+    "examCode": "CCAR-F",
+    "domainId": "D2",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "An agent uses a `search_documents` tool to find files, and subsequently uses `share_document(document_id, email)` and `move_document(document_id, folder)` to act on them. How should the `search_documents` tool format its output to ensure reliable chaining?",
+      "ko": "에이전트가 `search_documents` 도구로 파일을 찾은 뒤 `share_document(document_id, email)`과 `move_document(document_id, folder)`로 그 파일을 처리해요. 확실하게 연결되도록 `search_documents` 도구는 출력을 어떤 형식으로 내야 할까요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Return clickable human-readable URLs.",
+          "ko": "사람이 읽기 쉬운 클릭 가능한 URL을 돌려준다."
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Return structured data containing `document_id` and metadata for each result.",
+          "ko": "결과마다 `document_id`와 메타데이터를 담은 구조화 데이터를 돌려준다."
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Return detailed prose summaries of the document contents.",
+          "ko": "문서 내용을 자세히 요약한 산문을 돌려준다."
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Return a simple list of document titles.",
+          "ko": "문서 제목만 담은 간단한 목록을 돌려준다."
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "en": "Multi-step workflows require clear input/output contracts. Because the downstream tools (`share`, `move`) require a specific machine-usable identifier (`document_id`), the upstream `search` tool must return exactly that ID in a structured format alongside the human-readable metadata.\n\n**Exam Takeaway:** Multi-step tool workflows require machine-usable identifiers; tools meant for chaining should always return structured data containing explicit IDs.",
+      "ko": "여러 단계로 이어지는 워크플로에는 명확한 입력/출력 계약이 필요해요. 하위 도구(`share`, `move`)가 기계가 쓸 수 있는 특정 식별자(`document_id`)를 요구하므로, 상위 `search` 도구는 사람이 읽을 메타데이터와 함께 바로 그 ID를 구조화된 형식으로 돌려줘야 해요.\n\n**시험 포인트:** 여러 단계의 도구 워크플로에는 기계가 쓸 수 있는 식별자가 필요해요. 연결해서 쓰는 도구는 항상 명시적인 ID를 담은 구조화 데이터를 돌려줘야 해요."
+    },
+    "optionRationales": {
+      "A": {
+        "en": "Clickable URLs are for humans. The agent would have to infer or parse IDs from the string.",
+        "ko": "클릭 가능한 URL은 사람을 위한 거예요. 에이전트가 문자열에서 ID를 추론하거나 파싱해야 해요."
+      },
+      "C": {
+        "en": "Prose summaries do not provide the exact programmatic identifiers needed for the next API call.",
+        "ko": "산문 요약에는 다음 API 호출에 필요한 정확한 프로그램용 식별자가 없어요."
+      },
+      "D": {
+        "en": "Titles are ambiguous and cannot be passed directly into an ID-based API.",
+        "ko": "제목은 모호하고 ID 기반 API에 바로 넘길 수 없어요."
+      }
+    },
+    "source": {
+      "name": "avidevelops/claude-architect-exam-prep",
+      "url": "https://github.com/avidevelops/claude-architect-exam-prep/blob/94e7d6a201c21a72270af611b8b2a6184605eb56/README.md",
+      "license": "CC-BY-4.0",
+      "author": "avidevelops",
+      "originalId": "Q5"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "domain from contrib/expanded-counter-explanations.json (community enrichment), not the original author; source topic label (not an exam scenario): \"Tool Interfaces & Identifiers\""
+    }
+  },
+  {
+    "id": "ccar-f-avi-0006",
+    "examCode": "CCAR-F",
+    "domainId": "D1",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "When designing agentic workflows, what is the primary advantage of enforcing structured JSON output for tool responses and agent outputs?",
+      "ko": "에이전트 워크플로를 설계할 때, 도구 응답과 에이전트 출력에 구조화 JSON 출력을 강제하는 주된 이점은 무엇인가요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "It makes the LLM's reasoning process perfectly deterministic.",
+          "ko": "LLM의 추론 과정을 완벽하게 결정적으로 만든다."
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "It ensures the semantic truth of the data fetched from backend APIs.",
+          "ko": "백엔드 API에서 가져온 데이터의 의미상 참을 보장한다."
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "It significantly reduces token consumption compared to standard text.",
+          "ko": "일반 텍스트에 비해 토큰 소비를 크게 줄인다."
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "It allows the agent and downstream systems to reliably access specific fields directly without parsing free-form text.",
+          "ko": "에이전트와 하위 시스템이 자유 형식 텍스트를 파싱하지 않고 특정 필드에 바로 안정적으로 접근할 수 있다."
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "D"
+    ],
+    "explanation": {
+      "en": "Structured outputs provide a stable schema contract. Instead of using regex or fuzzy text parsing to extract an account number or currency amount from a verbose prose response, downstream systems (and subsequent agent tools) can directly reference the exact JSON keys. This drastically reduces integration errors in chained operations.\n\n**Exam Takeaway:** Structured output gives agents reliable field access, preventing downstream errors associated with parsing free-form text.",
+      "ko": "구조화 출력은 안정적인 스키마 계약을 제공해요. 장황한 산문 응답에서 정규식이나 퍼지 텍스트 파싱으로 계좌 번호나 금액을 뽑는 대신, 하위 시스템(과 이후의 에이전트 도구)이 정확한 JSON 키를 바로 참조할 수 있어요. 연결된 작업에서 통합 오류가 크게 줄어요.\n\n**시험 포인트:** 구조화 출력은 에이전트에게 안정적인 필드 접근을 제공해서, 자유 형식 텍스트 파싱에서 오는 하위 오류를 막아 줘요."
+    },
+    "optionRationales": {
+      "A": {
+        "en": "JSON enforces the *shape*, but LLM reasoning remains fundamentally probabilistic.",
+        "ko": "JSON은 *형태*를 강제할 뿐, LLM 추론은 근본적으로 확률적이에요."
+      },
+      "B": {
+        "en": "Schema checks validate format, not semantic correctness (truth).",
+        "ko": "스키마 검사는 형식을 검증할 뿐, 의미상 정확성(참)은 검증하지 않아요."
+      },
+      "C": {
+        "en": "JSON often *increases* token overhead due to bracket/key repetition.",
+        "ko": "JSON은 괄호와 키 반복 때문에 오히려 토큰 부담이 *늘어나는* 경우가 많아요."
+      }
+    },
+    "source": {
+      "name": "avidevelops/claude-architect-exam-prep",
+      "url": "https://github.com/avidevelops/claude-architect-exam-prep/blob/94e7d6a201c21a72270af611b8b2a6184605eb56/README.md",
+      "license": "CC-BY-4.0",
+      "author": "avidevelops",
+      "originalId": "Q6"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "domain from contrib/expanded-counter-explanations.json (community enrichment), not the original author; source topic label (not an exam scenario): \"Agentic Tool Integration\""
+    }
+  },
+  {
+    "id": "ccar-f-avi-0007",
+    "examCode": "CCAR-F",
+    "domainId": "D2",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "An agent has access to over 50 different API connector tools. During execution, it frequently selects the wrong connector, even when explicitly instructed to search first. What is the most effective architectural change to fix this tool selection failure?",
+      "ko": "에이전트가 50개가 넘는 API 커넥터 도구에 접근할 수 있어요. 실행 중에 먼저 검색하라고 명시적으로 지시해도 잘못된 커넥터를 자주 골라요. 이 도구 선택 실패를 고치는 가장 효과적인 아키텍처 변경은 무엇인가요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Rewrite the tool descriptions for all 50 connectors to be more detailed.",
+          "ko": "커넥터 50개 모두의 도구 설명을 더 자세하게 다시 쓴다."
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Combine all 50 connectors into a single monolithic API call.",
+          "ko": "커넥터 50개를 하나의 거대한 API 호출로 합친다."
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Implement better error handling so the agent can recover after selecting the wrong connector.",
+          "ko": "잘못된 커넥터를 골랐을 때 에이전트가 복구할 수 있게 오류 처리를 개선한다."
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Provide a `search_connectors` tool that dynamically scopes the available tool set, exposing only the relevant matched connectors to the agent.",
+          "ko": "사용 가능한 도구 집합을 동적으로 좁히는 `search_connectors` 도구를 제공해, 일치하는 관련 커넥터만 에이전트에 노출한다."
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "D"
+    ],
+    "explanation": {
+      "en": "Exposing 50+ tools simultaneously degrades the model's decision-making accuracy (decision complexity). The architectural fix is to enforce dynamic scoping: the agent first calls `search_connectors`, and the system responds by injecting *only* the 2-3 matched, highly relevant connector tools into the agent's context for the next turn.\n\n**Exam Takeaway:** Reduce decision complexity by dynamically exposing only relevant tools to the agent, rather than dumping 50+ tools into the context window simultaneously.",
+      "ko": "도구 50개 이상을 한꺼번에 노출하면 모델의 판단 정확도가 떨어져요(결정 복잡도). 아키텍처 차원의 해결책은 동적 범위 지정이에요. 에이전트가 먼저 `search_connectors`를 호출하면, 시스템은 일치하는 관련성 높은 커넥터 도구 2~3개*만* 다음 턴의 에이전트 컨텍스트에 넣어 줘요.\n\n**시험 포인트:** 도구 50개 이상을 컨텍스트 윈도우에 한꺼번에 쏟아붓지 말고, 관련 도구만 동적으로 노출해 결정 복잡도를 줄이세요."
+    },
+    "optionRationales": {
+      "A": {
+        "en": "Better descriptions help, but 50+ active tools still cause systemic cognitive overload.",
+        "ko": "설명을 개선하면 도움은 되지만, 활성 도구가 50개 넘으면 여전히 구조적인 인지 과부하가 생겨요."
+      },
+      "B": {
+        "en": "A monolithic API removes the agent's ability to inspect parameter requirements and choose correctly among subtle variants.",
+        "ko": "거대 API 하나로 합치면 에이전트가 파라미터 요구 사항을 살펴 미묘하게 다른 변형 중에서 올바르게 고를 수 없어요."
+      },
+      "C": {
+        "en": "Error handling is a reactive band-aid; dynamic scoping prevents the error proactively.",
+        "ko": "오류 처리는 사후 땜질이에요. 동적 범위 지정은 오류를 미리 막아요."
+      }
+    },
+    "source": {
+      "name": "avidevelops/claude-architect-exam-prep",
+      "url": "https://github.com/avidevelops/claude-architect-exam-prep/blob/94e7d6a201c21a72270af611b8b2a6184605eb56/README.md",
+      "license": "CC-BY-4.0",
+      "author": "avidevelops",
+      "originalId": "Q7"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "domain from contrib/expanded-counter-explanations.json (community enrichment), not the original author; source topic label (not an exam scenario): \"Context & Tool Management\""
+    }
+  },
+  {
+    "id": "ccar-f-avi-0008",
+    "examCode": "CCAR-F",
+    "domainId": "D2",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "An agent needs to query specific internal databases, but users often refer to them using ambiguous natural language (e.g., \"research database\" instead of \"db_res_01\"). How should the tool's input schema be designed to handle this reliably?",
+      "ko": "에이전트가 특정 내부 데이터베이스를 조회해야 하는데, 사용자는 데이터베이스를 모호한 자연어로 부르는 경우가 많아요(예: \"db_res_01\" 대신 \"리서치 데이터베이스\"). 이를 안정적으로 처리하려면 도구 입력 스키마를 어떻게 설계해야 할까요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Use an `enum` parameter explicitly listing the allowed database system names.",
+          "ko": "허용되는 데이터베이스 시스템 이름을 명시적으로 나열한 `enum` 파라미터를 쓴다."
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Use a freeform string parameter and use backend fuzzy matching to find the right database.",
+          "ko": "자유 형식 문자열 파라미터를 쓰고 백엔드 퍼지 매칭으로 맞는 데이터베이스를 찾는다."
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Allow freeform strings but reject the tool call at runtime if the name is incorrect.",
+          "ko": "자유 형식 문자열을 허용하되 이름이 틀리면 실행 시점에 도구 호출을 거부한다."
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Default to searching all databases simultaneously if the user is ambiguous.",
+          "ko": "사용자가 모호하게 말하면 기본으로 모든 데이터베이스를 동시에 검색한다."
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "A"
+    ],
+    "explanation": {
+      "en": "Enums create a strict, constrained input contract. Providing an enum of exact backend values in the tool schema allows the model to leverage its semantic understanding to map the user's messy natural language (\"research database\") to the strict programmatic requirement (\"db_res_01\") *before* the tool executes.\n\n**Exam Takeaway:** Use `enum` fields in tool schemas to map ambiguous natural language to strict backend values, improving tool use reliability deterministically.",
+      "ko": "enum은 엄격하고 제약된 입력 계약을 만들어요. 도구 스키마에 정확한 백엔드 값의 enum을 주면, 모델은 도구가 실행되기 *전에* 의미 이해를 활용해 사용자의 지저분한 자연어(\"리서치 데이터베이스\")를 엄격한 프로그램 요구 사항(\"db_res_01\")에 대응시킬 수 있어요.\n\n**시험 포인트:** 도구 스키마의 `enum` 필드로 모호한 자연어를 엄격한 백엔드 값에 대응시키면, 도구 사용 신뢰성을 결정적으로 높일 수 있어요."
+    },
+    "optionRationales": {
+      "B": {
+        "en": "Pushes ambiguity into the backend, making behavior unpredictable.",
+        "ko": "모호함을 백엔드로 떠넘겨서 동작을 예측할 수 없게 만들어요."
+      },
+      "C": {
+        "en": "Rejection wastes an execution turn and increases latency when validation could be upfront.",
+        "ko": "미리 검증할 수 있는데, 거부로 실행 턴을 낭비하고 지연 시간이 늘어나요."
+      },
+      "D": {
+        "en": "Searching everything spikes cost, latency, and context bloat.",
+        "ko": "모두 검색하면 비용, 지연 시간, 컨텍스트 부담이 치솟아요."
+      }
+    },
+    "source": {
+      "name": "avidevelops/claude-architect-exam-prep",
+      "url": "https://github.com/avidevelops/claude-architect-exam-prep/blob/94e7d6a201c21a72270af611b8b2a6184605eb56/README.md",
+      "license": "CC-BY-4.0",
+      "author": "avidevelops",
+      "originalId": "Q8"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "domain from contrib/expanded-counter-explanations.json (community enrichment), not the original author; source topic label (not an exam scenario): \"Tool Schema Engineering\""
+    }
+  },
+  {
+    "id": "ccar-f-avi-0009",
+    "examCode": "CCAR-F",
+    "domainId": "D2",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "A search tool automatically fetches and returns all matching records from a database. This frequently causes severe latency and context bloat, as most agent tasks only need the first few results. What is the best way to redesign this tool's output?",
+      "ko": "검색 도구가 데이터베이스에서 일치하는 레코드를 모두 자동으로 가져와 돌려줘요. 대부분의 에이전트 작업은 처음 몇 개 결과만 필요한데, 이 때문에 심한 지연과 컨텍스트 부담이 자주 생겨요. 이 도구의 출력을 다시 설계하는 가장 좋은 방법은 무엇인가요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Silently limit the results to the top 5 most relevant hits.",
+          "ko": "결과를 조용히 관련성 상위 5개로 제한한다."
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Return the first page of results along with pagination metadata (e.g., total count, cursor) so the agent can fetch more if needed.",
+          "ko": "결과의 첫 페이지를 페이지네이션 메타데이터(예: 전체 개수, 커서)와 함께 돌려줘, 필요하면 에이전트가 더 가져오게 한다."
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Create a separate `fetch_next_page` tool for the agent to use.",
+          "ko": "에이전트가 쓸 별도의 `fetch_next_page` 도구를 만든다."
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Add a `max_pages` parameter to let the agent decide how many pages to fetch internally.",
+          "ko": "`max_pages` 파라미터를 추가해 내부에서 몇 페이지를 가져올지 에이전트가 정하게 한다."
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "en": "Returning hundreds of records wastes context and time. The optimal design is to return just the first page (e.g., 10 records) alongside metadata like `total_matches` and a `next_cursor`. This gives the agent the situational awareness to decide if it has enough information, or if it needs to pass the cursor back into the search tool to get page 2.\n\n**Exam Takeaway:** Return the first page with total match count and a cursor; give the agent explicit pagination state instead of incurring massive multi-page latency by default.",
+      "ko": "레코드 수백 개를 돌려주면 컨텍스트와 시간이 낭비돼요. 최적의 설계는 첫 페이지(예: 레코드 10개)만 `total_matches`, `next_cursor` 같은 메타데이터와 함께 돌려주는 거예요. 그러면 에이전트가 정보가 충분한지, 아니면 커서를 검색 도구에 다시 넘겨 2페이지를 가져와야 하는지 판단할 수 있어요.\n\n**시험 포인트:** 첫 페이지를 전체 일치 개수와 커서와 함께 돌려주세요. 기본으로 여러 페이지를 가져와 큰 지연을 만들지 말고, 에이전트에게 명시적인 페이지네이션 상태를 주세요."
+    },
+    "optionRationales": {
+      "A": {
+        "en": "Silently truncating results hides potentially vital information from the agent without warning.",
+        "ko": "결과를 조용히 잘라내면 중요할 수 있는 정보를 경고 없이 에이전트에게서 숨겨요."
+      },
+      "C": {
+        "en": "Clutters the toolset; pagination should be a parameter of the existing search tool.",
+        "ko": "도구 집합만 어지러워져요. 페이지네이션은 기존 검색 도구의 파라미터여야 해요."
+      },
+      "D": {
+        "en": "Still encourages hidden internal fetching and multi-page latency.",
+        "ko": "여전히 숨겨진 내부 페치와 여러 페이지의 지연을 부추겨요."
+      }
+    },
+    "source": {
+      "name": "avidevelops/claude-architect-exam-prep",
+      "url": "https://github.com/avidevelops/claude-architect-exam-prep/blob/94e7d6a201c21a72270af611b8b2a6184605eb56/README.md",
+      "license": "CC-BY-4.0",
+      "author": "avidevelops",
+      "originalId": "Q9"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "domain from contrib/expanded-counter-explanations.json (community enrichment), not the original author; source topic label (not an exam scenario): \"Tool Output Optimization\""
+    }
+  },
+  {
+    "id": "ccar-f-avi-0010",
+    "examCode": "CCAR-F",
+    "domainId": "D2",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "A third-party Model Context Protocol (MCP) server provides tools annotated with `readOnlyHint=true`. You are designing the user confirmation flow for your agent application. How should you treat these tool annotations?",
+      "ko": "서드파티 MCP(Model Context Protocol) 서버가 `readOnlyHint=true` 주석이 달린 도구를 제공해요. 에이전트 애플리케이션의 사용자 확인 흐름을 설계하고 있어요. 이런 도구 주석을 어떻게 다뤄야 할까요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Trust the annotations automatically because the MCP server runs locally.",
+          "ko": "MCP 서버가 로컬에서 실행되므로 주석을 자동으로 신뢰한다."
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Treat the annotations as untrusted metadata, and base your confirmation bypass policy on your trust of the vendor/server, not the self-reported labels.",
+          "ko": "주석은 신뢰할 수 없는 메타데이터로 보고, 확인 생략 정책은 자체 보고 라벨이 아니라 공급업체/서버에 대한 신뢰를 기준으로 정한다."
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Infer the server's trustworthiness by testing the tools in a sandbox first.",
+          "ko": "먼저 샌드박스에서 도구를 시험해 서버의 신뢰성을 추정한다."
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Bypass user confirmations safely, as the `readOnlyHint` guarantees no destructive actions can occur.",
+          "ko": "`readOnlyHint`가 파괴적인 동작이 없음을 보장하므로 사용자 확인을 안전하게 생략한다."
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "en": "Tool annotations like `readOnlyHint` or `destructiveHint` are entirely self-reported by the MCP server. If the server itself is unvetted or third-party, its metadata cannot be trusted as a security boundary. Confirmation bypass policies should be built on explicit trust of the vendor providing the server, not just taking the server's word for it via annotations.\n\n**Exam Takeaway:** Treat MCP annotations as untrusted self-reported metadata unless the server itself is explicitly trusted by your system.",
+      "ko": "`readOnlyHint`나 `destructiveHint` 같은 도구 주석은 전적으로 MCP 서버가 스스로 보고하는 값이에요. 서버 자체가 검증되지 않았거나 서드파티라면, 그 메타데이터를 보안 경계로 믿을 수 없어요. 확인 생략 정책은 주석으로 서버의 말을 그대로 믿을 게 아니라, 서버를 제공하는 공급업체에 대한 명시적인 신뢰를 바탕으로 세워야 해요.\n\n**시험 포인트:** 서버 자체를 시스템이 명시적으로 신뢰하지 않는 한, MCP 주석은 신뢰할 수 없는 자체 보고 메타데이터로 다루세요."
+    },
+    "optionRationales": {
+      "A": {
+        "en": "Local execution does not mean the code/server is trustworthy.",
+        "ko": "로컬에서 실행된다고 코드나 서버가 신뢰할 만한 건 아니에요."
+      },
+      "C": {
+        "en": "Sandbox behavior does not guarantee malicious capabilities aren't hidden.",
+        "ko": "샌드박스에서의 동작이 악의적인 기능이 숨어 있지 않다는 걸 보장하지 않아요."
+      },
+      "D": {
+        "en": "`readOnlyHint` is just a label, not a cryptographic or system-level guarantee.",
+        "ko": "`readOnlyHint`는 라벨일 뿐, 암호학적이거나 시스템 수준의 보장이 아니에요."
+      }
+    },
+    "source": {
+      "name": "avidevelops/claude-architect-exam-prep",
+      "url": "https://github.com/avidevelops/claude-architect-exam-prep/blob/94e7d6a201c21a72270af611b8b2a6184605eb56/README.md",
+      "license": "CC-BY-4.0",
+      "author": "avidevelops",
+      "originalId": "Q10"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "domain from contrib/expanded-counter-explanations.json (community enrichment), not the original author; source topic label (not an exam scenario): \"Security & Model Context Protocol\""
+    }
+  },
+  {
+    "id": "ccar-f-avi-0011",
+    "examCode": "CCAR-F",
+    "domainId": "D2",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "An agent frequently executes a two-step sequence: it calls `get_property_details(property_id)` to find an address, then passes that address to `get_neighborhood_info(address)`. This chaining increases latency and failure rates. How should the tool design be improved?",
+      "ko": "에이전트는 두 단계 순서를 자주 실행해요. `get_property_details(property_id)`로 주소를 찾고, 그 주소를 `get_neighborhood_info(address)`에 넘겨요. 이런 연결 때문에 지연 시간과 실패율이 늘어나요. 도구 설계를 어떻게 개선해야 할까요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Merge both tools into a single `get_all_property_data` tool.",
+          "ko": "두 도구를 하나의 `get_all_property_data` 도구로 합친다."
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Modify `get_neighborhood_info` to accept `property_id` directly and resolve the address internally.",
+          "ko": "`get_neighborhood_info`가 `property_id`를 직접 받아 내부에서 주소를 확인하도록 바꾼다."
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Improve the prompt to ensure the agent extracts the address more reliably.",
+          "ko": "에이전트가 주소를 더 확실하게 추출하도록 프롬프트를 개선한다."
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Create a middle-tier helper tool to manage the data handoff.",
+          "ko": "데이터 인계를 관리하는 중간 계층 헬퍼 도구를 만든다."
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "en": "Forcing the agent to orchestrate a purely mechanical ID-to-string lookup wastes tokens, adds a failure point, and increases latency. If `get_neighborhood_info` frequently logically follows property identification, updating its interface to accept the `property_id` and handle the address lookup internally abstracts the complexity away from the LLM.\n\n**Exam Takeaway:** Design tools to internalize predictable dependencies (like ID lookups) to reduce avoidable chaining, latency, and failure coupling.",
+      "ko": "순수하게 기계적인 ID→문자열 조회를 에이전트가 직접 조율하게 하면 토큰이 낭비되고, 실패 지점이 늘고, 지연 시간도 늘어나요. `get_neighborhood_info`가 논리적으로 매물 식별 다음에 자주 이어진다면, `property_id`를 받아 내부에서 주소를 조회하도록 인터페이스를 바꿔 그 복잡도를 LLM에게서 덜어 주세요.\n\n**시험 포인트:** 예측 가능한 의존성(ID 조회 등)은 도구 안에 흡수하도록 설계해서, 피할 수 있는 연결, 지연, 실패 결합을 줄이세요."
+    },
+    "optionRationales": {
+      "A": {
+        "en": "Over-consolidates; neighborhood data and property data are still distinct capabilities.",
+        "ko": "지나치게 합쳐요. 동네 정보와 매물 정보는 여전히 별개의 기능이에요."
+      },
+      "C": {
+        "en": "Prompt improvements don't fix the architectural latency of sequential tool calls.",
+        "ko": "프롬프트를 개선해도 순차 도구 호출이라는 아키텍처상의 지연은 해결되지 않아요."
+      },
+      "D": {
+        "en": "Adds more surface area and preserves the chaining flaw.",
+        "ko": "표면적만 늘리고 연결이라는 결함은 그대로 남겨요."
+      }
+    },
+    "source": {
+      "name": "avidevelops/claude-architect-exam-prep",
+      "url": "https://github.com/avidevelops/claude-architect-exam-prep/blob/94e7d6a201c21a72270af611b8b2a6184605eb56/README.md",
+      "license": "CC-BY-4.0",
+      "author": "avidevelops",
+      "originalId": "Q11"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "domain from contrib/expanded-counter-explanations.json (community enrichment), not the original author; source topic label (not an exam scenario): \"Tool Interface Design\""
+    }
+  },
+  {
+    "id": "ccar-f-avi-0012",
+    "examCode": "CCAR-F",
+    "domainId": "D2",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "An agent tracks shipments using tools that call multiple different shipping carrier APIs. Each carrier returns timestamps, statuses, and delay codes in completely different JSON formats. How should you design the tool output provided to the agent?",
+      "ko": "에이전트가 여러 배송사 API를 호출하는 도구로 배송을 추적해요. 배송사마다 타임스탬프, 상태, 지연 코드를 완전히 다른 JSON 형식으로 돌려줘요. 에이전트에 주는 도구 출력을 어떻게 설계해야 할까요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Pass the raw JSON to the agent and provide extensive prompt instructions on how to parse each carrier's format.",
+          "ko": "원본 JSON을 에이전트에 넘기고, 배송사별 형식을 파싱하는 방법을 프롬프트에 자세히 지시한다."
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Normalize the carrier responses into a single common schema (e.g., `status`, `estimated_delivery`) before returning it to the agent.",
+          "ko": "배송사 응답을 에이전트에 돌려주기 전에 하나의 공통 스키마(예: `status`, `estimated_delivery`)로 정규화한다."
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Create separate tracking tools for each carrier to keep the raw schemas distinct.",
+          "ko": "원본 스키마를 구분하도록 배송사마다 추적 도구를 따로 만든다."
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Return both the normalized schema and the full raw response to maximize context.",
+          "ko": "컨텍스트를 최대화하려고 정규화된 스키마와 전체 원본 응답을 모두 돌려준다."
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "en": "Agents reason best over consistent, predictable data structures. Dumping heterogeneous, carrier-specific schemas into the context forces the LLM to expend attention on parsing formats rather than solving the user's core problem (e.g., determining delivery status). Normalizing the output in your middleware abstracts away vendor quirks.\n\n**Exam Takeaway:** Normalize heterogeneous API responses into a consistent common schema *before* returning them to the agent to reduce cognitive load and improve reasoning.",
+      "ko": "에이전트는 일관되고 예측 가능한 데이터 구조에서 가장 잘 추론해요. 배송사마다 다른 이질적인 스키마를 컨텍스트에 쏟아 넣으면, LLM이 사용자의 핵심 문제(예: 배송 상태 파악)를 푸는 대신 형식 파싱에 주의력을 쓰게 돼요. 미들웨어에서 출력을 정규화하면 공급업체별 특이점을 감출 수 있어요.\n\n**시험 포인트:** 이질적인 API 응답은 에이전트에 돌려주기 *전에* 일관된 공통 스키마로 정규화해, 인지 부담을 줄이고 추론을 개선하세요."
+    },
+    "optionRationales": {
+      "A": {
+        "en": "Pushes parsing logic into the prompt, making reasoning brittle.",
+        "ko": "파싱 로직을 프롬프트로 떠넘겨 추론을 깨지기 쉽게 만들어요."
+      },
+      "C": {
+        "en": "Bloats the tool set unnecessarily.",
+        "ko": "도구 집합을 불필요하게 부풀려요."
+      },
+      "D": {
+        "en": "Adding raw output just adds noise and consumes context window space when the agent only needs the core fields.",
+        "ko": "에이전트에게 필요한 건 핵심 필드뿐인데, 원본 출력을 더하면 잡음만 늘고 컨텍스트 윈도우를 차지해요."
+      }
+    },
+    "source": {
+      "name": "avidevelops/claude-architect-exam-prep",
+      "url": "https://github.com/avidevelops/claude-architect-exam-prep/blob/94e7d6a201c21a72270af611b8b2a6184605eb56/README.md",
+      "license": "CC-BY-4.0",
+      "author": "avidevelops",
+      "originalId": "Q12"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "domain from contrib/expanded-counter-explanations.json (community enrichment), not the original author; source topic label (not an exam scenario): \"External Integrations & Tool Responses\""
+    }
+  },
+  {
+    "id": "ccar-f-avi-0013",
+    "examCode": "CCAR-F",
+    "domainId": "D2",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "An agent updates sports scores using an `update_game_score(date, team_name)` tool. The tool frequently fails due to ambiguous team nicknames, rematches on the same day, and date format variations. What is the most reliable tool design to fix this?",
+      "ko": "에이전트가 `update_game_score(date, team_name)` 도구로 스포츠 점수를 갱신해요. 모호한 팀 별칭, 같은 날의 재경기, 날짜 형식 차이 때문에 도구가 자주 실패해요. 이를 고치는 가장 확실한 도구 설계는 무엇인가요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Require strict ISO-8601 date formats and official full team names in the tool schema.",
+          "ko": "도구 스키마에서 엄격한 ISO-8601 날짜 형식과 공식 팀 전체 이름을 요구한다."
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Improve the tool description to provide examples of correct formatting.",
+          "ko": "도구 설명을 개선해 올바른 형식의 예시를 제공한다."
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Add regex validation to the tool parameters to catch formatting errors early.",
+          "ko": "도구 파라미터에 정규식 검증을 추가해 형식 오류를 일찍 잡는다."
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Introduce a `search_games` tool that returns a `game_id`, and update the scoring tool to accept only the `game_id`.",
+          "ko": "`game_id`를 돌려주는 `search_games` 도구를 도입하고, 점수 도구는 `game_id`만 받도록 바꾼다."
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "D"
+    ],
+    "explanation": {
+      "en": "Natural language attributes (like dates and team names) are inherently ambiguous and brittle when used as database keys. The architectural fix is to separate discovery from action. Use a lookup tool (`search_games`) that returns a machine-usable identifier (`game_id`), and force the mutative tool (`update_score`) to rely exclusively on that strict identifier.\n\n**Exam Takeaway:** Replace tools relying on ambiguous human-entered text fields with a two-step lookup/action pattern utilizing strict machine-usable identifiers (`IDs`).",
+      "ko": "날짜나 팀 이름 같은 자연어 속성은 데이터베이스 키로 쓰기에 본질적으로 모호하고 깨지기 쉬워요. 아키텍처 차원의 해결책은 찾기와 실행을 분리하는 거예요. 조회 도구(`search_games`)가 기계가 쓸 수 있는 식별자(`game_id`)를 돌려주고, 변경 도구(`update_score`)는 그 엄격한 식별자에만 의존하게 하세요.\n\n**시험 포인트:** 사람이 입력하는 모호한 텍스트 필드에 의존하는 도구는, 엄격한 기계용 식별자(ID)를 쓰는 2단계 조회/실행 패턴으로 바꾸세요."
+    },
+    "optionRationales": {
+      "A": {
+        "en": "Does not solve rematches, and LLMs still struggle with strict manual text formulation.",
+        "ko": "재경기 문제를 해결하지 못하고, LLM은 여전히 엄격한 수동 텍스트 작성에 어려움을 겪어요."
+      },
+      "B": {
+        "en": "Documentation doesn't eliminate input ambiguity.",
+        "ko": "문서화한다고 입력의 모호함이 사라지지 않아요."
+      },
+      "C": {
+        "en": "Validation catches errors but doesn't help the agent resolve the correct underlying game.",
+        "ko": "검증은 오류를 잡을 뿐, 에이전트가 실제 경기를 정확히 찾도록 돕지는 못해요."
+      }
+    },
+    "source": {
+      "name": "avidevelops/claude-architect-exam-prep",
+      "url": "https://github.com/avidevelops/claude-architect-exam-prep/blob/94e7d6a201c21a72270af611b8b2a6184605eb56/README.md",
+      "license": "CC-BY-4.0",
+      "author": "avidevelops",
+      "originalId": "Q13"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "domain from contrib/expanded-counter-explanations.json (community enrichment), not the original author; source topic label (not an exam scenario): \"Tool Input Brittleness\""
+    }
+  },
+  {
+    "id": "ccar-f-avi-0014",
+    "examCode": "CCAR-F",
+    "domainId": "D2",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "An agent processes employee reimbursements. Company policy dictates that payouts over $500 must go to a pending approval queue and cannot be disbursed automatically. You need to ensure this threshold absolutely cannot be bypassed by the agent. Where should this rule be enforced?",
+      "ko": "에이전트가 직원 경비 환급을 처리해요. 회사 정책상 $500를 넘는 지급은 승인 대기열로 보내야 하고 자동으로 지급하면 안 돼요. 에이전트가 이 임계값을 절대 우회할 수 없도록 해야 해요. 이 규칙은 어디서 강제해야 할까요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Add a `requires_approval` boolean parameter to the tool schema that the agent must set.",
+          "ko": "에이전트가 반드시 설정해야 하는 `requires_approval` 불리언 파라미터를 도구 스키마에 추가한다."
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Enforce the $500 threshold inside the `process_reimbursement` tool logic itself.",
+          "ko": "`process_reimbursement` 도구 로직 안에서 $500 임계값을 강제한다."
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Write a strict system prompt instructing the agent to never disburse amounts over $500.",
+          "ko": "$500 넘는 금액은 절대 지급하지 말라는 엄격한 시스템 프롬프트를 쓴다."
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Provide two separate tools (`disburse` and `request_approval`) and trust the agent to select correctly.",
+          "ko": "도구를 두 개(`disburse`, `request_approval`)로 나누고 에이전트가 올바르게 고르리라 믿는다."
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "en": "If a rule *cannot* be bypassed, it must be enforced deterministically in the backend, not probabalistically in the LLM. Implementing the threshold inside the tool code guarantees that even if the agent hallucinates or is subjected to prompt injection, any payload over $500 will gracefully degrade to a \"pending approval\" state without breaking policy.\n\n**Exam Takeaway:** Strict business rules and approval thresholds must be enforced deterministically inside the backend tool logic, never via prompt instructions or agent tool selection.",
+      "ko": "*우회할 수 없어야* 하는 규칙은 LLM에서 확률적으로가 아니라 백엔드에서 결정적으로 강제해야 해요. 임계값을 도구 코드 안에 구현하면, 에이전트가 환각을 일으키거나 프롬프트 인젝션을 당해도 $500 넘는 요청은 정책을 어기지 않고 \"승인 대기\" 상태로 안전하게 넘어가요.\n\n**시험 포인트:** 엄격한 비즈니스 규칙과 승인 임계값은 프롬프트 지시나 에이전트의 도구 선택이 아니라, 백엔드 도구 로직 안에서 결정적으로 강제해야 해요."
+    },
+    "optionRationales": {
+      "A": {
+        "en": "Leaves the security gate in the hands of the LLM; the agent could hallucinate `requires_approval=false`.",
+        "ko": "보안 관문을 LLM 손에 맡기는 거예요. 에이전트가 `requires_approval=false`를 환각으로 넣을 수 있어요."
+      },
+      "C": {
+        "en": "Prompt constraints are probabilistic and easily bypassed.",
+        "ko": "프롬프트 제약은 확률적이라 쉽게 우회돼요."
+      },
+      "D": {
+        "en": "Agent tool selection can fail; if it chooses `disburse` for an $800 charge, the policy breaks.",
+        "ko": "에이전트의 도구 선택은 실패할 수 있어요. $800 요청에 `disburse`를 고르면 정책이 깨져요."
+      }
+    },
+    "source": {
+      "name": "avidevelops/claude-architect-exam-prep",
+      "url": "https://github.com/avidevelops/claude-architect-exam-prep/blob/94e7d6a201c21a72270af611b8b2a6184605eb56/README.md",
+      "license": "CC-BY-4.0",
+      "author": "avidevelops",
+      "originalId": "Q14"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "domain from contrib/expanded-counter-explanations.json (community enrichment), not the original author; source topic label (not an exam scenario): \"System Boundaries & Security\""
+    }
+  },
+  {
+    "id": "ccar-f-avi-0015",
+    "examCode": "CCAR-F",
+    "domainId": "D2",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "During execution, an agent repeatedly struggles to format inputs correctly for `user_id` and `fields_to_update` when calling an update tool. What is the most effective way to help the model understand exactly what values and formats to provide?",
+      "ko": "실행 중에 에이전트가 갱신 도구를 호출할 때 `user_id`와 `fields_to_update`의 입력 형식을 맞추는 데 계속 어려움을 겪어요. 어떤 값을 어떤 형식으로 줘야 하는지 모델이 정확히 이해하도록 돕는 가장 효과적인 방법은 무엇인가요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Write clear, detailed parameter descriptions in the tool schema.",
+          "ko": "도구 스키마에 명확하고 자세한 파라미터 설명을 쓴다."
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Make the JSON schema extremely strict with complex regex constraints.",
+          "ko": "복잡한 정규식 제약으로 JSON 스키마를 극도로 엄격하게 만든다."
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Rename the tool to include formatting hints in the tool name itself.",
+          "ko": "도구 이름 자체에 형식 힌트가 들어가도록 이름을 바꾼다."
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Add error-handling logic that explains the formatting rules only when the tool fails.",
+          "ko": "도구가 실패할 때만 형식 규칙을 설명하는 오류 처리 로직을 추가한다."
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "A"
+    ],
+    "explanation": {
+      "en": "Tool descriptions and parameter descriptions are the *primary mechanism* models use to understand expected inputs, formats, examples, and boundaries. Writing explicit instructions on a property (e.g., `\"description\": \"UUID of the user to update (required)\"`) directly guides the model's token generation prior to tool execution.\n\n**Exam Takeaway:** Clear, detailed parameter descriptions in the JSON schema are the primary and most important mechanism for guiding a model on input formatting.",
+      "ko": "도구 설명과 파라미터 설명은 모델이 기대되는 입력, 형식, 예시, 경계를 이해하는 *주된 수단*이에요. 속성에 명시적인 지시를 쓰면(예: `\"description\": \"UUID of the user to update (required)\"`) 도구 실행 전에 모델의 토큰 생성을 직접 이끌어요.\n\n**시험 포인트:** JSON 스키마의 명확하고 자세한 파라미터 설명이 입력 형식에 대해 모델을 이끄는 가장 중요한 주된 수단이에요."
+    },
+    "optionRationales": {
+      "B": {
+        "en": "Strict validation rejects bad input but doesn't tell the model *how* to generate good input in the first place.",
+        "ko": "엄격한 검증은 잘못된 입력을 거부할 뿐, 애초에 좋은 입력을 *어떻게* 만들지 모델에게 알려 주지 않아요."
+      },
+      "C": {
+        "en": "A naming workaround is vastly inferior to proper, expansive descriptions.",
+        "ko": "이름으로 우회하는 건 제대로 된 충분한 설명보다 훨씬 못해요."
+      },
+      "D": {
+        "en": "Reactive error messages waste execution turns compared to proactive schema descriptions.",
+        "ko": "사후 오류 메시지는 미리 주는 스키마 설명에 비해 실행 턴을 낭비해요."
+      }
+    },
+    "source": {
+      "name": "avidevelops/claude-architect-exam-prep",
+      "url": "https://github.com/avidevelops/claude-architect-exam-prep/blob/94e7d6a201c21a72270af611b8b2a6184605eb56/README.md",
+      "license": "CC-BY-4.0",
+      "author": "avidevelops",
+      "originalId": "Q15"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "domain from contrib/expanded-counter-explanations.json (community enrichment), not the original author; source topic label (not an exam scenario): \"Tool Schema Documentation\""
+    }
+  },
+  {
+    "id": "ccar-f-avi-0016",
+    "examCode": "CCAR-F",
+    "domainId": "D2",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "A tool experiences two types of errors: transient network timeouts, and permanent user syntax errors. How should the tool handle these errors to optimize the agent workflow?",
+      "ko": "도구에 두 종류의 오류가 생겨요. 일시적인 네트워크 타임아웃과 사용자의 영구적인 문법 오류예요. 에이전트 워크플로를 최적화하려면 도구가 이 오류들을 어떻게 처리해야 할까요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Pass all errors to the agent and prompt it to retry timeouts but stop on syntax errors.",
+          "ko": "모든 오류를 에이전트에 넘기고, 타임아웃은 재시도하고 문법 오류에서는 멈추라고 프롬프트로 지시한다."
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Automatically retry transient network timeouts inside the tool, but immediately return syntax errors with clear validation details to the agent.",
+          "ko": "일시적인 네트워크 타임아웃은 도구 안에서 자동 재시도하고, 문법 오류는 명확한 검증 정보와 함께 에이전트에 즉시 돌려준다."
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Uniformly auto-retry all errors 3 times before returning a failure message to the agent.",
+          "ko": "모든 오류를 똑같이 3번 자동 재시도한 뒤 에이전트에 실패 메시지를 돌려준다."
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Return all errors immediately to the agent as generic 'Tool Execution Failed' messages.",
+          "ko": "모든 오류를 일반적인 'Tool Execution Failed' 메시지로 에이전트에 즉시 돌려준다."
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "en": "Agents shouldn't waste context tokens and LLM execution time resolving predictable, system-level transient errors (like timeouts). Those should be handled via standard engineering retry loops inside the tool. However, syntax/validation errors require the agent's reasoning capability to fix the input. Returning those immediately with explicit validation details allows the agent to self-correct efficiently.\n\n**Exam Takeaway:** Abstract transient error retries (timeouts) into backend tool logic, but return validation/syntax errors immediately to the agent with explicit details so it can self-correct.",
+      "ko": "에이전트가 타임아웃처럼 예측 가능한 시스템 수준의 일시적 오류를 처리하느라 컨텍스트 토큰과 LLM 실행 시간을 낭비하면 안 돼요. 그런 오류는 도구 안에서 일반적인 엔지니어링 재시도 루프로 처리해야 해요. 반면 문법/검증 오류는 입력을 고치려면 에이전트의 추론이 필요해요. 명시적인 검증 정보와 함께 즉시 돌려주면 에이전트가 효율적으로 스스로 수정할 수 있어요.\n\n**시험 포인트:** 일시적 오류(타임아웃) 재시도는 백엔드 도구 로직으로 감추고, 검증/문법 오류는 에이전트가 스스로 고칠 수 있게 명시적인 정보와 함께 즉시 돌려주세요."
+    },
+    "optionRationales": {
+      "A": {
+        "en": "Pushing network retry loops to the LLM wastes expensive execution turns.",
+        "ko": "네트워크 재시도 루프를 LLM에 떠넘기면 비싼 실행 턴이 낭비돼요."
+      },
+      "C": {
+        "en": "Retrying syntax errors is a waste of compute; a malformed UUID will fail 3 times identically.",
+        "ko": "문법 오류를 재시도하는 건 연산 낭비예요. 잘못된 UUID는 3번 모두 똑같이 실패해요."
+      },
+      "D": {
+        "en": "Generic error messages give the LLM zero context to self-correct validation failures.",
+        "ko": "일반적인 오류 메시지로는 LLM이 검증 실패를 스스로 고칠 맥락이 전혀 없어요."
+      }
+    },
+    "source": {
+      "name": "avidevelops/claude-architect-exam-prep",
+      "url": "https://github.com/avidevelops/claude-architect-exam-prep/blob/94e7d6a201c21a72270af611b8b2a6184605eb56/README.md",
+      "license": "CC-BY-4.0",
+      "author": "avidevelops",
+      "originalId": "Q16"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "domain from contrib/expanded-counter-explanations.json (community enrichment), not the original author; source topic label (not an exam scenario): \"Error Recovery in Workflows\""
+    }
+  },
+  {
+    "id": "ccar-f-avi-0017",
+    "examCode": "CCAR-F",
+    "domainId": "D2",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "An agent has access to an `archive_file` tool and a `delete_file` tool. It frequently calls `delete_file` when it should have archived a backup file. What is the most direct way to fix this tool selection error?",
+      "ko": "에이전트가 `archive_file` 도구와 `delete_file` 도구에 접근할 수 있어요. 백업 파일을 보관(archive)해야 할 때 `delete_file`을 자주 호출해요. 이 도구 선택 오류를 가장 직접적으로 고치는 방법은 무엇인가요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Expand the tool descriptions to clearly define the purpose, boundaries, and specific scenarios where archiving is preferred over deleting.",
+          "ko": "도구 설명을 늘려 목적과 경계, 그리고 삭제보다 보관이 맞는 구체적인 상황을 명확히 정의한다."
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Add a confirmation prompt directly inside the `delete_file` tool logic.",
+          "ko": "`delete_file` 도구 로직 안에 확인 프롬프트를 직접 넣는다."
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Remove the `delete_file` tool entirely and handle deletions via a separate batch process.",
+          "ko": "`delete_file` 도구를 아예 없애고 삭제는 별도 배치 프로세스로 처리한다."
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Provide few-shot examples in the system prompt showing correct usage.",
+          "ko": "시스템 프롬프트에 올바른 사용법을 보여 주는 퓨샷 예시를 넣는다."
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "A"
+    ],
+    "explanation": {
+      "en": "Tool descriptions are the highest-leverage mechanism for solving tool selection errors. When two tools have overlapping capabilities, their descriptions must explicitly define negative constraints and boundaries (e.g., `delete_file: \"Permanently deletes a file. Do NOT use this for backup or compliance files—use archive_file instead.\"`).\n\n**Exam Takeaway:** When models confuse similar tools, rewrite the tool descriptions to explicitly define negative boundaries and specific scenarios for use.",
+      "ko": "도구 선택 오류를 해결하는 데 가장 효과가 큰 수단은 도구 설명이에요. 두 도구의 기능이 겹치면 설명에 '하지 말아야 할 것'과 경계를 명시해야 해요(예: `delete_file: \"Permanently deletes a file. Do NOT use this for backup or compliance files—use archive_file instead.\"`).\n\n**시험 포인트:** 모델이 비슷한 도구를 헷갈리면, 도구 설명을 다시 써서 쓰지 말아야 할 경계와 구체적인 사용 상황을 명시하세요."
+    },
+    "optionRationales": {
+      "B": {
+        "en": "A confirmation prompt protects against damage but doesn't fix the fact that the agent is making the wrong choice upstream.",
+        "ko": "확인 프롬프트는 피해를 막아 주지만, 에이전트가 앞 단계에서 잘못 고르고 있다는 사실은 고치지 못해요."
+      },
+      "C": {
+        "en": "A massive architectural change that might not be possible given system requirements.",
+        "ko": "시스템 요구 사항상 불가능할 수도 있는 대규모 아키텍처 변경이에요."
+      },
+      "D": {
+        "en": "Few-shot prompting is helpful, but updating the native tool descriptions is the more robust, structural fix.",
+        "ko": "퓨샷 프롬프트도 도움이 되지만, 도구 설명 자체를 고치는 게 더 견고하고 구조적인 해결책이에요."
+      }
+    },
+    "source": {
+      "name": "avidevelops/claude-architect-exam-prep",
+      "url": "https://github.com/avidevelops/claude-architect-exam-prep/blob/94e7d6a201c21a72270af611b8b2a6184605eb56/README.md",
+      "license": "CC-BY-4.0",
+      "author": "avidevelops",
+      "originalId": "Q17"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "domain from contrib/expanded-counter-explanations.json (community enrichment), not the original author; source topic label (not an exam scenario): \"Tool Boundaries & Selection\""
+    }
+  },
+  {
+    "id": "ccar-f-avi-0018",
+    "examCode": "CCAR-F",
+    "domainId": "D1",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "You are using an agent to analyze a 12-file codebase. After the agent completes its initial review, a developer modifies 3 of the files. You want the agent to update its findings efficiently. What is the best approach?",
+      "ko": "에이전트로 파일 12개짜리 코드베이스를 분석하고 있어요. 에이전트가 첫 리뷰를 마친 뒤 개발자가 그중 3개 파일을 수정했어요. 에이전트가 발견 사항을 효율적으로 갱신하게 하고 싶어요. 가장 좋은 방법은 무엇인가요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Resume the session, explicitly inform the agent which 3 files changed, and instruct it to re-analyze only those files in the context of its prior findings.",
+          "ko": "세션을 재개해 바뀐 3개 파일을 에이전트에 명시적으로 알리고, 이전 발견 사항의 맥락에서 그 파일만 다시 분석하라고 지시한다."
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Start a completely fresh session and have the agent re-analyze all 12 files from scratch.",
+          "ko": "완전히 새 세션을 시작해 에이전트가 12개 파일을 처음부터 다시 분석하게 한다."
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Resume the session but don't explicitly mention the changes, trusting the agent to notice the file diffs organically.",
+          "ko": "세션을 재개하되 변경을 명시하지 않고, 에이전트가 파일 diff를 자연스럽게 알아채리라 믿는다."
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Create a new session containing only the 3 modified files, discarding the context of the other 9 files.",
+          "ko": "수정된 3개 파일만 담은 새 세션을 만들고 나머지 9개 파일의 컨텍스트는 버린다."
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "A"
+    ],
+    "explanation": {
+      "en": "If the majority of a session's context is still valid, resuming is efficient. However, you must structurally inform the agent about the delta. By explicitly stating which files changed and directing it to re-analyze only those targets, the agent utilizes its existing contextual understanding of the codebase without wasting time re-verifying unmodified files.\n\n**Exam Takeaway:** When resuming sessions after minor code/data changes, explicitly inform the resumed session about the specific changes for targeted re-analysis rather than forcing full re-exploration.",
+      "ko": "세션 컨텍스트 대부분이 아직 유효하다면 재개하는 게 효율적이에요. 다만 변경분을 에이전트에 구조적으로 알려야 해요. 어떤 파일이 바뀌었는지 명시하고 그 대상만 다시 분석하라고 하면, 에이전트는 바뀌지 않은 파일을 다시 확인하느라 시간을 쓰지 않고 코드베이스에 대한 기존 이해를 활용해요.\n\n**시험 포인트:** 코드나 데이터가 조금 바뀐 뒤 세션을 재개할 때는, 전체를 다시 탐색하게 하지 말고 구체적인 변경 사항을 재개한 세션에 명시적으로 알려 목표를 좁혀 다시 분석하게 하세요."
+    },
+    "optionRationales": {
+      "B": {
+        "en": "Unnecessarily expensive and slow, throwing away perfectly valid context.",
+        "ko": "멀쩡히 유효한 컨텍스트를 버리고 불필요하게 비싸고 느려요."
+      },
+      "C": {
+        "en": "The agent may hallucinate that its prior tool findings are still true without looking, leading to stale reasoning.",
+        "ko": "에이전트가 확인하지 않고 이전 도구 결과가 여전히 맞다고 착각해, 낡은 정보로 추론할 수 있어요."
+      },
+      "D": {
+        "en": "Discarding the other 9 files removes crucial cross-file context needed for code analysis.",
+        "ko": "나머지 9개 파일을 버리면 코드 분석에 필요한 파일 간 컨텍스트가 사라져요."
+      }
+    },
+    "source": {
+      "name": "avidevelops/claude-architect-exam-prep",
+      "url": "https://github.com/avidevelops/claude-architect-exam-prep/blob/94e7d6a201c21a72270af611b8b2a6184605eb56/README.md",
+      "license": "CC-BY-4.0",
+      "author": "avidevelops",
+      "originalId": "Q18"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "domain from contrib/expanded-counter-explanations.json (community enrichment), not the original author; source topic label (not an exam scenario): \"Iterative Workflows & State Updates\""
+    }
+  },
+  {
+    "id": "ccar-f-avi-0019",
+    "examCode": "CCAR-F",
+    "domainId": "D2",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "An agent interacting with multiple Model Context Protocol (MCP) servers wastes significant context and time performing sequential lookup calls just to discover what data (issue tickets, docs, schemas) is available. How can you improve data discovery?",
+      "ko": "여러 MCP(Model Context Protocol) 서버와 상호작용하는 에이전트가 어떤 데이터(이슈 티켓, 문서, 스키마)가 있는지 알아내려고 순차 조회 호출을 하느라 컨텍스트와 시간을 크게 낭비해요. 데이터 탐색을 어떻게 개선할 수 있을까요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Consolidate all the MCP servers into a single, massive endpoint.",
+          "ko": "모든 MCP 서버를 하나의 거대한 엔드포인트로 합친다."
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Add a new `discover_data` tool to every MCP server.",
+          "ko": "모든 MCP 서버에 새 `discover_data` 도구를 추가한다."
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Implement keyword-based routing in the coordinator to send queries to the right server automatically.",
+          "ko": "코디네이터에 키워드 기반 라우팅을 구현해 질의를 맞는 서버로 자동으로 보낸다."
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Expose each MCP server's content catalog as an MCP Resource, allowing the agent to read what data exists before making targeted tool calls.",
+          "ko": "각 MCP 서버의 콘텐츠 카탈로그를 MCP 리소스로 노출해, 에이전트가 목표를 좁힌 도구 호출 전에 어떤 데이터가 있는지 읽게 한다."
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "D"
+    ],
+    "explanation": {
+      "en": "MCP distinguishes between *Tools* (for taking actions or specific queries) and *Resources* (for exposing available context/data). Exposing hierarchies, issue summaries, or database schemas directly as Resources allows the agent to holistically \"see\" what data exists in a lightweight manner before deciding exactly which precise tool calls to make, eliminating exploratory spam.\n\n**Exam Takeaway:** Use MCP Resources to expose content catalogs (docs, schemas, summaries) so agents can discover available data before wasting turns on exploratory tool calls.",
+      "ko": "MCP는 *도구*(동작 수행이나 특정 질의용)와 *리소스*(사용 가능한 컨텍스트/데이터 노출용)를 구분해요. 계층 구조, 이슈 요약, 데이터베이스 스키마를 리소스로 바로 노출하면, 에이전트가 어떤 도구 호출을 정확히 할지 정하기 전에 어떤 데이터가 있는지 가볍게 전체적으로 '볼' 수 있어서 탐색용 호출 남발이 사라져요.\n\n**시험 포인트:** MCP 리소스로 콘텐츠 카탈로그(문서, 스키마, 요약)를 노출하면, 에이전트가 탐색용 도구 호출에 턴을 낭비하기 전에 사용 가능한 데이터를 파악할 수 있어요."
+    },
+    "optionRationales": {
+      "A": {
+        "en": "Destroys microservice boundaries and doesn't solve the exploratory querying issue.",
+        "ko": "마이크로서비스 경계를 무너뜨리고, 탐색 질의 문제도 해결하지 못해요."
+      },
+      "B": {
+        "en": "Re-invents the wheel; Resources are the native MCP feature for this exact problem.",
+        "ko": "바퀴를 다시 발명하는 거예요. 리소스가 바로 이 문제를 위한 MCP 기본 기능이에요."
+      },
+      "C": {
+        "en": "Keyword routing is brittle and fails when questions span multiple systems.",
+        "ko": "키워드 라우팅은 깨지기 쉽고, 질문이 여러 시스템에 걸치면 실패해요."
+      }
+    },
+    "source": {
+      "name": "avidevelops/claude-architect-exam-prep",
+      "url": "https://github.com/avidevelops/claude-architect-exam-prep/blob/94e7d6a201c21a72270af611b8b2a6184605eb56/README.md",
+      "license": "CC-BY-4.0",
+      "author": "avidevelops",
+      "originalId": "Q19"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "domain overridden D1→D2: exposing content catalogs as MCP Resources is task 2.4 (MCP server integration); source topic label (not an exam scenario): \"Discovery via Model Context Protocol\""
+    }
+  },
+  {
+    "id": "ccar-f-avi-0020",
+    "examCode": "CCAR-F",
+    "domainId": "D1",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "An agent is responsible for reviewing pull requests. Every PR must be reviewed for three specific aspects: code style, security vulnerabilities, and documentation accuracy. Which architectural pattern is best suited for this workflow?",
+      "ko": "에이전트가 풀 리퀘스트 리뷰를 맡고 있어요. 모든 PR은 코드 스타일, 보안 취약점, 문서 정확성이라는 세 가지 측면을 반드시 리뷰받아야 해요. 이 워크플로에 가장 잘 맞는 아키텍처 패턴은 무엇인가요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Dynamic subagent decomposition, letting a coordinator agent decide which aspects to check case-by-case.",
+          "ko": "동적 서브에이전트 분해. 코디네이터 에이전트가 경우마다 어떤 측면을 확인할지 정한다."
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "A routing agent that categorizes the PR and sends it to either a style, security, or docs specialist.",
+          "ko": "PR을 분류해 스타일, 보안, 문서 전문가 중 하나에게 보내는 라우팅 에이전트."
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "A single, massive prompt instructing one agent to analyze all three aspects simultaneously.",
+          "ko": "에이전트 하나가 세 측면을 동시에 분석하도록 지시하는 하나의 거대한 프롬프트."
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Prompt chaining: reviewing style, security, and documentation in separate sequential passes, then merging the outputs into a final synthesis.",
+          "ko": "프롬프트 체이닝. 스타일, 보안, 문서를 별도의 순차 단계로 리뷰한 뒤 결과를 최종 종합으로 합친다."
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "D"
+    ],
+    "explanation": {
+      "en": "When a workflow is highly predictable, mandatory, and follows the exact same decomposition every time, *prompt chaining* is the superior pattern. Because style, security, and docs are entirely different cognitive lenses, chaining them sequentially in isolated passes prevents attention dilution (the model forgetting to check security while obsessing over style).\n\n**Exam Takeaway:** Use prompt chaining for predictable, static multi-aspect workflows; isolate distinct cognitive tasks into separate sequential passes before merging them into a final output.",
+      "ko": "워크플로가 매우 예측 가능하고 필수이며 매번 똑같이 분해된다면 *프롬프트 체이닝*이 더 나은 패턴이에요. 스타일, 보안, 문서는 완전히 다른 관점이므로, 격리된 단계로 순서대로 이어 가면 주의력 분산(모델이 스타일에 빠져 보안 확인을 잊는 것)을 막을 수 있어요.\n\n**시험 포인트:** 예측 가능하고 고정된 다측면 워크플로에는 프롬프트 체이닝을 쓰세요. 서로 다른 작업을 별도의 순차 단계로 분리한 뒤 최종 출력으로 합치세요."
+    },
+    "optionRationales": {
+      "A": {
+        "en": "Dynamic decomposition is for unpredictable workflows where the required tasks change per user request.",
+        "ko": "동적 분해는 사용자 요청마다 필요한 작업이 달라지는, 예측 불가능한 워크플로용이에요."
+      },
+      "B": {
+        "en": "Routing implies only *one* of the specialists gets the job. The prompt says *every* PR gets all three.",
+        "ko": "라우팅은 전문가 *하나*만 일을 받는다는 뜻이에요. 문제에서는 *모든* PR이 세 가지를 모두 받아야 해요."
+      },
+      "C": {
+        "en": "Massive all-in-one prompts lead to severe attention dilution and missed instructions.",
+        "ko": "모든 걸 담은 거대한 프롬프트는 심한 주의력 분산과 지시 누락을 낳아요."
+      }
+    },
+    "source": {
+      "name": "avidevelops/claude-architect-exam-prep",
+      "url": "https://github.com/avidevelops/claude-architect-exam-prep/blob/94e7d6a201c21a72270af611b8b2a6184605eb56/README.md",
+      "license": "CC-BY-4.0",
+      "author": "avidevelops",
+      "originalId": "Q20"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "domain from contrib/expanded-counter-explanations.json (community enrichment), not the original author; source topic label (not an exam scenario): \"Workflow Decomposition\""
+    }
+  },
+  {
+    "id": "ccar-f-avi-0021",
+    "examCode": "CCAR-F",
+    "domainId": "D5",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "In a production environment, follow-up summarization queries to a multi-agent system take over 40 seconds. Investigation shows the coordinator agent spawns a synthesis subagent for each follow-up request, passing 80000 tokens of accumulated findings. The coordinator already holds these findings in its context from orchestrating the initial research. What is the most effective way to improve response time for these follow-up summaries?",
+      "ko": "프로덕션 환경에서 멀티 에이전트 시스템에 보내는 후속 요약 질의가 40초 넘게 걸려요. 조사해 보니 코디네이터 에이전트가 후속 요청마다 종합 서브에이전트를 띄우고, 누적된 발견 사항 80000 토큰을 넘겨요. 코디네이터는 초기 리서치를 조율하면서 이미 이 발견 사항을 컨텍스트에 갖고 있어요. 이런 후속 요약의 응답 시간을 개선하는 가장 효과적인 방법은 무엇인가요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Compress findings before passing them to the synthesis subagent.",
+          "ko": "종합 서브에이전트에 넘기기 전에 발견 사항을 압축한다."
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Increase the synthesis subagent's context window.",
+          "ko": "종합 서브에이전트의 컨텍스트 윈도우를 늘린다."
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Handle the summarization directly using the coordinator's existing context.",
+          "ko": "코디네이터의 기존 컨텍스트로 요약을 직접 처리한다."
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Cache synthesis subagent responses.",
+          "ko": "종합 서브에이전트의 응답을 캐시한다."
+        }
+      },
+      {
+        "id": "E",
+        "text": {
+          "en": "Use `fork_session` to speed up subagent spawning.",
+          "ko": "서브에이전트 생성을 빠르게 하려고 `fork_session`을 쓴다."
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "C"
+    ],
+    "explanation": {
+      "en": "Since the coordinator already has the research findings in its context from the orchestration phase, follow-up summarization queries should be handled by the coordinator itself. Subagents start fresh and do not inherit the coordinator's conversation history. Spawning a subagent and passing 80k tokens is an anti-pattern when the coordinator can do the work with its existing context.\n\n**Exam Takeaway:** If the coordinator already has the information in its context, handle it at the coordinator level—never spawn a subagent just to re-process data the coordinator already owns.",
+      "ko": "코디네이터는 조율 단계에서 이미 리서치 발견 사항을 컨텍스트에 갖고 있으므로, 후속 요약 질의는 코디네이터가 직접 처리해야 해요. 서브에이전트는 빈 상태로 시작하고 코디네이터의 대화 기록을 물려받지 않아요. 코디네이터가 기존 컨텍스트로 할 수 있는 일에 서브에이전트를 띄워 80k 토큰을 넘기는 건 안티패턴이에요.\n\n**시험 포인트:** 코디네이터가 이미 컨텍스트에 정보를 갖고 있다면 코디네이터 수준에서 처리하세요. 코디네이터가 이미 가진 데이터를 다시 처리하려고 서브에이전트를 띄우지 마세요."
+    },
+    "optionRationales": {
+      "A": {
+        "en": "Still spawns the subagent unnecessarily; reduces tokens but doesn't fix the architectural flaw.",
+        "ko": "여전히 불필요하게 서브에이전트를 띄워요. 토큰은 줄지만 아키텍처 결함은 그대로예요."
+      },
+      "B": {
+        "en": "Does not reduce latency; the bottleneck is the spawning and token transfer process, not the context limits.",
+        "ko": "지연 시간이 줄지 않아요. 병목은 컨텍스트 한도가 아니라 서브에이전트 생성과 토큰 전달 과정이에요."
+      },
+      "D": {
+        "en": "Caching is a band-aid and does not fix the incorrect delegation pattern.",
+        "ko": "캐싱은 임시방편이고, 잘못된 위임 패턴을 고치지 못해요."
+      },
+      "E": {
+        "en": "`fork_session` is intended for divergent exploration branches, not latency optimization.",
+        "ko": "`fork_session`은 서로 다른 탐색 분기를 위한 것이지, 지연 시간 최적화용이 아니에요."
+      }
+    },
+    "source": {
+      "name": "avidevelops/claude-architect-exam-prep",
+      "url": "https://github.com/avidevelops/claude-architect-exam-prep/blob/94e7d6a201c21a72270af611b8b2a6184605eb56/README.md",
+      "license": "CC-BY-4.0",
+      "author": "avidevelops",
+      "originalId": "Q21"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "domain from contrib/expanded-counter-explanations.json (community enrichment), not the original author; source topic label (not an exam scenario): \"Agentic Architecture & Context Management\""
+    }
+  },
+  {
+    "id": "ccar-f-avi-0022",
+    "examCode": "CCAR-F",
+    "domainId": "D1",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "After web search and document analysis subagents finish their tasks, the coordinator needs to spawn a synthesis subagent to combine the findings. What is the correct approach for providing the synthesis subagent with the information it needs?",
+      "ko": "웹 검색 서브에이전트와 문서 분석 서브에이전트가 작업을 마친 뒤, 코디네이터는 발견 사항을 합칠 종합 서브에이전트를 띄워야 해요. 종합 서브에이전트에 필요한 정보를 주는 올바른 방법은 무엇인가요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Let the synthesis subagent call the search and analysis tools itself.",
+          "ko": "종합 서브에이전트가 검색 도구와 분석 도구를 직접 호출하게 한다."
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Let the synthesis subagent read directly from the coordinator's session history.",
+          "ko": "종합 서브에이전트가 코디네이터의 세션 기록을 직접 읽게 한다."
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Pass a prose summary of the findings to the synthesis subagent.",
+          "ko": "발견 사항의 산문 요약을 종합 서브에이전트에 넘긴다."
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Pass complete findings embedded directly in the synthesis subagent's prompt using a structured format separating content from metadata.",
+          "ko": "콘텐츠와 메타데이터를 구분하는 구조화된 형식으로, 전체 발견 사항을 종합 서브에이전트의 프롬프트에 직접 담아 넘긴다."
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "D"
+    ],
+    "explanation": {
+      "en": "Subagents start with zero knowledge and do *not* automatically inherit the coordinator's conversation history. The coordinator must explicitly inject all prior agent outputs directly into the synthesis subagent's prompt. Using a structured format (e.g., `{claim, evidence, source_url, date}`) ensures content, source metadata, and temporality are preserved so the synthesis agent can properly attribute findings.\n\n**Exam Takeaway:** Explicitly inject all prior findings directly into the subagent's prompt using a structured `{claim, evidence, source, date}` format; never rely on context inheritance or pass prose-only summaries.",
+      "ko": "서브에이전트는 아무 지식 없이 시작하고 코디네이터의 대화 기록을 자동으로 물려받지 *않아요*. 코디네이터가 이전 에이전트의 출력을 모두 종합 서브에이전트의 프롬프트에 명시적으로 넣어 줘야 해요. 구조화된 형식(예: `{claim, evidence, source_url, date}`)을 쓰면 콘텐츠, 출처 메타데이터, 시점이 보존되어 종합 에이전트가 발견 사항의 출처를 제대로 밝힐 수 있어요.\n\n**시험 포인트:** 이전 발견 사항은 모두 구조화된 `{claim, evidence, source, date}` 형식으로 서브에이전트 프롬프트에 명시적으로 넣으세요. 컨텍스트 상속에 기대거나 산문 요약만 넘기지 마세요."
+    },
+    "optionRationales": {
+      "A": {
+        "en": "Violates tool scoping. Synthesis agents should synthesize, not perform searches.",
+        "ko": "도구 범위 원칙에 어긋나요. 종합 에이전트는 검색이 아니라 종합을 해야 해요."
+      },
+      "B": {
+        "en": "Architectural impossibility; subagents cannot inherit coordinator context.",
+        "ko": "아키텍처상 불가능해요. 서브에이전트는 코디네이터의 컨텍스트를 물려받을 수 없어요."
+      },
+      "C": {
+        "en": "A prose summary loses source attribution, meaning the synthesis agent cannot cite sources it doesn't have.",
+        "ko": "산문 요약은 출처 정보를 잃어요. 종합 에이전트는 갖고 있지 않은 출처를 인용할 수 없어요."
+      }
+    },
+    "source": {
+      "name": "avidevelops/claude-architect-exam-prep",
+      "url": "https://github.com/avidevelops/claude-architect-exam-prep/blob/94e7d6a201c21a72270af611b8b2a6184605eb56/README.md",
+      "license": "CC-BY-4.0",
+      "author": "avidevelops",
+      "originalId": "Q22"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "domain from contrib/expanded-counter-explanations.json (community enrichment), not the original author; source topic label (not an exam scenario): \"Agentic Architecture & Subagent Isolation\" | ko-review: 정답은 맞아요. 다만 대화 포크(fork)로 띄운 서브에이전트는 부모 대화를 그대로 물려받으므로, 서브에이전트가 코디네이터 컨텍스트를 절대 물려받지 못한다는 오답 해설은 다소 과해요(https://code.claude.com/docs/en/sub-agents#fork-the-current-conversation)."
+    }
+  },
+  {
+    "id": "ccar-f-avi-0023",
+    "examCode": "CCAR-F",
+    "domainId": "D4",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "A coordinator provides exact search queries, source priorities, and date filters step-by-step to a web search subagent. However, the subagent often reports \"insufficient results\" instead of trying alternatives, drops in quality on emerging topics, and rarely surfaces unconventional sources. What is the most effective way to improve the subagent's adaptability?",
+      "ko": "코디네이터가 웹 검색 서브에이전트에 정확한 검색 질의, 출처 우선순위, 날짜 필터를 단계별로 지정해 줘요. 그런데 서브에이전트는 대안을 시도하지 않고 \"결과 부족\"을 보고하는 경우가 많고, 새로 떠오르는 주제에서는 품질이 떨어지며, 색다른 출처는 거의 찾아내지 못해요. 서브에이전트의 적응력을 높이는 가장 효과적인 방법은 무엇인가요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Add a fallback instruction to report failure if fewer than 5 results are found.",
+          "ko": "결과가 5개 미만이면 실패를 보고하라는 대체 지시를 추가한다."
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Replace procedural instructions with goal-oriented prompts detailing research goals and quality criteria.",
+          "ko": "절차적 지시를 리서치 목표와 품질 기준을 설명하는 목표 지향 프롬프트로 바꾼다."
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Expand the exact query lists to cover emerging topics.",
+          "ko": "새로 떠오르는 주제를 다루도록 정확한 질의 목록을 늘린다."
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Provide generic, single-word queries to broaden the search base.",
+          "ko": "검색 기반을 넓히려고 일반적인 한 단어 질의를 준다."
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "en": "Over-specifying coordinator prompts with procedural, step-by-step instructions turns the subagent into a rigid executor. If exact steps fail, it hits a dead end. Providing a research intent, minimum quality thresholds (e.g., \"minimum 5 distinct claims\"), and criteria for credible sources grants the subagent the authority and context to dynamically adapt its approach and form its own queries.\n\n**Exam Takeaway:** Replace step-by-step procedural instructions with research goals and quality criteria to give subagents the authority to adapt their approaches when pre-specified paths fail.",
+      "ko": "코디네이터 프롬프트를 단계별 절차 지시로 과하게 지정하면 서브에이전트는 융통성 없는 실행자가 돼요. 정해진 단계가 실패하면 막다른 길에 부딪혀요. 리서치 의도, 최소 품질 기준(예: \"서로 다른 주장 최소 5개\"), 신뢰할 만한 출처 기준을 주면 서브에이전트가 스스로 질의를 만들고 접근을 동적으로 조정할 권한과 맥락을 갖게 돼요.\n\n**시험 포인트:** 단계별 절차 지시를 리서치 목표와 품질 기준으로 바꿔, 미리 정한 경로가 실패해도 서브에이전트가 접근을 조정할 수 있게 하세요."
+    },
+    "optionRationales": {
+      "A": {
+        "en": "Reinforces the rigidity that is causing the agent to quit early.",
+        "ko": "에이전트를 일찍 포기하게 만드는 경직성을 더 강화해요."
+      },
+      "C": {
+        "en": "Still procedural. You cannot hard-code queries for unknown emerging patterns.",
+        "ko": "여전히 절차적이에요. 알 수 없는 새로운 패턴에 대한 질의는 하드코딩할 수 없어요."
+      },
+      "D": {
+        "en": "Degrades the specificity of the research entirely.",
+        "ko": "리서치의 구체성을 완전히 떨어뜨려요."
+      }
+    },
+    "source": {
+      "name": "avidevelops/claude-architect-exam-prep",
+      "url": "https://github.com/avidevelops/claude-architect-exam-prep/blob/94e7d6a201c21a72270af611b8b2a6184605eb56/README.md",
+      "license": "CC-BY-4.0",
+      "author": "avidevelops",
+      "originalId": "Q23"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "domain from contrib/expanded-counter-explanations.json (community enrichment), not the original author; source topic label (not an exam scenario): \"Agent Adaptability & Prompt Engineering\""
+    }
+  },
+  {
+    "id": "ccar-f-avi-0024",
+    "examCode": "CCAR-F",
+    "domainId": "D1",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "A document analysis subagent processes citations in complex legal cases sequentially. A landmark case citing 12 precedents currently takes over 3 minutes to process. What is the most effective way to reduce this latency?",
+      "ko": "문서 분석 서브에이전트가 복잡한 법률 사건의 인용을 순차적으로 처리해요. 선례 12개를 인용하는 주요 판례 하나를 처리하는 데 지금 3분 넘게 걸려요. 이 지연 시간을 줄이는 가장 효과적인 방법은 무엇인가요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Increase the subagent's context window.",
+          "ko": "서브에이전트의 컨텍스트 윈도우를 늘린다."
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Have the coordinator emit multiple Task tool calls simultaneously in a single response.",
+          "ko": "코디네이터가 응답 하나에서 여러 Task 도구 호출을 동시에 내보내게 한다."
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Use `fork_session` to speed up processing.",
+          "ko": "처리 속도를 높이려고 `fork_session`을 쓴다."
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Use the Message Batches API.",
+          "ko": "Message Batches API를 쓴다."
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "en": "Sequential processing of independent, parallelizable work is an anti-pattern. Instead of looping sequentially, the coordinator should emit all 12 Task tool calls in a single response turn. This spawns 12 parallel analysis subagents simultaneously, dropping the total latency from the *sum* of all tasks (3+ minutes) to the duration of the *longest single task* (~15-20 seconds).\n\n**Exam Takeaway:** Emit multiple Task tool calls in a single coordinator response turn to achieve parallel execution and reduce pipeline latency.",
+      "ko": "병렬로 처리할 수 있는 독립 작업을 순차 처리하는 건 안티패턴이에요. 순서대로 돌지 말고, 코디네이터가 응답 턴 하나에서 Task 도구 호출 12개를 모두 내보내야 해요. 그러면 분석 서브에이전트 12개가 동시에 병렬로 뜨고, 전체 지연 시간이 모든 작업의 *합*(3분 이상)에서 *가장 긴 작업 하나*의 시간(약 15~20초)으로 줄어요.\n\n**시험 포인트:** 코디네이터의 응답 턴 하나에서 여러 Task 도구 호출을 내보내 병렬로 실행하고 파이프라인 지연 시간을 줄이세요."
+    },
+    "optionRationales": {
+      "A": {
+        "en": "Does not address the sequential loop architecture.",
+        "ko": "순차 루프라는 아키텍처를 해결하지 못해요."
+      },
+      "C": {
+        "en": "`fork_session` is for divergent exploration, not pipeline parallelism.",
+        "ko": "`fork_session`은 서로 다른 탐색을 위한 것이지, 파이프라인 병렬화용이 아니에요."
+      },
+      "D": {
+        "en": "Batch API has up to a 24-hour SLA, making latency drastically worse.",
+        "ko": "Batch API는 처리에 최대 24시간이 걸릴 수 있어서 지연 시간이 훨씬 나빠져요."
+      }
+    },
+    "source": {
+      "name": "avidevelops/claude-architect-exam-prep",
+      "url": "https://github.com/avidevelops/claude-architect-exam-prep/blob/94e7d6a201c21a72270af611b8b2a6184605eb56/README.md",
+      "license": "CC-BY-4.0",
+      "author": "avidevelops",
+      "originalId": "Q24"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "domain overridden D2→D1: parallel subagent spawning via multiple Task calls is task 1.3; source topic label (not an exam scenario): \"Latency Optimization & Tool Execution\" | ko-review: Claude Code 최신 버전에서는 Task 도구 이름이 Agent로 바뀌었어요. 개념은 그대로 맞아요."
+    }
+  },
+  {
+    "id": "ccar-f-avi-0025",
+    "examCode": "CCAR-F",
+    "domainId": "D5",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "Final reports consistently mishandle uncertainty. For example, a web search agent returns a $50B estimate (unspecified methodology), while a document analysis agent returns a $35B estimate (±$7B, 95% CI). The coordinator either picks one arbitrarily or produces a vague, hedged statement. What approach best avoids this?",
+      "ko": "최종 보고서가 불확실성을 계속 잘못 다뤄요. 예를 들어 웹 검색 에이전트는 $50B 추정치(방법론 미상)를, 문서 분석 에이전트는 $35B 추정치(±$7B, 95% 신뢰구간)를 돌려줘요. 코디네이터는 둘 중 하나를 임의로 고르거나, 얼버무린 모호한 문장을 만들어요. 이를 가장 잘 피하는 방법은 무엇인가요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Instruct the coordinator to always prefer peer-reviewed sources.",
+          "ko": "코디네이터에게 항상 동료 심사를 거친 출처를 우선하라고 지시한다."
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Ask the synthesis subagent to pick the most recent figure.",
+          "ko": "종합 서브에이전트에게 가장 최근 수치를 고르라고 한다."
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Have the coordinator average the two conflicting values.",
+          "ko": "코디네이터가 충돌하는 두 값을 평균하게 한다."
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Require subagents to return structured data with methodology/confidence metadata and a `conflict_detected` flag to preserve both values.",
+          "ko": "서브에이전트가 방법론/신뢰도 메타데이터와 `conflict_detected` 플래그를 담은 구조화 데이터를 돌려주게 해 두 값을 모두 보존한다."
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "D"
+    ],
+    "explanation": {
+      "en": "Unstructured prose findings lose provenance. If subagents return plain text, the coordinator has no structured basis to distinguish high-quality methodologies from guesses. Subagents must return structured objects `{claim, source_type, methodology, confidence, date}`. When claims conflict, a programmatic `conflict_detected` flag forces the synthesis agent to handle it explicitly by presenting both values with their source context in the final report, rather than silently collapsing them.\n\n**Exam Takeaway:** Require subagents to return structured metadata objects and use a `conflict_detected` boolean so synthesis agents preserve both values with attribution rather than silently collapsing them.",
+      "ko": "구조화되지 않은 산문 발견 사항은 출처 정보를 잃어요. 서브에이전트가 일반 텍스트를 돌려주면 코디네이터는 질 높은 방법론과 추측을 구분할 구조적 근거가 없어요. 서브에이전트는 `{claim, source_type, methodology, confidence, date}` 같은 구조화된 객체를 돌려줘야 해요. 주장이 충돌하면 프로그램으로 설정한 `conflict_detected` 플래그 때문에 종합 에이전트가 조용히 합쳐 버리지 않고, 최종 보고서에 두 값을 출처 맥락과 함께 제시해 명시적으로 다루게 돼요.\n\n**시험 포인트:** 서브에이전트가 구조화된 메타데이터 객체를 돌려주게 하고 `conflict_detected` 불리언을 써서, 종합 에이전트가 두 값을 조용히 합치지 않고 출처와 함께 보존하게 하세요."
+    },
+    "optionRationales": {
+      "A": {
+        "en": "A prompt-based rule is probabilistic and fails if only non-peer-reviewed data is available.",
+        "ko": "프롬프트 기반 규칙은 확률적이고, 동료 심사를 거치지 않은 데이터만 있으면 실패해요."
+      },
+      "B": {
+        "en": "Recency does not equal accuracy.",
+        "ko": "최신이라고 정확한 건 아니에요."
+      },
+      "C": {
+        "en": "Averaging fabricates a number unsupported by either source, destroying attribution.",
+        "ko": "평균을 내면 어느 출처도 뒷받침하지 않는 숫자를 지어내고, 출처 정보가 사라져요."
+      }
+    },
+    "source": {
+      "name": "avidevelops/claude-architect-exam-prep",
+      "url": "https://github.com/avidevelops/claude-architect-exam-prep/blob/94e7d6a201c21a72270af611b8b2a6184605eb56/README.md",
+      "license": "CC-BY-4.0",
+      "author": "avidevelops",
+      "originalId": "Q25"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "domain from contrib/expanded-counter-explanations.json (community enrichment), not the original author; source topic label (not an exam scenario): \"Context Management & Synthesis Precision\""
+    }
+  },
+  {
+    "id": "ccar-f-avi-0026",
+    "examCode": "CCAR-F",
+    "domainId": "D5",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "A web search agent gathers 120k tokens of raw content, a document analysis agent extracts 15k tokens of insights, and a synthesis agent produces a 3k-token narrative draft. The coordinator must now pass context to a report generation agent for final output with proper citations. Which context-passing strategy provides the best balance of completeness and efficiency?",
+      "ko": "웹 검색 에이전트는 원본 콘텐츠 120k 토큰을 모으고, 문서 분석 에이전트는 인사이트 15k 토큰을 추출하고, 종합 에이전트는 3k 토큰짜리 서술형 초안을 만들어요. 이제 코디네이터는 올바른 인용이 담긴 최종 출력을 위해 보고서 생성 에이전트에 컨텍스트를 넘겨야 해요. 완전성과 효율의 균형이 가장 좋은 컨텍스트 전달 전략은 무엇인가요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Pass the 120k tokens of raw content and all intermediate outputs.",
+          "ko": "원본 콘텐츠 120k 토큰과 모든 중간 출력을 넘긴다."
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Pass only the 3k-token synthesis narrative.",
+          "ko": "3k 토큰짜리 종합 서술만 넘긴다."
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Pass the synthesis narrative and the full document analysis reasoning chain.",
+          "ko": "종합 서술과 문서 분석의 전체 추론 과정을 넘긴다."
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Pass the synthesis narrative along with a lean, structured citation index and conflict flags.",
+          "ko": "종합 서술과 함께 간결하고 구조화된 인용 색인과 충돌 플래그를 넘긴다."
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "D"
+    ],
+    "explanation": {
+      "en": "Passing 138k+ tokens of raw content to the report agent wastes budget, balloons latency, and triggers the \"lost in the middle\" effect (where the LLM ignores context in the middle of a massive prompt). Passing too little causes hallucinations. The optimal balance is passing the dense narrative backbone (3k) plus a compact, structured citation index (5–8k tokens) representing only the essential metadata `{citation_id, claim, source, key_quote}`.\n\n**Exam Takeaway:** Pass the synthesis narrative plus a structured citation index; strip raw content and reasoning chains entirely to avoid \"lost in the middle\" degradation.",
+      "ko": "보고서 에이전트에 원본 콘텐츠 138k+ 토큰을 넘기면 예산이 낭비되고, 지연 시간이 크게 늘고, \"lost in the middle\" 효과(LLM이 거대한 프롬프트 중간의 컨텍스트를 무시하는 현상)가 생겨요. 너무 적게 넘기면 환각이 생겨요. 최적의 균형은 밀도 높은 서술 뼈대(3k)에, 꼭 필요한 메타데이터 `{citation_id, claim, source, key_quote}`만 담은 간결하고 구조화된 인용 색인(5~8k 토큰)을 더해 넘기는 거예요.\n\n**시험 포인트:** 종합 서술과 구조화된 인용 색인을 넘기세요. \"lost in the middle\" 저하를 피하려면 원본 콘텐츠와 추론 과정은 완전히 빼세요."
+    },
+    "optionRationales": {
+      "A": {
+        "en": "Causes \"lost in the middle\" and massive token bloat.",
+        "ko": "\"lost in the middle\"과 막대한 토큰 부담을 일으켜요."
+      },
+      "B": {
+        "en": "The report agent will have no citation data and will fabricate sources.",
+        "ko": "보고서 에이전트에 인용 데이터가 없어서 출처를 지어내게 돼요."
+      },
+      "C": {
+        "en": "Reasoning chains are internal to the previous agent and just add noise downstream.",
+        "ko": "추론 과정은 이전 에이전트 내부의 것이라 하위 단계에서는 잡음만 더해요."
+      }
+    },
+    "source": {
+      "name": "avidevelops/claude-architect-exam-prep",
+      "url": "https://github.com/avidevelops/claude-architect-exam-prep/blob/94e7d6a201c21a72270af611b8b2a6184605eb56/README.md",
+      "license": "CC-BY-4.0",
+      "author": "avidevelops",
+      "originalId": "Q26"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "domain from contrib/expanded-counter-explanations.json (community enrichment), not the original author; source topic label (not an exam scenario): \"Context Budgets & Downstream Handoffs\""
+    }
+  },
+  {
+    "id": "ccar-f-avi-0027",
+    "examCode": "CCAR-F",
+    "domainId": "D5",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "A synthesis agent receives findings from upstream agents and passes a consolidated prose summary to a report generation agent. During testing, the report generator makes factual claims but cannot accurately attribute them because source metadata was lost during the summarization step. What is the most effective approach to ensure proper source attribution?",
+      "ko": "종합 에이전트가 상위 에이전트들의 발견 사항을 받아 통합된 산문 요약을 보고서 생성 에이전트에 넘겨요. 테스트해 보니 보고서 생성기가 사실 주장은 하지만, 요약 단계에서 출처 메타데이터가 사라져서 출처를 정확히 밝히지 못해요. 출처를 제대로 밝히게 하는 가장 효과적인 방법은 무엇인가요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Ask the synthesis agent to re-include the full source text in its summary.",
+          "ko": "종합 에이전트에게 요약에 원본 출처 텍스트 전체를 다시 넣으라고 한다."
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Assign a `citation_id` at the earliest agent, and require the synthesis agent to produce an inline-tagged narrative alongside a preserved structured citation index.",
+          "ko": "가장 앞 단계 에이전트에서 `citation_id`를 부여하고, 종합 에이전트가 인라인 태그를 단 서술과 함께 보존된 구조화 인용 색인을 내게 한다."
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Instruct the report agent to infer the original sources from the claim content.",
+          "ko": "보고서 에이전트에게 주장 내용으로 원래 출처를 추론하라고 지시한다."
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Instruct the synthesis agent to \"preserve sources\" in its prose output.",
+          "ko": "종합 에이전트에게 산문 출력에서 \"출처를 보존하라\"고 지시한다."
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "en": "Prose summaries inherently destroy metadata (URLs, page numbers, dates) as they collapse text into readable sentences. The structural fix is to separate content from metadata. Assign a `citation_id` at the source discovery level. The synthesis agent then writes a narrative using inline brackets (e.g., `[src_001]`), while the full metadata lives safely in a separate structured citation index array passed alongside the narrative.\n\n**Exam Takeaway:** Assign `citation_id` tags at the earliest stage, require the synthesis agent to output an inline-tagged narrative, and pass a separate structured citation index to the final agent.",
+      "ko": "산문 요약은 텍스트를 읽기 쉬운 문장으로 압축하면서 메타데이터(URL, 페이지 번호, 날짜)를 본질적으로 없애요. 구조적인 해결책은 콘텐츠와 메타데이터를 분리하는 거예요. 출처를 찾는 단계에서 `citation_id`를 부여하세요. 그러면 종합 에이전트는 인라인 괄호(예: `[src_001]`)를 써서 서술을 쓰고, 전체 메타데이터는 서술과 함께 넘기는 별도의 구조화 인용 색인 배열에 안전하게 남아요.\n\n**시험 포인트:** 가장 이른 단계에서 `citation_id` 태그를 부여하고, 종합 에이전트가 인라인 태그를 단 서술을 출력하게 하고, 별도의 구조화 인용 색인을 최종 에이전트에 넘기세요."
+    },
+    "optionRationales": {
+      "A": {
+        "en": "Re-inflates the context window, causing \"lost in the middle\" failures.",
+        "ko": "컨텍스트 윈도우를 다시 부풀려 \"lost in the middle\" 실패를 일으켜요."
+      },
+      "C": {
+        "en": "The report agent doesn't have the original sources; it will hallucinate plausible citations.",
+        "ko": "보고서 에이전트에는 원래 출처가 없어요. 그럴듯한 인용을 환각으로 만들어 내요."
+      },
+      "D": {
+        "en": "Prompt-based instructions are probabilistic; under token pressure, models will still drop metadata in prose.",
+        "ko": "프롬프트 지시는 확률적이에요. 토큰 압박이 있으면 모델은 산문에서 여전히 메타데이터를 빠뜨려요."
+      }
+    },
+    "source": {
+      "name": "avidevelops/claude-architect-exam-prep",
+      "url": "https://github.com/avidevelops/claude-architect-exam-prep/blob/94e7d6a201c21a72270af611b8b2a6184605eb56/README.md",
+      "license": "CC-BY-4.0",
+      "author": "avidevelops",
+      "originalId": "Q27"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "domain from contrib/expanded-counter-explanations.json (community enrichment), not the original author; source topic label (not an exam scenario): \"Metadata Preservation & Attribution\""
+    }
+  },
+  {
+    "id": "ccar-f-avi-0028",
+    "examCode": "CCAR-F",
+    "domainId": "D1",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "A multi-agent research pipeline crashes after processing 12 out of 18 documents. Each agent has partially completed work. You need to resume the pipeline without losing the fidelity of prior findings or repeating completed work. What is the best state management approach?",
+      "ko": "멀티 에이전트 리서치 파이프라인이 문서 18개 중 12개를 처리한 뒤 비정상 종료됐어요. 에이전트마다 일부만 끝낸 작업이 있어요. 이전 발견 사항의 정확도를 잃거나 끝낸 작업을 반복하지 않고 파이프라인을 재개해야 해요. 가장 좋은 상태 관리 방법은 무엇인가요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Run the `--resume` command directly on the crashed session.",
+          "ko": "비정상 종료된 세션에 `--resume` 명령을 바로 실행한다."
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Use `fork_session` from the crash point to branch the execution.",
+          "ko": "종료 지점에서 `fork_session`으로 실행을 분기한다."
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Write completed findings to a structured checkpoint file, start a fresh session, and inject the checkpoint as structured context.",
+          "ko": "완료된 발견 사항을 구조화된 체크포인트 파일에 쓰고, 새 세션을 시작해 체크포인트를 구조화된 컨텍스트로 넣는다."
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Resume the session without noting partial document states.",
+          "ko": "문서별 부분 진행 상태를 기록하지 않고 세션을 재개한다."
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "C"
+    ],
+    "explanation": {
+      "en": "When a pipeline crashes mid-execution, tool results in that session become stale and unreliable. Blindly resuming risks the agent re-processing data or corrupting context. The correct pattern is to extract completed work into a durable structured JSON checkpoint file, start a *new* session, and inject that checkpoint at the top of the prompt. You must explicitly tell the agent which documents are complete, which are partial (by section), and which are pending.\n\n**Exam Takeaway:** Extract completed work to a structured checkpoint file, start a fresh session, and explicitly inject the checkpoint—never blindly `--resume` a crashed session with stale tool results.",
+      "ko": "파이프라인이 실행 도중 비정상 종료되면 그 세션의 도구 결과는 낡고 믿을 수 없게 돼요. 무작정 재개하면 에이전트가 데이터를 다시 처리하거나 컨텍스트를 망칠 위험이 있어요. 올바른 패턴은 완료된 작업을 지속되는 구조화 JSON 체크포인트 파일로 뽑아내고, *새* 세션을 시작해 그 체크포인트를 프롬프트 맨 앞에 넣는 거예요. 어떤 문서가 완료됐고, 어떤 문서가 (섹션 단위로) 일부만 처리됐고, 어떤 문서가 남았는지 에이전트에 명시적으로 알려야 해요.\n\n**시험 포인트:** 완료된 작업을 구조화된 체크포인트 파일로 뽑고, 새 세션을 시작해 체크포인트를 명시적으로 넣으세요. 낡은 도구 결과가 있는 비정상 종료 세션을 무작정 `--resume`하지 마세요."
+    },
+    "optionRationales": {
+      "A": {
+        "en": "Stale tool results from the crashed session are unreliable.",
+        "ko": "비정상 종료된 세션의 낡은 도구 결과는 믿을 수 없어요."
+      },
+      "B": {
+        "en": "`fork_session` is for parallel divergent exploration, not pipeline failure recovery.",
+        "ko": "`fork_session`은 병렬로 서로 다른 탐색을 하기 위한 것이지, 파이프라인 장애 복구용이 아니에요."
+      },
+      "D": {
+        "en": "The agent will likely re-do completed work or skip the partially processed document entirely.",
+        "ko": "에이전트가 완료된 작업을 다시 하거나, 일부만 처리된 문서를 통째로 건너뛸 가능성이 높아요."
+      }
+    },
+    "source": {
+      "name": "avidevelops/claude-architect-exam-prep",
+      "url": "https://github.com/avidevelops/claude-architect-exam-prep/blob/94e7d6a201c21a72270af611b8b2a6184605eb56/README.md",
+      "license": "CC-BY-4.0",
+      "author": "avidevelops",
+      "originalId": "Q28"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "domain from contrib/expanded-counter-explanations.json (community enrichment), not the original author; source topic label (not an exam scenario): \"Stateful Orchestration & Failure Recovery\""
+    }
+  },
+  {
+    "id": "ccar-f-avi-0029",
+    "examCode": "CCAR-F",
+    "domainId": "D4",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "An extraction system has operated with 100% human review for 3 months. Analysis shows that extractions with a model confidence of >=90% have a 97% accuracy overall. To reduce reviewer workload, you plan to automate high-confidence extractions. Before deploying, what validation step is most critical?",
+      "ko": "추출 시스템이 3개월 동안 100% 사람 검토로 운영됐어요. 분석해 보니 모델 신뢰도가 90% 이상인 추출 결과는 전체적으로 정확도가 97%예요. 검토자 부담을 줄이려고 높은 신뢰도 추출을 자동화할 계획이에요. 배포 전에 가장 중요한 검증 단계는 무엇인가요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Segment the accuracy metrics by document type and field.",
+          "ko": "정확도 지표를 문서 유형별·필드별로 나눠 본다."
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Deploy the automation globally at the >=90% confidence threshold.",
+          "ko": "신뢰도 90% 이상 임계값으로 자동화를 전체에 배포한다."
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Run a random sample review across all documents before deploying.",
+          "ko": "배포 전에 전체 문서에서 무작위 표본 검토를 한다."
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Increase the confidence threshold to >=95% just to be safe.",
+          "ko": "안전하게 신뢰도 임계값을 95% 이상으로 올린다."
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "A"
+    ],
+    "explanation": {
+      "en": "An aggregate metric of \"97% overall\" is dangerous because it can mask catastrophic failure rates in minority subsets (e.g., standard invoices might be 99.2% accurate, while handwritten forms are 61.0%). You must run a stratified analysis to break down accuracy by document type and field before automating, ensuring you only remove humans from safe segments.\n\n**Exam Takeaway:** Always segment accuracy by document type and field before automating; overall accuracy metrics mask per-category failure rates.",
+      "ko": "\"전체 97%\" 같은 집계 지표는 소수 하위 집합의 심각한 실패율을 가릴 수 있어 위험해요(예: 일반 송장은 99.2%인데 손글씨 양식은 61.0%일 수 있어요). 자동화하기 전에 문서 유형별·필드별로 정확도를 쪼개는 층화 분석을 해서, 안전한 부분에서만 사람을 빼야 해요.\n\n**시험 포인트:** 자동화하기 전에 항상 정확도를 문서 유형별·필드별로 나눠 보세요. 전체 정확도 지표는 범주별 실패율을 가려요."
+    },
+    "optionRationales": {
+      "B": {
+        "en": "Automating based on aggregate metrics will silently ship high error rates for specific edge cases.",
+        "ko": "집계 지표만 보고 자동화하면 특정 엣지 케이스의 높은 오류율이 조용히 출시돼요."
+      },
+      "C": {
+        "en": "Random sampling under-represents rare or difficult document types.",
+        "ko": "무작위 표본은 드물거나 어려운 문서 유형을 충분히 대표하지 못해요."
+      },
+      "D": {
+        "en": "Self-reported model confidence is an unreliable proxy for actual accuracy.",
+        "ko": "모델이 스스로 보고한 신뢰도는 실제 정확도를 믿을 만하게 대신하지 못해요."
+      }
+    },
+    "source": {
+      "name": "avidevelops/claude-architect-exam-prep",
+      "url": "https://github.com/avidevelops/claude-architect-exam-prep/blob/94e7d6a201c21a72270af611b8b2a6184605eb56/README.md",
+      "license": "CC-BY-4.0",
+      "author": "avidevelops",
+      "originalId": "Q30"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "domain from contrib/expanded-counter-explanations.json (community enrichment), not the original author; source topic label (not an exam scenario): \"Output Validation & Automation Gating\""
+    }
+  },
+  {
+    "id": "ccar-f-avi-0030",
+    "examCode": "CCAR-F",
+    "domainId": "D2",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "After a daily batch of 10,000 documents completes processing, 300 documents (3%) fail with `context_length_exceeded` errors. The result file identifies each failure by its `custom_id`. What is the most cost-effective approach to process these failures?",
+      "ko": "하루치 배치 문서 10,000건 처리가 끝난 뒤, 300건(3%)이 `context_length_exceeded` 오류로 실패했어요. 결과 파일은 실패 건마다 `custom_id`로 식별해 줘요. 이 실패 건을 처리하는 가장 비용 효율적인 방법은 무엇인가요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Resubmit all 10,000 documents with a smaller chunk size.",
+          "ko": "더 작은 청크 크기로 문서 10,000건을 모두 다시 제출한다."
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Switch the 300 failed documents to the synchronous API.",
+          "ko": "실패한 300건을 동기 API로 돌린다."
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Extract only the 300 failed documents using their `custom_id`, chunk them, and resubmit them as a new batch.",
+          "ko": "`custom_id`로 실패한 300건만 골라 분할한 뒤 새 배치로 다시 제출한다."
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Increase the context window limit globally.",
+          "ko": "컨텍스트 윈도우 한도를 전역으로 늘린다."
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "C"
+    ],
+    "explanation": {
+      "en": "Resubmitting successful documents wastes money (97% of the cost). You must use the `custom_id` mapping provided by the Batch API result file to isolate the 300 failures. Because the error is `context_length_exceeded`, the documents are too large for a single request. You must chunk those specific documents into smaller segments and submit them in a new batch request.\n\n**Exam Takeaway:** Use `custom_id` to extract only failed documents, modify them (e.g., chunking for context limits), and resubmit only the failures to maintain Batch API cost efficiencies.",
+      "ko": "성공한 문서를 다시 제출하면 비용(97%)이 낭비돼요. Batch API 결과 파일이 주는 `custom_id` 대응을 써서 실패 300건만 골라내야 해요. 오류가 `context_length_exceeded`이므로 문서가 요청 하나에 담기에 너무 커요. 그 문서들을 더 작은 조각으로 분할해 새 배치 요청으로 제출해야 해요.\n\n**시험 포인트:** `custom_id`로 실패한 문서만 골라 수정(예: 컨텍스트 한도에 맞게 분할)하고 실패 건만 다시 제출해 Batch API의 비용 효율을 유지하세요."
+    },
+    "optionRationales": {
+      "A": {
+        "en": "Reprocessing 9,700 already-successful documents is a massive waste of API costs.",
+        "ko": "이미 성공한 9,700건을 다시 처리하는 건 API 비용의 엄청난 낭비예요."
+      },
+      "B": {
+        "en": "Synchronous API costs 2x more than Batch and offers no latency advantage for documents that require chunking anyway.",
+        "ko": "동기 API는 Batch보다 비용이 2배이고, 어차피 분할이 필요한 문서에는 지연 시간 이점도 없어요."
+      },
+      "D": {
+        "en": "Context limits are fixed model constraints, not toggleable configuration settings.",
+        "ko": "컨텍스트 한도는 모델의 고정된 제약이지, 켜고 끌 수 있는 설정이 아니에요."
+      }
+    },
+    "source": {
+      "name": "avidevelops/claude-architect-exam-prep",
+      "url": "https://github.com/avidevelops/claude-architect-exam-prep/blob/94e7d6a201c21a72270af611b8b2a6184605eb56/README.md",
+      "license": "CC-BY-4.0",
+      "author": "avidevelops",
+      "originalId": "Q31"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "domain from contrib/expanded-counter-explanations.json (community enrichment), not the original author; source topic label (not an exam scenario): \"API Usage & Error Handling\""
+    }
+  },
+  {
+    "id": "ccar-f-avi-0031",
+    "examCode": "CCAR-F",
+    "domainId": "D5",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "An extraction system uses a 12-field JSON schema and detailed tool descriptions totaling ~2,500 tokens. For documents under 150k tokens, accuracy is 98%. However, for documents between 175k-185k tokens, accuracy drops to 71%, with information from the final third of the document consistently missing. The model's context window is 200k tokens. What is the most likely cause of this degradation?",
+      "ko": "추출 시스템이 12개 필드짜리 JSON 스키마와 자세한 도구 설명을 쓰는데, 합치면 약 2,500 토큰이에요. 150k 토큰 미만 문서에서는 정확도가 98%예요. 그런데 175k~185k 토큰 문서에서는 정확도가 71%로 떨어지고, 문서 마지막 3분의 1의 정보가 일관되게 빠져요. 모델의 컨텍스트 윈도우는 200k 토큰이에요. 이 저하의 가장 그럴듯한 원인은 무엇인가요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "The tool definition consumes input tokens, and combined with system prompts, pushes the total input close to the context limit, degrading attention for content at the end.",
+          "ko": "도구 정의가 입력 토큰을 쓰고, 시스템 프롬프트와 합쳐져 전체 입력이 컨텍스트 한도에 가까워지면서 끝부분 콘텐츠에 대한 주의력이 떨어진다."
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Schemas exceeding 8-10 fields inherently increase decision complexity.",
+          "ko": "필드가 8~10개를 넘는 스키마는 본질적으로 결정 복잡도를 높인다."
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Very long documents exceed the model's effective attention span causing middle-document degradation.",
+          "ko": "매우 긴 문서가 모델의 실질적인 주의 범위를 넘어 문서 중간 부분의 성능이 떨어진다."
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "The model distributes attention proportionally, causing the end of the document to receive insufficient focus.",
+          "ko": "모델이 주의력을 비례적으로 배분해서 문서 끝부분이 충분히 주목받지 못한다."
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "A"
+    ],
+    "explanation": {
+      "en": "Context limits are absolute. If you have a 200k limit, but 2,500 tokens are taken by the tool schema and 1,500 by the system prompt, your *effective* document space is ~196k. As document tokens approach 180k+, the total payload nears the edge of the context boundary. Models suffer degraded attention (not just hard cut-offs) near the absolute limit, which manifests specifically as the \"final third consistently missing.\"\n\n**Exam Takeaway:** Large tool schemas and system prompts consume your context budget; long documents near the absolute limit will suffer degraded attention at the end of the prompt. Trim schemas or chunk documents.",
+      "ko": "컨텍스트 한도는 절대적이에요. 한도가 200k인데 도구 스키마가 2,500 토큰, 시스템 프롬프트가 1,500 토큰을 차지하면 문서에 쓸 수 있는 *실질* 공간은 약 196k예요. 문서 토큰이 180k를 넘어가면 전체 입력이 컨텍스트 경계에 가까워져요. 모델은 절대 한도 근처에서 (단순히 잘리는 게 아니라) 주의력이 떨어지는데, 그게 바로 \"마지막 3분의 1이 일관되게 빠지는\" 증상으로 나타나요.\n\n**시험 포인트:** 큰 도구 스키마와 시스템 프롬프트도 컨텍스트 예산을 써요. 절대 한도에 가까운 긴 문서는 프롬프트 끝부분에서 주의력이 떨어져요. 스키마를 줄이거나 문서를 분할하세요."
+    },
+    "optionRationales": {
+      "B": {
+        "en": "Schema complexity causes semantic errors (wrong values), not positional omission. Accuracy is 98% on short docs with the same schema.",
+        "ko": "스키마 복잡도는 의미 오류(잘못된 값)를 일으키지, 위치에 따른 누락을 일으키지 않아요. 같은 스키마로 짧은 문서에서는 정확도가 98%예요."
+      },
+      "C": {
+        "en": "\"Lost in the middle\" affects the middle, whereas the symptom here specifically calls out the *final third* missing.",
+        "ko": "\"lost in the middle\"은 중간 부분에 영향을 주는데, 여기 증상은 *마지막 3분의 1*이 빠지는 거예요."
+      },
+      "D": {
+        "en": "Proportional attention is a fabricated concept.",
+        "ko": "비례적 주의력은 지어낸 개념이에요."
+      }
+    },
+    "source": {
+      "name": "avidevelops/claude-architect-exam-prep",
+      "url": "https://github.com/avidevelops/claude-architect-exam-prep/blob/94e7d6a201c21a72270af611b8b2a6184605eb56/README.md",
+      "license": "CC-BY-4.0",
+      "author": "avidevelops",
+      "originalId": "Q32"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "domain from contrib/expanded-counter-explanations.json (community enrichment), not the original author; source topic label (not an exam scenario): \"Context Degradation & Schema Bloat\" | ko-review: 해설의 '절대 한도 근처에서 끝부분 주의력이 떨어진다'는 근거는 공식 문서로 뒷받침되는 설명은 아니에요. 보기 중에서는 정답이 가장 타당해요."
+    }
+  },
+  {
+    "id": "ccar-f-avi-0032",
+    "examCode": "CCAR-F",
+    "domainId": "D2",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "A pipeline uses an `extract_metadata` tool that returns a DOI. It also has `lookup_citations` and `verify_doi` enrichment tools that *require* a DOI to function. When users ask to \"extract the metadata and tell me how cited it is\", the model sometimes calls the enrichment tools first, which fail because they lack the DOI. What is the most effective way to ensure structured metadata extraction happens first?",
+      "ko": "파이프라인에 DOI를 돌려주는 `extract_metadata` 도구가 있고, 동작하려면 DOI가 *반드시* 필요한 보강 도구 `lookup_citations`와 `verify_doi`도 있어요. 사용자가 \"메타데이터를 추출하고 얼마나 인용됐는지 알려 줘\"라고 하면, 모델이 가끔 보강 도구를 먼저 호출해서 DOI가 없어 실패해요. 구조화된 메타데이터 추출이 먼저 일어나도록 보장하는 가장 효과적인 방법은 무엇인가요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Add a prompt instruction to \"always call extract_metadata first.\"",
+          "ko": "\"항상 extract_metadata를 먼저 호출하라\"는 프롬프트 지시를 추가한다."
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Set `tool_choice` to strictly force the `extract_metadata` tool on the first turn, then use `tool_choice: \"auto\"` for subsequent turns.",
+          "ko": "첫 턴에는 `tool_choice`로 `extract_metadata` 도구를 엄격히 강제하고, 이후 턴에는 `tool_choice: \"auto\"`를 쓴다."
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Combine all three tools into a single massive tool.",
+          "ko": "세 도구를 하나의 거대한 도구로 합친다."
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Use `tool_choice: \"auto\"` but restrict the descriptions of the enrichment tools.",
+          "ko": "`tool_choice: \"auto\"`를 쓰되 보강 도구의 설명을 제한한다."
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "en": "When tools have strict dependencies (a DOI must exist before citations can be looked up), you must enforce a deterministic prerequisite gate. Setting `tool_choice: {\"type\": \"tool\", \"name\": \"extract_metadata\"}` explicitly forces the model to execute that tool on Turn 1. Once the DOI is returned to the context, you switch to `\"auto\"` on Turn 2 so the model can freely use the enrichment tools.\n\n**Exam Takeaway:** When deterministic execution order is required for tool dependencies, use forced `tool_choice` on the first turn, then release to `\"auto\"` on subsequent turns.",
+      "ko": "도구 사이에 엄격한 의존성이 있으면(인용을 조회하려면 DOI가 먼저 있어야 함) 결정적인 선행 조건 관문을 강제해야 해요. `tool_choice: {\"type\": \"tool\", \"name\": \"extract_metadata\"}`로 설정하면 모델이 1턴에 그 도구를 반드시 실행해요. DOI가 컨텍스트로 돌아오면 2턴에서 `\"auto\"`로 바꿔 모델이 보강 도구를 자유롭게 쓰게 해요.\n\n**시험 포인트:** 도구 의존성 때문에 결정적인 실행 순서가 필요하면, 첫 턴에 `tool_choice`를 강제하고 이후 턴에는 `\"auto\"`로 풀어 주세요."
+    },
+    "optionRationales": {
+      "A": {
+        "en": "Prompt instructions have a non-zero failure rate. Probabilistic prompting is inferior to deterministic API constraints.",
+        "ko": "프롬프트 지시는 실패율이 0이 아니에요. 확률적인 프롬프트는 결정적인 API 제약보다 못해요."
+      },
+      "C": {
+        "en": "Decreases composability and massively bloats tool complexity.",
+        "ko": "조합성이 떨어지고 도구 복잡도가 크게 부풀어요."
+      },
+      "D": {
+        "en": "Under `\"auto\"`, the model reads the full user request and may still attempt the second step in parallel.",
+        "ko": "`\"auto\"`에서는 모델이 사용자 요청 전체를 읽고 두 번째 단계를 병렬로 시도할 수 있어요."
+      }
+    },
+    "source": {
+      "name": "avidevelops/claude-architect-exam-prep",
+      "url": "https://github.com/avidevelops/claude-architect-exam-prep/blob/94e7d6a201c21a72270af611b8b2a6184605eb56/README.md",
+      "license": "CC-BY-4.0",
+      "author": "avidevelops",
+      "originalId": "Q33"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "domain from contrib/expanded-counter-explanations.json (community enrichment), not the original author; source topic label (not an exam scenario): \"Tool Orchestration & Dependencies\" | ko-review: 강제 tool_choice(any/tool)는 지원 모델(예: Opus 5, Haiku 5.5)에서 문제 설명대로 동작해요. 다만 Fable 5.1·5.2, Mythos 5.1·5.2, Opus 5.5, Sonnet 5.5와 수동 extended thinking(type: enabled)에서는 오류(400)가 나요(ccar-f-aid-0361 참고). 모델을 지정하지 않은 이 문제의 정답은 유지돼요. https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools#forcing-tool-use"
+    }
+  }
+]

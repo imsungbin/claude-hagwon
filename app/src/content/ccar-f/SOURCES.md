@@ -1,0 +1,86 @@
+# CCAR-F question bank: sources and licences
+
+Every question in `questions.<slug>.json` comes from one of the openly licensed community repositories below. Each question's `source` field records the repository, a permalink to the file at the commit we imported, the licence, the copyright holder, and the question's id in the source. The full licence text of each repository is in [`licenses/`](licenses/).
+
+None of these repositories is affiliated with Anthropic, and neither is this app. Each repository says its questions are original practice material, not real exam content.
+
+Imported 2026-12-02 with `app/scripts/import-ccar-f/main.ts`. Validate with `node app/scripts/validate-content.ts`.
+
+## utk: utkarsh1agarwal/claude-architect-exam-guide
+
+- Repository: https://github.com/utkarsh1agarwal/claude-architect-exam-guide
+- Commit: `2849ab6ee49e9295ac460cbc8327bc3a890ab75a` (2026-11-27)
+- Licence: MIT. Copyright (c) 2026 Claude Architect Exam Guide Contributors. See [`licenses/utk-LICENSE`](licenses/utk-LICENSE). Under that licence's own note, the Claude and Anthropic trademarks are not covered by it.
+- What we took: the 360 Foundations mock-exam questions in `mock-exam/exam-1…6-questions.md`, plus the answer keys, domain tags and rationales in `mock-exam/exam-1…6-answers.md`. We did not take the Professional (CCAR-P) exams.
+- What we wrote: 355 questions. We dropped 5 as near-duplicates of other items in the same repo.
+- Changes made: we reformatted the questions into JSON. The wording is unchanged except for the fact-check edits listed below. We removed the "(Select TWO)" marker from the start of multiple-response stems because `type` and `selectCount` now carry it. Where the source tags more than one domain (for example `D2, D5`), we used the first one and recorded all of them in `review.notes`.
+  - Fact-check edits (2026-12-02), made so the questions match current Claude Code documentation or work with shuffled options:
+    - `ccar-f-utk-0193`: option B and the explanation said a hook blocks on any non-zero exit code; changed to exit code 2 (other non-zero codes are non-blocking errors, https://code.claude.com/docs/en/hooks#exit-code-output). The key is unchanged.
+    - `ccar-f-utk-0311`: same correction in the stem, option B and the explanation ("non-zero" → "exit code 2"). The key is unchanged.
+    - `ccar-f-utk-0255`: the source keyed B ("hooks run in a defined order; reorder them"). Claude Code runs all hooks matching an event in parallel (https://code.claude.com/docs/en/hooks), so we changed the key to A (combine both steps into one hook script) and rewrote the explanation.
+    - `ccar-f-utk-0179`: option B referred to other options by letter ("Both B and C are acceptable…"), which breaks when options are shuffled; it now names their content. The explanation's reference to "B" was reworded the same way.
+    - `ccar-f-utk-0229`: the explanation referred to "Q41" of the source exam; it now describes the point instead.
+    - `ccar-f-utk-0346`: the stem put the token in an `auth_token` field, which `.mcp.json` does not define and where `${VAR}` is not expanded; it now uses `headers` (expansion works in command, args, env, url and headers, https://code.claude.com/docs/en/mcp). The key is unchanged.
+
+## avi: avidevelops/claude-architect-exam-prep
+
+- Repository: https://github.com/avidevelops/claude-architect-exam-prep
+- Commit: `94e7d6a201c21a72270af611b8b2a6184605eb56` (2026-06-19)
+- Licence: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/. Copyright (c) 2026 avidevelops. See [`licenses/avi-LICENSE`](licenses/avi-LICENSE).
+- Attribution: "Source: avidevelops, https://github.com/avidevelops/claude-architect-exam-prep, CC BY 4.0", with changes as listed below.
+- What we took: the questions in `README.md` (Q1–Q33): stem, options, correct answer, "Why this is correct", "Why the others are weaker", "Real-World Note" and "Exam Takeaway". The README has no domain tags, so domain ids come from `contrib/expanded-counter-explanations.json`, a CC BY 4.0 enrichment by MSApps Mobile × OpsAgents in the same repo. We overrode two of those domains (Q19 → D2, Q24 → D1); `review.notes` gives the reason for each.
+- What we wrote: 32 questions. We skipped Q29 because it has no answer options.
+- Changes made (indicated as CC BY requires):
+  - We reformatted everything into JSON.
+  - We split "Why the others are weaker" into a rationale for each option.
+  - We joined "Why this is correct", "Real-World Note" and "Exam Takeaway" into one explanation, with **Real-World Note:** and **Exam Takeaway:** as labels.
+  - We removed the emoji from the section labels.
+  - Any Korean translation added later goes in a `ko` field and counts as a further change.
+  - The question wording is unchanged.
+  - Q3 is marked `needs-fix` because the README keys A and the contrib JSON keys D.
+
+## ham: hamzafarooq/claude-certified-architect
+
+- Repository: https://github.com/hamzafarooq/claude-certified-architect
+- Commit: `75473f1fea1e4def232ab8e4011710e275a35900` (2026-09-10)
+- Licence: MIT. Copyright (c) 2025 Hamza Farooq. See [`licenses/ham-LICENSE`](licenses/ham-LICENSE).
+- What we took: the questions in `practice-exam.html` (55 items, with their domain sections) and `quick-quiz.html` (10 items). We read them as data and did not execute the pages. `quick-quiz.html` has no domains, so we assigned a domain and task to each of its items and recorded that in `review.notes`.
+- What we excluded: 25 items that copy or closely paraphrase the sample questions in Anthropic's official exam guide. The guide's text belongs to Anthropic and is not covered by this repository's MIT licence.
+  - 8 of these items are marked "★ exact sample question" in the source.
+  - The other 17 match the stems in the repo's `cheat-sheet/sample-questions.md` ("Official sample questions") at a token similarity of 0.4 or higher.
+  - We did not import `sample-questions.md` itself.
+- What we wrote: 39 questions. We dropped 1 more as a duplicate of another item in the repo.
+- Changes made: we reformatted the questions into JSON. We converted the inline HTML to the Markdown subset used across the bank (`<code>` → backticks, `<strong>` → `**`) and decoded HTML entities. The wording is unchanged except for the fact-check edits listed below. We marked 3 quick-quiz items `needs-fix` because their answer keys look wrong; `review.notes` explains each one.
+  - Fact-check edits (2026-12-02):
+    - `ccar-f-ham-0055`: the keyed option and the explanation configured a skill with `fork_session`, which is an Agent SDK session option. Skills isolate with `context: fork` in their frontmatter (https://code.claude.com/docs/en/skills#run-skills-in-a-subagent), so we reworded option B and the explanation to use it. The key is unchanged.
+    - `ccar-f-ham-0056`: the explanation gave the import syntax as `@import path/to/file.md`; it is `@path/to/file.md` (https://code.claude.com/docs/en/memory#import-additional-files).
+
+## aid: AidenHiew/ccar-f-claude-architect-mock-exams
+
+- Repository: https://github.com/AidenHiew/ccar-f-claude-architect-mock-exams
+- Commit: `6b1b03c63cda489eb7d8d882a0a67c34e33b6dad` (2026-11-16)
+- Licence: MIT. Copyright (c) 2026 the CCA-exam-prep authors. See [`licenses/aid-LICENSE`](licenses/aid-LICENSE).
+- What we took: all 19 papers. We read every file as data and executed none of them.
+  - 16 built papers come from the builder's source data, `tutor/build/data/*.js`: stem, options, answer, task statement (`ts`), scenario (`s`), `why`, and the per-distractor `wrong[].text`.
+  - 3 early quizzes come from `tutor/mock-exam.html`, `tutor/d3-exam-quiz-2026-10-16.html` and `tutor/d4-exam-quiz-2026-10-13.html`.
+  - We did not take each paper's scenario intro text (`META.blocks[].intro`), the trap labels, or the `cite` fields.
+- What we wrote: 551 questions out of 625 parsed. The repo says many papers reuse earlier questions with a different company or tool name, and we dropped 74 of these as near-duplicates. For each duplicate we kept the copy with the richer explanation.
+- Changes made: we reformatted the questions into JSON. In the early quizzes we split the combined feedback into an explanation and a rationale for each option, and dropped the trap labels and citation spans. We converted inline HTML to Markdown and decoded HTML entities. The wording is unchanged, except for these fact-check edits (2026-12-02):
+  - `ccar-f-aid-0508`: the source's rationales for options C and D were attached to the wrong letters; we swapped them back.
+  - `ccar-f-aid-0354`: option B said to use `context: fork` when a subagent needs the whole history; a `context: fork` skill does not receive the conversation, so it now says to fork the conversation (https://code.claude.com/docs/en/skills#run-skills-in-a-subagent). The key is unchanged.
+  - `ccar-f-aid-0361`: the explanation now lists every model on which forced `tool_choice` returns 400 (https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools#forcing-tool-use).
+  - `ccar-f-aid-0362`: the explanation's list of fields with `${VAR}` expansion now includes `command` (https://code.claude.com/docs/en/mcp).
+  - `ccar-f-aid-0375`: the explanation said plan mode sends every file-edit and shell-write tool to approval regardless of allow rules; only file edits do, so it now says that (https://code.claude.com/docs/en/agent-sdk/permissions).
+  - `ccar-f-aid-0390`: option B and the explanation said batch results stay downloadable for 29 days after the batch ends; it is 29 days after the batch is created (https://platform.claude.com/docs/en/build-with-claude/batch-processing). The key is unchanged.
+
+## How duplicates were found
+
+Two questions count as duplicates if any of the following holds. Similarity is token Jaccard, computed after lower-casing, removing punctuation and removing stop words.
+
+- The stems are identical after normalising.
+- Stem similarity is 0.75 or higher.
+- Stem similarity is 0.6 or higher and option similarity is 0.5 or higher.
+- Stem similarity is 0.4 or higher and the explanations are near-identical (0.95 or higher).
+- Stem similarity is 0.5 or higher, and both options and explanation are at 0.75 or higher.
+
+The question we kept lists the ids it absorbed in `review.notes` ("duplicates dropped: …"). We found no duplicates across different sources.

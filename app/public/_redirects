@@ -1,0 +1,7 @@
+# Cloudflare Pages redirects (https://developers.cloudflare.com/pages/configuration/redirects/).
+# Pages applies these before looking for a file, so only paths that never have a prerendered
+# page belong here. Mock exam results live in the browser only: serve the neutral SPA shell
+# (status 200) and let the client render them. "/_shell" (not "/_shell.html": Pages
+# redirects .html URLs to their extension-less form). Unknown paths get 404.html, a copy of
+# the shell made by scripts/spa-fallback.ts.
+/exam/result/* /_shell 200

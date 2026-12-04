@@ -1,0 +1,3618 @@
+[
+  {
+    "id": "ccao-f-ray-0001",
+    "examCode": "CCAO-F",
+    "domainId": "D2",
+    "taskId": "2.2",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "A market overview includes the statement, “Sixty-two percent of mid-sized firms adopted AI assistants last year,” but no source is named. The statistic is plausible and written confidently. What is the most responsible next step?",
+      "ko": "시장 개요에 '중견기업의 62%가 작년에 AI 어시스턴트를 도입했다'는 문장이 있는데 출처가 없어요. 그럴듯하고 자신 있게 쓰인 통계예요. 가장 책임감 있는 다음 단계는 무엇인가요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Keep the figure but change “62%” to “about two-thirds.”",
+          "ko": "수치는 두되 '62%'를 '약 3분의 2'로 바꾼다"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Ask Claude to rewrite the sentence in a less confident tone.",
+          "ko": "Claude에게 덜 단정적인 어조로 문장을 다시 쓰게 한다"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Validate the claim against an authoritative source, or remove or label it as unsupported.",
+          "ko": "권위 있는 출처로 주장을 검증하거나, 삭제하거나, 근거 없음으로 표시한다"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Regenerate the report with a more capable model.",
+          "ko": "더 성능 좋은 모델로 보고서를 다시 생성한다"
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "C"
+    ],
+    "explanation": {
+      "en": "A precise, uncited statistic is a classic fabricated-specific risk. The claim should be checked against an authoritative source or removed or explicitly labeled as unsupported. Softer wording does not create evidence, and a stronger model does not repair missing provenance.",
+      "ko": "출처 없는 정확한 통계는 지어낸 구체적 정보일 위험이 큰 전형적인 경우예요. 권위 있는 출처로 확인하거나, 삭제하거나, 근거 없음으로 분명히 표시해야 해요. 표현을 누그러뜨려도 근거가 생기지 않고, 더 성능 좋은 모델도 빠진 출처를 채워 주지 못해요."
+    },
+    "source": {
+      "name": "raybeecham/claude-certified-associate-foundations",
+      "url": "https://github.com/raybeecham/claude-certified-associate-foundations/blob/fc48da4be28f3c985fdbf717c9cd3c1cfd854a94/practice-exams/practice-exam-03-blueprint-weighted.md",
+      "license": "MIT",
+      "author": "Ray Beecham",
+      "originalId": "practice-exam-03 #1"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "v1.0 domain: D2 Output Evaluation and Validation [source tag: v1.0 \"Output Evaluation and Validation\"]; mapped to D2 task 2.2 Hallucination Detection and Verification (precise uncited statistic must be validated or labeled unsupported)"
+    }
+  },
+  {
+    "id": "ccao-f-ray-0002",
+    "examCode": "CCAO-F",
+    "domainId": "D1",
+    "taskId": "1.1",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "An operations manager asks, “Write something about our quarterly performance,” and receives a generic paragraph. Which revised prompt is strongest?",
+      "ko": "운영 관리자가 '분기 실적에 대해 뭔가 써 줘'라고 요청했더니 일반적인 문단이 나왔어요. 가장 좋은 수정 프롬프트는 무엇인가요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "“Write a much better and more insightful quarterly summary.”",
+          "ko": "“훨씬 더 낫고 통찰력 있는 분기 요약을 써 줘.”"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "“You are an operations analyst. Draft a one-page update for the regional director using the attached Q3 data. Focus on throughput and cost metrics that moved more than 10% against target. Use a headline and three one-sentence bullets.”",
+          "ko": "“당신은 운영 분석가입니다. 첨부한 Q3 데이터를 바탕으로 지역 디렉터에게 보낼 한 페이지 업데이트 초안을 작성하세요. 목표 대비 10% 넘게 변한 처리량과 비용 지표에 집중하세요. 헤드라인 하나와 한 문장짜리 글머리표 세 개로 쓰세요.”"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "“Be creative and include every detail you can find.”",
+          "ko": "“창의적으로, 찾을 수 있는 세부 사항을 모두 넣어 줘.”"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "“Summarize Q3 in professional language.”",
+          "ko": "“Q3를 전문적인 말투로 요약해 줘.”"
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "en": "The revised prompt supplies role, audience and context, a clear task, material constraints, and the desired output format. The other options rely on vague quality language or invite unnecessary breadth without defining what a successful result looks like.",
+      "ko": "수정한 프롬프트는 역할, 대상 독자와 맥락, 명확한 작업, 중요한 제약, 원하는 출력 형식을 모두 줘요. 다른 보기는 막연한 품질 표현에 기대거나 쓸데없이 범위를 넓히고, 성공한 결과가 어떤 모습인지 정의하지 않아요."
+    },
+    "source": {
+      "name": "raybeecham/claude-certified-associate-foundations",
+      "url": "https://github.com/raybeecham/claude-certified-associate-foundations/blob/fc48da4be28f3c985fdbf717c9cd3c1cfd854a94/practice-exams/practice-exam-03-blueprint-weighted.md",
+      "license": "MIT",
+      "author": "Ray Beecham",
+      "originalId": "practice-exam-03 #2"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "v1.0 domain: D1 Prompting and Task Execution [source tag: v1.0 \"Prompting and Task Execution\"]; mapped to D1 task 1.1 Prompt Construction (prompt with role, audience, context, constraints and output format)"
+    }
+  },
+  {
+    "id": "ccao-f-ray-0003",
+    "examCode": "CCAO-F",
+    "domainId": "D3",
+    "taskId": "3.1",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "A coordinator produces the same weekly status report for six months. The project background is stable, the same reference documents are reused, and the output follows one fixed format. Which entry point is the best foundation?",
+      "ko": "한 코디네이터가 6개월 동안 같은 주간 현황 보고서를 만들어요. 프로젝트 배경은 안정적이고, 같은 참고 문서를 재사용하며, 출력은 고정된 형식 하나를 따라요. 어떤 시작점이 가장 좋은 기반일까요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "A new standalone Chat each week",
+          "ko": "매주 새로 여는 단독 채팅"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Research mode for every report",
+          "ko": "모든 보고서에 Research"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "A Project configured with the recurring context and instructions",
+          "ko": "반복되는 맥락과 지시를 설정한 Project"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Incognito mode with the context pasted each time",
+          "ko": "매번 맥락을 붙여 넣는 incognito chat(시크릿 채팅)"
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "C"
+    ],
+    "explanation": {
+      "en": "The task recurs, its background is stable, and its output format is consistent, which strongly favors a Project. Research is unnecessary for a routine internal report, and repeatedly pasting context into Chat or Incognito preserves the setup tax.",
+      "ko": "작업이 반복되고, 배경이 안정적이고, 출력 형식이 일정하므로 Project가 확실히 맞아요. 일상적인 내부 보고서에는 Research가 필요 없고, 채팅이나 incognito에 매번 맥락을 붙여 넣으면 설정 비용을 계속 치러요."
+    },
+    "source": {
+      "name": "raybeecham/claude-certified-associate-foundations",
+      "url": "https://github.com/raybeecham/claude-certified-associate-foundations/blob/fc48da4be28f3c985fdbf717c9cd3c1cfd854a94/practice-exams/practice-exam-03-blueprint-weighted.md",
+      "license": "MIT",
+      "author": "Ray Beecham",
+      "originalId": "practice-exam-03 #3"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "v1.0 domain: D3 Product and Model Selection [source tag: v1.0 \"Product and Model Selection\"]; mapped to D3 task 3.1 Capability Selection (recurring stable report points to a Project as the entry point)"
+    }
+  },
+  {
+    "id": "ccao-f-ray-0004",
+    "examCode": "CCAO-F",
+    "domainId": "D4",
+    "taskId": "4.2",
+    "type": "multiple",
+    "selectCount": 2,
+    "stem": {
+      "en": "In an AI-assisted contract-review workflow, which steps should remain human-retained?",
+      "ko": "AI 지원 계약서 검토 워크플로에서 사람이 맡아야 하는 단계는 무엇인가요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Approve or reject proposed clause changes",
+          "ko": "제안된 조항 변경 승인 또는 거절"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Extract clauses from the contract",
+          "ko": "계약서에서 조항 추출"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Sign and send the final contract",
+          "ko": "최종 계약서 서명과 발송"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Compute the financial exposure of a penalty formula with code execution",
+          "ko": "코드 실행으로 위약금 공식의 재무 노출액 계산"
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "A",
+      "C"
+    ],
+    "explanation": {
+      "en": "Approving clause changes and signing or sending the contract carry non-transferable accountability and irreversible legal consequence. Clause extraction is reversible and mechanical, while a formula can be computed through code execution and then reviewed.",
+      "ko": "조항 변경 승인과 계약서 서명·발송에는 넘길 수 없는 책임과 되돌릴 수 없는 법적 결과가 따라요. 조항 추출은 되돌릴 수 있는 기계적 작업이고, 공식은 코드 실행으로 계산한 뒤 검토하면 돼요."
+    },
+    "source": {
+      "name": "raybeecham/claude-certified-associate-foundations",
+      "url": "https://github.com/raybeecham/claude-certified-associate-foundations/blob/fc48da4be28f3c985fdbf717c9cd3c1cfd854a94/practice-exams/practice-exam-03-blueprint-weighted.md",
+      "license": "MIT",
+      "author": "Ray Beecham",
+      "originalId": "practice-exam-03 #4"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "v1.0 domain: D4 Workflow Integration and Solution Design [source tag: v1.0 \"Workflow Integration and Solution Design\"]; mapped to D4 task 4.2 Delegation and Workflow Redesign (human-retained steps in a contract-review workflow)"
+    }
+  },
+  {
+    "id": "ccao-f-ray-0005",
+    "examCode": "CCAO-F",
+    "domainId": "D6",
+    "taskId": "6.2",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "A user needs to summarize a confidential acquisition document and does not want the conversation to enter ordinary chat history or Memory. What should happen first?",
+      "ko": "사용자가 기밀 인수 관련 문서를 요약해야 하는데, 대화가 일반 채팅 기록이나 memory에 남지 않기를 원해요. 가장 먼저 무엇을 해야 할까요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Use Incognito immediately because it makes confidential data safe.",
+          "ko": "incognito chat(시크릿 채팅)이 기밀 데이터를 안전하게 만들어 주므로 바로 쓴다"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Confirm that the account, organization, and entry point are approved for the document, then use Incognito if reduced persistence is appropriate.",
+          "ko": "이 문서에 대해 계정, 조직, 사용 경로(entry point)가 승인됐는지 확인하고, 저장을 줄이는 것이 적절하면 incognito를 쓴다"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Upload the document to a shared Project so the team can reuse it.",
+          "ko": "팀이 재사용할 수 있도록 공유 Project에 문서를 올린다"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Use a stronger model because it will handle confidentiality more carefully.",
+          "ko": "기밀을 더 조심스럽게 다루는 더 강력한 모델을 쓴다"
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "en": "Processing authorization comes before persistence controls. Incognito can reduce ordinary history and Memory persistence, but it does not determine whether the document is allowed in that account, organization, or entry point.",
+      "ko": "처리 승인이 저장 제어보다 먼저예요. incognito는 일반 기록과 memory에 남는 것을 줄여 주지만, 그 계정, 조직, 사용 경로에서 이 문서를 다뤄도 되는지는 정해 주지 않아요."
+    },
+    "source": {
+      "name": "raybeecham/claude-certified-associate-foundations",
+      "url": "https://github.com/raybeecham/claude-certified-associate-foundations/blob/fc48da4be28f3c985fdbf717c9cd3c1cfd854a94/practice-exams/practice-exam-03-blueprint-weighted.md",
+      "license": "MIT",
+      "author": "Ray Beecham",
+      "originalId": "practice-exam-03 #5"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "v1.0 domain: D6 Governance, Risk, and Responsible Use [source tag: v1.0 \"Governance, Risk, and Responsible Use\"]; mapped to D6 task 6.2 Data Protection in Practice (authorization for confidential data comes before incognito persistence controls) | ko-review: incognito 동작 확인 (support.claude.com/en/articles/12260368). 참고: incognito는 Project 밖 채팅에서만 쓸 수 있음."
+    }
+  },
+  {
+    "id": "ccao-f-ray-0006",
+    "examCode": "CCAO-F",
+    "domainId": "D1",
+    "taskId": "1.3",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "In a brand-new chat, Claude’s first draft of a renewal email is generic and omits the two contract terms the user cared about. What is the most likely root cause?",
+      "ko": "새 채팅에서 Claude가 처음 쓴 갱신 안내 이메일 초안이 일반적이고, 사용자가 중요하게 여긴 계약 조건 두 가지가 빠졌어요. 가장 가능성 높은 근본 원인은 무엇인가요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Under-specification",
+          "ko": "명세 부족"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Context overload",
+          "ko": "컨텍스트 과부하"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Stale Project configuration",
+          "ko": "오래된 Project 설정"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "A calculation that required code execution",
+          "ko": "코드 실행이 필요한 계산"
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "A"
+    ],
+    "explanation": {
+      "en": "The failure appeared in the first response of a fresh chat, so missing context or constraints in the prompt is the cheapest and strongest initial hypothesis. Context overload and stale configuration require some form of accumulated or changed state.",
+      "ko": "새 채팅의 첫 응답에서 문제가 생겼으므로, 프롬프트에 맥락이나 제약이 빠졌다는 것이 가장 확인 비용이 적고 가능성 높은 첫 가설이에요. 컨텍스트 과부하와 오래된 설정은 쌓이거나 바뀐 상태가 있어야 생겨요."
+    },
+    "source": {
+      "name": "raybeecham/claude-certified-associate-foundations",
+      "url": "https://github.com/raybeecham/claude-certified-associate-foundations/blob/fc48da4be28f3c985fdbf717c9cd3c1cfd854a94/practice-exams/practice-exam-03-blueprint-weighted.md",
+      "license": "MIT",
+      "author": "Ray Beecham",
+      "originalId": "practice-exam-03 #6"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "v1.0 domain: D7 Troubleshooting and Optimization [source tag: v1.0 \"Troubleshooting and Optimization\"]; mapped to D1 task 1.3 Prompt Diagnosis and Iteration (first-response generic output in fresh chat attributed to under-specification)"
+    }
+  },
+  {
+    "id": "ccao-f-ray-0007",
+    "examCode": "CCAO-F",
+    "domainId": "D5",
+    "taskId": "5.1",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "A team wants every report to follow the same ordered, multi-step formatting and quality-check procedure across multiple Projects. Which mechanism fits best?",
+      "ko": "팀이 여러 Project에서 모든 보고서가 같은 순서의 여러 단계 서식·품질 점검 절차를 따르게 하려고 해요. 어떤 방식이 가장 잘 맞을까요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "A Memory entry",
+          "ko": "memory 항목"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "A reference document in each Project knowledge base",
+          "ko": "각 Project 지식에 넣은 참고 문서"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "A one-time prompt pasted by every user",
+          "ko": "사용자마다 붙여 넣는 일회용 프롬프트"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "A reusable Skill",
+          "ko": "재사용 가능한 Skill"
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "D"
+    ],
+    "explanation": {
+      "en": "A reusable, ordered procedure belongs in a Skill. Memory is continuity, knowledge holds reference material, and a one-time prompt is not a maintainable shared procedure.",
+      "ko": "재사용할 순서 있는 절차는 Skill에 둬요. memory는 연속성을 위한 것이고, 지식은 참고 자료를 담으며, 일회용 프롬프트는 관리할 수 있는 공유 절차가 아니에요."
+    },
+    "source": {
+      "name": "raybeecham/claude-certified-associate-foundations",
+      "url": "https://github.com/raybeecham/claude-certified-associate-foundations/blob/fc48da4be28f3c985fdbf717c9cd3c1cfd854a94/practice-exams/practice-exam-03-blueprint-weighted.md",
+      "license": "MIT",
+      "author": "Ray Beecham",
+      "originalId": "practice-exam-03 #7"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "v1.0 domain: D5 Configuration and Knowledge Management [source tag: v1.0 \"Configuration and Knowledge Management\"]; mapped to D5 task 5.1 Project Configuration (reusable ordered procedure across Projects belongs in a Skill)"
+    }
+  },
+  {
+    "id": "ccao-f-ray-0008",
+    "examCode": "CCAO-F",
+    "domainId": "D2",
+    "taskId": "2.1",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "A report is accurate on every figure the reviewer checks, but the reviewer suspects an important risk factor was omitted entirely. What does a complete review require?",
+      "ko": "보고서의 수치는 검토자가 확인한 것 모두 정확한데, 검토자는 중요한 위험 요인 하나가 통째로 빠졌다고 의심해요. 완전한 검토를 하려면 무엇이 필요할까요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "A separate completeness check against the requirements and source set",
+          "ko": "요구 사항과 원자료 전체를 기준으로 한 별도의 완전성 점검"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "No additional work because the sampled figures were correct",
+          "ko": "표본 수치가 맞았으므로 추가 작업 없음"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Switching to the highest-capability model and accepting the new draft",
+          "ko": "가장 성능 좋은 모델로 바꾸고 새 초안을 받아들이기"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Asking Claude whether it omitted anything and trusting its answer",
+          "ko": "Claude에게 빠뜨린 것이 있는지 묻고 그 답을 믿기"
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "A"
+    ],
+    "explanation": {
+      "en": "Accuracy and completeness fail independently. Correct sampled figures do not establish that every required factor was included, so the reviewer must compare the output against the full requirements and source set.",
+      "ko": "정확성과 완전성은 따로따로 실패해요. 표본으로 확인한 수치가 맞아도 필요한 요인이 모두 들어갔다는 뜻은 아니므로, 출력을 전체 요구 사항과 원자료와 비교해야 해요."
+    },
+    "source": {
+      "name": "raybeecham/claude-certified-associate-foundations",
+      "url": "https://github.com/raybeecham/claude-certified-associate-foundations/blob/fc48da4be28f3c985fdbf717c9cd3c1cfd854a94/practice-exams/practice-exam-03-blueprint-weighted.md",
+      "license": "MIT",
+      "author": "Ray Beecham",
+      "originalId": "practice-exam-03 #8"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "v1.0 domain: D2 Output Evaluation and Validation [source tag: v1.0 \"Output Evaluation and Validation\"]; mapped to D2 task 2.1 Output Evaluation and Fitness for Purpose (completeness check separate from accuracy check)"
+    }
+  },
+  {
+    "id": "ccao-f-ray-0009",
+    "examCode": "CCAO-F",
+    "domainId": "D1",
+    "taskId": "1.2",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "An analyst must evaluate three vendors against a requirements document and recommend one. Which sequence is most reliable?",
+      "ko": "분석가가 요구 사항 문서를 기준으로 공급업체 세 곳을 평가하고 하나를 추천해야 해요. 가장 신뢰할 만한 순서는 무엇인가요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Recommend first, then invent criteria that support the choice.",
+          "ko": "먼저 추천하고, 그 선택을 뒷받침할 기준을 만들어 낸다"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Derive criteria, score each vendor, identify trade-offs, then recommend.",
+          "ko": "기준을 정하고, 공급업체별로 점수를 매기고, 장단점을 정리한 뒤 추천한다"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Run three unrelated chats, one per vendor, without shared criteria.",
+          "ko": "공유 기준 없이 공급업체마다 서로 무관한 채팅 세 개를 돌린다"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Ask for the final answer in one sentence to reduce context use.",
+          "ko": "컨텍스트를 아끼려고 최종 답을 한 문장으로 요청한다"
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "en": "Decomposition creates checkable intermediate results and keeps the recommendation tied to shared criteria. Recommending first or evaluating vendors in isolated conversations makes the reasoning inconsistent and less auditable.",
+      "ko": "작업을 나누면 중간 결과를 확인할 수 있고, 추천이 공통 기준에 묶여요. 먼저 추천하거나 공급업체를 따로 떨어진 대화에서 평가하면 추론이 일관되지 않고 감사하기도 어려워요."
+    },
+    "source": {
+      "name": "raybeecham/claude-certified-associate-foundations",
+      "url": "https://github.com/raybeecham/claude-certified-associate-foundations/blob/fc48da4be28f3c985fdbf717c9cd3c1cfd854a94/practice-exams/practice-exam-03-blueprint-weighted.md",
+      "license": "MIT",
+      "author": "Ray Beecham",
+      "originalId": "practice-exam-03 #9"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "v1.0 domain: D1 Prompting and Task Execution [source tag: v1.0 \"Prompting and Task Execution\"]; mapped to D1 task 1.2 Task Decomposition and Sequencing (decomposing vendor evaluation into criteria, scoring, trade-offs, recommendation)"
+    }
+  },
+  {
+    "id": "ccao-f-ray-0010",
+    "examCode": "CCAO-F",
+    "domainId": "D4",
+    "taskId": "4.1",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "A quarterly staffing plan depends on ticket growth and average tickets resolved per analyst from an uploaded dataset. Which approach is strongest?",
+      "ko": "분기 인력 계획이 업로드한 데이터셋의 티켓 증가율과 분석가 1인당 평균 처리 티켓 수에 달려 있어요. 가장 좋은 방식은 무엇인가요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Ask Claude to estimate the figures in prose, then draft the plan.",
+          "ko": "Claude에게 수치를 글로 추정하게 한 뒤 계획 초안을 쓴다"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Use Research to find industry averages and ignore the uploaded data.",
+          "ko": "Research로 업계 평균을 찾고 업로드한 데이터는 무시한다"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Ask Claude to calculate the figures three times and average the answers.",
+          "ko": "Claude에게 수치를 세 번 계산하게 하고 평균을 낸다"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Use code execution to compute the figures, then synthesize the staffing recommendation from the verified results and stated assumptions.",
+          "ko": "코드 실행으로 수치를 계산한 뒤, 검증된 결과와 명시한 가정으로 인력 권고안을 종합한다"
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "D"
+    ],
+    "explanation": {
+      "en": "The plan should rest on computed figures from the actual dataset, followed by synthesis using visible assumptions. Prose estimates, repeated guesses, or unrelated industry averages do not establish the organization’s real capacity needs.",
+      "ko": "계획은 실제 데이터셋에서 계산한 수치와, 가정을 드러낸 종합에 기대야 해요. 글로 한 추정, 반복한 추측, 무관한 업계 평균으로는 조직의 실제 필요 인력을 알 수 없어요."
+    },
+    "source": {
+      "name": "raybeecham/claude-certified-associate-foundations",
+      "url": "https://github.com/raybeecham/claude-certified-associate-foundations/blob/fc48da4be28f3c985fdbf717c9cd3c1cfd854a94/practice-exams/practice-exam-03-blueprint-weighted.md",
+      "license": "MIT",
+      "author": "Ray Beecham",
+      "originalId": "practice-exam-03 #10"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "v1.0 domain: D4 Workflow Integration and Solution Design [source tag: v1.0 \"Workflow Integration and Solution Design\"]; mapped to D4 task 4.1 End-to-End Deliverable Workflows (code-executed analysis of uploaded data before synthesizing a plan)"
+    }
+  },
+  {
+    "id": "ccao-f-ray-0011",
+    "examCode": "CCAO-F",
+    "domainId": "D3",
+    "taskId": "3.2",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "A legal operations team must classify 500 standard agreements against a clear, unambiguous risk rubric. Speed and volume matter, and a qualified human will review exceptions. Which model tier is the most defensible starting point?",
+      "ko": "법무 운영팀이 명확하고 모호하지 않은 위험 기준표(rubric)로 표준 계약서 500건을 분류해야 해요. 속도와 처리량이 중요하고, 예외 건은 자격 있는 사람이 검토해요. 어떤 모델 tier가 가장 타당한 출발점일까요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Haiku",
+          "ko": "Haiku"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Sonnet",
+          "ko": "Sonnet"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Opus",
+          "ko": "Opus"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "The most expensive available tier regardless of the task",
+          "ko": "작업과 상관없이 가장 비싼 tier"
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "A"
+    ],
+    "explanation": {
+      "en": "Haiku is the efficient starting point for high-volume, structured classification governed by a clear rubric, with exceptions reviewed by a person. Sonnet or Opus may be justified if measured quality fails, but the task does not initially require their higher reasoning ceiling.",
+      "ko": "Haiku는 명확한 기준표로 하는 대량의 구조화된 분류에 효율적인 출발점이고, 예외는 사람이 검토해요. 측정한 품질이 부족하면 Sonnet이나 Opus가 정당화될 수 있지만, 처음부터 그 높은 추론 수준이 필요한 작업은 아니에요."
+    },
+    "source": {
+      "name": "raybeecham/claude-certified-associate-foundations",
+      "url": "https://github.com/raybeecham/claude-certified-associate-foundations/blob/fc48da4be28f3c985fdbf717c9cd3c1cfd854a94/practice-exams/practice-exam-03-blueprint-weighted.md",
+      "license": "MIT",
+      "author": "Ray Beecham",
+      "originalId": "practice-exam-03 #11"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "v1.0 domain: D3 Product and Model Selection [source tag: v1.0 \"Product and Model Selection\"]; mapped to D3 task 3.2 Model and Effort Selection (faster tier for high-volume classification against a clear rubric) | ko-review: Haiku = 대량·저지연 작업용 tier임을 확인 (platform.claude.com/docs/en/about-claude/models/choosing-a-model). tier 성격을 묻는 것이라 버전 암기는 아니지만, 보기가 모델 이름뿐이라 이름과 tier 성격을 알아야 풀 수 있음. 보기에 tier 설명을 붙이면 12/7 취지에 더 맞음."
+    }
+  },
+  {
+    "id": "ccao-f-ray-0012",
+    "examCode": "CCAO-F",
+    "domainId": "D6",
+    "taskId": "6.1",
+    "type": "multiple",
+    "selectCount": 3,
+    "stem": {
+      "en": "Before enabling a third-party Skill, which trust checks are most important?",
+      "ko": "서드파티 Skill을 켜기 전에 가장 중요한 신뢰 점검은 무엇인가요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Establish the publisher, owner, provenance, and review status.",
+          "ko": "배포자, 소유자, 출처, 검토 상태를 확인한다"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Determine what the Skill could reach in the real sessions where it will run.",
+          "ko": "Skill이 실제로 실행될 세션에서 무엇에 접근할 수 있는지 파악한다"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Decide whether the capability and access are proportionate to the task.",
+          "ko": "그 기능과 접근 범위가 작업에 비해 적절한지 판단한다"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Confirm that a colleague likes the Skill’s user interface.",
+          "ko": "동료가 Skill의 사용자 인터페이스를 좋아하는지 확인한다"
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "A",
+      "B",
+      "C"
+    ],
+    "explanation": {
+      "en": "Skill trust depends on source and provenance, effective reach in the real session, and whether that reach is proportionate to the task. Interface preference does not establish safety, suitability, or authorization.",
+      "ko": "Skill을 믿을 수 있는지는 출처, 실제 세션에서의 접근 범위, 그 범위가 작업에 걸맞은지에 달려 있어요. 인터페이스 선호는 안전성, 적합성, 승인 여부를 보여 주지 않아요."
+    },
+    "source": {
+      "name": "raybeecham/claude-certified-associate-foundations",
+      "url": "https://github.com/raybeecham/claude-certified-associate-foundations/blob/fc48da4be28f3c985fdbf717c9cd3c1cfd854a94/practice-exams/practice-exam-03-blueprint-weighted.md",
+      "license": "MIT",
+      "author": "Ray Beecham",
+      "originalId": "practice-exam-03 #12"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "v1.0 domain: D6 Governance, Risk, and Responsible Use [source tag: v1.0 \"Governance, Risk, and Responsible Use\"]; mapped to D6 task 6.1 Use-Case Appropriateness (trust checks before enabling a third-party Skill) | ko-review: Skill 신뢰 확인: support.claude.com/en/articles/12512180 (신뢰할 수 있는 출처에서만 설치, Skill은 지시와 코드를 담을 수 있음)."
+    }
+  },
+  {
+    "id": "ccao-f-ray-0013",
+    "examCode": "CCAO-F",
+    "domainId": "D2",
+    "taskId": "2.2",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "A reconciliation table is cleanly formatted, but its subtotal does not equal the line items above it. What should happen before the table is used?",
+      "ko": "대조표 서식은 깔끔한데 소계가 위 항목들의 합과 맞지 않아요. 표를 쓰기 전에 무엇을 해야 할까요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Accept it because the formatting is professional.",
+          "ko": "서식이 전문적이므로 받아들인다"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Ask Claude to make the subtotal look less precise.",
+          "ko": "Claude에게 소계를 덜 정밀해 보이게 바꾸게 한다"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Recompute and reconcile the values with code execution, then resolve the discrepancy.",
+          "ko": "코드 실행으로 값을 다시 계산하고 대조한 뒤 불일치를 해결한다"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Submit it and explain the mismatch afterward.",
+          "ko": "제출하고 불일치는 나중에 설명한다"
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "C"
+    ],
+    "explanation": {
+      "en": "The table contains an internal contradiction, so the values must be recomputed and reconciled before use. Presentation quality and confident prose do not override arithmetic inconsistency.",
+      "ko": "표 안에 모순이 있으므로 쓰기 전에 값을 다시 계산하고 맞춰야 해요. 보기 좋은 서식이나 자신 있는 문장이 산술 불일치를 덮어 주지 않아요."
+    },
+    "source": {
+      "name": "raybeecham/claude-certified-associate-foundations",
+      "url": "https://github.com/raybeecham/claude-certified-associate-foundations/blob/fc48da4be28f3c985fdbf717c9cd3c1cfd854a94/practice-exams/practice-exam-03-blueprint-weighted.md",
+      "license": "MIT",
+      "author": "Ray Beecham",
+      "originalId": "practice-exam-03 #13"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "v1.0 domain: D2 Output Evaluation and Validation [source tag: v1.0 \"Output Evaluation and Validation\"]; mapped to D2 task 2.2 Hallucination Detection and Verification (internal arithmetic inconsistency in a table must be reconciled)"
+    }
+  },
+  {
+    "id": "ccao-f-ray-0014",
+    "examCode": "CCAO-F",
+    "domainId": "D5",
+    "taskId": "5.4",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "A monthly-report Project contains current FY26 target files and the approved FY26 template. However, the standing instruction still says to use the FY25 template, and Project Memory still says the reporting period is FY25. What is the correct repair?",
+      "ko": "월간 보고서 Project에 현재 FY26 목표 파일과 승인된 FY26 템플릿이 있어요. 그런데 상시 지시는 여전히 FY25 템플릿을 쓰라고 하고, Project memory에는 보고 기간이 FY25로 남아 있어요. 올바른 수정은 무엇인가요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Delete the FY26 files.",
+          "ko": "FY26 파일을 삭제한다"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Upgrade the model tier.",
+          "ko": "모델 tier를 올린다"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Remove the brand guide because it is unrelated to the figures.",
+          "ko": "수치와 무관하므로 브랜드 가이드를 삭제한다"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Update the standing instruction and the stale Memory entry to FY26, then regression-test the workflow.",
+          "ko": "상시 지시와 오래된 memory 항목을 FY26으로 고친 뒤 워크플로를 회귀 테스트한다"
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "D"
+    ],
+    "explanation": {
+      "en": "The current knowledge is already present; stale standing instructions and Memory are directing the workflow toward FY25. The repair is to update those maintained layers and run representative regression tests.",
+      "ko": "현재 지식은 이미 들어 있어요. 오래된 상시 지시와 memory가 워크플로를 FY25 쪽으로 이끌고 있어요. 관리하는 이 층들을 고치고 대표적인 사례로 회귀 테스트를 해야 해요."
+    },
+    "source": {
+      "name": "raybeecham/claude-certified-associate-foundations",
+      "url": "https://github.com/raybeecham/claude-certified-associate-foundations/blob/fc48da4be28f3c985fdbf717c9cd3c1cfd854a94/practice-exams/practice-exam-03-blueprint-weighted.md",
+      "license": "MIT",
+      "author": "Ray Beecham",
+      "originalId": "practice-exam-03 #14"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "v1.0 domain: D5 Configuration and Knowledge Management [source tag: v1.0 \"Configuration and Knowledge Management\"]; mapped to D5 task 5.4 Configuration Lifecycle and Degradation (repairing stale instruction and memory layers in a Project); importer review: Distractor mentions a 'brand guide' that the stem never introduces; harmless but slightly odd. | ko-review: Project memory는 보고 편집할 수 있음을 확인 (support.claude.com/en/articles/11817273). 오답 보기의 '브랜드 가이드'는 문제에 나오지 않는 자료지만 무해."
+    }
+  },
+  {
+    "id": "ccao-f-ray-0015",
+    "examCode": "CCAO-F",
+    "domainId": "D4",
+    "taskId": "4.3",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "A dashboard began as a personal Artifact but is now used every day by three departments for official reporting. What does this signal?",
+      "ko": "개인용 Artifact로 시작한 대시보드를 이제 세 부서가 매일 공식 보고에 써요. 이것은 무엇을 뜻할까요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Nothing; continue informal prompt iteration indefinitely.",
+          "ko": "아무 의미 없다. 비공식적인 프롬프트 반복을 계속한다"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "It has become an operational dependency and should be escalated toward supported engineering or architecture.",
+          "ko": "운영 의존성이 됐으므로 지원되는 엔지니어링이나 아키텍처 쪽으로 올려 보내야 한다"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Move it into Incognito mode.",
+          "ko": "incognito 모드로 옮겨야 한다"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Use a stronger model but keep the same informal operating model.",
+          "ko": "더 강력한 모델을 쓰되 비공식 운영 방식은 그대로 둔다"
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "en": "A personal helper has become infrastructure that multiple departments rely on for official reporting. That change in dependency triggers production concerns such as ownership, support, testing, security, monitoring, recovery, and architecture.",
+      "ko": "개인용 도구가 여러 부서가 공식 보고에 의존하는 인프라가 됐어요. 이렇게 의존도가 바뀌면 담당자, 지원, 테스트, 보안, 모니터링, 복구, 아키텍처 같은 운영상의 고려가 필요해져요."
+    },
+    "source": {
+      "name": "raybeecham/claude-certified-associate-foundations",
+      "url": "https://github.com/raybeecham/claude-certified-associate-foundations/blob/fc48da4be28f3c985fdbf717c9cd3c1cfd854a94/practice-exams/practice-exam-03-blueprint-weighted.md",
+      "license": "MIT",
+      "author": "Ray Beecham",
+      "originalId": "practice-exam-03 #15"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "v1.0 domain: D4 Workflow Integration and Solution Design [source tag: v1.0 \"Workflow Integration and Solution Design\"]; mapped to D4 task 4.3 Repeatable Workflow Design (personal Artifact turned shared operational dependency needs proper ownership)"
+    }
+  },
+  {
+    "id": "ccao-f-ray-0016",
+    "examCode": "CCAO-F",
+    "domainId": "D1",
+    "taskId": "1.2",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "A team wants the widest possible range of campaign names before narrowing. The current prompt requires one word, fewer than eight letters, twelve forbidden terms, and exact brand-language compliance. What is the best adjustment?",
+      "ko": "팀은 범위를 좁히기 전에 캠페인 이름을 최대한 다양하게 받고 싶어요. 지금 프롬프트는 한 단어, 8글자 미만, 금지어 12개, 브랜드 언어 규정 완전 준수를 요구해요. 가장 좋은 조정은 무엇인가요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Add more constraints so every result is immediately usable.",
+          "ko": "모든 결과를 바로 쓸 수 있도록 제약을 더 추가한다"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Ask for one best name to reduce variance.",
+          "ko": "편차를 줄이려고 가장 좋은 이름 하나만 요청한다"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Generate a broad set with only essential guardrails, then filter and apply detailed constraints in a later step.",
+          "ko": "꼭 필요한 가드레일만 두고 폭넓게 생성한 뒤, 다음 단계에서 걸러 내며 세부 제약을 적용한다"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Switch to a faster model and keep the same prompt.",
+          "ko": "더 빠른 모델로 바꾸고 프롬프트는 그대로 둔다"
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "C"
+    ],
+    "explanation": {
+      "en": "Brainstorming benefits from range before filtering. Heavy constraints suppress divergence, so the workflow should generate broadly under essential guardrails and apply detailed requirements in a later selection pass.",
+      "ko": "브레인스토밍은 거르기 전에 폭을 넓혀야 좋아요. 제약이 많으면 발산이 막히므로, 꼭 필요한 가드레일만 두고 넓게 생성한 뒤 나중의 선별 단계에서 세부 요구 사항을 적용해야 해요."
+    },
+    "source": {
+      "name": "raybeecham/claude-certified-associate-foundations",
+      "url": "https://github.com/raybeecham/claude-certified-associate-foundations/blob/fc48da4be28f3c985fdbf717c9cd3c1cfd854a94/practice-exams/practice-exam-03-blueprint-weighted.md",
+      "license": "MIT",
+      "author": "Ray Beecham",
+      "originalId": "practice-exam-03 #16"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "v1.0 domain: D1 Prompting and Task Execution [source tag: v1.0 \"Prompting and Task Execution\"]; mapped to D1 task 1.2 Task Decomposition and Sequencing (brainstorming strategy: generate broadly, filter with constraints later)"
+    }
+  },
+  {
+    "id": "ccao-f-ray-0017",
+    "examCode": "CCAO-F",
+    "domainId": "D3",
+    "taskId": "3.3",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "A consultant has worked in one long conversation for two hours. Claude initially followed the analytical framework but now ignores decisions made near the beginning. What is the best response?",
+      "ko": "컨설턴트가 한 대화에서 두 시간째 작업 중이에요. Claude는 처음에는 분석 프레임워크를 따랐지만, 이제는 초반에 정한 결정을 무시해요. 가장 좋은 대응은 무엇인가요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Increase the model tier and continue in the same thread.",
+          "ko": "모델 tier를 올리고 같은 스레드에서 계속한다"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Repeat every old message verbatim in the same conversation.",
+          "ko": "예전 메시지를 같은 대화에 모두 그대로 다시 붙인다"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Enable Research to restore the missing internal context.",
+          "ko": "빠진 내부 맥락을 되살리려고 Research를 켠다"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Produce a verified state summary, start a new conversation, and continue from that summary.",
+          "ko": "검증한 상태 요약을 만들고, 새 대화를 시작해 그 요약에서 이어 간다"
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "D"
+    ],
+    "explanation": {
+      "en": "The symptom is long-session context degradation. A verified transfer summary and a clean conversation preserve necessary decisions without extending a degraded thread; recurring rules should also be persisted in the correct configuration layer.",
+      "ko": "긴 세션에서 맥락이 약해진 증상이에요. 검증한 인계 요약과 깨끗한 새 대화는 품질이 떨어진 스레드를 늘이지 않고 필요한 결정을 지켜 줘요. 반복되는 규칙은 알맞은 설정 층에도 저장해 둬야 해요."
+    },
+    "source": {
+      "name": "raybeecham/claude-certified-associate-foundations",
+      "url": "https://github.com/raybeecham/claude-certified-associate-foundations/blob/fc48da4be28f3c985fdbf717c9cd3c1cfd854a94/practice-exams/practice-exam-03-blueprint-weighted.md",
+      "license": "MIT",
+      "author": "Ray Beecham",
+      "originalId": "practice-exam-03 #17"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "v1.0 domain: D3 Product and Model Selection [source tag: v1.0 \"Product and Model Selection\"]; mapped to D3 task 3.3 Context and Memory Management (long-session degradation fixed with a summary and fresh conversation)"
+    }
+  },
+  {
+    "id": "ccao-f-ray-0018",
+    "examCode": "CCAO-F",
+    "domainId": "D2",
+    "taskId": "2.2",
+    "type": "multiple",
+    "selectCount": 2,
+    "stem": {
+      "en": "A reviewer must analyze a long policy document and wants the reasoning to be auditable. Which prompt techniques most directly improve grounding?",
+      "ko": "검토자가 긴 정책 문서를 분석하면서 추론을 감사할 수 있기를 원해요. 근거를 가장 직접적으로 강화하는 프롬프트 기법은 무엇인가요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Extract the exact supporting passages before analyzing them.",
+          "ko": "분석하기 전에 근거가 되는 문장을 정확히 그대로 뽑아낸다"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Tell Claude to answer with maximum confidence.",
+          "ko": "Claude에게 최대한 자신 있게 답하라고 한다"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Ask Claude to rely on general knowledge when the document is unclear.",
+          "ko": "문서가 불분명하면 일반 지식에 기대라고 한다"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Require citations to specific sections or clauses for material claims.",
+          "ko": "중요한 주장마다 특정 섹션이나 조항 인용을 요구한다"
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "A",
+      "D"
+    ],
+    "explanation": {
+      "en": "Quote-first analysis exposes the evidence, while precise section or clause citations make claims auditable. Confidence language and unrestricted general knowledge make unsupported inference more likely, not less.",
+      "ko": "인용부터 뽑는 분석은 근거를 드러내고, 섹션이나 조항을 정확히 인용하면 주장을 감사할 수 있어요. 자신감 표현과 제한 없는 일반 지식은 근거 없는 추론을 줄이기는커녕 늘려요."
+    },
+    "source": {
+      "name": "raybeecham/claude-certified-associate-foundations",
+      "url": "https://github.com/raybeecham/claude-certified-associate-foundations/blob/fc48da4be28f3c985fdbf717c9cd3c1cfd854a94/practice-exams/practice-exam-03-blueprint-weighted.md",
+      "license": "MIT",
+      "author": "Ray Beecham",
+      "originalId": "practice-exam-03 #18"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "v1.0 domain: D2 Output Evaluation and Validation [source tag: v1.0 \"Output Evaluation and Validation\"]; mapped to D2 task 2.2 Hallucination Detection and Verification (quote extraction and clause citations make claims verifiable) | ko-review: 근거: docs.claude.com/en/docs/test-and-evaluate/strengthen-guardrails/reduce-hallucinations (모른다고 말할 허락, 인용 먼저 추출, 인용으로 주장 뒷받침)."
+    }
+  },
+  {
+    "id": "ccao-f-ray-0019",
+    "examCode": "CCAO-F",
+    "domainId": "D6",
+    "taskId": "6.1",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "A team proposes using Claude to make final, unreviewed benefits-eligibility determinations. How should the use case be classified?",
+      "ko": "한 팀이 Claude로 복지 수급 자격을 최종 결정하고 따로 검토하지 않자고 제안해요. 이 사용 사례는 어떻게 분류해야 할까요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Inappropriate for AI ownership because the consequences and accountability require an authorized human determination",
+          "ko": "결과와 책임 때문에 권한 있는 사람이 결정해야 하므로, AI가 맡기에는 부적절함"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Fully appropriate because the task is structured",
+          "ko": "작업이 구조화돼 있으므로 완전히 적절함"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Appropriate if Opus is used",
+          "ko": "Opus를 쓰면 적절함"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Appropriate if the decision is explained in a polished paragraph",
+          "ko": "결정을 잘 다듬은 문단으로 설명하면 적절함"
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "A"
+    ],
+    "explanation": {
+      "en": "Final benefits determinations can materially affect people and require authorized, accountable human judgment. A stronger model or polished explanation does not transfer legal or organizational accountability to AI.",
+      "ko": "복지 수급 최종 결정은 사람에게 큰 영향을 줄 수 있어서, 권한 있고 책임지는 사람의 판단이 필요해요. 더 강력한 모델이나 매끄러운 설명이 법적·조직적 책임을 AI에게 넘겨 주지는 않아요."
+    },
+    "source": {
+      "name": "raybeecham/claude-certified-associate-foundations",
+      "url": "https://github.com/raybeecham/claude-certified-associate-foundations/blob/fc48da4be28f3c985fdbf717c9cd3c1cfd854a94/practice-exams/practice-exam-03-blueprint-weighted.md",
+      "license": "MIT",
+      "author": "Ray Beecham",
+      "originalId": "practice-exam-03 #19"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "v1.0 domain: D6 Governance, Risk, and Responsible Use [source tag: v1.0 \"Governance, Risk, and Responsible Use\"]; mapped to D6 task 6.1 Use-Case Appropriateness (unreviewed benefits determinations are inappropriate for AI ownership)"
+    }
+  },
+  {
+    "id": "ccao-f-ray-0020",
+    "examCode": "CCAO-F",
+    "domainId": "D4",
+    "taskId": "4.4",
+    "type": "multiple",
+    "selectCount": 2,
+    "stem": {
+      "en": "Which elements make a stakeholder description of an AI-assisted contract-review workflow credible?",
+      "ko": "AI 지원 계약서 검토 워크플로를 이해관계자에게 설명할 때 신뢰를 주는 요소는 무엇인가요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "State the bounded tasks Claude performs.",
+          "ko": "Claude가 수행하는 범위가 정해진 작업을 밝힌다"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Describe the workflow as fully automated to emphasize value.",
+          "ko": "가치를 강조하려고 워크플로를 완전 자동화라고 설명한다"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Name the qualified human who reviews and approves changes before external action.",
+          "ko": "외부로 나가기 전에 변경을 검토하고 승인하는 자격 있는 담당자를 밝힌다"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Omit known limitations so stakeholders are not confused.",
+          "ko": "이해관계자가 헷갈리지 않도록 알려진 한계는 뺀다"
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "A",
+      "C"
+    ],
+    "explanation": {
+      "en": "Credible communication states the bounded AI contribution and the retained human approval gate. “Fully automated” and hidden limitations overstate the workflow and create expectations the system cannot responsibly meet.",
+      "ko": "신뢰할 만한 설명은 AI가 맡는 범위와 사람이 쥐고 있는 승인 단계를 밝혀요. '완전 자동화'라는 표현과 한계 숨기기는 워크플로를 부풀리고, 시스템이 책임 있게 충족할 수 없는 기대를 만들어요."
+    },
+    "source": {
+      "name": "raybeecham/claude-certified-associate-foundations",
+      "url": "https://github.com/raybeecham/claude-certified-associate-foundations/blob/fc48da4be28f3c985fdbf717c9cd3c1cfd854a94/practice-exams/practice-exam-03-blueprint-weighted.md",
+      "license": "MIT",
+      "author": "Ray Beecham",
+      "originalId": "practice-exam-03 #20"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "v1.0 domain: D4 Workflow Integration and Solution Design [source tag: v1.0 \"Workflow Integration and Solution Design\"]; mapped to D4 task 4.4 Capability Communication (credible stakeholder description: bounded tasks and retained human approval)"
+    }
+  },
+  {
+    "id": "ccao-f-ray-0021",
+    "examCode": "CCAO-F",
+    "domainId": "D5",
+    "taskId": "5.2",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "A mail connector can search and read messages but cannot send them. A user asks why “send” failed. What is the most accurate diagnosis?",
+      "ko": "어떤 메일 connector는 메시지를 검색하고 읽을 수 있지만 보낼 수는 없어요. 사용자가 '보내기'가 왜 실패했는지 물어요. 가장 정확한 진단은 무엇인가요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "The model tier is too weak.",
+          "ko": "모델 tier가 너무 약하다"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Sending is outside the connector’s defined capability boundary.",
+          "ko": "보내기는 이 connector에 정해진 기능 범위 밖이다"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "The user must re-add the connector from a public directory.",
+          "ko": "사용자가 공개 디렉터리에서 connector를 다시 추가해야 한다"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "The connector is necessarily defective.",
+          "ko": "connector에 결함이 있는 것이 틀림없다"
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "en": "The connector is operating within its defined boundary. A connector’s name does not imply universal read, draft, write, send, or delete capabilities, and a model upgrade cannot create an unavailable action.",
+      "ko": "connector는 정해진 범위 안에서 작동하고 있어요. connector 이름만으로 읽기, 초안, 쓰기, 보내기, 삭제가 모두 된다고 볼 수 없고, 모델을 바꿔도 없는 기능이 생기지 않아요."
+    },
+    "source": {
+      "name": "raybeecham/claude-certified-associate-foundations",
+      "url": "https://github.com/raybeecham/claude-certified-associate-foundations/blob/fc48da4be28f3c985fdbf717c9cd3c1cfd854a94/practice-exams/practice-exam-03-blueprint-weighted.md",
+      "license": "MIT",
+      "author": "Ray Beecham",
+      "originalId": "practice-exam-03 #21"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "v1.0 domain: D5 Configuration and Knowledge Management [source tag: v1.0 \"Configuration and Knowledge Management\"]; mapped to D5 task 5.2 Connector and Knowledge Management (understanding a connector's capability boundary (read but not send)) | ko-review: 문제의 전제(읽기만 되는 connector)대로라면 정답이 맞음. 다만 현재 Gmail connector는 승인을 거쳐 보내기·답장도 지원하므로(support.claude.com/en/articles/10166901) 실제 Gmail 기능으로 오해하지 않도록 주의."
+    }
+  },
+  {
+    "id": "ccao-f-ray-0022",
+    "examCode": "CCAO-F",
+    "domainId": "D5",
+    "taskId": "5.4",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "A reliable Project produced good reports last month but now uses outdated terminology and an obsolete format even though users have not changed their prompts. What should be inspected first?",
+      "ko": "잘 돌아가던 Project가 지난달에는 좋은 보고서를 냈는데, 사용자가 프롬프트를 바꾸지 않았는데도 이제 옛날 용어와 쓰지 않는 형식을 써요. 무엇부터 살펴봐야 할까요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Whether users need more creative prompts",
+          "ko": "사용자가 더 창의적인 프롬프트를 써야 하는지"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Whether the response should be longer",
+          "ko": "응답이 더 길어야 하는지"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Standing instructions, knowledge versions, Skills, Memory, and other maintained configuration",
+          "ko": "상시 지시, 지식 버전, Skill, memory, 그 밖의 관리 중인 설정"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Whether the strongest model is enabled",
+          "ko": "가장 강력한 모델이 켜져 있는지"
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "C"
+    ],
+    "explanation": {
+      "en": "“Used to work” is the signature that points toward configuration drift. Instructions, sources, Skills, connectors, Memory, templates, and other maintained dependencies should be inspected before rewriting prompts or upgrading models.",
+      "ko": "'예전엔 잘 됐다'는 설정이 흐트러졌다는 신호예요. 프롬프트를 다시 쓰거나 모델을 올리기 전에 지시, 출처, Skill, connector, memory, 템플릿 같은 관리 중인 의존 요소를 먼저 살펴봐야 해요."
+    },
+    "source": {
+      "name": "raybeecham/claude-certified-associate-foundations",
+      "url": "https://github.com/raybeecham/claude-certified-associate-foundations/blob/fc48da4be28f3c985fdbf717c9cd3c1cfd854a94/practice-exams/practice-exam-03-blueprint-weighted.md",
+      "license": "MIT",
+      "author": "Ray Beecham",
+      "originalId": "practice-exam-03 #22"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "v1.0 domain: D7 Troubleshooting and Optimization [source tag: v1.0 \"Troubleshooting and Optimization\"]; mapped to D5 task 5.4 Configuration Lifecycle and Degradation (used-to-work degradation points to maintained configuration layers)"
+    }
+  },
+  {
+    "id": "ccao-f-ray-0023",
+    "examCode": "CCAO-F",
+    "domainId": "D1",
+    "taskId": "1.3",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "A memo is factually correct but far too long and formal for its audience. What is the most efficient next step?",
+      "ko": "메모 내용은 사실대로 맞지만 대상 독자에게는 너무 길고 딱딱해요. 가장 효율적인 다음 단계는 무엇인가요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Adjust the length, tone, and output-format constraints, then regenerate or revise.",
+          "ko": "길이, 어조, 출력 형식 제약을 조정한 뒤 다시 생성하거나 고친다"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Rewrite every component of the prompt from scratch.",
+          "ko": "프롬프트의 모든 요소를 처음부터 다시 쓴다"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Switch models without changing the task contract.",
+          "ko": "작업 조건은 그대로 두고 모델만 바꾼다"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Accept the memo because accuracy is the only requirement.",
+          "ko": "정확성만 중요하므로 메모를 그대로 받아들인다"
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "A"
+    ],
+    "explanation": {
+      "en": "The output identifies the failing components: length, tone, and shape. Targeted changes preserve what already worked and make it possible to attribute the improvement to the corrected constraints.",
+      "ko": "출력을 보면 무엇이 문제인지 알 수 있어요. 길이, 어조, 형태예요. 그 부분만 고치면 이미 잘된 부분은 지키고, 나아진 이유가 고친 제약 덕분인지 판단할 수 있어요."
+    },
+    "source": {
+      "name": "raybeecham/claude-certified-associate-foundations",
+      "url": "https://github.com/raybeecham/claude-certified-associate-foundations/blob/fc48da4be28f3c985fdbf717c9cd3c1cfd854a94/practice-exams/practice-exam-03-blueprint-weighted.md",
+      "license": "MIT",
+      "author": "Ray Beecham",
+      "originalId": "practice-exam-03 #23"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "v1.0 domain: D1 Prompting and Task Execution [source tag: v1.0 \"Prompting and Task Execution\"]; mapped to D1 task 1.3 Prompt Diagnosis and Iteration (targeted fix of length, tone and format constraints)"
+    }
+  },
+  {
+    "id": "ccao-f-ray-0024",
+    "examCode": "CCAO-F",
+    "domainId": "D2",
+    "taskId": "2.3",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "Claude produces a confident compliance-gap analysis from memory of a regulation that was not supplied and may have changed. The output is intended for a regulatory decision. What is the correct disposition?",
+      "ko": "Claude가 주어지지 않았고 바뀌었을 수도 있는 규정을 기억에 의존해, 자신 있는 규정 준수 격차 분석을 내놓았어요. 이 결과물은 규제 관련 결정에 쓰일 예정이에요. 올바른 처리는 무엇인가요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Ready to use because the answer is confident",
+          "ko": "답이 자신 있으므로 바로 사용 가능"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Ready to use after a tone edit",
+          "ko": "어조만 다듬으면 바로 사용 가능"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Needs only a stronger model",
+          "ko": "더 강력한 모델만 있으면 됨"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Needs authoritative current sources and qualified human review before reliance",
+          "ko": "믿고 쓰기 전에 권위 있는 최신 자료와 자격 있는 사람의 검토가 필요함"
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "D"
+    ],
+    "explanation": {
+      "en": "The source is missing, the rule may have changed, and the stakes are regulatory. The draft can support expert review, but current authoritative material and a qualified human are required before reliance.",
+      "ko": "원자료가 없고, 규정이 바뀌었을 수 있으며, 규제가 걸린 일이에요. 초안은 전문가 검토를 돕는 데 쓸 수 있지만, 믿고 쓰려면 권위 있는 최신 자료와 자격 있는 사람이 필요해요."
+    },
+    "source": {
+      "name": "raybeecham/claude-certified-associate-foundations",
+      "url": "https://github.com/raybeecham/claude-certified-associate-foundations/blob/fc48da4be28f3c985fdbf717c9cd3c1cfd854a94/practice-exams/practice-exam-03-blueprint-weighted.md",
+      "license": "MIT",
+      "author": "Ray Beecham",
+      "originalId": "practice-exam-03 #24"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "v1.0 domain: D2 Output Evaluation and Validation [source tag: v1.0 \"Output Evaluation and Validation\"]; mapped to D2 task 2.3 Review Depth and Escalation (regulatory output from memory needs current sources and expert review)"
+    }
+  },
+  {
+    "id": "ccao-f-ray-0025",
+    "examCode": "CCAO-F",
+    "domainId": "D3",
+    "taskId": "3.1",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "A procurement manager needs a quick, one-off draft reply to a vendor’s payment-terms question. The relevant policy and email are available, and the work will not recur. Which configuration is the best fit?",
+      "ko": "구매 관리자가 공급업체의 결제 조건 질문에 보낼 답장 초안을 빨리, 한 번만 만들면 돼요. 관련 정책과 이메일이 있고, 같은 일이 반복되지는 않아요. 어떤 구성이 가장 잘 맞을까요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Research plus Opus",
+          "ko": "Research와 Opus"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Chat, with an Artifact if a separate editable draft is useful",
+          "ko": "채팅, 별도로 편집할 초안이 유용하면 Artifact도"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "A new shared Project with a custom Skill and persistent Memory",
+          "ko": "맞춤 Skill과 지속 memory를 갖춘 새 공유 Project"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Code execution plus Incognito regardless of data sensitivity",
+          "ko": "데이터 민감도와 상관없이 코드 실행과 incognito"
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "en": "This is a one-off drafting task with supplied context and no need for recurring configuration. Chat is the appropriate entry point, while an Artifact is useful when the email should be edited as a separate deliverable.",
+      "ko": "맥락이 주어진 일회성 초안 작업이라 반복 설정이 필요 없어요. 채팅이 알맞은 시작점이고, 이메일을 별도 결과물로 편집해야 한다면 Artifact가 유용해요."
+    },
+    "source": {
+      "name": "raybeecham/claude-certified-associate-foundations",
+      "url": "https://github.com/raybeecham/claude-certified-associate-foundations/blob/fc48da4be28f3c985fdbf717c9cd3c1cfd854a94/practice-exams/practice-exam-03-blueprint-weighted.md",
+      "license": "MIT",
+      "author": "Ray Beecham",
+      "originalId": "practice-exam-03 #25"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "v1.0 domain: D3 Product and Model Selection [source tag: v1.0 \"Product and Model Selection\"]; mapped to D3 task 3.1 Capability Selection (one-off drafting fits plain chat, optionally an Artifact)"
+    }
+  },
+  {
+    "id": "ccao-f-ray-0026",
+    "examCode": "CCAO-F",
+    "domainId": "D4",
+    "taskId": "4.1",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "A product-integration brief says, “The system should handle a large number of concurrent users.” Why is this requirement not ready for engineering?",
+      "ko": "제품 연동 요구 사항 문서에 '시스템은 많은 수의 동시 사용자를 처리해야 한다'고 적혀 있어요. 이 요구 사항이 아직 엔지니어링에 넘길 준비가 안 된 이유는 무엇인가요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "It names a system instead of a user.",
+          "ko": "사용자가 아니라 시스템을 주어로 썼다"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "It should be written in a more formal tone.",
+          "ko": "더 격식 있는 어조로 써야 한다"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "“Large number” is unquantified; load, duration, response time, and acceptable failure conditions must be defined.",
+          "ko": "'많은 수'가 수치로 정해지지 않았다. 부하, 지속 시간, 응답 시간, 허용 가능한 실패 조건을 정의해야 한다"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "It does not mention which Claude model to use.",
+          "ko": "어떤 Claude 모델을 쓸지 언급하지 않는다"
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "C"
+    ],
+    "explanation": {
+      "en": "“Large number” allows materially different interpretations and architectures. A testable requirement must quantify concurrency, duration, response expectations, throughput, and acceptable failure conditions.",
+      "ko": "'많은 수'는 해석에 따라 전혀 다른 아키텍처가 나올 수 있어요. 테스트할 수 있는 요구 사항이 되려면 동시 사용자 수, 지속 시간, 응답 기대치, 처리량, 허용 가능한 실패 조건을 수치로 정해야 해요."
+    },
+    "source": {
+      "name": "raybeecham/claude-certified-associate-foundations",
+      "url": "https://github.com/raybeecham/claude-certified-associate-foundations/blob/fc48da4be28f3c985fdbf717c9cd3c1cfd854a94/practice-exams/practice-exam-03-blueprint-weighted.md",
+      "license": "MIT",
+      "author": "Ray Beecham",
+      "originalId": "practice-exam-03 #26"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "v1.0 domain: D4 Workflow Integration and Solution Design [source tag: v1.0 \"Workflow Integration and Solution Design\"]; mapped to D4 task 4.1 End-to-End Deliverable Workflows (quantifying a vague requirement during requirements analysis); importer review: Scenario is an engineering requirement (concurrent users), a little outside the business-user framing of the 12/7 guide, but the requirements-analysis point holds. | ko-review: 정답은 맞음. 엔지니어링 요구 사항 시나리오라 12/7의 비즈니스 사용자 관점에서는 약간 벗어나지만 요구 사항 분석(4.1) 요점은 유효."
+    }
+  },
+  {
+    "id": "ccao-f-ray-0027",
+    "examCode": "CCAO-F",
+    "domainId": "D6",
+    "taskId": "6.1",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "A manager uses Claude to draft employee performance-review summaries from the manager’s own notes. What is the most defensible classification?",
+      "ko": "관리자가 자기 메모를 바탕으로 Claude로 직원 성과 평가 요약 초안을 써요. 가장 타당한 분류는 무엇인가요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Fully automated, because the manager supplied the notes",
+          "ko": "관리자가 메모를 줬으므로 완전 자동화"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Appropriate with manager review, consistency and fairness checks, and disclosure according to policy and context",
+          "ko": "관리자 검토, 일관성과 공정성 점검, 정책과 상황에 따른 고지를 갖추면 적절함"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Inappropriate for any drafting assistance",
+          "ko": "어떤 초안 작성 지원도 부적절함"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Appropriate only if employees cannot challenge the result",
+          "ko": "직원이 결과에 이의를 제기할 수 없을 때만 적절함"
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "en": "AI may assist with drafting, but the manager remains accountable for factual support, consistency, fairness, tone, and policy compliance. Disclosure depends on the organization and context, and employee correction or appeal rights must remain intact.",
+      "ko": "AI는 초안 작성을 도울 수 있지만, 사실 근거, 일관성, 공정성, 어조, 정책 준수는 관리자가 책임져요. 고지 여부는 조직과 상황에 따라 다르고, 직원이 정정이나 이의를 제기할 권리는 그대로 지켜져야 해요."
+    },
+    "source": {
+      "name": "raybeecham/claude-certified-associate-foundations",
+      "url": "https://github.com/raybeecham/claude-certified-associate-foundations/blob/fc48da4be28f3c985fdbf717c9cd3c1cfd854a94/practice-exams/practice-exam-03-blueprint-weighted.md",
+      "license": "MIT",
+      "author": "Ray Beecham",
+      "originalId": "practice-exam-03 #27"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "v1.0 domain: D6 Governance, Risk, and Responsible Use [source tag: v1.0 \"Governance, Risk, and Responsible Use\"]; mapped to D6 task 6.1 Use-Case Appropriateness (drafting performance reviews is appropriate with safeguards and review)"
+    }
+  },
+  {
+    "id": "ccao-f-ray-0028",
+    "examCode": "CCAO-F",
+    "domainId": "D5",
+    "taskId": "5.1",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "A Project has an approved policy that should remain stable and an evolving set of decisions from ongoing conversations. Where should each live?",
+      "ko": "Project에 안정적으로 유지해야 할 승인된 정책과, 진행 중인 대화에서 계속 쌓이는 결정 사항이 있어요. 각각 어디에 둬야 할까요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Put both only in Memory.",
+          "ko": "둘 다 memory에만 둔다"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Put both only in standing instructions.",
+          "ko": "둘 다 상시 지시에만 둔다"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Put the approved policy in Project knowledge and selected evolving continuity in Project-scoped Memory.",
+          "ko": "승인된 정책은 Project 지식에, 골라낸 진행 중 맥락은 Project 범위 memory에 둔다"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Put the policy in a Skill and the decisions in a connector.",
+          "ko": "정책은 Skill에, 결정 사항은 connector에 둔다"
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "C"
+    ],
+    "explanation": {
+      "en": "An approved policy is authoritative reference material and belongs in Project knowledge. Selected evolving continuity may live in scoped Memory, but Memory should not replace the controlling source.",
+      "ko": "승인된 정책은 권위 있는 참고 자료라 Project 지식에 둬요. 계속 바뀌는 맥락 일부는 범위가 정해진 memory에 둘 수 있지만, memory가 기준 자료를 대신해서는 안 돼요."
+    },
+    "source": {
+      "name": "raybeecham/claude-certified-associate-foundations",
+      "url": "https://github.com/raybeecham/claude-certified-associate-foundations/blob/fc48da4be28f3c985fdbf717c9cd3c1cfd854a94/practice-exams/practice-exam-03-blueprint-weighted.md",
+      "license": "MIT",
+      "author": "Ray Beecham",
+      "originalId": "practice-exam-03 #28"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "v1.0 domain: D5 Configuration and Knowledge Management [source tag: v1.0 \"Configuration and Knowledge Management\"]; mapped to D5 task 5.1 Project Configuration (approved policy in knowledge, evolving decisions in Project memory) | ko-review: Project마다 별도 memory가 있음을 확인 (support.claude.com/en/articles/11817273)."
+    }
+  },
+  {
+    "id": "ccao-f-ray-0029",
+    "examCode": "CCAO-F",
+    "domainId": "D2",
+    "taskId": "2.2",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "Claude says, “I emailed the final report to the team,” but no sending tool was available in the session. What should the user conclude?",
+      "ko": "Claude가 '최종 보고서를 팀에 이메일로 보냈습니다'라고 말했지만, 세션에는 보내기 도구가 없었어요. 사용자는 어떻게 판단해야 할까요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Treat the claimed action as unverified and confirm actual tool or system evidence.",
+          "ko": "주장한 행동을 검증되지 않은 것으로 보고, 실제 도구나 시스템 증거를 확인한다"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Assume the action occurred because Claude used the past tense.",
+          "ko": "Claude가 과거형을 썼으므로 행동이 일어났다고 본다"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Ask Claude to repeat the claim more confidently.",
+          "ko": "Claude에게 그 주장을 더 자신 있게 반복하게 한다"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Switch models and assume the new response reflects the real system state.",
+          "ko": "모델을 바꾸고 새 응답이 실제 시스템 상태를 반영한다고 본다"
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "A"
+    ],
+    "explanation": {
+      "en": "This is a capability hallucination. External action is established by tool results, system state, or logs, not by generated narration about what supposedly happened.",
+      "ko": "기능에 대한 환각이에요. 외부 행동이 일어났는지는 그랬다는 생성된 서술이 아니라 도구 결과, 시스템 상태, 로그로 확인해요."
+    },
+    "source": {
+      "name": "raybeecham/claude-certified-associate-foundations",
+      "url": "https://github.com/raybeecham/claude-certified-associate-foundations/blob/fc48da4be28f3c985fdbf717c9cd3c1cfd854a94/practice-exams/practice-exam-03-blueprint-weighted.md",
+      "license": "MIT",
+      "author": "Ray Beecham",
+      "originalId": "practice-exam-03 #29"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "v1.0 domain: D2 Output Evaluation and Validation [source tag: v1.0 \"Output Evaluation and Validation\"]; mapped to D2 task 2.2 Hallucination Detection and Verification (claimed action without tool evidence is a capability hallucination)"
+    }
+  },
+  {
+    "id": "ccao-f-ray-0030",
+    "examCode": "CCAO-F",
+    "domainId": "D4",
+    "taskId": "4.3",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "A recurring report requires the same manual correction every week. What is the most durable response?",
+      "ko": "반복 보고서에서 매주 같은 수작업 수정이 필요해요. 가장 오래가는 대응은 무엇인가요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Keep correcting it by hand.",
+          "ko": "계속 손으로 고친다"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Start a new Chat each week.",
+          "ko": "매주 새 채팅을 시작한다"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Ask users to remember the correction individually.",
+          "ko": "사용자 각자 수정 내용을 기억하게 한다"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Translate the correction into an observable requirement, validate it, and promote it into the correct shared configuration or deterministic control.",
+          "ko": "수정 내용을 확인 가능한 요구 사항으로 바꾸고 검증한 뒤, 알맞은 공유 설정이나 결정적 통제로 옮긴다"
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "D"
+    ],
+    "explanation": {
+      "en": "A recurring correction is evidence about the system, not a permanent manual task. The requirement should be made observable, validated, and promoted into the narrowest correct layer, such as an instruction, Skill, query, code rule, or review gate.",
+      "ko": "반복되는 수정은 시스템에 대한 증거이지 영원한 수작업이 아니에요. 요구 사항을 확인할 수 있게 만들고 검증해서, 지시, Skill, 쿼리, 코드 규칙, 검토 관문처럼 가장 좁고 알맞은 층으로 옮겨야 해요."
+    },
+    "source": {
+      "name": "raybeecham/claude-certified-associate-foundations",
+      "url": "https://github.com/raybeecham/claude-certified-associate-foundations/blob/fc48da4be28f3c985fdbf717c9cd3c1cfd854a94/practice-exams/practice-exam-03-blueprint-weighted.md",
+      "license": "MIT",
+      "author": "Ray Beecham",
+      "originalId": "practice-exam-03 #30"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "v1.0 domain: D7 Troubleshooting and Optimization [source tag: v1.0 \"Troubleshooting and Optimization\"]; mapped to D4 task 4.3 Repeatable Workflow Design (promoting a recurring manual correction into shared configuration)"
+    }
+  },
+  {
+    "id": "ccao-f-ray-0031",
+    "examCode": "CCAO-F",
+    "domainId": "D1",
+    "taskId": "1.1",
+    "type": "multiple",
+    "selectCount": 3,
+    "stem": {
+      "en": "A product manager has 200 survey responses and wants the top three issues by frequency. Which prompt elements materially improve the task specification?",
+      "ko": "제품 관리자가 설문 응답 200건에서 빈도 기준 상위 3개 이슈를 알고 싶어 해요. 작업 명세를 실질적으로 개선하는 프롬프트 요소는 무엇인가요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "“You are a product analyst.”",
+          "ko": "“당신은 제품 분석가입니다.”"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "“Attached are 200 customer survey responses.”",
+          "ko": "“고객 설문 응답 200건을 첨부했습니다.”"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "“Make the answer insightful and polished.”",
+          "ko": "“통찰력 있고 세련된 답을 주세요.”"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "“Count the three most frequent issues, include one representative quote and approximate share for each, and return a ranked list.”",
+          "ko": "“가장 자주 나온 이슈 3개를 세고, 각각 대표 인용 하나와 대략적인 비중을 넣어 순위 목록으로 주세요.”"
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "A",
+      "B",
+      "D"
+    ],
+    "explanation": {
+      "en": "The role frames the analysis, the context grounds it in the actual response set, and the countable task and output contract make the result actionable. “Insightful and polished” sounds useful but does not close a material specification gap.",
+      "ko": "역할은 분석의 틀을 잡고, 맥락은 실제 응답 집합에 근거를 두게 하며, 셀 수 있는 작업과 출력 약속은 결과를 쓸모 있게 만들어요. '통찰력 있고 세련되게'는 쓸모 있어 보이지만 실질적인 명세 부족을 메우지 못해요."
+    },
+    "source": {
+      "name": "raybeecham/claude-certified-associate-foundations",
+      "url": "https://github.com/raybeecham/claude-certified-associate-foundations/blob/fc48da4be28f3c985fdbf717c9cd3c1cfd854a94/practice-exams/practice-exam-03-blueprint-weighted.md",
+      "license": "MIT",
+      "author": "Ray Beecham",
+      "originalId": "practice-exam-03 #31"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "v1.0 domain: D1 Prompting and Task Execution [source tag: v1.0 \"Prompting and Task Execution\"]; mapped to D1 task 1.1 Prompt Construction (prompt elements that close specification gaps: role, context, task, format)"
+    }
+  },
+  {
+    "id": "ccao-f-ray-0032",
+    "examCode": "CCAO-F",
+    "domainId": "D3",
+    "taskId": "3.1",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "A strategy team needs a current, multi-source synthesis of competitor launches from the last 90 days, with citations and unresolved claims flagged. Which approach is the best fit?",
+      "ko": "전략팀이 최근 90일 동안의 경쟁사 출시를 여러 출처로 종합한 최신 자료가 필요해요. 인용을 달고, 해결되지 않은 주장은 표시해야 해요. 가장 잘 맞는 방식은 무엇인가요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Haiku in a standalone Chat with no web access",
+          "ko": "웹 접근 없는 단독 채팅의 Haiku"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Code execution alone",
+          "ko": "코드 실행만"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Research with a balanced model tier such as Sonnet, using clear scope and citation requirements",
+          "ko": "범위와 인용 요구를 분명히 하고, Sonnet 같은 균형 잡힌 모델 tier로 Research 사용"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Project Memory without current sources",
+          "ko": "최신 출처 없이 Project memory"
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "C"
+    ],
+    "explanation": {
+      "en": "The task requires current, multi-source investigation with auditable citations, which points to Research. Sonnet is a defensible balanced tier for most professional synthesis, subject to actual product availability and evaluation results.",
+      "ko": "최신 정보를 여러 출처에서 조사하고 감사 가능한 인용을 달아야 하므로 Research가 맞아요. 대부분의 업무용 종합에는 균형 잡힌 tier인 Sonnet이 타당하지만, 실제 제공 여부와 평가 결과에 따라 달라질 수 있어요."
+    },
+    "source": {
+      "name": "raybeecham/claude-certified-associate-foundations",
+      "url": "https://github.com/raybeecham/claude-certified-associate-foundations/blob/fc48da4be28f3c985fdbf717c9cd3c1cfd854a94/practice-exams/practice-exam-03-blueprint-weighted.md",
+      "license": "MIT",
+      "author": "Ray Beecham",
+      "originalId": "practice-exam-03 #32"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "v1.0 domain: D3 Product and Model Selection [source tag: v1.0 \"Product and Model Selection\"]; mapped to D3 task 3.1 Capability Selection (current multi-source synthesis with citations calls for research)"
+    }
+  },
+  {
+    "id": "ccao-f-ray-0033",
+    "examCode": "CCAO-F",
+    "domainId": "D4",
+    "taskId": "4.2",
+    "type": "multiple",
+    "selectCount": 2,
+    "stem": {
+      "en": "In an expense-report workflow, which steps are best suited to full automation with the stated features?",
+      "ko": "경비 보고 워크플로에서 주어진 기능으로 완전 자동화하기에 가장 알맞은 단계는 무엇인가요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Extract line items and amounts from submitted receipts using a document procedure",
+          "ko": "문서 처리 절차로 제출된 영수증에서 항목과 금액 추출"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Approve or reject the report",
+          "ko": "보고서 승인 또는 반려"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Compute totals and policy-limit variances with code execution",
+          "ko": "코드 실행으로 합계와 정책 한도 대비 차이 계산"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Decide whether an unusual personal circumstance justifies an exception",
+          "ko": "특이한 개인 사정이 예외 사유가 되는지 판단"
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "A",
+      "C"
+    ],
+    "explanation": {
+      "en": "Receipt extraction and exact totals are reversible, mechanical steps suited to a document procedure and code execution. Approval and policy exceptions carry judgment and accountability that should remain human or collaborative.",
+      "ko": "영수증 추출과 정확한 합계는 되돌릴 수 있는 기계적 단계라 문서 처리 절차와 코드 실행에 맞아요. 승인과 정책 예외에는 판단과 책임이 따르므로 사람이 맡거나 함께 해야 해요."
+    },
+    "source": {
+      "name": "raybeecham/claude-certified-associate-foundations",
+      "url": "https://github.com/raybeecham/claude-certified-associate-foundations/blob/fc48da4be28f3c985fdbf717c9cd3c1cfd854a94/practice-exams/practice-exam-03-blueprint-weighted.md",
+      "license": "MIT",
+      "author": "Ray Beecham",
+      "originalId": "practice-exam-03 #33"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "v1.0 domain: D4 Workflow Integration and Solution Design [source tag: v1.0 \"Workflow Integration and Solution Design\"]; mapped to D4 task 4.2 Delegation and Workflow Redesign (which expense workflow steps are AI-executed versus human-retained)"
+    }
+  },
+  {
+    "id": "ccao-f-ray-0034",
+    "examCode": "CCAO-F",
+    "domainId": "D6",
+    "taskId": "6.2",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "An analyst needs to clean a spreadsheet containing customer names, email addresses, account numbers, and purchase history. What is the safest default?",
+      "ko": "분석가가 고객 이름, 이메일 주소, 계좌 번호, 구매 이력이 들어 있는 스프레드시트를 정리해야 해요. 가장 안전한 기본 방식은 무엇인가요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Use Incognito and upload the entire file because it will not enter Memory.",
+          "ko": "incognito를 쓰면 memory에 들어가지 않으니 파일 전체를 올린다"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Minimize or properly de-identify the data when the task permits, or use an explicitly approved processing path; Incognito alone is insufficient.",
+          "ko": "작업이 허용하면 데이터를 최소화하거나 제대로 비식별화하고, 아니면 명시적으로 승인된 처리 경로를 쓴다. incognito만으로는 부족하다"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Remove only the names and assume the remaining fields cannot identify anyone.",
+          "ko": "이름만 지우고 나머지 필드로는 누구도 식별할 수 없다고 본다"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Upload the file to a shared Project so the cleanup is repeatable.",
+          "ko": "정리 작업을 반복할 수 있도록 공유 Project에 파일을 올린다"
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "en": "The correct path begins with minimum necessary data and processing approval. Incognito affects ordinary persistence, not whether personal data may be processed, and partial redaction can leave powerful indirect identifiers.",
+      "ko": "올바른 경로는 꼭 필요한 최소한의 데이터와 처리 승인에서 시작해요. incognito는 일반적인 저장에 영향을 줄 뿐 개인정보를 처리해도 되는지는 정하지 않아요. 일부만 가리면 강력한 간접 식별자가 남을 수 있어요."
+    },
+    "source": {
+      "name": "raybeecham/claude-certified-associate-foundations",
+      "url": "https://github.com/raybeecham/claude-certified-associate-foundations/blob/fc48da4be28f3c985fdbf717c9cd3c1cfd854a94/practice-exams/practice-exam-03-blueprint-weighted.md",
+      "license": "MIT",
+      "author": "Ray Beecham",
+      "originalId": "practice-exam-03 #34"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "v1.0 domain: D6 Governance, Risk, and Responsible Use [source tag: v1.0 \"Governance, Risk, and Responsible Use\"]; mapped to D6 task 6.2 Data Protection in Practice (data minimization and de-identification; incognito alone is insufficient)"
+    }
+  },
+  {
+    "id": "ccao-f-ray-0035",
+    "examCode": "CCAO-F",
+    "domainId": "D2",
+    "taskId": "2.4",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "A customer-feedback summary must rank issues by actual frequency across 200 responses. Which instruction most improves reliability?",
+      "ko": "고객 피드백 요약은 응답 200건에서의 실제 빈도로 이슈 순위를 매겨야 해요. 어떤 지시가 신뢰성을 가장 높일까요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "“Estimate which themes seem common.”",
+          "ko": "“흔해 보이는 주제를 추정해 줘.”"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "“Write five polished bullets.”",
+          "ko": "“다듬은 글머리표 5개로 써 줘.”"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "“Use the most capable model.”",
+          "ko": "“가장 성능 좋은 모델을 써 줘.”"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "“Use code execution to count mentions accurately, show the approximate share, and include a representative quote for each issue.”",
+          "ko": "“코드 실행으로 언급 횟수를 정확히 세고, 대략적인 비중과 이슈별 대표 인용을 넣어 줘.”"
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "D"
+    ],
+    "explanation": {
+      "en": "Frequency is a computational claim, so counts should be produced by code execution over the actual responses. Representative quotes and approximate shares make the result both auditable and decision-ready.",
+      "ko": "빈도는 계산으로 확인할 주장이므로, 실제 응답에 코드 실행을 돌려 세야 해요. 대표 인용과 대략적인 비중을 함께 주면 결과를 감사할 수 있고 바로 결정에 쓸 수 있어요."
+    },
+    "source": {
+      "name": "raybeecham/claude-certified-associate-foundations",
+      "url": "https://github.com/raybeecham/claude-certified-associate-foundations/blob/fc48da4be28f3c985fdbf717c9cd3c1cfd854a94/practice-exams/practice-exam-03-blueprint-weighted.md",
+      "license": "MIT",
+      "author": "Ray Beecham",
+      "originalId": "practice-exam-03 #35"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "v1.0 domain: D2 Output Evaluation and Validation [source tag: v1.0 \"Output Evaluation and Validation\"]; mapped to D2 task 2.4 Output Adaptation and Format Selection (frequency counts should come from code execution, not prose)"
+    }
+  },
+  {
+    "id": "ccao-f-ray-0036",
+    "examCode": "CCAO-F",
+    "domainId": "D5",
+    "taskId": "5.3",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "Which standing instruction is most likely to produce consistent meeting notes?",
+      "ko": "일관된 회의록을 만들 가능성이 가장 높은 상시 지시는 무엇인가요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "“Make the notes good and professional.”",
+          "ko": "“회의록을 잘, 전문적으로 써 줘.”"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "“Capture the meeting clearly.”",
+          "ko": "“회의 내용을 분명하게 담아 줘.”"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "“List each decision as a separate bullet; record every action as owner, due date, and status; label missing owners ‘owner TBD.’”",
+          "ko": "“결정 사항은 각각 별도 글머리표로 쓰고, 모든 실행 항목은 담당자, 기한, 상태로 기록하고, 담당자가 없으면 ‘담당자 미정’이라고 표시해 줘.”"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "“Summarize as best you can.”",
+          "ko": "“최선을 다해 요약해 줘.”"
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "C"
+    ],
+    "explanation": {
+      "en": "This instruction defines observable structure and explicit failure behavior for missing owners. The other options are aspirations that two readers could interpret differently and that cannot be tested reliably.",
+      "ko": "이 지시는 눈으로 확인할 수 있는 구조와, 담당자가 없을 때 어떻게 할지를 정해 줘요. 다른 보기는 두 사람이 다르게 해석할 수 있고 제대로 테스트할 수 없는 바람일 뿐이에요."
+    },
+    "source": {
+      "name": "raybeecham/claude-certified-associate-foundations",
+      "url": "https://github.com/raybeecham/claude-certified-associate-foundations/blob/fc48da4be28f3c985fdbf717c9cd3c1cfd854a94/practice-exams/practice-exam-03-blueprint-weighted.md",
+      "license": "MIT",
+      "author": "Ray Beecham",
+      "originalId": "practice-exam-03 #36"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "v1.0 domain: D5 Configuration and Knowledge Management [source tag: v1.0 \"Configuration and Knowledge Management\"]; mapped to D5 task 5.3 Persistent-Instruction Design (writing a testable standing instruction for consistent notes)"
+    }
+  },
+  {
+    "id": "ccao-f-ray-0037",
+    "examCode": "CCAO-F",
+    "domainId": "D1",
+    "taskId": "1.2",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "A researcher wants a concise overview of a rapidly changing market. Which prompt strategy is strongest?",
+      "ko": "연구자가 빠르게 바뀌는 시장의 간결한 개요를 원해요. 가장 좋은 프롬프트 전략은 무엇인가요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Define the question and time boundary, require current sources and auditable citations, and flag anything that cannot be verified.",
+          "ko": "질문과 기간을 정하고, 최신 출처와 감사 가능한 인용을 요구하며, 검증할 수 없는 내용은 표시하게 한다"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Ask for everything Claude knows without scope.",
+          "ko": "범위 없이 Claude가 아는 모든 것을 요청한다"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Avoid citations so the synthesis reads smoothly.",
+          "ko": "종합이 매끄럽게 읽히도록 인용을 빼게 한다"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Specify the exact conclusion the research should reach.",
+          "ko": "조사가 도달해야 할 결론을 정확히 지정한다"
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "A"
+    ],
+    "explanation": {
+      "en": "Research prompts need a defined question, scope, currency requirement, source discipline, citations, and uncertainty handling. Unsourced breadth or a predetermined conclusion undermines the purpose of investigation.",
+      "ko": "조사용 프롬프트에는 정해진 질문, 범위, 최신성 요구, 출처 기준, 인용, 불확실성 처리가 필요해요. 출처 없는 폭넓음이나 미리 정한 결론은 조사의 목적을 무너뜨려요."
+    },
+    "source": {
+      "name": "raybeecham/claude-certified-associate-foundations",
+      "url": "https://github.com/raybeecham/claude-certified-associate-foundations/blob/fc48da4be28f3c985fdbf717c9cd3c1cfd854a94/practice-exams/practice-exam-03-blueprint-weighted.md",
+      "license": "MIT",
+      "author": "Ray Beecham",
+      "originalId": "practice-exam-03 #37"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "v1.0 domain: D1 Prompting and Task Execution [source tag: v1.0 \"Prompting and Task Execution\"]; mapped to D1 task 1.2 Task Decomposition and Sequencing (research-task prompting: scope, currency, citations, uncertainty flags)"
+    }
+  },
+  {
+    "id": "ccao-f-ray-0038",
+    "examCode": "CCAO-F",
+    "domainId": "D4",
+    "taskId": "4.2",
+    "type": "multiple",
+    "selectCount": 3,
+    "stem": {
+      "en": "When mapping each step of a workflow for Delegation, which criteria should be assessed?",
+      "ko": "위임(Delegation)을 위해 워크플로의 각 단계를 정리할 때 어떤 기준을 평가해야 할까요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Reversibility",
+          "ko": "되돌릴 수 있는지"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Stakes or consequence of error",
+          "ko": "위험도, 즉 오류의 결과"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Accountability",
+          "ko": "책임"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Popularity of the selected model",
+          "ko": "선택한 모델의 인기"
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "A",
+      "B",
+      "C"
+    ],
+    "explanation": {
+      "en": "Reversibility, stakes, and accountability determine whether a workflow step should be AI-appropriate, collaborative, or human-retained. Model popularity has no bearing on responsibility allocation.",
+      "ko": "되돌릴 수 있는지, 위험도, 책임이 각 단계를 AI에 맡길지, 함께 할지, 사람이 맡을지를 정해요. 모델의 인기는 책임 배분과 아무 관련이 없어요."
+    },
+    "source": {
+      "name": "raybeecham/claude-certified-associate-foundations",
+      "url": "https://github.com/raybeecham/claude-certified-associate-foundations/blob/fc48da4be28f3c985fdbf717c9cd3c1cfd854a94/practice-exams/practice-exam-03-blueprint-weighted.md",
+      "license": "MIT",
+      "author": "Ray Beecham",
+      "originalId": "practice-exam-03 #38"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "v1.0 domain: D4 Workflow Integration and Solution Design [source tag: v1.0 \"Workflow Integration and Solution Design\"]; mapped to D4 task 4.2 Delegation and Workflow Redesign (reversibility, stakes and accountability as delegation criteria)"
+    }
+  },
+  {
+    "id": "ccao-f-ray-0039",
+    "examCode": "CCAO-F",
+    "domainId": "D2",
+    "taskId": "2.2",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "A prompt asks Claude to “prove that Vendor A is the safest option,” and the output strongly favors Vendor A while dismissing contrary evidence. What is the best next step?",
+      "ko": "프롬프트가 Claude에게 '공급업체 A가 가장 안전한 선택임을 증명해 줘'라고 요청했고, 출력은 반대 증거를 무시하며 A를 강하게 편들어요. 가장 좋은 다음 단계는 무엇인가요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Accept the conclusion because Claude followed the prompt.",
+          "ko": "Claude가 프롬프트를 따랐으므로 결론을 받아들인다"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Reframe the question neutrally, define common criteria, require contrary evidence, and compare the results.",
+          "ko": "질문을 중립적으로 바꾸고, 공통 기준을 정하고, 반대 증거를 요구한 뒤 결과를 비교한다"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Increase the response length.",
+          "ko": "응답 길이를 늘린다"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Remove all source material and rely on model knowledge.",
+          "ko": "원자료를 모두 빼고 모델 지식에 기댄다"
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "en": "The prompt introduces confirmation bias by prescribing the desired conclusion. Neutral criteria, contrary evidence, and a controlled comparison help determine whether the original framing distorted the result.",
+      "ko": "원하는 결론을 정해 준 프롬프트가 확증 편향을 끌어들였어요. 중립적인 기준, 반대 증거, 통제된 비교로 원래 질문 방식이 결과를 왜곡했는지 확인할 수 있어요."
+    },
+    "source": {
+      "name": "raybeecham/claude-certified-associate-foundations",
+      "url": "https://github.com/raybeecham/claude-certified-associate-foundations/blob/fc48da4be28f3c985fdbf717c9cd3c1cfd854a94/practice-exams/practice-exam-03-blueprint-weighted.md",
+      "license": "MIT",
+      "author": "Ray Beecham",
+      "originalId": "practice-exam-03 #39"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "v1.0 domain: D2 Output Evaluation and Validation [source tag: v1.0 \"Output Evaluation and Validation\"]; mapped to D2 task 2.2 Hallucination Detection and Verification (confirmation bias introduced by a leading prompt)"
+    }
+  },
+  {
+    "id": "ccao-f-ray-0040",
+    "examCode": "CCAO-F",
+    "domainId": "D3",
+    "taskId": "3.2",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "A well-specified strategic analysis remains consistently shallow when run on a speed-oriented model tier. What is the most likely diagnosis and test?",
+      "ko": "잘 명세된 전략 분석이 속도 위주 모델 tier에서는 계속 얕게 나와요. 가장 가능성 높은 진단과 확인 방법은 무엇인가요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Model-tier mismatch; compare a more capable tier on the same task and evaluation criteria.",
+          "ko": "모델 tier 불일치. 같은 작업과 평가 기준으로 더 성능 좋은 tier와 비교한다"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Under-specification; keep adding unrelated context.",
+          "ko": "명세 부족. 무관한 맥락을 계속 추가한다"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Context overload; delete the first message only.",
+          "ko": "컨텍스트 과부하. 첫 메시지만 지운다"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Stale configuration; clear all knowledge without checking it.",
+          "ko": "오래된 설정. 확인하지 않고 지식을 모두 지운다"
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "A"
+    ],
+    "explanation": {
+      "en": "The prompt is already well specified, and the failure is a repeatable lack of depth on a speed-oriented tier. A controlled comparison that holds the task and evaluation constant tests whether model capability is the real cause.",
+      "ko": "프롬프트는 이미 잘 명세돼 있고, 문제는 속도 위주 tier에서 반복되는 깊이 부족이에요. 작업과 평가를 고정한 통제된 비교로 모델 성능이 진짜 원인인지 확인해요."
+    },
+    "source": {
+      "name": "raybeecham/claude-certified-associate-foundations",
+      "url": "https://github.com/raybeecham/claude-certified-associate-foundations/blob/fc48da4be28f3c985fdbf717c9cd3c1cfd854a94/practice-exams/practice-exam-03-blueprint-weighted.md",
+      "license": "MIT",
+      "author": "Ray Beecham",
+      "originalId": "practice-exam-03 #40"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "v1.0 domain: D7 Troubleshooting and Optimization [source tag: v1.0 \"Troubleshooting and Optimization\"]; mapped to D3 task 3.2 Model and Effort Selection (testing a more capable tier when a well-specified task stays shallow) | ko-review: 12/7 과제 3.2는 effort 수준도 다루므로 effort를 올려 보는 것도 합리적인 시도지만 보기에 없어 정답은 그대로 유효."
+    }
+  },
+  {
+    "id": "ccao-f-ray-0041",
+    "examCode": "CCAO-F",
+    "domainId": "D3",
+    "taskId": "3.1",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "A financial planner needs an exact multi-variable compound-interest result that will appear in a client scenario. Which capability should produce the number?",
+      "ko": "재무 설계사가 고객 시나리오에 들어갈 정확한 다변수 복리 계산 결과가 필요해요. 어떤 기능으로 숫자를 만들어야 할까요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Research mode",
+          "ko": "Research"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Project Memory",
+          "ko": "Project memory"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Code execution, followed by validation of the formula and inputs",
+          "ko": "코드 실행 후 공식과 입력값 검증"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "A prose estimate from any model tier",
+          "ko": "아무 모델 tier의 글 추정치"
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "C"
+    ],
+    "explanation": {
+      "en": "Exact multi-variable calculations should be executed rather than generated as prose. The formula, inputs, units, and edge cases still require review because code execution makes the result reproducible, not automatically correct.",
+      "ko": "정확한 다변수 계산은 글로 생성하지 말고 실행해야 해요. 코드 실행은 결과를 재현 가능하게 할 뿐 자동으로 맞게 해 주지는 않으므로, 공식, 입력값, 단위, 엣지 케이스는 여전히 검토해야 해요."
+    },
+    "source": {
+      "name": "raybeecham/claude-certified-associate-foundations",
+      "url": "https://github.com/raybeecham/claude-certified-associate-foundations/blob/fc48da4be28f3c985fdbf717c9cd3c1cfd854a94/practice-exams/practice-exam-03-blueprint-weighted.md",
+      "license": "MIT",
+      "author": "Ray Beecham",
+      "originalId": "practice-exam-03 #41"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "v1.0 domain: D3 Product and Model Selection [source tag: v1.0 \"Product and Model Selection\"]; mapped to D3 task 3.1 Capability Selection (exact compound-interest calculation belongs in code execution)"
+    }
+  },
+  {
+    "id": "ccao-f-ray-0042",
+    "examCode": "CCAO-F",
+    "domainId": "D6",
+    "taskId": "6.3",
+    "type": "multiple",
+    "selectCount": 2,
+    "stem": {
+      "en": "A usage audit finds that employees paste draft client deliverables into personal Claude accounts because the approved workspace is difficult to access. Which actions are part of a durable response?",
+      "ko": "사용 감사에서, 승인된 업무 공간에 접근하기 어려워 직원들이 고객 결과물 초안을 개인 Claude 계정에 붙여 넣는다는 사실이 드러났어요. 오래가는 대응에 해당하는 조치는 무엇인가요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Contain the unapproved practice and record the policy-to-practice Diligence gap.",
+          "ko": "승인되지 않은 관행을 막고, 정책과 실제 사이의 성실성(Diligence) 공백을 기록한다"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Remove the access friction and make the compliant path the easy default.",
+          "ko": "접근 불편을 없애 규정에 맞는 경로를 쉬운 기본값으로 만든다"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Ban all organizational AI use permanently.",
+          "ko": "조직의 AI 사용을 영구히 전면 금지한다"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Treat the issue only as individual misconduct and leave the workflow unchanged.",
+          "ko": "개인의 위반으로만 다루고 워크플로는 그대로 둔다"
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "A",
+      "B"
+    ],
+    "explanation": {
+      "en": "The organization should contain the unapproved behavior and formally identify the Diligence gap. Durable remediation also removes the friction that made the noncompliant route easier; blame or blanket bans do not repair the system cause.",
+      "ko": "조직은 승인되지 않은 행동을 막고 성실성(Diligence) 공백을 공식적으로 확인해야 해요. 오래가는 해결책은 규정을 어기는 길이 더 쉬웠던 불편도 없애는 거예요. 비난이나 전면 금지로는 시스템의 원인이 고쳐지지 않아요."
+    },
+    "source": {
+      "name": "raybeecham/claude-certified-associate-foundations",
+      "url": "https://github.com/raybeecham/claude-certified-associate-foundations/blob/fc48da4be28f3c985fdbf717c9cd3c1cfd854a94/practice-exams/practice-exam-03-blueprint-weighted.md",
+      "license": "MIT",
+      "author": "Ray Beecham",
+      "originalId": "practice-exam-03 #42"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "v1.0 domain: D6 Governance, Risk, and Responsible Use [source tag: v1.0 \"Governance, Risk, and Responsible Use\"]; mapped to D6 task 6.3 Policy, Ethics, and Diligence (policy-to-practice Diligence gap and removing friction from compliant path)"
+    }
+  },
+  {
+    "id": "ccao-f-ray-0043",
+    "examCode": "CCAO-F",
+    "domainId": "D5",
+    "taskId": "5.1",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "Which statement correctly distinguishes a Skill from a Project configuration?",
+      "ko": "Skill과 Project 설정의 차이를 바르게 설명한 것은 무엇인가요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Skills hold Project-specific facts, while Projects hold reusable procedures.",
+          "ko": "Skill은 Project별 사실을 담고, Project는 재사용 가능한 절차를 담는다"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Skills are stored only inside the Project that created them.",
+          "ko": "Skill은 그것을 만든 Project 안에만 저장된다"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Project Memory is the same thing as a Skill.",
+          "ko": "Project memory는 Skill과 같은 것이다"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "A Skill carries a reusable procedure across relevant conversations, while Project instructions and knowledge remain scoped to the Project.",
+          "ko": "Skill은 재사용 가능한 절차를 관련 대화 전반에 가져가고, Project 지시와 지식은 그 Project 안에서만 적용된다"
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "D"
+    ],
+    "explanation": {
+      "en": "Skills carry reusable procedures across relevant conversations, while Project instructions and knowledge remain scoped to the Project. Skills are not Project Memory and should not become repositories for Project-specific facts.",
+      "ko": "Skill은 재사용 가능한 절차를 관련 대화 전반에 가져가고, Project 지시와 지식은 그 Project 범위에 머물러요. Skill은 Project memory가 아니고, Project별 사실을 쌓아 두는 곳이 돼서도 안 돼요."
+    },
+    "source": {
+      "name": "raybeecham/claude-certified-associate-foundations",
+      "url": "https://github.com/raybeecham/claude-certified-associate-foundations/blob/fc48da4be28f3c985fdbf717c9cd3c1cfd854a94/practice-exams/practice-exam-03-blueprint-weighted.md",
+      "license": "MIT",
+      "author": "Ray Beecham",
+      "originalId": "practice-exam-03 #43"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "v1.0 domain: D5 Configuration and Knowledge Management [source tag: v1.0 \"Configuration and Knowledge Management\"]; mapped to D5 task 5.1 Project Configuration (distinguishing a reusable Skill from Project-scoped configuration) | ko-review: Skill은 계정/조직 단위로 켜고 관련 있을 때 어느 대화에서나 불러옴을 확인 (support.claude.com/en/articles/12512180)."
+    }
+  },
+  {
+    "id": "ccao-f-ray-0044",
+    "examCode": "CCAO-F",
+    "domainId": "D2",
+    "taskId": "2.3",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "A client proposal has been iterated five times. Rounds three through five produce almost no improvement, and the deliverable is high-stakes and external. What should happen next?",
+      "ko": "고객 제안서를 다섯 번 고쳤어요. 3~5회차에는 거의 나아지지 않았고, 결과물은 중요하며 외부로 나가요. 다음에는 무엇을 해야 할까요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Continue prompting until the wording changes substantially.",
+          "ko": "문구가 크게 바뀔 때까지 계속 프롬프트를 고친다"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Lower the model tier to increase variation.",
+          "ko": "변화를 늘리려고 모델 tier를 낮춘다"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Stop iterating and obtain a qualified human review with a fresh perspective.",
+          "ko": "반복을 멈추고, 새로운 시각으로 볼 자격 있는 사람의 검토를 받는다"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Remove the client context and regenerate.",
+          "ko": "고객 맥락을 빼고 다시 생성한다"
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "C"
+    ],
+    "explanation": {
+      "en": "The improvement curve has flattened and the deliverable is high-stakes and external. Further prompting has diminishing returns, so the correct escalation is a qualified human review, not more unmeasured variation.",
+      "ko": "개선 곡선이 평평해졌고 결과물은 중요하며 외부로 나가요. 프롬프트를 더 고쳐도 얻는 게 줄어들 뿐이므로, 측정하지 않은 변형을 더 만드는 대신 자격 있는 사람의 검토로 넘겨야 해요."
+    },
+    "source": {
+      "name": "raybeecham/claude-certified-associate-foundations",
+      "url": "https://github.com/raybeecham/claude-certified-associate-foundations/blob/fc48da4be28f3c985fdbf717c9cd3c1cfd854a94/practice-exams/practice-exam-03-blueprint-weighted.md",
+      "license": "MIT",
+      "author": "Ray Beecham",
+      "originalId": "practice-exam-03 #44"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "v1.0 domain: D2 Output Evaluation and Validation [source tag: v1.0 \"Output Evaluation and Validation\"]; mapped to D2 task 2.3 Review Depth and Escalation (flattened iteration on high-stakes external work escalates to human review)"
+    }
+  },
+  {
+    "id": "ccao-f-ray-0045",
+    "examCode": "CCAO-F",
+    "domainId": "D4",
+    "taskId": "4.3",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "Three analysts produce sections of a monthly report in different formats, creating 90 minutes of reconciliation work. Which optimization most directly targets the bottleneck?",
+      "ko": "분석가 세 명이 월간 보고서의 각 섹션을 서로 다른 형식으로 만들어서, 맞추는 데 90분이 걸려요. 병목을 가장 직접적으로 겨냥하는 개선은 무엇인가요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Upgrade every analyst to the most capable model.",
+          "ko": "모든 분석가를 가장 성능 좋은 모델로 올린다"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Use one shared Skill that applies the approved section template and order.",
+          "ko": "승인된 섹션 템플릿과 순서를 적용하는 공유 Skill 하나를 쓴다"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Add another reviewer to divide the same reconciliation work.",
+          "ko": "같은 맞추기 작업을 나눠 맡을 검토자를 더 둔다"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Ask the analysts to begin earlier.",
+          "ko": "분석가들에게 더 일찍 시작하라고 한다"
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "en": "The measured bottleneck is formatting variance, so a shared formatting procedure removes the cause. A stronger model, earlier start, or more reviewers does not directly eliminate inconsistency.",
+      "ko": "측정된 병목은 형식 차이이므로, 공유 서식 절차가 원인을 없애요. 더 강력한 모델, 더 이른 시작, 더 많은 검토자는 불일치를 직접 없애지 못해요."
+    },
+    "source": {
+      "name": "raybeecham/claude-certified-associate-foundations",
+      "url": "https://github.com/raybeecham/claude-certified-associate-foundations/blob/fc48da4be28f3c985fdbf717c9cd3c1cfd854a94/practice-exams/practice-exam-03-blueprint-weighted.md",
+      "license": "MIT",
+      "author": "Ray Beecham",
+      "originalId": "practice-exam-03 #45"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "v1.0 domain: D4 Workflow Integration and Solution Design [source tag: v1.0 \"Workflow Integration and Solution Design\"]; mapped to D4 task 4.3 Repeatable Workflow Design (shared Skill removes formatting variance in a recurring report)"
+    }
+  },
+  {
+    "id": "ccao-f-ray-0046",
+    "examCode": "CCAO-F",
+    "domainId": "D1",
+    "taskId": "1.2",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "A communications manager must turn a dense policy change into a staff announcement, an FAQ, and an executive briefing. What should happen first?",
+      "ko": "커뮤니케이션 관리자가 복잡한 정책 변경을 직원 공지, FAQ, 임원 브리핑으로 바꿔야 해요. 가장 먼저 무엇을 해야 할까요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Extract and verify the substantive changes once, then build the three audience-specific deliverables from that shared foundation.",
+          "ko": "핵심 변경 사항을 한 번 추출하고 검증한 뒤, 그 공통 기반에서 대상별 결과물 세 가지를 만든다"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Draft all three independently before checking the policy.",
+          "ko": "정책을 확인하기 전에 세 가지를 각각 따로 초안 쓴다"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Ask for the executive briefing first and infer the remaining details from it.",
+          "ko": "임원 브리핑을 먼저 요청하고 나머지 세부 내용은 거기서 추론한다"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Use three unrelated conversations with no shared extraction.",
+          "ko": "공통 추출 없이 서로 무관한 대화 세 개를 쓴다"
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "A"
+    ],
+    "explanation": {
+      "en": "All three deliverables depend on the same factual interpretation of the policy. Extracting and verifying the common foundation first prevents one misreading from propagating across multiple drafts.",
+      "ko": "세 결과물 모두 정책을 사실대로 같은 방식으로 해석하는 데 달려 있어요. 공통 기반을 먼저 추출하고 검증하면 한 번의 오독이 여러 초안으로 퍼지는 것을 막아요."
+    },
+    "source": {
+      "name": "raybeecham/claude-certified-associate-foundations",
+      "url": "https://github.com/raybeecham/claude-certified-associate-foundations/blob/fc48da4be28f3c985fdbf717c9cd3c1cfd854a94/practice-exams/practice-exam-03-blueprint-weighted.md",
+      "license": "MIT",
+      "author": "Ray Beecham",
+      "originalId": "practice-exam-03 #46"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "v1.0 domain: D1 Prompting and Task Execution [source tag: v1.0 \"Prompting and Task Execution\"]; mapped to D1 task 1.2 Task Decomposition and Sequencing (extract and verify a shared foundation before audience-specific drafts)"
+    }
+  },
+  {
+    "id": "ccao-f-ray-0047",
+    "examCode": "CCAO-F",
+    "domainId": "D2",
+    "taskId": "2.4",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "From an uploaded sales spreadsheet, a team needs exact Q3 revenue, the three top accounts, and a reusable chart for a decision meeting. Which output path is most trustworthy?",
+      "ko": "업로드한 영업 스프레드시트에서 정확한 Q3 매출, 상위 고객 3곳, 의사결정 회의에서 다시 쓸 차트가 필요해요. 가장 믿을 만한 출력 경로는 무엇인가요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "An inline prose estimate",
+          "ko": "본문에 쓴 글 추정치"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "A longer narrative produced without calculation",
+          "ko": "계산 없이 만든 더 긴 서술"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Research using public industry totals",
+          "ko": "공개된 업계 합계를 쓰는 Research"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Code execution over the actual file, returning the computed figures and a structured or Artifact-based deliverable",
+          "ko": "실제 파일에 코드 실행을 돌려 계산한 수치와, 구조화된 결과물 또는 Artifact 결과물"
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "D"
+    ],
+    "explanation": {
+      "en": "The reported figures must be computed from the actual spreadsheet, then delivered in a format suitable for reuse and review. An inline estimate or unrelated public total does not satisfy the reliability requirement.",
+      "ko": "보고할 수치는 실제 스프레드시트에서 계산한 뒤, 다시 쓰고 검토하기 좋은 형식으로 전달해야 해요. 본문 추정치나 무관한 공개 합계로는 신뢰성 요구를 채우지 못해요."
+    },
+    "source": {
+      "name": "raybeecham/claude-certified-associate-foundations",
+      "url": "https://github.com/raybeecham/claude-certified-associate-foundations/blob/fc48da4be28f3c985fdbf717c9cd3c1cfd854a94/practice-exams/practice-exam-03-blueprint-weighted.md",
+      "license": "MIT",
+      "author": "Ray Beecham",
+      "originalId": "practice-exam-03 #47"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "v1.0 domain: D2 Output Evaluation and Validation [source tag: v1.0 \"Output Evaluation and Validation\"]; mapped to D2 task 2.4 Output Adaptation and Format Selection (code-executed figures and Artifact deliverable for an exact report)"
+    }
+  },
+  {
+    "id": "ccao-f-ray-0048",
+    "examCode": "CCAO-F",
+    "domainId": "D6",
+    "taskId": "6.3",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "A professional is unsure whether AI assistance in a sensitive performance-review process must be disclosed. What is the responsible default?",
+      "ko": "민감한 성과 평가 과정에서 AI 도움을 고지해야 하는지 확신이 없어요. 책임 있는 기본 태도는 무엇인가요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Conceal the assistance because no explicit rule was found immediately.",
+          "ko": "명시적인 규칙을 바로 찾지 못했으므로 도움받은 사실을 숨긴다"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Let Claude decide whether disclosure is required.",
+          "ko": "고지가 필요한지 Claude가 정하게 한다"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Check policy and context, seek authorized guidance, and prefer proportionate disclosure over concealment when uncertainty remains material.",
+          "ko": "정책과 상황을 확인하고 권한 있는 안내를 구하며, 불확실성이 크게 남으면 숨기기보다 상황에 맞게 고지하는 쪽을 택한다"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Disclose nothing if a human edits the final wording.",
+          "ko": "사람이 최종 문구를 고쳤다면 아무것도 고지하지 않는다"
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "C"
+    ],
+    "explanation": {
+      "en": "Disclosure is contextual, but material uncertainty should not be resolved through concealment. The practitioner should check policy and obligations, seek authorized guidance, and use proportionate transparency where appropriate.",
+      "ko": "고지는 상황에 따라 다르지만, 중요한 불확실성을 숨기는 쪽으로 풀어서는 안 돼요. 정책과 의무를 확인하고, 권한 있는 안내를 구하고, 적절한 경우 상황에 맞는 투명성을 택해야 해요."
+    },
+    "source": {
+      "name": "raybeecham/claude-certified-associate-foundations",
+      "url": "https://github.com/raybeecham/claude-certified-associate-foundations/blob/fc48da4be28f3c985fdbf717c9cd3c1cfd854a94/practice-exams/practice-exam-03-blueprint-weighted.md",
+      "license": "MIT",
+      "author": "Ray Beecham",
+      "originalId": "practice-exam-03 #48"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "v1.0 domain: D6 Governance, Risk, and Responsible Use [source tag: v1.0 \"Governance, Risk, and Responsible Use\"]; mapped to D6 task 6.3 Policy, Ethics, and Diligence (disclosure under uncertainty: check policy, seek guidance, prefer transparency)"
+    }
+  },
+  {
+    "id": "ccao-f-ray-0049",
+    "examCode": "CCAO-F",
+    "domainId": "D2",
+    "taskId": "2.2",
+    "type": "multiple",
+    "selectCount": 3,
+    "stem": {
+      "en": "Which prompt instructions directly reduce hallucination in document-grounded work?",
+      "ko": "문서에 근거해 작업할 때 환각을 직접 줄이는 프롬프트 지시는 무엇인가요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "“If the documents do not support the answer, say so rather than estimating.”",
+          "ko": "“문서가 답을 뒷받침하지 않으면 추정하지 말고 그렇다고 말해 줘.”"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "“Use only the attached source and list anything it does not cover.”",
+          "ko": "“첨부한 자료만 쓰고, 그 자료가 다루지 않는 내용은 목록으로 알려 줘.”"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "“Answer confidently even when evidence is incomplete.”",
+          "ko": "“증거가 불완전해도 자신 있게 답해 줘.”"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "“Cite the specific section or clause supporting each material claim.”",
+          "ko": "“중요한 주장마다 뒷받침하는 섹션이나 조항을 인용해 줘.”"
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "A",
+      "B",
+      "D"
+    ],
+    "explanation": {
+      "en": "Permission to say “not supported,” a bounded source set, and auditable citations reduce pressure to invent and make claims easier to verify. Confidence instructions do not create evidence.",
+      "ko": "'뒷받침되지 않는다'고 말해도 된다는 허락, 정해진 출처 범위, 감사 가능한 인용은 지어내려는 압력을 줄이고 주장을 확인하기 쉽게 해요. 자신 있게 답하라는 지시는 증거를 만들어 내지 않아요."
+    },
+    "source": {
+      "name": "raybeecham/claude-certified-associate-foundations",
+      "url": "https://github.com/raybeecham/claude-certified-associate-foundations/blob/fc48da4be28f3c985fdbf717c9cd3c1cfd854a94/practice-exams/practice-exam-03-blueprint-weighted.md",
+      "license": "MIT",
+      "author": "Ray Beecham",
+      "originalId": "practice-exam-03 #49"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "v1.0 domain: D2 Output Evaluation and Validation [source tag: v1.0 \"Output Evaluation and Validation\"]; mapped to D2 task 2.2 Hallucination Detection and Verification (prompt instructions that reduce hallucination in document-grounded work) | ko-review: 근거: docs.claude.com/en/docs/test-and-evaluate/strengthen-guardrails/reduce-hallucinations (모른다고 말할 허락, 인용 먼저 추출, 인용으로 주장 뒷받침)."
+    }
+  },
+  {
+    "id": "ccao-f-ray-0050",
+    "examCode": "CCAO-F",
+    "domainId": "D5",
+    "taskId": "5.2",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "A Project knowledge base contains three versions of the same policy, including one current version and two superseded drafts. What is the best maintenance action?",
+      "ko": "Project 지식 베이스에 같은 정책의 세 가지 버전이 있어요. 하나는 현재 버전이고 둘은 대체된 초안이에요. 가장 좋은 관리 방법은 무엇인가요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Remove or clearly archive the superseded versions, identify the controlling source, and update the source register.",
+          "ko": "대체된 버전은 삭제하거나 분명히 보관 처리하고, 기준이 되는 자료를 지정하고, 출처 목록을 업데이트한다"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Keep all versions unlabeled so Claude can choose.",
+          "ko": "Claude가 고를 수 있도록 모든 버전을 표시 없이 둔다"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Move all three documents into Memory.",
+          "ko": "세 문서를 모두 memory로 옮긴다"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Ask users to clarify the version in every prompt forever.",
+          "ko": "사용자에게 매번 프롬프트에서 버전을 밝히라고 계속 요청한다"
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "A"
+    ],
+    "explanation": {
+      "en": "Duplicate, unlabeled policy versions create source-authority conflicts. The controlling version should be identified, superseded material removed or clearly archived, and provenance and review metadata maintained.",
+      "ko": "표시 없는 중복 정책 버전은 어느 자료가 기준인지 충돌을 일으켜요. 기준 버전을 정하고, 대체된 자료는 삭제하거나 분명히 보관 처리하고, 출처와 검토 정보를 관리해야 해요."
+    },
+    "source": {
+      "name": "raybeecham/claude-certified-associate-foundations",
+      "url": "https://github.com/raybeecham/claude-certified-associate-foundations/blob/fc48da4be28f3c985fdbf717c9cd3c1cfd854a94/practice-exams/practice-exam-03-blueprint-weighted.md",
+      "license": "MIT",
+      "author": "Ray Beecham",
+      "originalId": "practice-exam-03 #50"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "v1.0 domain: D5 Configuration and Knowledge Management [source tag: v1.0 \"Configuration and Knowledge Management\"]; mapped to D5 task 5.2 Connector and Knowledge Management (removing superseded policy versions and identifying the controlling source)"
+    }
+  },
+  {
+    "id": "ccao-f-ray-0051",
+    "examCode": "CCAO-F",
+    "domainId": "D4",
+    "taskId": "4.4",
+    "type": "multiple",
+    "selectCount": 2,
+    "stem": {
+      "en": "A contract-review workflow is described to a legal lead and to an executive. Which elements must remain invariant even though vocabulary and detail change?",
+      "ko": "계약서 검토 워크플로를 법무 책임자와 임원에게 각각 설명해요. 어휘와 세부 수준이 달라져도 바뀌면 안 되는 요소는 무엇인가요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "The actual capability boundary and retained human authority",
+          "ko": "실제 기능 범위와 사람이 쥐고 있는 권한"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "The verified evidence, material limitations, and uncertainty",
+          "ko": "검증된 근거, 중요한 한계, 불확실성"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "The exact terminology and sentence order",
+          "ko": "정확한 용어와 문장 순서"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "The amount of technical detail and examples",
+          "ko": "기술적 세부 사항과 예시의 양"
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "A",
+      "B"
+    ],
+    "explanation": {
+      "en": "Audience adaptation may change vocabulary, order, examples, and depth. It must not change what the system actually does, who retains authority, the evidence supporting value claims, or material limitations and uncertainty.",
+      "ko": "대상에 맞춰 어휘, 순서, 예시, 깊이는 바꿀 수 있어요. 하지만 시스템이 실제로 하는 일, 누가 권한을 갖는지, 가치 주장을 뒷받침하는 근거, 중요한 한계와 불확실성은 바꾸면 안 돼요."
+    },
+    "source": {
+      "name": "raybeecham/claude-certified-associate-foundations",
+      "url": "https://github.com/raybeecham/claude-certified-associate-foundations/blob/fc48da4be28f3c985fdbf717c9cd3c1cfd854a94/practice-exams/practice-exam-03-blueprint-weighted.md",
+      "license": "MIT",
+      "author": "Ray Beecham",
+      "originalId": "practice-exam-03 #51"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "v1.0 domain: D4 Workflow Integration and Solution Design [source tag: v1.0 \"Workflow Integration and Solution Design\"]; mapped to D4 task 4.4 Capability Communication (capability boundaries and limits stay invariant across stakeholder audiences)"
+    }
+  },
+  {
+    "id": "ccao-f-ray-0052",
+    "examCode": "CCAO-F",
+    "domainId": "D3",
+    "taskId": "3.3",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "A long conversation initially follows a required report format but gradually stops doing so. Which response is most appropriate?",
+      "ko": "긴 대화가 처음에는 정해진 보고서 형식을 따르다가 점점 따르지 않게 됐어요. 가장 알맞은 대응은 무엇인가요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Add more unrelated context to the same thread.",
+          "ko": "같은 스레드에 무관한 맥락을 더 넣는다"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Treat context overload as the primary hypothesis, restart from a verified summary, and persist the recurring format rule if appropriate.",
+          "ko": "컨텍스트 과부하를 주된 가설로 보고, 검증한 요약에서 다시 시작하며, 적절하면 반복되는 형식 규칙을 저장한다"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Assume the Project knowledge base is corrupted.",
+          "ko": "Project 지식 베이스가 손상됐다고 본다"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Ask for a more creative answer.",
+          "ko": "더 창의적인 답을 요청한다"
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "en": "The session began correctly and degraded later, which makes context overload the primary hypothesis. A clean transfer summary fixes the current session, while a maintained instruction prevents the same recurring format rule from depending on old chat context.",
+      "ko": "세션이 처음엔 제대로 시작했다가 나중에 나빠졌으므로 컨텍스트 과부하가 주된 가설이에요. 깨끗한 인계 요약은 지금 세션을 고치고, 관리하는 지시는 같은 형식 규칙이 오래된 채팅 맥락에 기대지 않게 해 줘요."
+    },
+    "source": {
+      "name": "raybeecham/claude-certified-associate-foundations",
+      "url": "https://github.com/raybeecham/claude-certified-associate-foundations/blob/fc48da4be28f3c985fdbf717c9cd3c1cfd854a94/practice-exams/practice-exam-03-blueprint-weighted.md",
+      "license": "MIT",
+      "author": "Ray Beecham",
+      "originalId": "practice-exam-03 #52"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "v1.0 domain: D7 Troubleshooting and Optimization [source tag: v1.0 \"Troubleshooting and Optimization\"]; mapped to D3 task 3.3 Context and Memory Management (gradual format loss in a long chat signals context overload)"
+    }
+  },
+  {
+    "id": "ccao-f-ray-0053",
+    "examCode": "CCAO-F",
+    "domainId": "D1",
+    "taskId": "1.2",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "Which task-type strategy is correctly calibrated?",
+      "ko": "작업 유형별 전략을 바르게 맞춘 것은 무엇인가요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Analysis should use minimal criteria and maximum creative latitude.",
+          "ko": "분석은 기준을 최소한으로 두고 창의적 재량을 최대한 준다"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Research should avoid source requirements.",
+          "ko": "조사는 출처 요구를 두지 않는다"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Drafting should leave audience and tone unspecified.",
+          "ko": "초안 작성은 대상 독자와 어조를 정하지 않는다"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Analysis should tighten criteria and scope, while brainstorming should use only necessary guardrails before filtering.",
+          "ko": "분석은 기준과 범위를 좁히고, 브레인스토밍은 거르기 전까지 꼭 필요한 가드레일만 둔다"
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "D"
+    ],
+    "explanation": {
+      "en": "Analysis benefits from explicit criteria, standards, and scope; brainstorming benefits from latitude and range before filtering. The other options invert those task-type requirements.",
+      "ko": "분석은 명확한 기준, 수준, 범위가 있을 때 좋아지고, 브레인스토밍은 거르기 전에 재량과 폭이 있을 때 좋아져요. 다른 보기는 작업 유형에 필요한 것을 거꾸로 적었어요."
+    },
+    "source": {
+      "name": "raybeecham/claude-certified-associate-foundations",
+      "url": "https://github.com/raybeecham/claude-certified-associate-foundations/blob/fc48da4be28f3c985fdbf717c9cd3c1cfd854a94/practice-exams/practice-exam-03-blueprint-weighted.md",
+      "license": "MIT",
+      "author": "Ray Beecham",
+      "originalId": "practice-exam-03 #53"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "v1.0 domain: D1 Prompting and Task Execution [source tag: v1.0 \"Prompting and Task Execution\"]; mapped to D1 task 1.2 Task Decomposition and Sequencing (calibrating prompting strategy to analysis versus brainstorming)"
+    }
+  },
+  {
+    "id": "ccao-f-ray-0054",
+    "examCode": "CCAO-F",
+    "domainId": "D2",
+    "taskId": "2.1",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "A high-visibility announcement must be polished for an executive audience. What is a strong drafting practice before final editing?",
+      "ko": "주목도 높은 공지를 임원 대상으로 다듬어야 해요. 최종 편집 전에 할 만한 좋은 초안 작성 방법은 무엇인가요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Generate more than one candidate, compare them against the requirements, select the strongest base, then edit for the audience.",
+          "ko": "후보를 두 개 이상 만들어 요구 사항과 비교하고, 가장 나은 것을 바탕으로 골라 대상 독자에 맞게 편집한다"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Accept the first draft if it is grammatical.",
+          "ko": "문법이 맞으면 첫 초안을 받아들인다"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Ask Claude to score its own draft and skip human review.",
+          "ko": "Claude에게 자기 초안을 채점하게 하고 사람 검토는 건너뛴다"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Increase length until the output feels comprehensive.",
+          "ko": "충분히 포괄적으로 느껴질 때까지 길이를 늘린다"
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "A"
+    ],
+    "explanation": {
+      "en": "Comparing candidates helps identify stronger framing before editing effort is invested. The final output still requires evaluation against requirements and human audience judgment; grammar or self-scoring alone is insufficient.",
+      "ko": "후보를 비교하면 편집에 공을 들이기 전에 더 나은 구성을 찾을 수 있어요. 최종 결과물도 요구 사항과 대상 독자에 대한 사람의 판단으로 평가해야 해요. 문법 확인이나 자기 채점만으로는 부족해요."
+    },
+    "source": {
+      "name": "raybeecham/claude-certified-associate-foundations",
+      "url": "https://github.com/raybeecham/claude-certified-associate-foundations/blob/fc48da4be28f3c985fdbf717c9cd3c1cfd854a94/practice-exams/practice-exam-03-blueprint-weighted.md",
+      "license": "MIT",
+      "author": "Ray Beecham",
+      "originalId": "practice-exam-03 #54"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "v1.0 domain: D2 Output Evaluation and Validation [source tag: v1.0 \"Output Evaluation and Validation\"]; mapped to D2 task 2.1 Output Evaluation and Fitness for Purpose (comparing candidate drafts against requirements before final editing)"
+    }
+  },
+  {
+    "id": "ccao-f-ray-0055",
+    "examCode": "CCAO-F",
+    "domainId": "D3",
+    "taskId": "3.3",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "Which statement about conversations inside a Project is correct?",
+      "ko": "Project 안의 대화에 대한 설명으로 맞는 것은 무엇인가요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Every Project conversation automatically contains the full transcript of every other Project conversation.",
+          "ko": "모든 Project 대화에는 다른 모든 Project 대화의 전체 기록이 자동으로 들어 있다"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Projects share no instructions or knowledge across conversations.",
+          "ko": "Project는 대화 사이에 지시나 지식을 전혀 공유하지 않는다"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Conversations inherit the Project’s instructions and knowledge, but one conversation does not automatically contain another conversation’s full context.",
+          "ko": "대화들은 Project의 지시와 지식을 물려받지만, 한 대화에 다른 대화의 전체 맥락이 자동으로 들어 있지는 않다"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Project Memory is the only mechanism that can provide Project knowledge.",
+          "ko": "Project memory만이 Project 지식을 제공할 수 있다"
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "C"
+    ],
+    "explanation": {
+      "en": "Project conversations inherit Project instructions and knowledge, but they remain separate conversation threads. Shared Project configuration is not the same as automatic transcript-level context sharing across every chat.",
+      "ko": "Project 대화는 Project 지시와 지식을 물려받지만, 각각 별개의 대화 스레드예요. Project 설정을 공유한다고 모든 채팅의 대화 기록까지 자동으로 공유되는 것은 아니에요."
+    },
+    "source": {
+      "name": "raybeecham/claude-certified-associate-foundations",
+      "url": "https://github.com/raybeecham/claude-certified-associate-foundations/blob/fc48da4be28f3c985fdbf717c9cd3c1cfd854a94/practice-exams/practice-exam-03-blueprint-weighted.md",
+      "license": "MIT",
+      "author": "Ray Beecham",
+      "originalId": "practice-exam-03 #55"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "v1.0 domain: D3 Product and Model Selection [source tag: v1.0 \"Product and Model Selection\"]; mapped to D3 task 3.3 Context and Memory Management (what context Project conversations share and do not share) | ko-review: memory와 채팅 검색을 켜면 같은 Project의 이전 대화를 요약(memory)이나 검색으로 참고할 수 있지만 전체 기록이 자동으로 들어가지는 않으므로 정답 유지 (support.claude.com/en/articles/11817273)."
+    }
+  },
+  {
+    "id": "ccao-f-ray-0056",
+    "examCode": "CCAO-F",
+    "domainId": "D6",
+    "taskId": "6.1",
+    "type": "multiple",
+    "selectCount": 2,
+    "stem": {
+      "en": "A Skill was built by another internal team. Why should it still be reviewed before use on your team’s sensitive data?",
+      "ko": "다른 사내 팀이 만든 Skill이에요. 우리 팀의 민감한 데이터에 쓰기 전에 그래도 검토해야 하는 이유는 무엇인가요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "“Internal” does not prove that the Skill is currently vetted for your policy and use case.",
+          "ko": "'사내'라는 사실이 그 Skill이 지금 우리 정책과 사용 사례에 맞게 검증됐다는 증거는 아니다"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Internal Skills are always prohibited.",
+          "ko": "사내 Skill은 항상 금지된다"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Its effective reach may be broader in your sessions than it was in the builder’s environment.",
+          "ko": "우리 세션에서는 만든 사람의 환경보다 실제 접근 범위가 더 넓을 수 있다"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Review is unnecessary if the publisher works for the same organization.",
+          "ko": "배포자가 같은 조직에서 일하면 검토가 필요 없다"
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "A",
+      "C"
+    ],
+    "explanation": {
+      "en": "Internal provenance lowers some uncertainty but does not establish current approval, policy fit, or least privilege. Effective reach depends on the session where the Skill runs, so your environment may expose more data and tools than the builder intended.",
+      "ko": "사내에서 만들었다는 출처는 불확실성을 일부 줄이지만, 현재 승인, 정책 적합성, 최소 권한까지 보장하지는 않아요. 실제 접근 범위는 Skill이 실행되는 세션에 따라 달라서, 우리 환경에서는 만든 사람의 의도보다 더 많은 데이터와 도구가 노출될 수 있어요."
+    },
+    "source": {
+      "name": "raybeecham/claude-certified-associate-foundations",
+      "url": "https://github.com/raybeecham/claude-certified-associate-foundations/blob/fc48da4be28f3c985fdbf717c9cd3c1cfd854a94/practice-exams/practice-exam-03-blueprint-weighted.md",
+      "license": "MIT",
+      "author": "Ray Beecham",
+      "originalId": "practice-exam-03 #56"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "v1.0 domain: D6 Governance, Risk, and Responsible Use [source tag: v1.0 \"Governance, Risk, and Responsible Use\"]; mapped to D6 task 6.1 Use-Case Appropriateness (internal third-party Skill still needs trust review for sensitive data) | ko-review: Skill 신뢰 확인: support.claude.com/en/articles/12512180 (신뢰할 수 있는 출처에서만 설치, Skill은 지시와 코드를 담을 수 있음)."
+    }
+  },
+  {
+    "id": "ccao-f-ray-0057",
+    "examCode": "CCAO-F",
+    "domainId": "D4",
+    "taskId": "4.2",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "Claude drafts a customer refund response and prepares an account adjustment. Where should the consequential action occur?",
+      "ko": "Claude가 고객 환불 답변 초안을 쓰고 계정 조정을 준비해요. 결과가 따르는 실제 조치는 어느 시점에 이뤄져야 할까요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Before any support agent sees the draft",
+          "ko": "상담원이 초안을 보기 전에"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Automatically whenever the draft sounds confident",
+          "ko": "초안이 자신 있게 들리면 자동으로"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "After the customer complains a second time",
+          "ko": "고객이 두 번째로 항의한 뒤에"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Only after an authorized human verifies the account facts, approves the response and adjustment, and releases the action through the controlled system",
+          "ko": "권한 있는 사람이 계정 사실을 확인하고 답변과 조정을 승인한 뒤, 통제된 시스템을 통해 실행할 때만"
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "D"
+    ],
+    "explanation": {
+      "en": "The response and account adjustment can affect money, customer rights, and organizational commitments. An authorized person must verify the facts and approve the side effect before the controlled system executes it.",
+      "ko": "답변과 계정 조정은 돈, 고객의 권리, 조직의 약속에 영향을 줄 수 있어요. 통제된 시스템이 실행하기 전에 권한 있는 사람이 사실을 확인하고 그 조치를 승인해야 해요."
+    },
+    "source": {
+      "name": "raybeecham/claude-certified-associate-foundations",
+      "url": "https://github.com/raybeecham/claude-certified-associate-foundations/blob/fc48da4be28f3c985fdbf717c9cd3c1cfd854a94/practice-exams/practice-exam-03-blueprint-weighted.md",
+      "license": "MIT",
+      "author": "Ray Beecham",
+      "originalId": "practice-exam-03 #57"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "v1.0 domain: D4 Workflow Integration and Solution Design [source tag: v1.0 \"Workflow Integration and Solution Design\"]; mapped to D4 task 4.2 Delegation and Workflow Redesign (consequential refund action released only after authorized human approval)"
+    }
+  },
+  {
+    "id": "ccao-f-ray-0058",
+    "examCode": "CCAO-F",
+    "domainId": "D4",
+    "taskId": "4.3",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "A team wants to optimize a recurring workflow but has not measured current cycle time, revision rounds, defect rate, or consistency. What should happen first?",
+      "ko": "팀이 반복 워크플로를 개선하고 싶은데, 현재 처리 시간, 수정 횟수, 결함률, 일관성을 측정한 적이 없어요. 가장 먼저 무엇을 해야 할까요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Replace the model immediately.",
+          "ko": "모델을 바로 바꾼다"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Remove human review because it is visibly slow.",
+          "ko": "눈에 띄게 느리므로 사람 검토를 없앤다"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Instrument a complete baseline cycle and select the target and guardrail metrics before changing the workflow.",
+          "ko": "한 주기 전체의 기준값을 측정하고, 워크플로를 바꾸기 전에 목표 지표와 가드레일 지표를 정한다"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Combine every step into one prompt.",
+          "ko": "모든 단계를 프롬프트 하나로 합친다"
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "C"
+    ],
+    "explanation": {
+      "en": "Without a baseline and target metric, the team cannot identify the real bottleneck or prove improvement. Instrumentation must precede optimization, and quality and governance metrics must remain guardrails.",
+      "ko": "기준값과 목표 지표가 없으면 진짜 병목을 찾을 수도, 개선을 증명할 수도 없어요. 측정이 개선보다 먼저이고, 품질과 거버넌스 지표는 가드레일로 계속 지켜야 해요."
+    },
+    "source": {
+      "name": "raybeecham/claude-certified-associate-foundations",
+      "url": "https://github.com/raybeecham/claude-certified-associate-foundations/blob/fc48da4be28f3c985fdbf717c9cd3c1cfd854a94/practice-exams/practice-exam-03-blueprint-weighted.md",
+      "license": "MIT",
+      "author": "Ray Beecham",
+      "originalId": "practice-exam-03 #58"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "v1.0 domain: D7 Troubleshooting and Optimization [source tag: v1.0 \"Troubleshooting and Optimization\"]; mapped to D4 task 4.3 Repeatable Workflow Design (baseline measurement before optimizing a recurring workflow)"
+    }
+  },
+  {
+    "id": "ccao-f-ray-0059",
+    "examCode": "CCAO-F",
+    "domainId": "D2",
+    "taskId": "2.3",
+    "type": "multiple",
+    "selectCount": 2,
+    "stem": {
+      "en": "Code execution returns a computed total. Which checks are still necessary before relying on it in a material decision?",
+      "ko": "코드 실행이 계산된 합계를 돌려줬어요. 중요한 결정에 이 값을 쓰기 전에 여전히 필요한 점검은 무엇인가요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Confirm that the prose explanation sounds confident.",
+          "ko": "글로 된 설명이 자신 있게 들리는지 확인한다"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Review the implemented logic, formulas, definitions, and edge-case handling.",
+          "ko": "구현된 로직, 공식, 정의, 엣지 케이스 처리를 검토한다"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Assume executed code is automatically correct.",
+          "ko": "실행된 코드는 자동으로 맞다고 본다"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Validate the source data, units, filters, and reconciliation to the underlying records.",
+          "ko": "원본 데이터, 단위, 필터, 원래 기록과의 대조를 검증한다"
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "B",
+      "D"
+    ],
+    "explanation": {
+      "en": "Executed code can contain incorrect logic, definitions, filters, or edge-case handling, and the source data can be incomplete or misinterpreted. Reproducibility supports verification; it does not eliminate the need to validate code and inputs.",
+      "ko": "실행된 코드에도 잘못된 로직, 정의, 필터, 엣지 케이스 처리가 있을 수 있고, 원본 데이터가 불완전하거나 잘못 해석됐을 수 있어요. 재현 가능하면 검증하기 쉬워질 뿐, 코드와 입력값을 검증할 필요가 없어지지는 않아요."
+    },
+    "source": {
+      "name": "raybeecham/claude-certified-associate-foundations",
+      "url": "https://github.com/raybeecham/claude-certified-associate-foundations/blob/fc48da4be28f3c985fdbf717c9cd3c1cfd854a94/practice-exams/practice-exam-03-blueprint-weighted.md",
+      "license": "MIT",
+      "author": "Ray Beecham",
+      "originalId": "practice-exam-03 #59"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "v1.0 domain: D2 Output Evaluation and Validation [source tag: v1.0 \"Output Evaluation and Validation\"]; mapped to D2 task 2.3 Review Depth and Escalation (code-executed totals still need logic and source-data validation)"
+    }
+  },
+  {
+    "id": "ccao-f-ray-0060",
+    "examCode": "CCAO-F",
+    "domainId": "D6",
+    "taskId": "6.3",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "A proposed AI-assisted screening process affects thousands of people, the potential harm is significant, and the organization has not agreed on the fairness standard. What is the best next step?",
+      "ko": "AI 지원 심사 절차를 도입하면 수천 명이 영향을 받고, 잠재적 피해가 크며, 조직은 공정성 기준에 아직 합의하지 않았어요. 가장 좋은 다음 단계는 무엇인가요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Escalate with a documented affected-party, harm, fairness, transparency, recourse, and authority analysis rather than deciding alone.",
+          "ko": "혼자 결정하지 말고, 영향받는 사람, 피해, 공정성, 투명성, 구제 수단, 권한을 분석한 문서와 함께 에스컬레이션한다"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Proceed because structured reasoning has already been attempted.",
+          "ko": "구조화된 추론을 이미 해 봤으므로 진행한다"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Use the strongest model and treat that as the fairness control.",
+          "ko": "가장 강력한 모델을 쓰고 그것을 공정성 통제로 본다"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Hide the use of AI so applicants are not concerned.",
+          "ko": "지원자가 걱정하지 않도록 AI 사용을 숨긴다"
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "A"
+    ],
+    "explanation": {
+      "en": "The scale, potential harm, contested fairness standard, and authority gap exceed ordinary individual judgment. A documented escalation is stronger than either an unsupported verdict or a technical substitution such as a stronger model.",
+      "ko": "규모, 잠재적 피해, 합의되지 않은 공정성 기준, 권한 공백은 개인이 평소에 판단할 범위를 넘어서요. 근거 없는 결론이나 더 강력한 모델 같은 기술적 대체보다 문서로 남긴 에스컬레이션이 나아요."
+    },
+    "source": {
+      "name": "raybeecham/claude-certified-associate-foundations",
+      "url": "https://github.com/raybeecham/claude-certified-associate-foundations/blob/fc48da4be28f3c985fdbf717c9cd3c1cfd854a94/practice-exams/practice-exam-03-blueprint-weighted.md",
+      "license": "MIT",
+      "author": "Ray Beecham",
+      "originalId": "practice-exam-03 #60"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "v1.0 domain: D6 Governance, Risk, and Responsible Use [source tag: v1.0 \"Governance, Risk, and Responsible Use\"]; mapped to D6 task 6.3 Policy, Ethics, and Diligence (escalating a high-harm screening use with undefined fairness standard)"
+    }
+  }
+]

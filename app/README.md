@@ -1,0 +1,101 @@
+# Claude 자격증 모의시험 (app)
+
+An unofficial, Korean-first study app for the Claude certification exams: timed mock exams, practice with instant feedback, and spaced review. It covers Claude Certified Architect – Foundations (CCAR-F) and Claude Certified Associate – Foundations (CCAO-F); people choose the exam they are preparing for with the exam switch on home, the exam and study pages, or in Settings (see "Exams" in [`docs/engine.md`](docs/engine.md)). It is a static single-page app with no backend and no accounts. All progress lives in the browser's `localStorage`. The app is not affiliated with Anthropic.
+
+- Product and voice: [`../PRODUCT.md`](../PRODUCT.md). Visual system: [`../DESIGN.md`](../DESIGN.md).
+- Engine, routes, hooks, storage and i18n: [`docs/engine.md`](docs/engine.md).
+
+Stack: TanStack Start (SPA mode with prerendered pages), Vite, React 19, TypeScript, Paraglide i18n (`messages/{ko,en}.json`), Vitest, Playwright.
+
+## Requirements
+
+- Node `26.14.0` (from `../.nvmrc`; `engines` and `engineStrict` enforce it).
+- pnpm `12.25.1` (from `packageManager`; run `corepack enable`, or install that version).
+
+```sh
+cd ..            # repo root
+nvm use          # reads .nvmrc
+cd app
+pnpm install --frozen-lockfile
+```
+
+`pnpm-workspace.yaml` holds the supply-chain settings: new versions must be at least 24 hours old (`minimumReleaseAge`), trust evidence may not downgrade (`trustPolicy`), there are no git or tarball subdependencies, and no install scripts run (`strictDepBuilds`, empty `allowBuilds`). Pin exact versions when you add a dependency. Renovate (`../renovate.json`) proposes updates.
+
+## Run
+
+```sh
+pnpm dev                 # dev server on http://localhost:3000 (also serves /dev/mascot)
+pnpm build               # production build into dist/client (see "Build" below)
+pnpm serve               # serve dist/client exactly like Cloudflare Pages (_redirects, _headers, 404.html) on :4173
+```
+
+`pnpm preview` (Vite's preview server) works too, but it ignores `_headers`, so it does not exercise the Content-Security-Policy. Use `pnpm serve` for that.
+
+## Test
+
+| Command | What it checks |
+|---|---|
+| `pnpm typecheck` | Compiles the i18n messages, then runs `tsc --noEmit` (app, unit tests, e2e) |
+| `pnpm test` | Vitest unit tests (`src/**/*.test.ts`, Node environment) |
+| `node app/scripts/validate-content.ts` (from the repo root) | Every question bank file against the content contract |
+| `pnpm audit` | Known vulnerabilities in dependencies |
+| `pnpm test:e2e` | Playwright smoke tests against the production build (run `pnpm build` first) |
+
+E2E needs Chromium once: `pnpm exec playwright install chromium`. The suite starts its own `scripts/serve-dist.ts` on port 4319 (override with `E2E_PORT`), so it runs with the real `_redirects`, `_headers` and `404.html` and Pages' trailing-slash redirects. Every test fails on a console error, an uncaught error (including React hydration error #418), or a CSP violation; the only allowed console error is the browser's note about a page that is deliberately served with status 404. The suite covers the home page, a full mock exam (answer, flag, reload to resume, submit, result), keyboard practice, the language preset persisting, the 404 page, recovery from corrupt saved data, bank download failures and retry, and a direct-load sweep (`e2e/hydration.spec.ts`): every kind of URL, in Korean and English browsers, fresh and with saved progress, must hydrate without errors and mark the right nav item as current.
+
+CI (`../.github/workflows/ci.yml`) runs all of the above on every push and pull request, in this order: frozen install, typecheck, unit tests, content validation, build, audit, then e2e on Chromium.
+
+## Build
+
+`pnpm build` runs `vite build`, then `node scripts/spa-fallback.ts` (the 404 fallback, see below), then `node scripts/csp.ts`.
+
+- Vite and TanStack Start write static files to `dist/client`. `/`, `/exam`, `/study`, `/settings`, `/sources` and the session pages are prerendered to `<path>/index.html` (the home page is `index.html`).
+- The SPA shell, for URLs without a page of their own, is `_shell.html`. It is rendered for no particular URL, so its header has no current item and its `<main>` is empty; a page that boots from it renders the same neutral markup for its first (hydration) render, then mounts the route (`src/lib/shell.ts`). `scripts/spa-fallback.ts` copies it to `404.html` and fails the build if `index.html` is the shell.
+- `scripts/csp.ts` hashes every inline `<script>` in the prerendered HTML and writes the hashes into the Content-Security-Policy in `dist/client/_headers`. Those scripts are the boot script that applies a saved theme and hides the default exam's content from someone who chose another exam until hydration (`BOOT_SCRIPT` in `src/settings/boot.ts`) and TanStack Start's hydration scripts, which embed hashed chunk names. Edit the policy in `public/_headers`: its `'inline-script-hashes'` placeholder is replaced at build time. The build fails if the placeholder is missing or a header line exceeds the 2,000-character limit on Pages. `src/settings/csp.test.ts` checks that the hash matches the boot script exactly as React renders it.
+- Scripts never get `'unsafe-inline'`. Styles do, because the prerendered markup has React `style` attributes and React 19 hoists the mascot's `<style>`.
+
+## Deploy (Cloudflare Pages)
+
+| Setting | Value |
+|---|---|
+| Root directory | `app` |
+| Build command | `pnpm build` |
+| Build output directory | `dist/client` |
+| Environment variables | `NODE_VERSION=26.14.0` and `PNPM_VERSION=12.25.1` (Pages reads version files only from the root directory, and `.nvmrc` is one level up) |
+
+- URLs without a prerendered page get the SPA shell. Unknown paths: Pages serves the top-level `404.html` (a copy of the shell) with status 404, and the app shows its 404 page. Mock exam results (`/exam/result/<id>`, stored only in the browser): `public/_redirects` rewrites them to `/_shell` with status 200. Pages applies `_redirects` before looking for files, so only prefixes that never have a prerendered page belong there; a catch-all `/* … 200` would hide every page and asset. The rewrite targets `/_shell`, not `/_shell.html`, because Pages redirects `.html` URLs to their extension-less form.
+- Pages serves `exam/index.html` at `/exam/` and redirects `/exam` there (308); the router accepts both.
+- Response headers come from the generated `dist/client/_headers`: the CSP, HSTS, `X-Frame-Options: DENY` with `frame-ancestors 'none'`, COOP, nosniff, Referrer-Policy and Permissions-Policy, plus long-lived caching for `/assets/*`.
+- Keep Cloudflare features that inject scripts turned off for this site (Rocket Loader, email obfuscation, Web Analytics auto-injection, Zaraz). Their inline scripts are not in the CSP and would be blocked. If you add a custom domain, also add `<link rel="canonical">`, `og:url` and an absolute `og:image` (all left out while the domain is unknown).
+
+## Content pipeline
+
+The question bank is JSON under `src/content/<exam>/questions.*.json`. Its contract is `src/data/types.ts`. Exam definitions are in `src/data/exams/`. All commands run from the repo root.
+
+1. **Import**: one importer per exam parses openly licensed community repos (as text, never executed) into `questions.<slug>.json`.
+   - CCAR-F: `node app/scripts/import-ccar-f/main.ts --src <dir with cloned source repos>`.
+   - CCAO-F: `node app/scripts/import-ccao-f/fetch.ts --dest <dir>` downloads the pinned source files, then `node app/scripts/import-ccao-f/main.ts --src <dir>` builds the bank. Per-item domain and task mapping, status and fact-check edits live in `scripts/import-ccao-f/data/review.json`. Re-importing drops the `ko` fields, so run the merge (step 3) again afterwards.
+2. **Translate**: `node app/scripts/i18n-chunks.ts --exam <ccar-f|ccao-f> --chunks N --emit all` writes English work chunks to `src/content/<exam>/i18n/work/`. `--exam` defaults to `ccar-f`. Translators write Korean overlays to `i18n/ko/chunk-<k>.json`, following `i18n/glossary.md`.
+3. **Merge**: `node app/scripts/merge-translations.ts --exam <ccar-f|ccao-f>` validates the overlays and folds them in as `ko` fields. `--check` reports coverage and writes nothing. Overlays may also correct `domainId` and `taskId`.
+4. **Validate**: `node app/scripts/validate-content.ts` (also run by CI).
+5. **Refresh counts**: the home page uses precounted bank stats. After changing the bank, run `UPDATE_BANK_STATS=1 pnpm test src/bank/stats.test.ts` to rewrite `src/bank/stats.generated.ts`. A plain `pnpm test` fails while they are stale.
+
+Questions with `review.status: "needs-fix"` stay in the files but never appear in exams or practice.
+
+## Licences and attribution
+
+- Each question carries its source, licence (MIT, CC-BY-4.0 or original) and author in `source`. The `/sources` page shows that attribution to users.
+- Upstream licence texts: `src/content/<exam>/licenses/`. Per-source notes: `src/content/<exam>/SOURCES.md` (CCAR-F and CCAO-F).
+- Fonts are self-hosted from `@fontsource` packages (SIL Open Font License). Their licence files ship inside each package in `node_modules`.
+
+## Data and recovery
+
+- Storage keys are prefixed `ccs.` and wrapped in `{ v, data }` envelopes, so each store can migrate (`src/lib/storage.ts`).
+- On load, each store validates its data. Corrupt data resets that store only: a copy is kept under `ccs.<key>.unreadable`, and the site shows a notice. Data from a newer app version is left untouched.
+- If a write exceeds the storage quota, or storage is blocked, the value stays in memory for the tab and the site shows a notice. Storage becomes persistent again once a later write succeeds.
+- Settings → Data exports and imports a JSON backup. An import is all or nothing: every entry must pass its store's check, or nothing is written.
+- If a screen fails to render, a recovery panel offers reload, home and export (`src/components/ErrorRecovery.tsx`).
+
+## Icons
+
+`public/favicon.svg` is the site mark (`src/components/BrandMark.tsx`) with its colours resolved. To regenerate the PNG and ICO icons from it, run `sh scripts/icons.sh` (needs `rsvg-convert` and Python with Pillow).

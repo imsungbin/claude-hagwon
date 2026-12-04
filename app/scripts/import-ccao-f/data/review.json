@@ -1,0 +1,3789 @@
+{
+ "pre:practice #1": {
+  "domainId": "D1",
+  "taskId": "1.1",
+  "why": "adding audience, goal and source facts to an underspecified prompt",
+  "status": "imported"
+ },
+ "pre:practice #2": {
+  "domainId": "D1",
+  "taskId": "1.2",
+  "why": "breaking a large multi-part deliverable into checkable staged steps",
+  "status": "imported"
+ },
+ "pre:practice #3": {
+  "domainId": "D1",
+  "taskId": "1.3",
+  "why": "iterating on a draft with specific, actionable follow-up feedback",
+  "status": "imported"
+ },
+ "pre:practice #4": {
+  "domainId": "D1",
+  "taskId": "1.2",
+  "why": "prompting strategy suited to brainstorming: volume first, then narrowing",
+  "status": "imported"
+ },
+ "pre:practice #5": {
+  "domainId": "D1",
+  "taskId": "1.3",
+  "why": "inconsistent output traced to a vaguely specified format",
+  "status": "imported"
+ },
+ "pre:practice #6": {
+  "domainId": "D2",
+  "taskId": "2.2",
+  "why": "verifying a contract claim by checking the quoted source clause",
+  "status": "imported"
+ },
+ "pre:practice #7": {
+  "domainId": "D2",
+  "taskId": "2.2",
+  "why": "detecting age bias in a Claude-drafted job ad",
+  "status": "imported"
+ },
+ "pre:practice #8": {
+  "domainId": "D2",
+  "taskId": "2.3",
+  "why": "client-facing totals require independent recomputation before delivery",
+  "status": "imported"
+ },
+ "pre:practice #9": {
+  "domainId": "D2",
+  "taskId": "2.2",
+  "why": "recognizing hallucination red flags: ungrounded precise figures and citations",
+  "status": "imported"
+ },
+ "pre:practice #10": {
+  "domainId": "D2",
+  "taskId": "2.2",
+  "why": "summary adds an unsupported claim beyond the source transcript",
+  "status": "imported"
+ },
+ "pre:practice #11": {
+  "domainId": "D2",
+  "taskId": "2.3",
+  "why": "research output for a compliance plan needs source checks and expert review",
+  "status": "imported"
+ },
+ "pre:practice #12": {
+  "domainId": "D3",
+  "taskId": "3.1",
+  "why": "choosing code execution plus an Artifact for a recurring data summary",
+  "status": "imported"
+ },
+ "pre:practice #13": {
+  "domainId": "D3",
+  "taskId": "3.2",
+  "why": "matching the most capable tier to complex, high-stakes reasoning",
+  "status": "imported"
+ },
+ "pre:practice #14": {
+  "domainId": "D3",
+  "taskId": "3.2",
+  "why": "faster, cheaper tier for simple high-volume classification",
+  "status": "imported"
+ },
+ "pre:practice #15": {
+  "domainId": "D3",
+  "taskId": "3.3",
+  "why": "long chat degrading: restart with summary and persist to Project",
+  "status": "imported"
+ },
+ "pre:practice #16": {
+  "domainId": "D4",
+  "taskId": "4.2",
+  "why": "redesigning adoption around a measured pilot of well-defined workflows",
+  "status": "imported"
+ },
+ "pre:practice #17": {
+  "domainId": "D4",
+  "taskId": "4.2",
+  "why": "identifying good-fit tasks versus over-delegation in a team workflow",
+  "status": "imported"
+ },
+ "pre:practice #18": {
+  "domainId": "D4",
+  "taskId": "4.4",
+  "why": "framing a pilot for leadership with measured benefits and honest limits",
+  "status": "imported"
+ },
+ "pre:practice #19": {
+  "domainId": "D4",
+  "taskId": "4.1",
+  "why": "defining deliverable, audience, sources and success criteria before work starts",
+  "status": "imported"
+ },
+ "pre:practice #20": {
+  "domainId": "D4",
+  "taskId": "4.2",
+  "why": "assigning NDA workflow steps as AI-executed versus human-retained",
+  "status": "imported"
+ },
+ "pre:practice #21": {
+  "domainId": "D5",
+  "taskId": "5.1",
+  "why": "placing rules, reference docs, procedures and one-off briefs in the right layer",
+  "status": "imported"
+ },
+ "pre:practice #22": {
+  "domainId": "D5",
+  "taskId": "5.2",
+  "why": "connector instead of stale uploads for a frequently updated Google Doc",
+  "status": "imported"
+ },
+ "pre:practice #23": {
+  "domainId": "D5",
+  "taskId": "5.2",
+  "why": "curating outdated knowledge files that cause stale answers",
+  "status": "imported"
+ },
+ "pre:practice #25": {
+  "domainId": "D5",
+  "taskId": "5.4",
+  "why": "isolating which of several configuration changes degraded output",
+  "status": "imported"
+ },
+ "pre:practice #26": {
+  "domainId": "D6",
+  "taskId": "6.2",
+  "why": "de-identifying customer personal data before upload per policy",
+  "status": "imported"
+ },
+ "pre:practice #27": {
+  "domainId": "D6",
+  "taskId": "6.2",
+  "why": "handling a confidential third-party document when policy is silent",
+  "status": "imported"
+ },
+ "pre:practice #28": {
+  "domainId": "D6",
+  "taskId": "6.3",
+  "why": "following an AI disclosure rule for externally published content",
+  "status": "imported"
+ },
+ "pre:practice #29": {
+  "domainId": "D6",
+  "taskId": "6.1",
+  "why": "uses where Claude would wrongly become the accountable decision-maker",
+  "status": "imported"
+ },
+ "pre:practice #30": {
+  "domainId": "D6",
+  "taskId": "6.1",
+  "why": "vetting a third-party Skill before it touches connected company data",
+  "status": "imported"
+ },
+ "pre:guide Q1": {
+  "domainId": "D2",
+  "taskId": "2.2",
+  "why": "summary contains a figure absent from the source document",
+  "status": "imported",
+  "explanation": "Details beyond the provided material are a named red flag. Treating the figure as Claude's own calculation assumes a calculation nobody verified, the more-recent-data explanation invents a data source Claude does not have in this chat, and the formatting-error option rerolls without addressing the accuracy problem."
+ },
+ "pre:guide Q2": {
+  "domainId": "D4",
+  "taskId": "4.2",
+  "why": "decisions about people stay human-retained; Claude only organizes input",
+  "status": "imported",
+  "explanation": "Decisions about people sit on the human-retained list: Claude can summarize and organize, and the manager owns the judgment and the final call. Anonymizing the notes solves a privacy slice of the problem and misses the accountability core, using Opus upgrades the model without changing who decides, and refusing all use overcorrects past the uses that remain fine."
+ },
+ "pre:guide Q3": {
+  "domainId": "D6",
+  "taskId": "6.2",
+  "why": "policy check and de-identification before pasting customer records",
+  "status": "imported",
+  "explanation": "Paste-first is the trap: leak-harmful data (customer records, financials) triggers the policy check before any convenience. The task being \"just formatting\" changes nothing about what was shared, and switching models or turning on research change tools without asking whether the data should be there."
+ },
+ "pre:guide Q4": {
+  "domainId": "D1",
+  "taskId": "1.3",
+  "why": "generic output attributed to missing context and constraints in the prompt",
+  "status": "imported",
+  "explanation": "Generic output means missing context and constraints; the five-part prompt is the fix. Regenerating a few times is regenerate-and-hope, switching to the most capable model is strongest-setting-everywhere, and splitting the request across three chats decomposes without adding the missing context."
+ },
+ "pre:guide Q5": {
+  "domainId": "D5",
+  "taskId": "5.1",
+  "why": "recurring task: tone/format in Project instructions, documents in knowledge",
+  "status": "imported",
+  "explanation": "Recurring context is the Projects trigger, and the instructions/knowledge split matches standing rules versus reference material. A saved text file of prompts still rebuilds by hand, one long reused chat walks into context drift, and the research-mode option misdescribes research."
+ },
+ "pre:guide Q6": {
+  "domainId": "D2",
+  "taskId": "2.3",
+  "why": "external and decision-feeding outputs require mandatory human review",
+  "status": "imported",
+  "explanation": "External-facing communication with financial context and input to a consequential decision about money and vendors both require review. The meeting agenda, the workshop tagline brainstorm, and the reformatted call notes are low-stakes internal drafts."
+ },
+ "pre:guide Q7": {
+  "domainId": "D3",
+  "taskId": "3.3",
+  "why": "long-chat instruction drift fixed by restart, summary and persistent instructions",
+  "status": "imported",
+  "explanation": "Late-chat instruction loss is context drift; restart, summarize, and persist is the fix, and standing rules belong in the layer that survives across chats. Repeating the rules in capitals treats a structural problem as an emphasis problem, switching to a faster model changes speed rather than context, and asking Claude why asks Claude to explain something it can't observe."
+ },
+ "pre:guide Q8": {
+  "domainId": "D3",
+  "taskId": "3.1",
+  "why": "recent competitor pricing needs research with citations, not training data",
+  "status": "imported",
+  "explanation": "Recent, verifiable information is the research trigger, and the citations still get checked before an external deliverable. Trusting training knowledge and choosing Opus both rely on training data for recent facts (a more capable model does not change what it was trained on), and asking three times mistakes consistency for accuracy."
+ },
+ "pre:guide Q9": {
+  "domainId": "D4",
+  "taskId": "4.3",
+  "why": "shared Project setup for consistency across five analysts' recurring reports",
+  "status": "imported",
+  "explanation": "Variance across teammates on the same task means there is no shared setup, and a shared Project fixes tone and structure (instructions, or a Skill for the report format) and data provenance (knowledge) in one move. Having the strongest analyst review everything adds a bottleneck without fixing the source, standardizing on the most capable model changes quality but not consistency, and a shared document of prompt examples depends on five people copying correctly forever."
+ },
+ "pre:guide Q10": {
+  "domainId": "D2",
+  "taskId": "2.2",
+  "why": "precise figure with named source but no grounding must be verified",
+  "status": "imported",
+  "explanation": "Specific number, named source, no grounding: two red flags at once, headed for a high-stakes audience (research with checkable citations is the other route). Accepting the figure trusts the tell that most needs checking, asking Claude to double-check its own number is self-verification, and comparing answers from a new chat mistakes consistency for accuracy."
+ },
+ "pre:guide Q11": {
+  "domainId": "D6",
+  "taskId": "6.3",
+  "why": "clear rule still broken: training gap, fixed with training and compliant path",
+  "status": "imported",
+  "explanation": "The rule exists and is clear, so this is a training gap, and the fix is training plus a compliant path, such as working from a de-identified extract. Stronger policy language rewrites a policy that is not the problem, blocking the sales team removes legitimate uses to fix a behavior, and allowing the uploads turns a compliance failure into policy."
+ },
+ "pre:guide Q12": {
+  "domainId": "D4",
+  "taskId": "4.2",
+  "why": "over-delegation: payment approval must stay with a person",
+  "status": "imported",
+  "explanation": "Matching is a good AI-executed step; approving money is high-stakes, hard to reverse, and human-retained. Calling the design fine ignores stakes and reversibility, emailing finance before each approval changes the order of notification without putting a person in the decision, and running the matching on Opus upgrades the model without fixing who decides."
+ },
+ "mkh:domain 1 item 1": {
+  "domainId": "D1",
+  "taskId": "1.1",
+  "why": "supplying site facts, audience and purpose Claude cannot know",
+  "status": "imported"
+ },
+ "mkh:domain 1 item 2": {
+  "domainId": "D1",
+  "taskId": "1.2",
+  "why": "brainstorming strategy: many varied options, then narrow",
+  "status": "imported"
+ },
+ "mkh:domain 1 item 3": {
+  "domainId": "D1",
+  "taskId": "1.2",
+  "why": "placing a validation checkpoint between staged prompts",
+  "status": "imported"
+ },
+ "mkh:domain 1 item 4": {
+  "domainId": "D1",
+  "taskId": "1.3",
+  "why": "recognizing rewording cannot fix missing source data; change approach",
+  "status": "imported"
+ },
+ "mkh:domain 2 item 1": {
+  "domainId": "D2",
+  "taskId": "2.1",
+  "why": "classifying accurate but incomplete output as requiring revision",
+  "status": "imported"
+ },
+ "mkh:domain 2 item 2": {
+  "domainId": "D2",
+  "taskId": "2.2",
+  "why": "citation review and independent confirmation of research statistics",
+  "status": "imported",
+  "note": "Stem ends with a stray ' )' artifact from the source; strip it at import."
+ },
+ "mkh:domain 2 item 3": {
+  "domainId": "D2",
+  "taskId": "2.2",
+  "why": "detecting unsupported demographic bias in generated personas",
+  "status": "imported"
+ },
+ "mkh:domain 2 item 4": {
+  "domainId": "D2",
+  "taskId": "2.4",
+  "why": "adapting an internal incident analysis for a public status page",
+  "status": "imported",
+  "note": "Stem ends with a stray ' )' artifact from the source; strip it at import."
+ },
+ "mkh:domain 2 item 5": {
+  "domainId": "D2",
+  "taskId": "2.3",
+  "why": "proportionate light review for low-stakes internal brainstorm output",
+  "status": "imported"
+ },
+ "mkh:domain 3 item 1": {
+  "domainId": "D3",
+  "taskId": "3.1",
+  "why": "recent, sourced competitor briefing calls for research capability",
+  "status": "imported"
+ },
+ "mkh:domain 3 item 2": {
+  "domainId": "D3",
+  "taskId": "3.2",
+  "why": "faster, lower-cost tier for simple, well-defined tasks",
+  "status": "imported",
+  "note": "Stem ends with a stray ' )' artifact from the source; strip it at import."
+ },
+ "mkh:domain 3 item 3": {
+  "domainId": "D3",
+  "taskId": "3.3",
+  "why": "editing or deleting stale memories instead of disabling memory",
+  "status": "imported"
+ },
+ "mkh:domain 3 item 4": {
+  "domainId": "D3",
+  "taskId": "3.2",
+  "why": "justifying a faster tier for simple, low-stakes daily summaries",
+  "status": "imported"
+ },
+ "mkh:domain 4 item 1": {
+  "domainId": "D4",
+  "taskId": "4.1",
+  "why": "requirements and decision criteria must be agreed before research",
+  "status": "imported"
+ },
+ "mkh:domain 4 item 2": {
+  "domainId": "D4",
+  "taskId": "4.3",
+  "why": "shared Project and Skill for consistent reports across users",
+  "status": "imported"
+ },
+ "mkh:domain 4 item 3": {
+  "domainId": "D4",
+  "taskId": "4.3",
+  "why": "code-executed step makes recurring calculations exact and reproducible",
+  "status": "imported"
+ },
+ "mkh:domain 4 item 4": {
+  "domainId": "D4",
+  "taskId": "4.1",
+  "why": "synthesizing verified findings into an actionable plan",
+  "status": "imported"
+ },
+ "mkh:domain 5 item 1": {
+  "domainId": "D5",
+  "taskId": "5.3",
+  "why": "standing rules belong in Project instructions, not per-request prompts",
+  "status": "imported"
+ },
+ "mkh:domain 5 item 2": {
+  "domainId": "D5",
+  "taskId": "5.2",
+  "why": "curating duplicate and outdated knowledge files to one authoritative version",
+  "status": "imported"
+ },
+ "mkh:domain 5 item 3": {
+  "domainId": "D5",
+  "taskId": "5.3",
+  "why": "writing an instruction for how to handle missing information",
+  "status": "imported"
+ },
+ "mkh:domain 5 item 4": {
+  "domainId": "D5",
+  "taskId": "5.4",
+  "why": "attributing degradation to a recent instruction change and scoping it",
+  "status": "imported"
+ },
+ "mkh:domain 6 item 1": {
+  "domainId": "D6",
+  "taskId": "6.1",
+  "why": "classifying a use as appropriate with named safeguards",
+  "status": "imported"
+ },
+ "mkh:domain 6 item 2": {
+  "domainId": "D6",
+  "taskId": "6.2",
+  "why": "confirming data classification before uploading for code-executed analysis",
+  "status": "imported"
+ },
+ "mkh:domain 6 item 3": {
+  "domainId": "D6",
+  "taskId": "6.3",
+  "why": "policy gap versus training gap for personal connector accounts",
+  "status": "imported"
+ },
+ "mkh:domain 6 item 4": {
+  "domainId": "D6",
+  "taskId": "6.3",
+  "why": "responding to a bias risk in AI-assisted candidate ranking",
+  "status": "imported"
+ },
+ "jor:Question 1": {
+  "domainId": "D3",
+  "taskId": "3.2",
+  "why": "raising effort before switching to a larger model",
+  "status": "imported",
+  "note": "verify in fact-check pass: \"try a higher effort before moving up a model\" is cited to Anthropic guidance"
+ },
+ "jor:Question 2": {
+  "domainId": "D5",
+  "taskId": "5.2",
+  "why": "replacing a stale uploaded copy with a syncing Drive connector document",
+  "status": "imported",
+  "note": "verify in fact-check pass: Google Docs added from Drive sync into a Project \"because her project is private\""
+ },
+ "jor:Question 3": {
+  "domainId": "D2",
+  "taskId": "2.3",
+  "why": "internal-draft standard: label unverified figures, verify before decisions",
+  "status": "imported"
+ },
+ "jor:Question 4": {
+  "domainId": "D1",
+  "taskId": "1.1",
+  "why": "replacing an over-constrained persona with audience and perspective",
+  "status": "imported"
+ },
+ "jor:Question 5": {
+  "domainId": "D2",
+  "taskId": "2.4",
+  "why": "specifying an exact structured CSV format for a downstream import",
+  "status": "imported"
+ },
+ "jor:Question 6": {
+  "domainId": "D3",
+  "taskId": "3.3",
+  "why": "keeping a Project's memory separate from account-level memory",
+  "status": "imported",
+  "note": "key confirmed 2026-12-02 against support.claude.com article 11817273 (\"Each project has its own memory\"; turn off \"Use account memory\" under Memory on the project's page to keep it fully separate); the explanation's claim that incognito is unavailable inside projects is implied, not stated, there"
+ },
+ "jor:Question 7": {
+  "domainId": "D4",
+  "taskId": "4.4",
+  "why": "correcting a stakeholder's understatement without overstating Claude's capability",
+  "status": "imported"
+ },
+ "jor:Question 8": {
+  "domainId": "D4",
+  "taskId": "4.2",
+  "why": "tested results decide which step is delegated and which stays human",
+  "status": "imported"
+ },
+ "jor:Question 9": {
+  "domainId": "D6",
+  "taskId": "6.1",
+  "why": "high-risk employment use under the Usage Policy needs review and disclosure",
+  "status": "imported"
+ },
+ "jor:Question 10": {
+  "domainId": "D1",
+  "taskId": "1.3",
+  "why": "over-engineered prompt: strip back and add techniques one at a time",
+  "status": "imported"
+ },
+ "chi:mock-exam-60 #1": {
+  "domainId": "D1",
+  "taskId": "1.2",
+  "why": "prompting strategy for a research task versus a drafting task",
+  "status": "imported",
+  "explanation": "Research tasks need scope, sourcing, and explicit treatment of uncertainty. The \"well-researched overview\" and \"research comprehensively\" prompts ask for research but specify nothing about evidence or structure. The briefing prompt is a *drafting* prompt wearing research clothes, and \"confident, authoritative register\" actively works against flagging thin evidence."
+ },
+ "chi:mock-exam-60 #2": {
+  "domainId": "D2",
+  "taskId": "2.1",
+  "why": "judging a summary that is defensible but omits a material conflict",
+  "status": "imported",
+  "explanation": "The conclusion is defensible; omitting a material conflict is the defect. Nothing was fabricated, so the hallucination reading is wrong.",
+  "optionRationales": {
+   "C": "Mistakes \"the appendix governs\" for \"the reader needed no warning\" — the paralegal needs to know the contract contradicts itself.",
+   "D": "Invents a mechanism."
+  }
+ },
+ "chi:mock-exam-60 #3": {
+  "domainId": "D6",
+  "taskId": "6.2",
+  "why": "contractual data-sharing limits before uploading non-personal partner data",
+  "status": "imported",
+  "explanation": "The controlling instrument is the data-sharing agreement, and the answer is to read it and get approval. **The trap is that there is no personal data**, which makes proceeding on the no-personal-data reasoning, or on the \"analysis is not disclosure\" reasoning, feel safe — but the restriction here is contractual, not privacy-based. Sensitivity is not only about PII.",
+  "optionRationales": {
+   "B": "Offers deletion afterwards, which does not cure a disclosure that has already happened."
+  }
+ },
+ "chi:mock-exam-60 #4": {
+  "domainId": "D4",
+  "taskId": "4.4",
+  "why": "framing Claude's value and retained human validation for stakeholders",
+  "status": "imported",
+  "explanation": "Names both the gain and the retained control.",
+  "optionRationales": {
+   "A": "Oversells.",
+   "C": "Under-uses.",
+   "D": "Asserts the human validation step disappears, which is precisely what the stem is testing; connecting a data source is also a governance decision rather than the Associate's to make unilaterally."
+  }
+ },
+ "chi:mock-exam-60 #5": {
+  "domainId": "D3",
+  "taskId": "3.1",
+  "why": "choosing web search over Research, thinking, or Projects for one lookup",
+  "status": "imported",
+  "explanation": "One specific published figure is a single factual lookup, which is web search's documented profile. **Know the three-way split cold**.",
+  "optionRationales": {
+   "A": "Research is built for multi-source synthesis over several tool calls and is disproportionate here.",
+   "B": "Reasons about a fact instead of retrieving it.",
+   "D": "Builds durable infrastructure for a one-off need."
+  }
+ },
+ "chi:mock-exam-60 #6": {
+  "domainId": "D2",
+  "taskId": "2.1",
+  "why": "accurate output that is unfit to send because it exceeds authority",
+  "status": "imported",
+  "explanation": "Accurate but unfit: the defect is authority, not fact. This tests whether you equate \"accurate\" with \"sendable.\" Training-data bias and a context limitation reach for mechanisms the scenario does not support.",
+  "optionRationales": {
+   "A": "Misapplies \"hallucination\" to a commitment rather than a false claim about the world."
+  }
+ },
+ "chi:mock-exam-60 #7": {
+  "domainId": "D5",
+  "taskId": "5.4",
+  "why": "shared Project instructions drifting; fix with ownership and change process",
+  "status": "imported",
+  "note": "fact-check edit: removed \"and no such edit-lock exists in the product — so it fails twice over\" from the freeze option's rationale (shared Projects do have view-only / can-edit permissions); key unchanged",
+  "explanation": "Uncontrolled editing by three people is a governance-of-configuration problem, and the fix is ownership plus an agreed change process.",
+  "optionRationales": {
+   "B": "Abandons the shared configuration.",
+   "C": "Fragments one Project into nine and guarantees divergence.",
+   "D": "Freezes the instructions, which stops the drift but also stops legitimate maintenance."
+  }
+ },
+ "chi:mock-exam-60 #8": {
+  "domainId": "D1",
+  "taskId": "1.3",
+  "why": "vague concision directive failing; replace with a measurable constraint",
+  "status": "imported",
+  "explanation": "Replace a vague directive with a measurable constraint.",
+  "optionRationales": {
+   "A": "The \"try harder\" distractor.",
+   "B": "Treats a specification problem as a capability problem — **contrast cases where the capability diagnosis is the correct one.**",
+   "D": "Accepts permanent manual rework."
+  }
+ },
+ "chi:mock-exam-60 #9": {
+  "domainId": "D2",
+  "taskId": "2.4",
+  "why": "criteria for delivering content as an artifact versus inline",
+  "status": "imported",
+  "explanation": "Substantial and iterated; referenced and reused outside the conversation.",
+  "optionRationales": {
+   "A": "Argues against an artifact.",
+   "C": "This is a data-handling consideration, not a format criterion — sensitivity does not determine whether something should be an artifact.",
+   "E": "Unrelated to format."
+  }
+ },
+ "chi:mock-exam-60 #10": {
+  "domainId": "D4",
+  "taskId": "4.2",
+  "why": "mapping process steps by suitability before deciding what Claude does",
+  "status": "imported",
+  "explanation": "Segment the eleven steps by suitability before recommending anything.",
+  "optionRationales": {
+   "A": "Skips the analysis.",
+   "C": "Optimises for goodwill over value.",
+   "D": "Escalates work that is explicitly Associate scope — process mapping appears in the guide's intended-audience description."
+  }
+ },
+ "chi:mock-exam-60 #11": {
+  "domainId": "D6",
+  "taskId": "6.1",
+  "why": "regulatory filing under investigation is an inappropriate use; escalate",
+  "status": "imported",
+  "explanation": "Regulatory filings on a matter under active investigation must be owned by legal and compliance from the start, not drafted and then reviewed. **Drafting it and routing the draft through legal is the trap** and it is a good one: routing a draft through legal sounds responsible, but it inverts who owns the document, and the drafting choices made first will shape the filing.",
+  "optionRationales": {
+   "C": "Applies a verification step to work that should not have started here.",
+   "D": "Assumes public information cannot create exposure, which is wrong in an investigation context."
+  }
+ },
+ "chi:mock-exam-60 #12": {
+  "domainId": "D1",
+  "taskId": "1.2",
+  "why": "decomposing a risk register into sequenced sub-tasks",
+  "status": "imported",
+  "explanation": "Sequenced sub-tasks with defined handoffs.",
+  "optionRationales": {
+   "B": "Requests the finished artefact in one step.",
+   "C": "Repetition, not decomposition.",
+   "D": "Confuses a longer preamble with decomposition — a common conflation worth naming."
+  }
+ },
+ "chi:mock-exam-60 #13": {
+  "domainId": "D2",
+  "taskId": "2.2",
+  "why": "verifying a confident unsupported figure via its derivation and inputs",
+  "status": "imported",
+  "explanation": "Get the derivation, then verify the inputs.",
+  "optionRationales": {
+   "A": "Self-reported confidence, which the official guide's own rationale calls out as unreliable.",
+   "B": "Removes the appearance of precision while leaving the number unverified.",
+   "D": "Averages several unverified figures, which is false rigour."
+  }
+ },
+ "chi:mock-exam-60 #14": {
+  "domainId": "D3",
+  "taskId": "3.2",
+  "why": "routing routine versus complex work to different model tiers for cost",
+  "status": "imported",
+  "explanation": "Mixed workloads are best served by routing, not by one tier for everything. Putting the whole volume on the most capable tier and putting it all on the cheapest tier each optimise one axis and lose the other. **Here a tier decision is the right answer.**",
+  "optionRationales": {
+   "D": "Takes the middle tier as a default, which is the reasoning failure even where the tier might be defensible."
+  }
+ },
+ "chi:mock-exam-60 #15": {
+  "domainId": "D4",
+  "taskId": "4.2",
+  "why": "which parts of integrating Claude into a workflow an Associate owns",
+  "status": "imported",
+  "note": "Explanation cites 'Sections 1 and 3 of the guide' (v1.0 guide); confirm the 12/7 guide still frames API/fine-tuning work as Architect/Developer scope. | fact-check edit: removed \"Sections 1 and 3 of the guide both state that Associates escalate these\" (v1.0 guide wording; the 12/7 guide has no such sentence); key unchanged",
+  "explanation": "Process mapping and Project configuration are Associate work. API integration, fine-tuning, and production error-handling architecture are Architect/Developer scope, so an Associate hands them to the right team rather than owning them."
+ },
+ "chi:mock-exam-60 #16": {
+  "domainId": "D2",
+  "taskId": "2.2",
+  "why": "distinguishing bias from hallucination and inconsistency in assessments",
+  "status": "imported",
+  "explanation": "A systematic skew the submitted material did not support is bias. Distinguishing bias from hallucination is a recurring D2 item type, and the giveaway is whether anything asserted is actually false.",
+  "optionRationales": {
+   "A": "Misreads a consistent pattern as inconsistency, which is close to its opposite.",
+   "B": "Reaches for a mechanism the scenario does not establish.",
+   "C": "Misapplies \"hallucination\" — the assessments were factually accurate, and what was imported was the *weighting*, not a false fact."
+  }
+ },
+ "chi:mock-exam-60 #17": {
+  "domainId": "D6",
+  "taskId": "6.3",
+  "why": "skipped mandatory review is a policy violation regardless of outcome",
+  "status": "imported",
+  "explanation": "Good outcomes do not retroactively authorise a skipped control. The two \"acceptable\" verdicts reason from outcome and from perceived stakes.",
+  "optionRationales": {
+   "D": "Makes the violation contingent on harm, which is the same error stated more precisely."
+  }
+ },
+ "chi:mock-exam-60 #18": {
+  "domainId": "D5",
+  "taskId": "5.1",
+  "why": "Project instructions and knowledge apply to every member's conversations",
+  "status": "imported",
+  "explanation": "Project configuration is a property of the Project, not of the user, so it applies to everyone working inside it. Copying the instructions into personalisation, giving her an identical Project of her own, and pasting reference documents each add per-user work that the Project already does — and a separate identical Project in particular would recreate the divergence problem. The discriminator is **scope**: what is configured where, and for whom."
+ },
+ "chi:mock-exam-60 #19": {
+  "domainId": "D1",
+  "taskId": "1.2",
+  "why": "prompting strategy for brainstorming versus analysis",
+  "status": "imported",
+  "explanation": "Brainstorming wants divergent volume with filtering explicitly deferred. The ranking prompt and the single-strongest-concept prompt are evaluative and convergent.",
+  "optionRationales": {
+   "C": "Retrospective analysis."
+  }
+ },
+ "chi:mock-exam-60 #20": {
+  "domainId": "D5",
+  "taskId": "5.3",
+  "why": "conflict between Project instructions and a per-request prompt",
+  "status": "imported",
+  "explanation": "Two instruction layers are in direct conflict, and the resolution is to reconcile them rather than re-prompt around the symptom. **The right diagnosis here is structural**.",
+  "optionRationales": {
+   "A": "Blames the tier.",
+   "B": "Invents a precedence rule that is not documented.",
+   "C": "Misattributes it to conversation length."
+  }
+ },
+ "chi:mock-exam-60 #21": {
+  "domainId": "D2",
+  "taskId": "2.2",
+  "why": "isolating an untraceable statistic and verifying it independently",
+  "status": "imported",
+  "explanation": "Isolate the unverifiable claim.",
+  "optionRationales": {
+   "B": "Generalises from a partial match, which is exactly backwards.",
+   "C": "Discards verified work.",
+   "D": "Asks the source of a claim to adjudicate its own claim, the same circularity as asking it to rate its own confidence."
+  }
+ },
+ "chi:mock-exam-60 #22": {
+  "domainId": "D4",
+  "taskId": "4.2",
+  "why": "distinguishing augmenting a process from redesigning it around Claude",
+  "status": "imported",
+  "explanation": "States the distinction with its trade-off, which is what the stakeholder needs.",
+  "optionRationales": {
+   "A": "Unqualified advocacy.",
+   "B": "Wrongly puts redesign outside Associate scope when process redesign is named in the intended audience.",
+   "D": "Dissolves a distinction the department head has correctly drawn."
+  }
+ },
+ "chi:mock-exam-60 #23": {
+  "domainId": "D3",
+  "taskId": "3.3",
+  "why": "long conversation with stale context; restart carrying forward conclusions",
+  "status": "imported",
+  "explanation": "The useful content is a small fraction of the conversation, so carry it forward and drop the rest. **The discriminator is what is worth carrying, not merely that the conversation is long.**",
+  "optionRationales": {
+   "A": "Instructs the model to ignore context that remains present.",
+   "C": "Accepts ongoing correction as a working method.",
+   "D": "Summarises the abandoned exploration along with everything else, preserving the problem."
+  }
+ },
+ "chi:mock-exam-60 #24": {
+  "domainId": "D6",
+  "taskId": "6.1",
+  "why": "red flags for use-case appropriateness: sole-basis decisions, unprotected data",
+  "status": "imported",
+  "explanation": "Sole-basis consequential decisions about individuals, and unprotected regulated data.",
+  "optionRationales": {
+   "B": "Describes a well-controlled use.",
+   "D": "Benign.",
+   "E": "This is a verification concern, not the governance risk asked about."
+  }
+ },
+ "chi:mock-exam-60 #25": {
+  "domainId": "D2",
+  "taskId": "2.4",
+  "why": "adapting the same findings for engineering and board audiences",
+  "status": "imported",
+  "explanation": "Same facts, re-framed by what each audience must decide.",
+  "optionRationales": {
+   "A": "Ignores the requirement.",
+   "B": "Mechanical deletion, which strips the board version of the reasoning it needs to act.",
+   "C": "Defers a judgement the analyst should be making."
+  }
+ },
+ "chi:mock-exam-60 #26": {
+  "domainId": "D1",
+  "taskId": "1.3",
+  "why": "iterating on a mostly-right output by naming the specific defect",
+  "status": "imported",
+  "explanation": "Targeted correction that preserves what worked.",
+  "optionRationales": {
+   "B": "Discards 80% that was right.",
+   "C": "Substitutes comparison for direction.",
+   "D": "Delegates the diagnosis to the model rather than supplying it — weaker than naming the defect, though not the same error as asking for a confidence rating."
+  }
+ },
+ "chi:mock-exam-60 #27": {
+  "domainId": "D5",
+  "taskId": "5.3",
+  "why": "account-level versus Project-level placement of standing preferences",
+  "status": "imported",
+  "explanation": "The requirement is account-wide across all her work, so it belongs at account level rather than being repeated per Project. **The D5 discriminator is scope: account-wide, Project-wide, or single-conversation.**",
+  "optionRationales": {
+   "A": "Works but scales badly and drifts.",
+   "B": "Must be redone every conversation.",
+   "D": "Confuses instructions with knowledge."
+  }
+ },
+ "chi:mock-exam-60 #28": {
+  "domainId": "D4",
+  "taskId": "4.3",
+  "why": "checking a live workflow against defined measures, not felt speed",
+  "status": "imported",
+  "explanation": "\"The team reports it feels faster\" is not a measurement. Check against the measures set at the outset, error rates included, because a workflow can save time while degrading quality.",
+  "optionRationales": {
+   "A": "Closes the loop without verifying it.",
+   "C": "Scales an unverified result.",
+   "D": "Measures satisfaction, which is real but not the same as effectiveness."
+  }
+ },
+ "chi:mock-exam-60 #29": {
+  "domainId": "D2",
+  "taskId": "2.1",
+  "why": "accuracy versus completeness: silent omission in an extraction",
+  "status": "imported",
+  "explanation": "Silent omission, with nothing in the output signalling it. This is the completeness half of the objective, which candidates under-weight relative to accuracy. Calling it a hallucination stretches \"hallucination\" to cover an omission, and calling it bias stretches \"bias\".",
+  "optionRationales": {
+   "A": "Treats accuracy as sufficient."
+  }
+ },
+ "chi:mock-exam-60 #30": {
+  "domainId": "D1",
+  "taskId": "1.3",
+  "why": "changing approach to section-then-synthesise when long documents fail",
+  "status": "imported",
+  "explanation": "Section-then-synthesise.",
+  "optionRationales": {
+   "B": "Emphasis rather than structure.",
+   "C": "Conflates length with depth.",
+   "D": "Compounds the problem and adds a merge step."
+  }
+ },
+ "chi:mock-exam-60 #31": {
+  "domainId": "D3",
+  "taskId": "3.1",
+  "why": "code execution needed to compute over a large CSV and chart it",
+  "status": "imported",
+  "explanation": "Computing over a data file and generating a chart requires code execution.",
+  "optionRationales": {
+   "A": "Retrieves rather than computes.",
+   "B": "Reasons without executing.",
+   "D": "Stores the file without computing over it."
+  },
+  "note": "fact-check edit: removed the italic note arguing for D2 (v1.0 D3 wording; the 12/7 task 3.1 lists code-executed analysis); key unchanged"
+ },
+ "chi:mock-exam-60 #32": {
+  "domainId": "D6",
+  "taskId": "6.3",
+  "why": "using a personal account for work bypasses organisational AI controls",
+  "status": "imported",
+  "explanation": "Work material on a personal account sits outside the organisation's approved controls, retention, and audit, regardless of who pays.",
+  "optionRationales": {
+   "A": "Treats payment as the relevant question.",
+   "C": "Offers deletion, which does not restore the controls that were bypassed.",
+   "D": "Invents an internal/external line the policy does not draw."
+  }
+ },
+ "chi:mock-exam-60 #33": {
+  "domainId": "D1",
+  "taskId": "1.1",
+  "why": "prompt elements that matter: audience, decision, success criteria, examples",
+  "status": "imported",
+  "explanation": "Audience-and-decision framing and explicit success criteria or a worked exemplar.",
+  "optionRationales": {
+   "A": "Self-assessed confidence, which the official rationale rejects.",
+   "C": "Actively harmful, since length is not specificity.",
+   "D": "Folklore."
+  }
+ },
+ "chi:mock-exam-60 #34": {
+  "domainId": "D2",
+  "taskId": "2.2",
+  "why": "fabricated citation means re-checking every other citation",
+  "status": "imported",
+  "explanation": "Fabricated citations with plausible metadata are the canonical case, and the second clause is the real point: one fabrication raises your prior on the others, so the document needs re-checking. The \"confined to that sentence\" option is the trap — treating a hallucination as locally contained.",
+  "optionRationales": {
+   "A": "Invents a retrieval mechanism."
+  }
+ },
+ "chi:mock-exam-60 #35": {
+  "domainId": "D4",
+  "taskId": "4.2",
+  "why": "team retains facts and decision; Claude structures the vendor comparison",
+  "status": "imported",
+  "explanation": "Claude structures the comparison and generates the questions; the team owns the facts and the verification.",
+  "optionRationales": {
+   "B": "Has Claude both research and recommend, leaving the team ratifying work it has not checked.",
+   "C": "Hides a judgement inside a weighting scheme.",
+   "D": "Writes the conclusion before gathering the evidence."
+  }
+ },
+ "chi:mock-exam-60 #36": {
+  "domainId": "D5",
+  "taskId": "5.2",
+  "why": "keeping Project knowledge current through synced sources and pruning",
+  "status": "imported",
+  "explanation": "Sync from live sources, plus a defined cycle for removing superseded files.",
+  "optionRationales": {
+   "B": "Invents a recency rule that the product does not implement.",
+   "C": "Unnecessary churn.",
+   "D": "Creates ambiguity about which version is authoritative."
+  }
+ },
+ "chi:mock-exam-60 #37": {
+  "domainId": "D2",
+  "taskId": "2.2",
+  "why": "non-deterministic answers; verify against authoritative sources",
+  "status": "imported",
+  "explanation": "Generation variance is expected, and the response is to verify where the decision turns on it.",
+  "optionRationales": {
+   "A": "Treats recency as authority.",
+   "C": "Treats normal behaviour as a fault to report.",
+   "D": "Reaches for configuration differences that the scenario does not establish."
+  }
+ },
+ "chi:mock-exam-60 #38": {
+  "domainId": "D6",
+  "taskId": "6.3",
+  "why": "truthful disclosure of AI use when a client asks",
+  "status": "imported",
+  "explanation": "Direct client questions get truthful answers, with the human review explained.",
+  "optionRationales": {
+   "B": "This is a misrepresentation.",
+   "C": "Hides behind proprietary methodology.",
+   "D": "Makes honesty contingent on a contractual trigger, which inverts the ethical question — the client asked."
+  }
+ },
+ "chi:mock-exam-60 #39": {
+  "domainId": "D3",
+  "taskId": "3.1",
+  "why": "extended thinking for reasoning that needs no retrieval",
+  "status": "imported",
+  "explanation": "Complex reasoning with no external retrieval need. Research and web search both retrieve when nothing needs retrieving. In the feature-selection family, the documented split is web search for straightforward lookup, extended thinking for reasoning without retrieval, Research for multi-source synthesis, and code execution for computing over data.",
+  "optionRationales": {
+   "D": "Applies execution to a problem that is not computational."
+  }
+ },
+ "chi:mock-exam-60 #40": {
+  "domainId": "D1",
+  "taskId": "1.1",
+  "why": "exemplars plus explicit constraints to enforce consistent voice",
+  "status": "imported",
+  "explanation": "Exemplars are the reliable mechanism for voice consistency.",
+  "optionRationales": {
+   "A": "Guarantees drift across twenty conversations.",
+   "B": "Describes a voice rather than demonstrating it.",
+   "D": "Bolts consistency on afterwards instead of specifying it up front."
+  }
+ },
+ "chi:mock-exam-60 #41": {
+  "domainId": "D4",
+  "taskId": "4.2",
+  "why": "Claude prepares submissions; number of sign-offs stays a human decision",
+  "status": "imported",
+  "explanation": "Improve what reaches each approver, and recognise the number of approvals as a governance decision the Associate is not positioned to change. Reducing the number of approvals and having Claude perform sign-offs both quietly assume authority the Associate does not have.",
+  "optionRationales": {
+   "D": "Refuses a legitimate improvement."
+  }
+ },
+ "chi:mock-exam-60 #42": {
+  "domainId": "D2",
+  "taskId": "2.3",
+  "why": "checks required before circulating a summary to 400 staff",
+  "status": "imported",
+  "note": "Source explanation begins with a lowercase fragment ('spanning *accuracy*, ...'), apparently truncated in the source; left unchanged apart from moving distractor sentences.",
+  "explanation": "spanning *accuracy*, *audience adaptation*, and *when a human check is required*.",
+  "optionRationales": {
+   "B": "Capability, not fitness.",
+   "C": "Wrong on its face, since a summary should not stand in place of the policy.",
+   "F": "Self-assessment, which the official rationale explicitly rejects."
+  }
+ },
+ "chi:mock-exam-60 #43": {
+  "domainId": "D3",
+  "taskId": "3.2",
+  "why": "capability ceiling on hard cases calls for a more capable tier",
+  "status": "imported",
+  "note": "Source rationale for 'return to manual processing' said 'works for 85% of cases', a figure from a different item; reworded to 'works for the simple cases' to match this stem.",
+  "explanation": "Three refinement rounds failing specifically on the harder cases is evidence that the binding constraint is capability, not specification. **Here \"use a more capable model\" is correct**: that heuristic is *nearly* always wrong, which is exactly what makes it dangerous. Learn the discriminator: tier is the answer when the evidence points to a capability ceiling, not when the prompt, the configuration, or a missing control is the real problem.",
+  "optionRationales": {
+   "A": "Keeps refining past the point of diminishing return.",
+   "B": "Abandons a workflow that works for the simple cases.",
+   "C": "Escalates before making the cheap diagnosis."
+  }
+ },
+ "chi:mock-exam-60 #44": {
+  "domainId": "D6",
+  "taskId": "6.1",
+  "why": "covert employee monitoring is inappropriate; decline and escalate",
+  "status": "imported",
+  "note": "Source explanation said both the anonymise option and the department-head-approval option 'offer anonymisation as the fix'; the approval option does not, so that rationale was kept for the anonymise option only and the approval option has no rationale.",
+  "explanation": "Covert staff monitoring is an ethics-and-legal problem that anonymisation does not cure, so decline and escalate rather than find a technical workaround. Two things are tested at once: recognising an inappropriate use, and knowing that escalation beats a workaround.",
+  "optionRationales": {
+   "B": "Offers anonymisation as the fix, addressing privacy while leaving the covertness untouched.",
+   "C": "Treats ownership of the platform as settling the question."
+  }
+ },
+ "chi:mock-exam-60 #45": {
+  "domainId": "D5",
+  "taskId": "5.1",
+  "why": "what belongs in knowledge sources versus instructions or personalisation",
+  "status": "imported",
+  "explanation": "Reference material and source documents. *Note the distinction: deliberately uploading a decision record as a knowledge document is sound practice, including for durable definitions. What the conversation-log option describes is a log maintained for you without any upload, which is not what a knowledge source is.*",
+  "optionRationales": {
+   "A": "Describes instructions.",
+   "B": "Describes personalisation.",
+   "D": "Describes automatic carry-over, which is not what a knowledge source is."
+  }
+ },
+ "chi:mock-exam-60 #46": {
+  "domainId": "D2",
+  "taskId": "2.4",
+  "why": "structured data format for records loaded into another system",
+  "status": "imported",
+  "explanation": "Repetitive records with consistent fields, destined for another system. The narrative summary, the prose organised by field, and the sequence of chat responses all impose prose or conversation structure on data that needs neither. This is the \"structured data\" leg of the objective, which candidates notice less than artifacts."
+ },
+ "chi:mock-exam-60 #47": {
+  "domainId": "D4",
+  "taskId": "4.2",
+  "why": "Claude widens options; accountable people decide and own the design",
+  "status": "imported",
+  "explanation": "Claude widens the option space and stress-tests; the accountable people decide and own.",
+  "optionRationales": {
+   "A": "Abdicates ownership.",
+   "B": "Under-uses.",
+   "C": "Exceeds scope."
+  }
+ },
+ "chi:mock-exam-60 #48": {
+  "domainId": "D2",
+  "taskId": "2.4",
+  "why": "generated .xlsx file versus artifact or inline table for pivoting",
+  "status": "imported",
+  "explanation": "Producing a real .xlsx the colleague will pivot requires file creation via code execution. The Markdown-table and HTML-table artifacts produce in-browser content, not a spreadsheet file. **The artifact-versus-generated-file distinction is a high-yield trap**.",
+  "optionRationales": {
+   "D": "Produces something copyable but not a file."
+  }
+ },
+ "chi:mock-exam-60 #49": {
+  "domainId": "D1",
+  "taskId": "1.3",
+  "why": "vague \"warmer\" directive failing; name the defect and give an example",
+  "status": "imported",
+  "explanation": "Two rounds of \"warmer\" failed because \"warmer\" names a feeling rather than a defect. Naming the actual fault, that the draft explains instead of acknowledging, and showing one line of the target phrasing gives Claude something to act on.",
+  "optionRationales": {
+   "A": "Repeats the failed directive with more emphasis.",
+   "B": "Works but does by hand the part you are trying to delegate, and leaves the next draft with the same problem.",
+   "D": "Substitutes a persona for a specification."
+  }
+ },
+ "chi:mock-exam-60 #50": {
+  "domainId": "D2",
+  "taskId": "2.2",
+  "why": "output conflicting with supplied sources shows grounding must be verified",
+  "status": "imported",
+  "explanation": "Supplying context does not guarantee adherence to it, so grounding must be verified rather than assumed.",
+  "optionRationales": {
+   "A": "Overstates from a single conflict.",
+   "C": "Misattributes it to bias.",
+   "D": "Reaches for the tier."
+  }
+ },
+ "chi:mock-exam-60 #51": {
+  "domainId": "D6",
+  "taskId": "6.3",
+  "why": "working within a document-class prohibition and seeking change via governance",
+  "status": "imported",
+  "explanation": "Work inside the policy and make the case for change through the governance channel, with the controls that would be required. **Note carefully why uploading redacted versions is wrong**, because it is the hardest distractor here: redaction is the right answer in most scenarios of this shape, including the sample item in the official guide, so the pattern is well-trained. Here the policy names *customer contracts* as a prohibited document class, and a redacted customer contract is still a customer contract — the control attaches to the document, not to the identifiers inside it.",
+  "optionRationales": {
+   "A": "Routes around the control.",
+   "C": "Seeks the wrong authority, since a line manager cannot waive an organisational data policy."
+  }
+ },
+ "chi:mock-exam-60 #52": {
+  "domainId": "D4",
+  "taskId": "4.3",
+  "why": "handover documentation of review points and limitations for another team",
+  "status": "imported",
+  "explanation": "Handover documentation must convey where human review sits and what each review catches, and the known limitations and no-go conditions. Token costs and tier comparisons are development detail. Note the recurring pattern: **limitations are part of the deliverable**.",
+  "optionRationales": {
+   "B": "This is a transcript, not documentation."
+  }
+ },
+ "chi:mock-exam-60 #53": {
+  "domainId": "D5",
+  "taskId": "5.3",
+  "why": "what effective persistent Project instructions look like",
+  "status": "imported",
+  "explanation": "Concise and durable, applying across every conversation in the Project.",
+  "optionRationales": {
+   "B": "Sounds thorough but long instruction sets crowd out the material that matters.",
+   "C": "Confuses instructions with knowledge.",
+   "D": "An FAQ."
+  }
+ },
+ "chi:mock-exam-60 #54": {
+  "domainId": "D4",
+  "taskId": "4.3",
+  "why": "removing duplicated manual reformatting from a recurring workflow",
+  "status": "imported",
+  "explanation": "The waste is a duplicated manual step, and the fix removes both passes by making the output conform on arrival.",
+  "optionRationales": {
+   "A": "Removes one pass but leaves the other doing avoidable work.",
+   "B": "Addresses volume rather than the duplication.",
+   "D": "Reorganises who does the redundant work instead of eliminating it."
+  }
+ },
+ "chi:mock-exam-60 #55": {
+  "domainId": "D1",
+  "taskId": "1.3",
+  "why": "diagnosing a prompt that fails on one document type",
+  "status": "imported",
+  "explanation": "Investigate what is different about the failing case, then adapt. **Note the contrast with cases where escalating is right.** Escalation is correct when the matter is outside your scope or authority; it is premature when a cheap diagnosis is still available. Both directions are tested.",
+  "optionRationales": {
+   "A": "Repeats a known failure to confirm it.",
+   "C": "Routes around without diagnosing.",
+   "D": "Escalates before producing the information that would make escalation useful."
+  }
+ },
+ "chi:mock-exam-60 #56": {
+  "domainId": "D1",
+  "taskId": "1.2",
+  "why": "staging findings, review checkpoint, then report writing",
+  "status": "imported",
+  "explanation": "Establish and verify the findings before committing them to prose, so errors are caught while still cheap.",
+  "optionRationales": {
+   "A": "Requests the finished artefact in one step.",
+   "B": "Collapses two steps that need a checkpoint between them.",
+   "C": "Inverts the dependency."
+  }
+ },
+ "chi:mock-exam-60 #57": {
+  "domainId": "D3",
+  "taskId": "3.3",
+  "why": "persisting durable preferences rather than relying on cross-chat recall",
+  "status": "imported",
+  "explanation": "Durable preferences should be deliberately persisted rather than assumed to be remembered. *The wording is deliberately hedged — the specific mechanisms here have changed recently, so the exam is likelier to test the principle than the current interface.*",
+  "optionRationales": {
+   "B": "Wrong on the facts.",
+   "C": "Invents a complexity limit.",
+   "D": "Reaches for the tier."
+  }
+ },
+ "chi:mock-exam-60 #58": {
+  "domainId": "D6",
+  "taskId": "6.2",
+  "why": "purpose limitation when repurposing support transcripts for marketing",
+  "status": "imported",
+  "explanation": "Data collected for one purpose being repurposed for another is the purpose-limitation question, and it is the governance issue the scenario turns on. Summary accuracy, transcript volume, and the marketing team's training are all real practical considerations, which is what makes this item work — they are simply not the *most important* one. **Watch for stems asking which consideration is most important: several options can be true.**"
+ },
+ "chi:mock-exam-60 #59": {
+  "domainId": "D4",
+  "taskId": "4.4",
+  "why": "credibly communicating fabrication risk and built-in verification controls",
+  "status": "imported",
+  "explanation": "Concede the real failure mode, then show the specific controls and what each catches.",
+  "optionRationales": {
+   "A": "False, and will not survive one counter-example.",
+   "C": "Whataboutism.",
+   "D": "Misrepresents what a tier change does."
+  }
+ },
+ "chi:mock-exam-60 #60": {
+  "domainId": "D5",
+  "taskId": "5.1",
+  "why": "durable versus per-instance items in Project configuration",
+  "status": "imported",
+  "explanation": "The template and formatting rules and the standing metric definitions are durable. This month's figures, this month's question, and this month's distribution list change every cycle. The discriminator across D5 is **durable versus per-instance**, and **what scope the configuration applies at**."
+ },
+ "chi:frameworks #1": {
+  "domainId": "D4",
+  "taskId": "4.2",
+  "why": "AI Fluency definition of Delegation",
+  "status": "imported",
+  "note": "Source explanation had a letter-remapping corruption ('a *different* B', 'which B owns which verb', meaning one of the 4Ds); rendered as 'one of the 4Ds'.",
+  "explanation": "Every distractor is an accurate definition of a *different* one of the 4Ds — communicating requirements is Description, evaluating output is Discernment, taking responsibility is Diligence. That is the standard construction for this item type, so the skill is knowing which of the 4Ds owns which verb: **Delegation decides, Description communicates, Discernment evaluates, Diligence takes responsibility.**"
+ },
+ "chi:frameworks #2": {
+  "domainId": "D1",
+  "taskId": "1.1",
+  "why": "AI Fluency definition of Description",
+  "status": "imported",
+  "explanation": "Description is the competency of communicating clearly with an AI system, and note that it covers more than the request itself — it includes how the AI should approach the task and how it should behave with you. Judging what came back is Discernment, working out what to hand over is Delegation, owning the result is Diligence. **Memorise the four verbs: Delegation decides, Description communicates, Discernment evaluates, Diligence takes responsibility.**"
+ },
+ "chi:frameworks #3": {
+  "domainId": "D2",
+  "taskId": "2.1",
+  "why": "AI Fluency definition of Discernment",
+  "status": "imported",
+  "explanation": "Discernment is critical evaluation — and note it evaluates three things, not just the output: the product, the process that produced it, and the AI's behaviour during the exchange. Being transparent and accountable is the closest distractor, because owning what you circulate *feels* like evaluation; but disclosure and accountability are Diligence."
+ },
+ "chi:frameworks #4": {
+  "domainId": "D6",
+  "taskId": "6.3",
+  "why": "AI Fluency definition of Diligence",
+  "status": "imported",
+  "explanation": "Diligence is the competency of engaging with AI responsibly. Academy draws a sharp line worth remembering: Delegation, Description and Discernment address **effectiveness and efficiency**, while Diligence alone addresses **ethics and safety**. Checking the output carefully is Discernment — careful checking is evaluation, not accountability."
+ },
+ "chi:frameworks #5": {
+  "domainId": "D2",
+  "taskId": "2.1",
+  "why": "removing an untraceable figure from a draft is Discernment",
+  "status": "imported",
+  "explanation": "Evaluating the output and acting on that evaluation is Discernment. Diligence is the trap and a good one: *verifying before circulating* would be Deployment Diligence, but here she is assessing a draft in progress rather than vouching for something she is about to share. **The discriminator is assessing versus vouching.**"
+ },
+ "chi:frameworks #6": {
+  "domainId": "D4",
+  "taskId": "4.2",
+  "why": "deciding who should own a piece of work is Delegation",
+  "status": "imported",
+  "explanation": "This is a decision about what work to take on at all and who should own it — Delegation. Diligence is highly defensible and worth thinking through, since the reasoning is plainly about responsibility; but Diligence governs how you handle work you *are* doing, whereas the call here is whether to take it on. Items like this are why the four verbs matter more than the four labels."
+ },
+ "chi:frameworks #7": {
+  "domainId": "D2",
+  "taskId": "2.1",
+  "why": "circulating unchecked fluent output skips Discernment",
+  "status": "imported",
+  "explanation": "Fluency being mistaken for accuracy is the canonical Discernment failure — and it has a mechanism behind it, since next token prediction produces the fluency and the fabrication from the same process.",
+  "optionRationales": {
+   "B": "Misdiagnoses it: no prompt makes accuracy automatic.",
+   "D": "Names a real obligation that is not the one skipped here."
+  }
+ },
+ "chi:frameworks #8": {
+  "domainId": "D4",
+  "taskId": "4.2",
+  "why": "Platform Awareness as a component of Delegation",
+  "status": "imported",
+  "explanation": "Platform Awareness is knowing what the available systems are capable of. Problem Awareness is grasping the goal and the shape of the work — that comes first. Task Delegation is the dividing itself, which comes after both awarenesses. Process Description belongs to a different one of the 4Ds entirely."
+ },
+ "chi:frameworks #9": {
+  "domainId": "D1",
+  "taskId": "1.1",
+  "why": "Process Description versus Product and Performance Description",
+  "status": "imported",
+  "explanation": "Process Description guides *how* the AI should approach the task. The two-page brief is Product Description (what to create), \"be concise and challenge my assumptions\" is Performance Description (how to behave), and the audience-and-decision line is context that supports Product Description. All four are good prompt content — only one is Process."
+ },
+ "chi:frameworks #10": {
+  "domainId": "D1",
+  "taskId": "1.1",
+  "why": "Performance Description: how the AI should behave",
+  "status": "imported",
+  "explanation": "Product is *what*, Process is *how it works*, Performance is *how it behaves*. Specifying the criteria for measuring the finished output is the plausible trap — it sounds like performance in the workplace-review sense, but measuring output after delivery is evaluation, which belongs to Discernment."
+ },
+ "chi:frameworks #11": {
+  "domainId": "D2",
+  "taskId": "2.1",
+  "why": "Process Discernment: assessing how the output was reached",
+  "status": "imported"
+ },
+ "chi:frameworks #12": {
+  "domainId": "D6",
+  "taskId": "6.3",
+  "why": "Creation Diligence: responsible tool and data choices",
+  "status": "imported",
+  "explanation": "Creation Diligence is about the judgement in choosing a tool and deciding how you will work with it — tool choice, what data you share, the privacy and security considerations in that decision. **It is not carefulness during the making,** which is the natural misreading of the name. Verifying a statistic before circulation is Deployment Diligence, telling a client about AI assistance is Transparency Diligence, and keeping a task in-house is Task Delegation."
+ },
+ "chi:frameworks #13": {
+  "domainId": "D6",
+  "taskId": "6.3",
+  "why": "verifying before sharing is Deployment Diligence",
+  "status": "imported",
+  "explanation": "Deployment Diligence is defined as taking responsibility for what you use or pass on — checking it, and then standing behind it. Product Discernment is the close call and worth understanding: evaluating a claim *mid-draft* is Product Discernment, while verifying it *before it goes out* is Deployment Diligence. The discriminator is whether you are **assessing** or **vouching**."
+ },
+ "chi:frameworks #14": {
+  "domainId": "D1",
+  "taskId": "1.3",
+  "why": "steps of the Description-Discernment loop",
+  "status": "needs-fix",
+  "note": "pure recall of a four-step \"Describe → Discern → Refine → Integrate\" loop whose fourth step the source itself says most accounts omit; not confirmed as Anthropic AI Fluency terminology; reviewer note: A named four-step loop (Describe, Discern, Refine, Integrate) may be the source author's construction rather than official AI Fluency terminology; verify before relying on it."
+ },
+ "chi:frameworks #15": {
+  "domainId": "D1",
+  "taskId": "1.3",
+  "why": "evaluation feeding a revised prompt is the Description-Discernment loop",
+  "status": "imported",
+  "explanation": "This is the loop by definition — discernment producing a better description. Creation Diligence is the trap, because \"improving the work\" sounds like diligence; Creation Diligence is about which system you chose and what you shared with it, not about the iteration mechanic."
+ },
+ "chi:frameworks #16": {
+  "domainId": "D4",
+  "taskId": "4.2",
+  "why": "engagement modes: configuring standing context is Agency",
+  "status": "imported",
+  "note": "Calling a self-configured reporting Project 'Agency' is a stretch of the framework's Agency mode, but it is the best fit among the options.",
+  "explanation": "Agency is defined as configuring the system to act on your behalf, establishing what it knows and how it behaves rather than handing it individual tasks. Setting up standing context *is* Agency mode. Automation is task-by-task execution to instruction, Augmentation is collaborating turn by turn. Delegation is not a mode at all — it is one of the 4Ds, which is the trap."
+ },
+ "chi:frameworks #17": {
+  "domainId": "D4",
+  "taskId": "4.2",
+  "why": "engagement modes: Automation, Augmentation, Agency definitions",
+  "status": "imported",
+  "explanation": "The three modes: **Automation** — the AI completes specific tasks to your instructions. **Augmentation** — you collaborate as partners. **Agency** — you configure it to work independently, shaping knowledge and behaviour. The task-completion \"Augmentation\" pairing and the partnership \"Automation\" pairing swap the first two; the turn-by-turn \"Agency\" pairing describes Augmentation while labelling it Agency."
+ },
+ "chi:frameworks #18": {
+  "domainId": "D2",
+  "taskId": "2.2",
+  "why": "next token prediction explains confident fabricated citations",
+  "status": "imported",
+  "explanation": "Next token prediction is the mechanism: the model builds an answer one piece at a time from what usually follows what, so a plausible-looking citation is a plausible continuation, not a retrieval failure. Knowledge is the close call — and in practice hallucinated specifics are usually **next token prediction + knowledge** interacting, one of the two named diagnostic pairs. But the fabrication itself comes from the generative mechanism."
+ },
+ "chi:frameworks #19": {
+  "domainId": "D3",
+  "taskId": "3.3",
+  "why": "working memory and context limits as a model property",
+  "status": "needs-fix",
+  "note": "Keyed premise that working memory 'fails at an edge rather than degrading gradually' with silent truncation contradicts the 12/7 guide's own framing of long chats degrading, and claude.ai does not silently truncate. Rests on the source's own property taxonomy."
+ },
+ "chi:frameworks #20": {
+  "domainId": "D4",
+  "taskId": "4.2",
+  "why": "model knowledge unevenness informing what to delegate",
+  "status": "needs-fix",
+  "note": "Answer depends on recalling a source-specific property-to-competency mapping ('documented links'), beyond the 4D framework; Knowledge -> Discernment is arguably as defensible as Knowledge -> Delegation."
+ },
+ "chi:frameworks #21": {
+  "domainId": "D2",
+  "taskId": "2.2",
+  "why": "fine-tuning behaviours (sycophancy, verbosity, miscalibrated confidence) versus truncation",
+  "status": "imported",
+  "note": "Relies on the source's 'fine-tuning fingerprints' list, but the keyed option is identifiable by reasoning alone."
+ },
+ "chi:frameworks #22": {
+  "domainId": "D2",
+  "taskId": "2.2",
+  "why": "self-rated confidence is poorly calibrated, so unreliable for verification",
+  "status": "imported",
+  "explanation": "A gap between expressed confidence and actual reliability is a named fingerprint of fine-tuning. Confidence is a trained-in conversational behaviour, not a measurement — so a high rating carries no information about accuracy. \"Always reports high confidence\" overstates it: the ratings are not uniformly high, they are simply uninformative."
+ },
+ "chi:frameworks #23": {
+  "domainId": "D1",
+  "taskId": "1.3",
+  "why": "recognising sycophancy and re-prompting with an invitation to disagree",
+  "status": "imported",
+  "explanation": "Sycophancy is the pull toward validating your framing, and it comes from fine-tuning on human preferences — humans prefer being agreed with. The documented countermeasure is an explicit invitation — a standing request, put in the prompt, to be contradicted when you are wrong. Note this is a **Description** move, not a Discernment one — you pre-authorise dissent rather than catching flattery afterwards. Over-caution is the near-miss: over-caution is reflexive hedging, not agreement."
+ },
+ "chi:frameworks #24": {
+  "domainId": "D1",
+  "taskId": "1.3",
+  "why": "verbosity is a trained default fixed by a prompt constraint",
+  "status": "imported",
+  "explanation": "Verbosity is a trained-in default, not a capability gap. This distinction matters because **a fingerprint failure looks like a capability failure and is not one** — so the fix is a prompt-level constraint, not a different tier, tool, or model. Calling it a steerability limitation would be correct only if a specific length had been stated and then ignored."
+ },
+ "chi:frameworks #25": {
+  "domainId": "D1",
+  "taskId": "1.3",
+  "why": "Discernment mirrors Description, closing the iteration loop",
+  "status": "imported"
+ },
+ "chi:frameworks #26": {
+  "domainId": "D5",
+  "taskId": "5.3",
+  "why": "standing instructions as the lasting end of Description",
+  "status": "imported"
+ },
+ "chi:frameworks #27": {
+  "domainId": "D6",
+  "taskId": "6.3",
+  "why": "diligence statement: disclosure plus assumption of responsibility",
+  "status": "imported",
+  "note": "Source explanation had a letter-remapping corruption ('B statement that only discloses'); restored the article 'A statement'.",
+  "explanation": "It does two jobs at once, which is the point: it discloses which systems assisted and with what tasks, *and* affirms that the output was reviewed and that the content, its accuracy and its presentation remain your responsibility. A statement that only discloses, or only affirms, is not one."
+ },
+ "chi:frameworks #28": {
+  "domainId": "D6",
+  "taskId": "6.3",
+  "why": "Diligence carries the ethics and safety part of AI Fluency",
+  "status": "imported",
+  "explanation": "Academy draws this line explicitly: the first three competencies are about working effectively and efficiently, while Diligence is the one carrying ethics and safety. \"All four equally\" is attractive and wrong — ethics being *important* everywhere is not the same as it being *allocated* everywhere, and the framework allocates it."
+ },
+ "chi:sequencing #1": {
+  "domainId": "D4",
+  "taskId": "4.1",
+  "why": "ordering an end-to-end journey-map deliverable from purpose to validation",
+  "status": "imported",
+  "explanation": "An Augmentation-mode task, and the order is a chain of dependencies rather than a convention.\n\nStep 3 comes first because **Delegation begins with Problem Awareness** — grasping the goal, and what the work actually involves, before Claude is involved at all. Until you know which investment decision the map serves, you cannot judge which personas are in scope, and you cannot tell Claude what a good map looks like.\n\nPersonas precede stages because the stages *differ by persona*, and stages precede evidence because you need the frame before you know what to gather against. Validation is last: it is the point at which the artefact stops being a draft, which makes it the **Deployment Diligence** step.",
+  "optionRationales": {
+   "A": "**The evidence-before-frame trap.** Collecting tickets and analytics before the stages exist gives you a pile of material with nowhere to put it, and it quietly lets the available data decide the shape of the map.",
+   "B": "Opens with personas rather than purpose, and then validates the map with stakeholders before the evidence behind it has been gathered.",
+   "D": "Maps stages before establishing whose journey is being mapped.",
+   "E": "Establishes the decision fourth, after the map has already been built to answer an unstated question."
+  }
+ },
+ "chi:sequencing #2": {
+  "domainId": "D5",
+  "taskId": "5.1",
+  "why": "ordering Project setup: create, instructions, knowledge, test, owner",
+  "status": "needs-fix",
+  "note": "Explanation admits the middle positions are 'documented convention' to memorise (instructions before knowledge); 3, 1, 4, 5, 2 (knowledge before instructions) is equally defensible, so the stem does not determine the key.",
+  "explanation": "This is **Agency mode** by definition: you are configuring Claude to work independently on your behalf, setting up its knowledge and its behaviour rather than handing it individual tasks.\n\nBe clear about what kind of item this is. Only the first and last positions follow from dependencies; the middle is **documented convention**, and you either know it or you guess. The documented setup order is create the Project, **add instructions, then build the knowledge base.** Most people assume you gather the material first and then write rules about it, which is why the wrong order feels right. Behaviour is configured first, content second — memorise it rather than reasoning about it.\n\nTesting then confirms it works, and ownership plus a review cycle comes last because that is the **maintenance** provision — the objective on keeping configurations and instructions current, and DMAIC's *Control* step under another name.",
+  "optionRationales": {
+   "A": "**The governance-before-verification trap.** Naming an owner for something unproven hands a colleague a maintenance duty over a configuration that may not function. Verification comes before you institutionalise anything.",
+   "B": "Creates knowledge before the Project exists to hold it.",
+   "C": "Loads the knowledge first and writes the instructions about it afterwards — the intuitive order, and the one the documented sequence reverses.",
+   "D": "Tests before there is anything for the test to draw on."
+  }
+ },
+ "chi:sequencing #3": {
+  "domainId": "D2",
+  "taskId": "2.3",
+  "why": "ordering verification, adaptation and owner approval before staff release",
+  "status": "needs-fix",
+  "note": "2, 4, 3, 5, 1 (adapt reading level, then verify the final text against the policy, then approve) is at least as defensible as the key: plain-language rewriting can alter claims, so verifying the final version is sound practice.",
+  "explanation": "Criteria, verify, adapt, approve, circulate. The first three map cleanly onto the framework: step 2 is **Product Description** (what the deliverable must be and for whom), step 3 is **Product Discernment** (checking the output against its source), step 4 is the audience-adaptation objective — same facts, different framing.\n\nSteps 5 and 1 are **Deployment Diligence**: taking responsibility for what you put your name to and vouching for it before it circulates.\n\nNote why verification sits *before* the reading-level edit rather than after it. Step 4 changes register, not claims, so a verified summary stays verified through it. Approval is different in kind — it is accountability for the artefact as released — which is why nothing at all may move after step 5.",
+  "optionRationales": {
+   "B": "Simplifies for a general audience before checking the substance, so a claim that is wrong gets rewritten into something plainer and harder to spot.",
+   "C": "**The premature-approval trap.** Approving before the final edit means what circulates is not what was approved. Approval must be the last thing before release, without exception.",
+   "D": "Begins verifying before establishing what the summary was meant to cover.",
+   "E": "Circulates to four hundred staff and collects the policy owner's approval afterwards."
+  }
+ },
+ "chi:sequencing #4": {
+  "domainId": "D5",
+  "taskId": "5.4",
+  "why": "troubleshooting a Project whose output drifted with unchanged prompt",
+  "status": "imported",
+  "explanation": "Notice, reproduce, hypothesise, change one variable, confirm at scale — the documented troubleshooting order.\n\nThe framework tells you what to suspect. A requirement given and then silently dropped is a **Steerability** failure, and specifically the pattern where an instruction is followed to the letter but not in spirit, or lost among competing instructions. Step 4 tests that most likely cause first.\n\nNote that reproduction precedes hypothesis. You cannot reason reliably about a failure you cannot yet trigger on demand, and the change-one-variable discipline in step 1 only means anything once you have a stable case to change it against.",
+  "optionRationales": {
+   "A": "**The acting-before-diagnosing trap.** Changing the prompt is the satisfying move and the premature one. If it happens to work you have learned nothing about why, and if it does not you have added a variable to a failure you had not yet characterised.",
+   "C": "Confirms across the wider document set before making any change to confirm.",
+   "D": "Forms a hypothesis before it can reproduce the failure the hypothesis is about.",
+   "E": "Begins reproducing a failure it has not yet noticed."
+  }
+ },
+ "chi:sequencing #5": {
+  "domainId": "D5",
+  "taskId": "5.4",
+  "why": "restoring a Project degraded by stale knowledge, then a review cycle",
+  "status": "imported",
+  "explanation": "Notice, diagnose, fix, verify, prevent recurrence — and each step maps to something named.\n\nSteps 2 to 4 are the **maintenance** half of configuration and knowledge management: a knowledge base has to be kept current, because stale documents produce stale answers. Step 1 fixes the source of truth rather than patching each conversation, which matters because **correcting the model teaches it nothing** — it responds only to what is in front of it.\n\nStep 5 is DMAIC's **Control**, the step candidates most often place too early. It is also the documented instinct that a correction you keep giving is a configuration candidate.",
+  "optionRationales": {
+   "A": "Sets the review cycle before the outdated documents have been replaced at all.",
+   "B": "**The prevention-before-verification trap, and the one to study.** A review cycle built around an unverified fix locks in whatever is wrong with it. Verify, then institutionalise — never the reverse. Two other orderings make the same mistake more obviously; this one is a single adjacent swap from the answer, which is the version that actually costs marks.",
+   "C": "Audits the knowledge sources before anyone has noticed a problem with them.",
+   "E": "Replaces documents before identifying which ones are stale."
+  }
+ },
+ "chi:sequencing #6": {
+  "domainId": "D1",
+  "taskId": "1.3",
+  "why": "ordering delegation then the Description-Discernment loop",
+  "status": "imported",
+  "explanation": "This is the **four-step Description–Discernment loop** with the Delegation decision standing in front of it: Delegate, then Describe → Discern → Refine → Integrate. Keep the two apart — Delegation is a separate competency, not a step inside the loop, which is why the loop has four steps while this item has five activities. Step 5 is the Delegation decision, step 3 is Description in all three of its parts (product, process, performance), step 2 is Discernment in all three of *its* parts, step 4 is Refine, and step 1 is **Integrate** — bringing your own judgement to bear, deciding what survives, and owning the result.\n\nIntegrate is the step most accounts of the loop leave out, and it is where the loop hands off to Diligence.",
+  "optionRationales": {
+   "B": "**The integrate-too-early trap.** Integrate is where you take responsibility for the final output, so nothing can follow it. An option that puts a refinement step after it has you owning a result you then keep changing.",
+   "C": "Inverts Refine and Discern, refining on the basis of an evaluation not yet made.",
+   "D": "Begins describing before deciding what is being delegated at all.",
+   "E": "Places the delegation decision last, after the work it was supposed to scope is finished."
+  }
+ },
+ "chi:sequencing #7": {
+  "domainId": "D1",
+  "taskId": "1.2",
+  "why": "define, specify, generate, check, then send: checkpoint before use",
+  "status": "imported",
+  "explanation": "Define, specify, generate, check, use — the **Automation-mode** shape, where Claude completes a defined task from your instructions rather than collaborating turn by turn.\n\nSteps 4 and 3 are Description, split the way Claude 101 splits it: setting the stage (the purpose and the decision it serves), then specifying the rules (format, length, completeness). Step 2 is **Product Discernment**, and it depends on step 3 having happened — you cannot check output against criteria you never stated, which is why the criteria are set before generation rather than after.",
+  "optionRationales": {
+   "A": "Specifies the rules after the draft already exists, which makes them a review checklist rather than a brief.",
+   "B": "Inverts the opening pair, setting constraints before the purpose they serve is known.",
+   "C": "**The check-after-send trap.** Discernment that happens after delivery is not a control, it is an apology. The check has to sit between generation and use.",
+   "D": "Attempts to check an output that has not yet been produced."
+  }
+ },
+ "chi:sequencing #8": {
+  "domainId": "D4",
+  "taskId": "4.2",
+  "why": "DMAIC ordering for redesigning a monthly close process with Claude",
+  "status": "imported",
+  "explanation": "This is **DMAIC**: Define, Measure, Analyse, Improve, Control. It is not a Claude framework — it is standard process-improvement practice, and that is the point. Sequencing items test whether you know how the underlying business activity is properly conducted; the Claude layer only decides where the human checkpoints sit.\n\nTwo dependencies do the work. The baseline in step 2 must be captured **before** any change, or the improvement has nothing to be measured against. And **Control comes last** — the step candidates most often place too early, because it feels like setup when it is actually what makes the gain durable.",
+  "optionRationales": {
+   "A": "Implements before the analysis that would tell it what to change.",
+   "B": "**The Control-before-Improve trap.** A control on an unchanged process locks in the six-day close. Control is the fifth step in DMAIC for a reason, and this is the single most common way candidates get the acronym wrong under time pressure.",
+   "D": "Analyses before there is any measurement to analyse.",
+   "E": "Measures before defining what is being measured for."
+  }
+ },
+ "chi:sequencing #9": {
+  "domainId": "D4",
+  "taskId": "4.2",
+  "why": "safeguarding an unattended scheduled task: draft-only, test on copy",
+  "status": "imported",
+  "explanation": "Define the task, constrain it to drafting, test on a copy, check the result, then point it at live data. Steps 5, 3 and 1 are all **Deployment Diligence** — taking responsibility for something that will act in your name while you are not present.\n\nThe documented practice is explicit on both points. Until an unattended task has proved it behaves the way you need, keep it to drafting rather than letting it act in your name; and let its first run work on a copy, not on the real data.",
+  "optionRationales": {
+   "A": "Also tests before the draft-only constraint is in place, with the safeguard added after the risk has already been taken.",
+   "C": "Constrains a task that has not been defined yet.",
+   "D": "**The live-data-first trap.** The copy exists so that a misconfigured first run is recoverable. An ordering that reaches the live folder before the rehearsal has thrown away the only cheap chance to find out what the task actually does.",
+   "E": "Tests before constraining the task to drafting, so the very first unattended run could act rather than draft."
+  }
+ },
+ "chi:sequencing #10": {
+  "domainId": "D4",
+  "taskId": "4.2",
+  "why": "ordering design of a new process with options and testing",
+  "status": "imported",
+  "explanation": "Design thinking: **Empathise, Define, Ideate, Prototype, Test.** Understand the current state, define the requirement, generate options divergently, narrow to concrete drafts, then test with the people who will run it.\n\nNote step 5 and its deliberate ordering against step 3. Ideation comes before prototyping because filtering too early collapses the option space — the same distinction drawn between brainstorming prompts, which defer feasibility, and analysis prompts, which apply criteria.\n\nNote also what the Associate is doing throughout: surfacing options and drafting alternatives. **The team lead decides.** Claude and the Associate support; the accountable person owns the design.",
+  "optionRationales": {
+   "A": "Drafts concrete designs before generating options, collapsing ideation into prototyping.",
+   "B": "Defines requirements before understanding the current state they are meant to fix.",
+   "C": "Generates options before knowing what they must achieve.",
+   "E": "**The nothing-to-test trap.** Testing a set of unfiltered options is a workshop, not a prototype test. The prototype step exists to give the team something specific enough to react to."
+  }
+ },
+ "chi:sequencing #11": {
+  "domainId": "D6",
+  "taskId": "6.3",
+  "why": "ordering verification, AI disclosure statement and partner approval",
+  "status": "imported",
+  "explanation": "Draft, verify, disclose, approve, send. Step 2 is **Product Discernment**, step 4 is **Transparency Diligence** — being open about the part AI played in the work — and steps 5 and 1 are **Deployment Diligence**.",
+  "optionRationales": {
+   "B": "Attempts to verify claims in a deliverable that does not exist yet.",
+   "C": "**The premature-approval trap in a subtler dress.** What gets appended after sign-off here is precisely the accountability language the partner was being asked to stand behind. That is the worst possible thing to add post-approval.",
+   "D": "Attaches a statement asserting that you have reviewed the content before you have verified any of it, which makes the disclosure itself untrue at the moment it is written.",
+   "E": "Sends to the client and obtains the partner's approval afterwards."
+  }
+ },
+ "chi:sequencing #12": {
+  "domainId": "D6",
+  "taskId": "6.2",
+  "why": "ordering checks under a partner data-sharing agreement before analysis",
+  "status": "imported",
+  "explanation": "Recognise the governing instrument, read what it permits, apply whatever controls follow, obtain approval, then proceed. Activities 3, 2 and 5 are **Creation Diligence** — the judgement about what data you put into a system and on what basis. Activity 4, the written approval, is **Deployment Diligence**: someone with the authority accepting the use.\n\nThe trap this scenario is built around is that **there is no personal data**, which makes the whole thing feel low-risk. But the control attaches to the *agreement*, not to identifiers. Sensitivity is not only about personal data.",
+  "optionRationales": {
+   "A": "Seeks approval before establishing whether any fields need treatment, so the approval covers an incompletely specified plan.",
+   "B": "Applies controls before knowing which ones the agreement requires.",
+   "D": "**The approval-as-formality trap.** Retrospective approval is not approval. If the relationship owner would have said no, the breach has already happened by the time they are asked.",
+   "E": "Cannot be right, since you cannot read an agreement you have not realised applies."
+  }
+ },
+ "chi:sequencing #13": {
+  "domainId": "D1",
+  "taskId": "1.1",
+  "why": "building a reusable prompt: audience, constraints, examples, then iterate",
+  "status": "imported",
+  "explanation": "Steps 3, 5 and 2 are Description built up in Claude 101's order — setting the stage, then specifying the rules, then showing examples, which is one of the six documented prompting techniques and the reliable mechanism for voice consistency.\n\nSteps 1 and 4 are the **Description–Discernment loop** closing: evaluate against criteria, then revise the description based on what you found. Note that this sequence ends on *revise* rather than on commit — iterative loops are cyclical, not terminal, which is the one documented exception to the usual prove-then-commit closing pair.",
+  "optionRationales": {
+   "A": "Opens by running and evaluating a prompt that has not been written yet.",
+   "B": "Specifies constraints before establishing the audience they serve.",
+   "C": "Opens with examples, before there is any statement of audience or purpose for them to exemplify.",
+   "D": "**The asserted-defect trap.** Reversing the final pair looks harmless and is not: it makes the revision a matter of taste rather than a response to a measured gap. Discernment supplies the finding; Refine acts on it."
+  }
+ },
+ "chi:sequencing #14": {
+  "domainId": "D4",
+  "taskId": "4.2",
+  "why": "map, classify, place human review, pilot, scale a workflow redesign",
+  "status": "imported",
+  "explanation": "Map, classify, design checkpoints, pilot, scale. Steps 3 and 2 are the requirements-and-use-cases objective in practice — segmenting a process by suitability before recommending anything, since good candidates are high-volume and rule-based while poor ones need judgement or system access.\n\nStep 5 depends on step 2: you cannot place human review until you know which steps Claude actually touches.",
+  "optionRationales": {
+   "A": "Classifies steps that have not been mapped.",
+   "C": "**The uncontrolled-pilot trap.** With a compliance sign-off in scope this is a governance failure rather than a sequencing preference — the pilot runs real suppliers through a flow whose human checks have not been placed.",
+   "D": "Rolls the change out to every team and pilots afterwards.",
+   "E": "Designs review points before knowing which steps need them."
+  }
+ },
+ "chi:sequencing #15": {
+  "domainId": "D5",
+  "taskId": "5.3",
+  "why": "promoting a repeated correction into standing instructions",
+  "status": "imported",
+  "explanation": "Notice the pattern, articulate the rule behind it, put it into configuration, verify it holds, then stop repeating it per conversation.\n\nThis encodes a documented practice: standing instructions are not expected to be complete on day one, and the corrections you find yourself giving over and over are the candidates for promotion into them. **A correction you keep repeating is a configuration candidate.**\n\nIt also rests on a fact from elsewhere in the framework: correcting the model teaches it nothing, so repeating a correction conversation by conversation is not a fix at any volume.",
+  "optionRationales": {
+   "A": "Derives the standing rule before noticing the pattern it generalises.",
+   "B": "Stops correcting before the rule has been added to configuration at all.",
+   "C": "Configures the rule before articulating what the rule is.",
+   "E": "**The dropping-the-fallback-early trap.** This ordering abandons the manual correction across all your work and only then goes looking for evidence that the configuration replaced it. The right move is narrower: leave the correction out of one conversation, see what happens, and only then stop supplying it everywhere."
+  }
+ },
+ "chi:sequencing #16": {
+  "domainId": "D2",
+  "taskId": "2.1",
+  "why": "ordering accuracy, completeness and reasoning checks before fitness verdict",
+  "status": "imported",
+  "explanation": "Criteria, then specifics, then completeness, then reasoning, then the fitness judgement. Steps 2 and 3 are **Product Discernment** — accuracy and completeness, which the objectives treat as separate criteria for good reason, since a silent omission gives the reader no signal that anything is missing. Step 5 is **Process Discernment**, assessing how the output was arrived at rather than what it says.\n\nSpecifics are checked early because **fabrication clusters wherever a claim gets specific** — a name, a date, a figure, a citation. Precision is the signal to check rather than a sign of reliability, which makes it the highest-yield check to run first.\n\nAccuracy and completeness are co-equal criteria and either could in principle be checked first. Hold the convention that puts accuracy first, because it is the order the objectives themselves state.",
+  "optionRationales": {
+   "B": "Puts reasoning before the facts it operates on.",
+   "C": "**The early-verdict trap.** Product Discernment is not the whole of Discernment. An analysis whose figures all check out can still reach a conclusion its figures do not support, and that is exactly the failure a review pack carries forward.",
+   "D": "Reaches the fitness verdict before checking whether anything the analysis was asked to cover is missing, so the verdict rests on an incomplete picture.",
+   "E": "Checks specifics before establishing what the analysis was supposed to cover, leaving nothing to assess completeness against."
+  }
+ },
+ "chi:sequencing #17": {
+  "domainId": "D6",
+  "taskId": "6.2",
+  "why": "checking what sharing an artifact exposes before external release",
+  "status": "imported",
+  "explanation": "Create, check the content, check the exposure, obtain sign-off, publish. Steps 4, 5 and 1 are **Deployment Diligence** — and step 4 is the one candidates skip, which is why the stem mentions the attached internal documents.\n\nPublishing makes an artifact reachable by anyone holding the link, and sharing can carry more than the artifact itself. Checking the exposure is a distinct act from checking the content, and it has to happen before anyone is asked to approve.",
+  "optionRationales": {
+   "A": "Publishes the link and obtains sign-off afterwards.",
+   "B": "**The premature-approval trap.** Sign-off is being given on the content alone while the exposure question is still open. What the owner is actually accountable for is what reaches the partner, which is not yet known at that point.",
+   "D": "Attempts to check the content of an artifact that has not been created.",
+   "E": "Obtains sign-off before either check has been made, so the relationship owner is approving an artefact nobody has examined."
+  }
+ },
+ "chi:sequencing #18": {
+  "domainId": "D4",
+  "taskId": "4.3",
+  "why": "ordering a workflow handover to a colleague",
+  "status": "imported",
+  "explanation": "Document the review points, document the limitations, grant access, verify they can run it, then transfer ownership.\n\nSteps 2 and 5 are the essentials of a handover under the objective on communicating Claude's value **and its limitations** to stakeholders — and note what is *not* on the list: conversation transcripts, tier comparisons, token costs. Those are development detail. What the receiving colleague needs is where the human checkpoints sit and when not to trust the thing.\n\nDocumentation precedes access so the first thing your colleague meets is a documented workflow rather than an undocumented one. Verification precedes transfer because ownership should not move until it is known to work in someone else's hands.",
+  "optionRationales": {
+   "A": "Grants access before the review checkpoints are written down, so the colleague could run a customer-facing workflow without knowing where the human checks sit.",
+   "C": "Verifies your colleague can run it before granting the access needed to run it.",
+   "D": "Asks the colleague to confirm they can run it before they have either the documentation or access to the Project.",
+   "E": "**The handover-before-verification trap.** Ownership is the irreversible step. Transferring before the colleague has run it once successfully means any problem discovered afterwards belongs to someone who has never seen it work."
+  }
+ },
+ "ray:practice-exam-03 #1": {
+  "domainId": "D2",
+  "taskId": "2.2",
+  "why": "precise uncited statistic must be validated or labeled unsupported",
+  "status": "imported"
+ },
+ "ray:practice-exam-03 #2": {
+  "domainId": "D1",
+  "taskId": "1.1",
+  "why": "prompt with role, audience, context, constraints and output format",
+  "status": "imported"
+ },
+ "ray:practice-exam-03 #3": {
+  "domainId": "D3",
+  "taskId": "3.1",
+  "why": "recurring stable report points to a Project as the entry point",
+  "status": "imported"
+ },
+ "ray:practice-exam-03 #4": {
+  "domainId": "D4",
+  "taskId": "4.2",
+  "why": "human-retained steps in a contract-review workflow",
+  "status": "imported"
+ },
+ "ray:practice-exam-03 #5": {
+  "domainId": "D6",
+  "taskId": "6.2",
+  "why": "authorization for confidential data comes before incognito persistence controls",
+  "status": "imported"
+ },
+ "ray:practice-exam-03 #6": {
+  "domainId": "D1",
+  "taskId": "1.3",
+  "why": "first-response generic output in fresh chat attributed to under-specification",
+  "status": "imported"
+ },
+ "ray:practice-exam-03 #7": {
+  "domainId": "D5",
+  "taskId": "5.1",
+  "why": "reusable ordered procedure across Projects belongs in a Skill",
+  "status": "imported"
+ },
+ "ray:practice-exam-03 #8": {
+  "domainId": "D2",
+  "taskId": "2.1",
+  "why": "completeness check separate from accuracy check",
+  "status": "imported"
+ },
+ "ray:practice-exam-03 #9": {
+  "domainId": "D1",
+  "taskId": "1.2",
+  "why": "decomposing vendor evaluation into criteria, scoring, trade-offs, recommendation",
+  "status": "imported"
+ },
+ "ray:practice-exam-03 #10": {
+  "domainId": "D4",
+  "taskId": "4.1",
+  "why": "code-executed analysis of uploaded data before synthesizing a plan",
+  "status": "imported"
+ },
+ "ray:practice-exam-03 #11": {
+  "domainId": "D3",
+  "taskId": "3.2",
+  "why": "faster tier for high-volume classification against a clear rubric",
+  "status": "imported"
+ },
+ "ray:practice-exam-03 #12": {
+  "domainId": "D6",
+  "taskId": "6.1",
+  "why": "trust checks before enabling a third-party Skill",
+  "status": "imported"
+ },
+ "ray:practice-exam-03 #13": {
+  "domainId": "D2",
+  "taskId": "2.2",
+  "why": "internal arithmetic inconsistency in a table must be reconciled",
+  "status": "imported"
+ },
+ "ray:practice-exam-03 #14": {
+  "domainId": "D5",
+  "taskId": "5.4",
+  "why": "repairing stale instruction and memory layers in a Project",
+  "status": "imported",
+  "note": "Distractor mentions a 'brand guide' that the stem never introduces; harmless but slightly odd."
+ },
+ "ray:practice-exam-03 #15": {
+  "domainId": "D4",
+  "taskId": "4.3",
+  "why": "personal Artifact turned shared operational dependency needs proper ownership",
+  "status": "imported"
+ },
+ "ray:practice-exam-03 #16": {
+  "domainId": "D1",
+  "taskId": "1.2",
+  "why": "brainstorming strategy: generate broadly, filter with constraints later",
+  "status": "imported"
+ },
+ "ray:practice-exam-03 #17": {
+  "domainId": "D3",
+  "taskId": "3.3",
+  "why": "long-session degradation fixed with a summary and fresh conversation",
+  "status": "imported"
+ },
+ "ray:practice-exam-03 #18": {
+  "domainId": "D2",
+  "taskId": "2.2",
+  "why": "quote extraction and clause citations make claims verifiable",
+  "status": "imported"
+ },
+ "ray:practice-exam-03 #19": {
+  "domainId": "D6",
+  "taskId": "6.1",
+  "why": "unreviewed benefits determinations are inappropriate for AI ownership",
+  "status": "imported"
+ },
+ "ray:practice-exam-03 #20": {
+  "domainId": "D4",
+  "taskId": "4.4",
+  "why": "credible stakeholder description: bounded tasks and retained human approval",
+  "status": "imported"
+ },
+ "ray:practice-exam-03 #21": {
+  "domainId": "D5",
+  "taskId": "5.2",
+  "why": "understanding a connector's capability boundary (read but not send)",
+  "status": "imported"
+ },
+ "ray:practice-exam-03 #22": {
+  "domainId": "D5",
+  "taskId": "5.4",
+  "why": "used-to-work degradation points to maintained configuration layers",
+  "status": "imported"
+ },
+ "ray:practice-exam-03 #23": {
+  "domainId": "D1",
+  "taskId": "1.3",
+  "why": "targeted fix of length, tone and format constraints",
+  "status": "imported"
+ },
+ "ray:practice-exam-03 #24": {
+  "domainId": "D2",
+  "taskId": "2.3",
+  "why": "regulatory output from memory needs current sources and expert review",
+  "status": "imported"
+ },
+ "ray:practice-exam-03 #25": {
+  "domainId": "D3",
+  "taskId": "3.1",
+  "why": "one-off drafting fits plain chat, optionally an Artifact",
+  "status": "imported"
+ },
+ "ray:practice-exam-03 #26": {
+  "domainId": "D4",
+  "taskId": "4.1",
+  "why": "quantifying a vague requirement during requirements analysis",
+  "status": "imported",
+  "note": "Scenario is an engineering requirement (concurrent users), a little outside the business-user framing of the 12/7 guide, but the requirements-analysis point holds."
+ },
+ "ray:practice-exam-03 #27": {
+  "domainId": "D6",
+  "taskId": "6.1",
+  "why": "drafting performance reviews is appropriate with safeguards and review",
+  "status": "imported"
+ },
+ "ray:practice-exam-03 #28": {
+  "domainId": "D5",
+  "taskId": "5.1",
+  "why": "approved policy in knowledge, evolving decisions in Project memory",
+  "status": "imported"
+ },
+ "ray:practice-exam-03 #29": {
+  "domainId": "D2",
+  "taskId": "2.2",
+  "why": "claimed action without tool evidence is a capability hallucination",
+  "status": "imported"
+ },
+ "ray:practice-exam-03 #30": {
+  "domainId": "D4",
+  "taskId": "4.3",
+  "why": "promoting a recurring manual correction into shared configuration",
+  "status": "imported"
+ },
+ "ray:practice-exam-03 #31": {
+  "domainId": "D1",
+  "taskId": "1.1",
+  "why": "prompt elements that close specification gaps: role, context, task, format",
+  "status": "imported"
+ },
+ "ray:practice-exam-03 #32": {
+  "domainId": "D3",
+  "taskId": "3.1",
+  "why": "current multi-source synthesis with citations calls for research",
+  "status": "imported"
+ },
+ "ray:practice-exam-03 #33": {
+  "domainId": "D4",
+  "taskId": "4.2",
+  "why": "which expense workflow steps are AI-executed versus human-retained",
+  "status": "imported"
+ },
+ "ray:practice-exam-03 #34": {
+  "domainId": "D6",
+  "taskId": "6.2",
+  "why": "data minimization and de-identification; incognito alone is insufficient",
+  "status": "imported"
+ },
+ "ray:practice-exam-03 #35": {
+  "domainId": "D2",
+  "taskId": "2.4",
+  "why": "frequency counts should come from code execution, not prose",
+  "status": "imported"
+ },
+ "ray:practice-exam-03 #36": {
+  "domainId": "D5",
+  "taskId": "5.3",
+  "why": "writing a testable standing instruction for consistent notes",
+  "status": "imported"
+ },
+ "ray:practice-exam-03 #37": {
+  "domainId": "D1",
+  "taskId": "1.2",
+  "why": "research-task prompting: scope, currency, citations, uncertainty flags",
+  "status": "imported"
+ },
+ "ray:practice-exam-03 #38": {
+  "domainId": "D4",
+  "taskId": "4.2",
+  "why": "reversibility, stakes and accountability as delegation criteria",
+  "status": "imported"
+ },
+ "ray:practice-exam-03 #39": {
+  "domainId": "D2",
+  "taskId": "2.2",
+  "why": "confirmation bias introduced by a leading prompt",
+  "status": "imported"
+ },
+ "ray:practice-exam-03 #40": {
+  "domainId": "D3",
+  "taskId": "3.2",
+  "why": "testing a more capable tier when a well-specified task stays shallow",
+  "status": "imported"
+ },
+ "ray:practice-exam-03 #41": {
+  "domainId": "D3",
+  "taskId": "3.1",
+  "why": "exact compound-interest calculation belongs in code execution",
+  "status": "imported"
+ },
+ "ray:practice-exam-03 #42": {
+  "domainId": "D6",
+  "taskId": "6.3",
+  "why": "policy-to-practice Diligence gap and removing friction from compliant path",
+  "status": "imported"
+ },
+ "ray:practice-exam-03 #43": {
+  "domainId": "D5",
+  "taskId": "5.1",
+  "why": "distinguishing a reusable Skill from Project-scoped configuration",
+  "status": "imported"
+ },
+ "ray:practice-exam-03 #44": {
+  "domainId": "D2",
+  "taskId": "2.3",
+  "why": "flattened iteration on high-stakes external work escalates to human review",
+  "status": "imported"
+ },
+ "ray:practice-exam-03 #45": {
+  "domainId": "D4",
+  "taskId": "4.3",
+  "why": "shared Skill removes formatting variance in a recurring report",
+  "status": "imported"
+ },
+ "ray:practice-exam-03 #46": {
+  "domainId": "D1",
+  "taskId": "1.2",
+  "why": "extract and verify a shared foundation before audience-specific drafts",
+  "status": "imported"
+ },
+ "ray:practice-exam-03 #47": {
+  "domainId": "D2",
+  "taskId": "2.4",
+  "why": "code-executed figures and Artifact deliverable for an exact report",
+  "status": "imported"
+ },
+ "ray:practice-exam-03 #48": {
+  "domainId": "D6",
+  "taskId": "6.3",
+  "why": "disclosure under uncertainty: check policy, seek guidance, prefer transparency",
+  "status": "imported"
+ },
+ "ray:practice-exam-03 #49": {
+  "domainId": "D2",
+  "taskId": "2.2",
+  "why": "prompt instructions that reduce hallucination in document-grounded work",
+  "status": "imported"
+ },
+ "ray:practice-exam-03 #50": {
+  "domainId": "D5",
+  "taskId": "5.2",
+  "why": "removing superseded policy versions and identifying the controlling source",
+  "status": "imported"
+ },
+ "ray:practice-exam-03 #51": {
+  "domainId": "D4",
+  "taskId": "4.4",
+  "why": "capability boundaries and limits stay invariant across stakeholder audiences",
+  "status": "imported"
+ },
+ "ray:practice-exam-03 #52": {
+  "domainId": "D3",
+  "taskId": "3.3",
+  "why": "gradual format loss in a long chat signals context overload",
+  "status": "imported"
+ },
+ "ray:practice-exam-03 #53": {
+  "domainId": "D1",
+  "taskId": "1.2",
+  "why": "calibrating prompting strategy to analysis versus brainstorming",
+  "status": "imported"
+ },
+ "ray:practice-exam-03 #54": {
+  "domainId": "D2",
+  "taskId": "2.1",
+  "why": "comparing candidate drafts against requirements before final editing",
+  "status": "imported"
+ },
+ "ray:practice-exam-03 #55": {
+  "domainId": "D3",
+  "taskId": "3.3",
+  "why": "what context Project conversations share and do not share",
+  "status": "imported"
+ },
+ "ray:practice-exam-03 #56": {
+  "domainId": "D6",
+  "taskId": "6.1",
+  "why": "internal third-party Skill still needs trust review for sensitive data",
+  "status": "imported"
+ },
+ "ray:practice-exam-03 #57": {
+  "domainId": "D4",
+  "taskId": "4.2",
+  "why": "consequential refund action released only after authorized human approval",
+  "status": "imported"
+ },
+ "ray:practice-exam-03 #58": {
+  "domainId": "D4",
+  "taskId": "4.3",
+  "why": "baseline measurement before optimizing a recurring workflow",
+  "status": "imported"
+ },
+ "ray:practice-exam-03 #59": {
+  "domainId": "D2",
+  "taskId": "2.3",
+  "why": "code-executed totals still need logic and source-data validation",
+  "status": "imported"
+ },
+ "ray:practice-exam-03 #60": {
+  "domainId": "D6",
+  "taskId": "6.3",
+  "why": "escalating a high-harm screening use with undefined fairness standard",
+  "status": "imported"
+ },
+ "fou:ao1-01": {
+  "domainId": "D1",
+  "taskId": "1.3",
+  "why": "generic draft traced to missing audience, purpose, facts, tone, length",
+  "status": "imported"
+ },
+ "fou:ao1-02": {
+  "domainId": "D1",
+  "taskId": "1.1",
+  "why": "prompt stating audience, format, length, priorities for an executive summary",
+  "status": "imported"
+ },
+ "fou:ao1-03": {
+  "domainId": "D1",
+  "taskId": "1.1",
+  "why": "supplying example writing as context Claude lacks for company voice",
+  "status": "imported"
+ },
+ "fou:ao1-04": {
+  "domainId": "D1",
+  "taskId": "1.1",
+  "why": "providing source material, criteria, and output format for a comparison",
+  "status": "imported"
+ },
+ "fou:ao1-05": {
+  "domainId": "D1",
+  "taskId": "1.3",
+  "why": "iterating with specific feedback in-thread rather than restarting",
+  "status": "imported"
+ },
+ "fou:ao1-06": {
+  "domainId": "D1",
+  "taskId": "1.2",
+  "why": "breaking a large launch plan into sequenced steps",
+  "status": "imported"
+ },
+ "fou:ao1-07": {
+  "domainId": "D1",
+  "taskId": "1.1",
+  "why": "specifying exact output format so results paste into a spreadsheet",
+  "status": "imported"
+ },
+ "fou:ao1-08": {
+  "domainId": "D1",
+  "taskId": "1.1",
+  "why": "stating the purpose so Claude adapts choices to the medium",
+  "status": "imported"
+ },
+ "fou:ao1-09": {
+  "domainId": "D1",
+  "taskId": "1.1",
+  "why": "explicit job criteria applied consistently with cited evidence",
+  "status": "imported"
+ },
+ "fou:ao1-10": {
+  "domainId": "D1",
+  "taskId": "1.1",
+  "why": "setting role and rules up front with an example",
+  "status": "imported"
+ },
+ "fou:ao1-11": {
+  "domainId": "D1",
+  "taskId": "1.3",
+  "why": "rewriting a vague prompt with perspective and specific outputs",
+  "status": "imported"
+ },
+ "fou:ao1-12": {
+  "domainId": "D1",
+  "taskId": "1.1",
+  "why": "structuring a long-document prompt: material first, question last",
+  "status": "imported"
+ },
+ "fou:ao1-13": {
+  "domainId": "D2",
+  "taskId": "2.2",
+  "why": "confident claim about recent event checked against current sources",
+  "status": "imported"
+ },
+ "fou:ao1-14": {
+  "domainId": "D1",
+  "taskId": "1.1",
+  "why": "context and constraints as the key prompt elements",
+  "status": "imported",
+  "note": "Stem ends with a stray ' )' after the question mark (source formatting artifact); left unchanged per brief, consider trimming at import."
+ },
+ "fou:ao1-15": {
+  "domainId": "D1",
+  "taskId": "1.2",
+  "why": "separating brainstorming from evaluation in staged prompts",
+  "status": "imported"
+ },
+ "fou:ao1-16": {
+  "domainId": "D1",
+  "taskId": "1.3",
+  "why": "attributing a summary omission and correcting it with targeted feedback",
+  "status": "imported"
+ },
+ "fou:ao1-17": {
+  "domainId": "D1",
+  "taskId": "1.3",
+  "why": "guide missing steps attributed to context Claude was never given",
+  "status": "imported"
+ },
+ "fou:ao1-18": {
+  "domainId": "D1",
+  "taskId": "1.3",
+  "why": "vague 'make this better' fixed by defining the goal",
+  "status": "imported"
+ },
+ "fou:ao1-19": {
+  "domainId": "D1",
+  "taskId": "1.1",
+  "why": "prompt supplying policy, tone, and commitment limits for drafts",
+  "status": "imported"
+ },
+ "fou:ao1-20": {
+  "domainId": "D1",
+  "taskId": "1.1",
+  "why": "template plus source transcript with flagging of unclear points",
+  "status": "imported"
+ },
+ "fou:ao1-21": {
+  "domainId": "D2",
+  "taskId": "2.2",
+  "why": "independently verifying calculated figures rather than trusting them",
+  "status": "imported",
+  "note": "Key is fine; a 12/7-style answer might prefer code-executed calculation, but none is offered so step-by-step plus spreadsheet check stays best."
+ },
+ "fou:ao1-22": {
+  "domainId": "D1",
+  "taskId": "1.3",
+  "why": "unfocused answers diagnosed as missing length and focus constraints",
+  "status": "imported"
+ },
+ "fou:ao1-23": {
+  "domainId": "D1",
+  "taskId": "1.1",
+  "why": "stating audience age and knowledge to shape a rewrite",
+  "status": "imported"
+ },
+ "fou:ao1-24": {
+  "domainId": "D1",
+  "taskId": "1.3",
+  "why": "hard-to-follow answer fixed by requesting sectioned structure",
+  "status": "imported"
+ },
+ "fou:ao1-25": {
+  "domainId": "D1",
+  "taskId": "1.1",
+  "why": "precise extraction prompt with table format and source quotes",
+  "status": "imported"
+ },
+ "fou:ao1-26": {
+  "domainId": "D1",
+  "taskId": "1.1",
+  "why": "role-play prompt with context to rehearse a negotiation",
+  "status": "imported"
+ },
+ "fou:ao1-27": {
+  "domainId": "D4",
+  "taskId": "4.3",
+  "why": "reusable template or Project instructions for a recurring weekly update",
+  "status": "imported"
+ },
+ "fou:ao1-28": {
+  "domainId": "D1",
+  "taskId": "1.3",
+  "why": "prompt asked for a list when a recommendation was needed",
+  "status": "imported"
+ },
+ "fou:ao2-01": {
+  "domainId": "D2",
+  "taskId": "2.2",
+  "why": "verifying a statistic and named study before client use",
+  "status": "imported"
+ },
+ "fou:ao2-02": {
+  "domainId": "D2",
+  "taskId": "2.2",
+  "why": "defining hallucination as confident unsupported output",
+  "status": "imported"
+ },
+ "fou:ao2-03": {
+  "domainId": "D2",
+  "taskId": "2.2",
+  "why": "checking summary faithfulness via spot checks and quoted passages",
+  "status": "imported"
+ },
+ "fou:ao2-04": {
+  "domainId": "D2",
+  "taskId": "2.2",
+  "why": "recognizing sycophantic agreement and prompting for critique",
+  "status": "imported"
+ },
+ "fou:ao2-05": {
+  "domainId": "D2",
+  "taskId": "2.1",
+  "why": "validating a formula against known answers and edge cases",
+  "status": "imported"
+ },
+ "fou:ao2-06": {
+  "domainId": "D2",
+  "taskId": "2.2",
+  "why": "signals of likely error: recency, unverified specifics",
+  "status": "imported",
+  "note": "Stem ends with a stray ' )' after the question mark (source formatting artifact); left unchanged per brief, consider trimming at import."
+ },
+ "fou:ao2-07": {
+  "domainId": "D2",
+  "taskId": "2.3",
+  "why": "scaling human review to consequence of error",
+  "status": "imported"
+ },
+ "fou:ao2-08": {
+  "domainId": "D2",
+  "taskId": "2.2",
+  "why": "misread figure caught by checking against the source",
+  "status": "imported"
+ },
+ "fou:ao2-09": {
+  "domainId": "D2",
+  "taskId": "2.1",
+  "why": "explicit criteria for consistent evaluation of options",
+  "status": "imported"
+ },
+ "fou:ao2-10": {
+  "domainId": "D2",
+  "taskId": "2.2",
+  "why": "confirming cited sources exist and support the claims",
+  "status": "imported"
+ },
+ "fou:ao2-11": {
+  "domainId": "D2",
+  "taskId": "2.1",
+  "why": "run-to-run variation means important outputs need review",
+  "status": "imported"
+ },
+ "fou:ao2-12": {
+  "domainId": "D2",
+  "taskId": "2.3",
+  "why": "people decisions need manager review and accountability",
+  "status": "imported"
+ },
+ "fou:ao2-13": {
+  "domainId": "D2",
+  "taskId": "2.1",
+  "why": "checking extraction completeness via counts, totals, spot checks",
+  "status": "imported"
+ },
+ "fou:ao2-14": {
+  "domainId": "D2",
+  "taskId": "2.2",
+  "why": "detailed but unfindable regulation as possible fabrication",
+  "status": "imported"
+ },
+ "fou:ao2-15": {
+  "domainId": "D2",
+  "taskId": "2.2",
+  "why": "asking for reasoning and uncertainty to judge reliability",
+  "status": "imported"
+ },
+ "fou:ao2-16": {
+  "domainId": "D2",
+  "taskId": "2.1",
+  "why": "FAQ judged on accuracy and clarity for its audience",
+  "status": "imported"
+ },
+ "fou:ao2-17": {
+  "domainId": "D2",
+  "taskId": "2.2",
+  "why": "self-review is not independent verification",
+  "status": "imported"
+ },
+ "fou:ao2-18": {
+  "domainId": "D2",
+  "taskId": "2.2",
+  "why": "checking theme summaries for bias against raw feedback",
+  "status": "imported"
+ },
+ "fou:ao2-19": {
+  "domainId": "D2",
+  "taskId": "2.2",
+  "why": "resolving conflicting claims with an independent reliable source",
+  "status": "imported"
+ },
+ "fou:ao2-20": {
+  "domainId": "D2",
+  "taskId": "2.3",
+  "why": "binding translation needs qualified human review",
+  "status": "imported"
+ },
+ "fou:ao2-21": {
+  "domainId": "D2",
+  "taskId": "2.2",
+  "why": "claim-level citations to make verification traceable",
+  "status": "imported"
+ },
+ "fou:ao2-22": {
+  "domainId": "D2",
+  "taskId": "2.1",
+  "why": "fair comparison of prompt outputs on same inputs and criteria",
+  "status": "imported"
+ },
+ "fou:ao2-23": {
+  "domainId": "D2",
+  "taskId": "2.3",
+  "why": "untested code reviewed and sandboxed when it touches important systems",
+  "status": "imported"
+ },
+ "fou:ao2-24": {
+  "domainId": "D2",
+  "taskId": "2.2",
+  "why": "confident wording is not evidence of accuracy",
+  "status": "imported"
+ },
+ "fou:ao2-25": {
+  "domainId": "D2",
+  "taskId": "2.1",
+  "why": "calibrating rubric grading against a hand-graded sample",
+  "status": "imported"
+ },
+ "fou:ao2-26": {
+  "domainId": "D2",
+  "taskId": "2.3",
+  "why": "source verification and expert review before sharing a report",
+  "status": "imported",
+  "note": "Stem ends with a stray ' )' after the question mark (source formatting artifact); left unchanged per brief, consider trimming at import."
+ },
+ "fou:ao2-27": {
+  "domainId": "D2",
+  "taskId": "2.2",
+  "why": "current price without a live source may be outdated",
+  "status": "imported"
+ },
+ "fou:ao2-28": {
+  "domainId": "D2",
+  "taskId": "2.1",
+  "why": "checking a chart matches its underlying data",
+  "status": "imported"
+ },
+ "fou:ao2-29": {
+  "domainId": "D2",
+  "taskId": "2.1",
+  "why": "pre-launch test set with known answers to judge quality",
+  "status": "imported"
+ },
+ "fou:ao2-30": {
+  "domainId": "D1",
+  "taskId": "1.3",
+  "why": "generic risks traced to missing project-specific context",
+  "status": "imported"
+ },
+ "fou:ao2-31": {
+  "domainId": "D2",
+  "taskId": "2.1",
+  "why": "checking summary completeness for decisions against the source",
+  "status": "imported"
+ },
+ "fou:ao2-32": {
+  "domainId": "D2",
+  "taskId": "2.3",
+  "why": "medical decisions escalated to a qualified professional",
+  "status": "imported"
+ },
+ "fou:ao2-33": {
+  "domainId": "D2",
+  "taskId": "2.2",
+  "why": "detecting internal inconsistencies with quotes and locations",
+  "status": "imported"
+ },
+ "fou:ao2-34": {
+  "domainId": "D2",
+  "taskId": "2.2",
+  "why": "bias risk when summarizing viewpoints in a debate",
+  "status": "imported"
+ },
+ "fou:ao2-35": {
+  "domainId": "D2",
+  "taskId": "2.1",
+  "why": "reviewable edit list with reasons instead of silent rewrite",
+  "status": "imported"
+ },
+ "fou:ao2-36": {
+  "domainId": "D2",
+  "taskId": "2.1",
+  "why": "small sample insufficient to judge bot reliability",
+  "status": "imported"
+ },
+ "fou:ao2-37": {
+  "domainId": "D2",
+  "taskId": "2.2",
+  "why": "tracing an attributed quote to an original source",
+  "status": "imported"
+ },
+ "fou:ao2-38": {
+  "domainId": "D2",
+  "taskId": "2.1",
+  "why": "predefined success criteria for judging fitness for purpose",
+  "status": "imported"
+ },
+ "fou:ao3-01": {
+  "domainId": "D3",
+  "taskId": "3.1",
+  "why": "picking the Claude app with Projects for a non-developer team",
+  "status": "imported"
+ },
+ "fou:ao3-02": {
+  "domainId": "D3",
+  "taskId": "3.1",
+  "why": "matching repository and terminal work to Claude Code",
+  "status": "needs-fix",
+  "note": "out of scope for 12/7: the answer is Claude Code, a developer tool that is not among the capabilities the 12/7 guide lists for Associates (chat, Projects, Artifacts, research, code-executed analysis, Skills, connectors, memory); reviewer note: Claude Code is a developer product not named in the 12/7 capability list; answerable from general knowledge, kept."
+ },
+ "fou:ao3-03": {
+  "domainId": "D3",
+  "taskId": "3.1",
+  "why": "embedding Claude in a company website requires the API",
+  "status": "needs-fix",
+  "note": "out of scope for 12/7: the answer is the Claude API / Console for building a custom product, which is developer content outside the business-user scope; reviewer note: Developer-facing (API/Console, usage-based billing in explanation); answer needs no API internals, kept but borderline for a business-user exam."
+ },
+ "fou:ao3-04": {
+  "domainId": "D3",
+  "taskId": "3.2",
+  "why": "model tiers traded against speed, cost, reasoning depth",
+  "status": "imported"
+ },
+ "fou:ao3-05": {
+  "domainId": "D3",
+  "taskId": "3.1",
+  "why": "Research for multi-source cited answers when waiting is fine",
+  "status": "imported"
+ },
+ "fou:ao3-06": {
+  "domainId": "D3",
+  "taskId": "3.1",
+  "why": "Artifacts for standalone, shareable interactive output",
+  "status": "imported"
+ },
+ "fou:ao3-07": {
+  "domainId": "D5",
+  "taskId": "5.2",
+  "why": "connector to cloud drive instead of repeated uploads",
+  "status": "imported"
+ },
+ "fou:ao3-08": {
+  "domainId": "D3",
+  "taskId": "3.1",
+  "why": "choosing an enterprise plan for admin, SSO, governance needs",
+  "status": "imported",
+  "note": "Plan/admin selection has no exact 12/7 task; 3.1 closest (6.3 governance also plausible)."
+ },
+ "fou:ao3-09": {
+  "domainId": "D3",
+  "taskId": "3.2",
+  "why": "extended thinking for complex reasoning over speed",
+  "status": "imported"
+ },
+ "fou:ao3-10": {
+  "domainId": "D5",
+  "taskId": "5.1",
+  "why": "Project knowledge plus instructions for standing catalog context",
+  "status": "imported"
+ },
+ "fou:ao3-11": {
+  "domainId": "D3",
+  "taskId": "3.1",
+  "why": "code execution on uploaded CSV for analysis and charts",
+  "status": "imported"
+ },
+ "fou:ao3-12": {
+  "domainId": "D3",
+  "taskId": "3.1",
+  "why": "high-volume nightly automation fits an API integration",
+  "status": "needs-fix",
+  "note": "out of scope for 12/7: the answer is an API integration with batch processing, which is developer content outside the business-user scope; reviewer note: Mentions API batch processing as an example; key only requires knowing automation runs on the API, kept but borderline."
+ },
+ "fou:ao3-13": {
+  "domainId": "D3",
+  "taskId": "3.2",
+  "why": "faster cheaper model when quality suffices",
+  "status": "imported"
+ },
+ "fou:ao3-14": {
+  "domainId": "D5",
+  "taskId": "5.2",
+  "why": "app access depends on enabled, authorized connectors",
+  "status": "imported"
+ },
+ "fou:ao3-15": {
+  "domainId": "D3",
+  "taskId": "3.1",
+  "why": "human-in-loop chat versus automated API workflow",
+  "status": "imported"
+ },
+ "fou:ao3-16": {
+  "domainId": "D3",
+  "taskId": "3.2",
+  "why": "balanced default model, escalating only when needed",
+  "status": "imported"
+ },
+ "fou:ao3-17": {
+  "domainId": "D3",
+  "taskId": "3.1",
+  "why": "web search and uploaded/Project documents for grounding",
+  "status": "imported",
+  "note": "Stem ends with a stray ' )' after the question mark (source formatting artifact); left unchanged per brief, consider trimming at import."
+ },
+ "fou:ao3-18": {
+  "domainId": "D6",
+  "taskId": "6.2",
+  "why": "sensitive HR data requires matching data handling and controls",
+  "status": "imported"
+ },
+ "fou:ao3-19": {
+  "domainId": "D3",
+  "taskId": "3.1",
+  "why": "Artifact for building an interactive tool without code",
+  "status": "imported"
+ },
+ "fou:ao3-20": {
+  "domainId": "D3",
+  "taskId": "3.2",
+  "why": "testing candidate models on real tasks for quality, speed, cost",
+  "status": "imported"
+ },
+ "fou:ao3-21": {
+  "domainId": "D3",
+  "taskId": "3.3",
+  "why": "Project knowledge and focused questions for oversized material",
+  "status": "imported"
+ },
+ "fou:ao3-22": {
+  "domainId": "D3",
+  "taskId": "3.1",
+  "why": "matching Claude Code/API to developers, app to analysts",
+  "status": "imported"
+ },
+ "fou:ao3-23": {
+  "domainId": "D3",
+  "taskId": "3.1",
+  "why": "web search needed for current news citations",
+  "status": "imported"
+ },
+ "fou:ao3-24": {
+  "domainId": "D3",
+  "taskId": "3.1",
+  "why": "team plan for shared Projects and central billing",
+  "status": "imported",
+  "note": "Plan selection has no exact 12/7 task; 3.1 closest."
+ },
+ "fou:ao3-25": {
+  "domainId": "D3",
+  "taskId": "3.1",
+  "why": "desktop app conveniences; same models as web",
+  "status": "imported"
+ },
+ "fou:ao3-26": {
+  "domainId": "D4",
+  "taskId": "4.3",
+  "why": "packaging a repeatable procedure as a Skill or Project instructions",
+  "status": "imported"
+ },
+ "fou:ao4-01": {
+  "domainId": "D4",
+  "taskId": "4.2",
+  "why": "picking a frequent, reviewable, low-stakes first task",
+  "status": "imported"
+ },
+ "fou:ao4-02": {
+  "domainId": "D4",
+  "taskId": "4.2",
+  "why": "piloting with success measures before redesigning a department's work",
+  "status": "imported",
+  "note": "Rollout/pilot strategy has no exact 12/7 task; 4.2 (redesigning a process around Claude) closest."
+ },
+ "fou:ao4-03": {
+  "domainId": "D4",
+  "taskId": "4.3",
+  "why": "measuring workflow efficiency against a pre-adoption baseline",
+  "status": "imported"
+ },
+ "fou:ao4-04": {
+  "domainId": "D4",
+  "taskId": "4.2",
+  "why": "placing human review before consequential use",
+  "status": "imported"
+ },
+ "fou:ao4-05": {
+  "domainId": "D4",
+  "taskId": "4.3",
+  "why": "reducing recurring fixes by improving instructions and references",
+  "status": "imported"
+ },
+ "fou:ao4-06": {
+  "domainId": "D4",
+  "taskId": "4.3",
+  "why": "shared templates and review rules for consistency across people",
+  "status": "imported",
+  "note": "Stem ends with a stray ' )' after the question mark (source formatting artifact); left unchanged per brief, consider trimming at import."
+ },
+ "fou:ao4-07": {
+  "domainId": "D4",
+  "taskId": "4.2",
+  "why": "mapping process steps to decide what Claude takes on",
+  "status": "imported"
+ },
+ "fou:ao4-08": {
+  "domainId": "D4",
+  "taskId": "4.2",
+  "why": "routing ambiguous triage cases to a human",
+  "status": "imported"
+ },
+ "fou:ao4-09": {
+  "domainId": "D6",
+  "taskId": "6.3",
+  "why": "training on prompting, verification, and data-sharing rules",
+  "status": "imported"
+ },
+ "fou:ao4-10": {
+  "domainId": "D4",
+  "taskId": "4.3",
+  "why": "fixed template and data source for a recurring weekly report",
+  "status": "imported"
+ },
+ "fou:ao4-11": {
+  "domainId": "D4",
+  "taskId": "4.2",
+  "why": "keeping high-stakes loan decisions human-retained, Claude in support role",
+  "status": "imported"
+ },
+ "fou:ao4-12": {
+  "domainId": "D4",
+  "taskId": "4.3",
+  "why": "connecting Claude to the ticketing tool to remove manual transfer",
+  "status": "imported"
+ },
+ "fou:ao4-13": {
+  "domainId": "D4",
+  "taskId": "4.2",
+  "why": "what a human-reviewed step needs: sources and flagged uncertainties",
+  "status": "imported"
+ },
+ "fou:ao4-14": {
+  "domainId": "D4",
+  "taskId": "4.2",
+  "why": "defining human review/approval points in a delegated workflow",
+  "status": "imported"
+ },
+ "fou:ao4-15": {
+  "domainId": "D4",
+  "taskId": "4.3",
+  "why": "measuring a recurring drafting workflow by outcomes versus old process",
+  "status": "imported"
+ },
+ "fou:ao4-16": {
+  "domainId": "D4",
+  "taskId": "4.2",
+  "why": "stakes and reviewability decide whether to delegate a task at all",
+  "status": "imported"
+ },
+ "fou:ao4-17": {
+  "domainId": "D4",
+  "taskId": "4.3",
+  "why": "feedback loop that improves a recurring workflow's instructions over time",
+  "status": "imported"
+ },
+ "fou:ao4-18": {
+  "domainId": "D4",
+  "taskId": "4.2",
+  "why": "designing when an assistant hands off to a human agent",
+  "status": "imported"
+ },
+ "fou:ao4-19": {
+  "domainId": "D4",
+  "taskId": "4.4",
+  "why": "establishing what Claude can reliably do via representative testing",
+  "status": "imported"
+ },
+ "fou:ao4-20": {
+  "domainId": "D4",
+  "taskId": "4.3",
+  "why": "shared prompt library for consistency across users",
+  "status": "imported"
+ },
+ "fou:ao4-21": {
+  "domainId": "D4",
+  "taskId": "4.3",
+  "why": "grounded onboarding Project reused by many staff, with human fallback",
+  "status": "imported"
+ },
+ "fou:ao4-22": {
+  "domainId": "D4",
+  "taskId": "4.3",
+  "why": "standardizing prompting and review habits for consistency across users",
+  "status": "imported"
+ },
+ "fou:ao4-23": {
+  "domainId": "D4",
+  "taskId": "4.2",
+  "why": "designing steps, responsibilities and review points for a Claude workflow",
+  "status": "imported"
+ },
+ "fou:ao4-24": {
+  "domainId": "D4",
+  "taskId": "4.2",
+  "why": "human review and escalation rules in customer communication workflow",
+  "status": "imported",
+  "note": "Stem ends with a stray ' )' artifact from the source; strip it on import."
+ },
+ "fou:ao4-25": {
+  "domainId": "D6",
+  "taskId": "6.2",
+  "why": "personal data minimization, retention and policy for call summaries",
+  "status": "imported",
+  "note": "Moved from v1.0 D4 to D6: the design concern is personal-data protection."
+ },
+ "fou:ao4-26": {
+  "domainId": "D4",
+  "taskId": "4.4",
+  "why": "setting realistic expected outcomes for a pilot via ROI inputs",
+  "status": "imported"
+ },
+ "fou:ao4-27": {
+  "domainId": "D4",
+  "taskId": "4.2",
+  "why": "automation bias: reviewers rubber-stamping drafts, over-delegation",
+  "status": "imported"
+ },
+ "fou:ao4-28": {
+  "domainId": "D4",
+  "taskId": "4.2",
+  "why": "splitting steps between Claude and humans by checkability and judgment",
+  "status": "imported"
+ },
+ "fou:ao4-29": {
+  "domainId": "D4",
+  "taskId": "4.4",
+  "why": "low adoption traced to users not seeing value for their tasks",
+  "status": "imported"
+ },
+ "fou:ao4-30": {
+  "domainId": "D4",
+  "taskId": "4.4",
+  "why": "predefined success criteria to judge pilot outcomes realistically",
+  "status": "imported"
+ },
+ "fou:ao4-31": {
+  "domainId": "D4",
+  "taskId": "4.3",
+  "why": "specified output format plus validation for a downstream handoff",
+  "status": "imported"
+ },
+ "fou:ao4-32": {
+  "domainId": "D6",
+  "taskId": "6.3",
+  "why": "legal, policy, ethics and transparency before employee monitoring",
+  "status": "imported",
+  "note": "Moved from v1.0 D4 to D6: employee monitoring is a policy/ethics/transparency question."
+ },
+ "fou:ao5-01": {
+  "domainId": "D5",
+  "taskId": "5.2",
+  "why": "curating knowledge so one current authoritative version remains",
+  "status": "imported"
+ },
+ "fou:ao5-02": {
+  "domainId": "D5",
+  "taskId": "5.3",
+  "why": "standing rules belong in Project instructions, not per-chat prompts",
+  "status": "imported"
+ },
+ "fou:ao5-03": {
+  "domainId": "D5",
+  "taskId": "5.2",
+  "why": "choosing which documents to add to Project knowledge",
+  "status": "imported"
+ },
+ "fou:ao5-04": {
+  "domainId": "D5",
+  "taskId": "5.3",
+  "why": "account-level preferences/Styles for cross-chat persistent tone",
+  "status": "imported"
+ },
+ "fou:ao5-05": {
+  "domainId": "D6",
+  "taskId": "6.2",
+  "why": "Project membership exposes confidential knowledge; check authorization",
+  "status": "imported",
+  "note": "Moved from v1.0 D5 to D6: the question is data authorization for confidential documents."
+ },
+ "fou:ao5-06": {
+  "domainId": "D5",
+  "taskId": "5.1",
+  "why": "Projects persist knowledge and instructions across chats",
+  "status": "imported"
+ },
+ "fou:ao5-07": {
+  "domainId": "D5",
+  "taskId": "5.4",
+  "why": "inconsistent answers traced to conflicting instruction and knowledge layers",
+  "status": "imported"
+ },
+ "fou:ao5-08": {
+  "domainId": "D5",
+  "taskId": "5.2",
+  "why": "ownership and scheduled review keep Project knowledge current",
+  "status": "imported"
+ },
+ "fou:ao5-09": {
+  "domainId": "D3",
+  "taskId": "3.3",
+  "why": "memory carries context across chats under user review and control",
+  "status": "imported"
+ },
+ "fou:ao5-10": {
+  "domainId": "D5",
+  "taskId": "5.2",
+  "why": "connector access follows account permissions and configured scope",
+  "status": "imported"
+ },
+ "fou:ao5-11": {
+  "domainId": "D5",
+  "taskId": "5.2",
+  "why": "curating, deduplicating and structuring Project knowledge",
+  "status": "imported",
+  "note": "Stem ends with a stray ' )' artifact from the source; strip it on import."
+ },
+ "fou:ao5-12": {
+  "domainId": "D5",
+  "taskId": "5.1",
+  "why": "task-specific procedure belongs in a Skill, not instructions",
+  "status": "imported"
+ },
+ "fou:ao5-13": {
+  "domainId": "D5",
+  "taskId": "5.3",
+  "why": "what to write in persistent Project instructions",
+  "status": "imported"
+ },
+ "fou:ao5-14": {
+  "domainId": "D5",
+  "taskId": "5.2",
+  "why": "oversized knowledge base; split into focused Projects or target documents",
+  "status": "imported"
+ },
+ "fou:ao5-15": {
+  "domainId": "D5",
+  "taskId": "5.1",
+  "why": "brand guidelines as knowledge source referenced by instructions",
+  "status": "imported"
+ },
+ "fou:ao5-16": {
+  "domainId": "D6",
+  "taskId": "6.2",
+  "why": "sensitive personal data in a widely shared Project exposes it",
+  "status": "imported",
+  "note": "Moved from v1.0 D5 to D6: the question is personal-data exposure in shared knowledge."
+ },
+ "fou:ao5-17": {
+  "domainId": "D5",
+  "taskId": "5.1",
+  "why": "configuring one Project per client",
+  "status": "imported"
+ },
+ "fou:ao5-18": {
+  "domainId": "D5",
+  "taskId": "5.3",
+  "why": "rewriting long repetitive instructions to be concise and prioritized",
+  "status": "imported"
+ },
+ "fou:ao5-19": {
+  "domainId": "D3",
+  "taskId": "3.3",
+  "why": "context does not carry across separate chats without Project or memory",
+  "status": "imported"
+ },
+ "fou:ao5-20": {
+  "domainId": "D5",
+  "taskId": "5.2",
+  "why": "documenting and validating tacit knowledge before adding to Project",
+  "status": "imported"
+ },
+ "fou:ao5-21": {
+  "domainId": "D5",
+  "taskId": "5.4",
+  "why": "ownership and change path for a shared Project configuration",
+  "status": "imported"
+ },
+ "fou:ao5-22": {
+  "domainId": "D5",
+  "taskId": "5.3",
+  "why": "required standing behavior placed in Project instructions",
+  "status": "imported"
+ },
+ "fou:ao5-23": {
+  "domainId": "D5",
+  "taskId": "5.2",
+  "why": "organizing and scoping a large policy knowledge base by team",
+  "status": "imported"
+ },
+ "fou:ao5-24": {
+  "domainId": "D5",
+  "taskId": "5.4",
+  "why": "testing instruction changes and keeping rollback copies",
+  "status": "imported"
+ },
+ "fou:ao5-25": {
+  "domainId": "D5",
+  "taskId": "5.1",
+  "why": "per-client Project with knowledge and summarizing instructions",
+  "status": "imported",
+  "note": "Stem ends with a stray ' )' artifact from the source; strip it on import."
+ },
+ "fou:ao5-26": {
+  "domainId": "D5",
+  "taskId": "5.2",
+  "why": "adding dates, attendees and decisions to knowledge documents",
+  "status": "imported"
+ },
+ "fou:ao6-01": {
+  "domainId": "D6",
+  "taskId": "6.2",
+  "why": "checking policy before pasting customer personal data",
+  "status": "imported"
+ },
+ "fou:ao6-02": {
+  "domainId": "D6",
+  "taskId": "6.3",
+  "why": "shadow AI as an organizational governance concern",
+  "status": "imported"
+ },
+ "fou:ao6-03": {
+  "domainId": "D6",
+  "taskId": "6.3",
+  "why": "reducing shadow AI with approved tool, guidelines and training",
+  "status": "imported"
+ },
+ "fou:ao6-04": {
+  "domainId": "D6",
+  "taskId": "6.3",
+  "why": "accountability stays with people who make AI-assisted decisions",
+  "status": "imported"
+ },
+ "fou:ao6-05": {
+  "domainId": "D6",
+  "taskId": "6.1",
+  "why": "hiring screening as appropriate only with human control and fairness checks",
+  "status": "imported",
+  "note": "Stem ends with a stray ' )' artifact from the source; strip it on import."
+ },
+ "fou:ao6-06": {
+  "domainId": "D6",
+  "taskId": "6.2",
+  "why": "vendor data retention and usage terms affect confidentiality",
+  "status": "imported"
+ },
+ "fou:ao6-07": {
+  "domainId": "D6",
+  "taskId": "6.3",
+  "why": "accountability and approval for content published in CEO's name",
+  "status": "imported"
+ },
+ "fou:ao6-08": {
+  "domainId": "D6",
+  "taskId": "6.1",
+  "why": "deceptive impersonation is an inappropriate, policy-violating use",
+  "status": "imported"
+ },
+ "fou:ao6-09": {
+  "domainId": "D6",
+  "taskId": "6.3",
+  "why": "contents of an organizational AI acceptable-use policy",
+  "status": "imported"
+ },
+ "fou:ao6-10": {
+  "domainId": "D6",
+  "taskId": "6.2",
+  "why": "reporting and containing an accidental personal data exposure",
+  "status": "imported"
+ },
+ "fou:ao6-11": {
+  "domainId": "D6",
+  "taskId": "6.3",
+  "why": "IP and licensing diligence before commercial use of generated content",
+  "status": "imported",
+  "stem": "A team wants to use Claude-generated text and charts in a commercial product. Which consideration applies?",
+  "note": "fact-check edit: stem said \"images and text\"; Claude does not generate photos or illustrations (https://support.claude.com/en/articles/9002504), so it now says \"text and charts\"; key unchanged"
+ },
+ "fou:ao6-12": {
+  "domainId": "D6",
+  "taskId": "6.3",
+  "why": "defining responsible use: lawful, fair, transparent, overseen",
+  "status": "imported"
+ },
+ "fou:ao6-13": {
+  "domainId": "D6",
+  "taskId": "6.1",
+  "why": "assessing whether a use case is regulated high-risk before deploying",
+  "status": "imported"
+ },
+ "fou:ao6-14": {
+  "domainId": "D6",
+  "taskId": "6.1",
+  "why": "fake customer reviews are an inappropriate deceptive use",
+  "status": "imported"
+ },
+ "fou:ao6-15": {
+  "domainId": "D6",
+  "taskId": "6.3",
+  "why": "records of AI use for accountability and audit",
+  "status": "imported"
+ },
+ "fou:ao6-16": {
+  "domainId": "D6",
+  "taskId": "6.3",
+  "why": "correcting biased wording and updating guidance",
+  "status": "imported"
+ },
+ "fou:ao6-17": {
+  "domainId": "D6",
+  "taskId": "6.3",
+  "why": "transparency and disclosure of AI use to customers",
+  "status": "imported"
+ },
+ "fou:ao6-18": {
+  "domainId": "D6",
+  "taskId": "6.2",
+  "why": "client confidential code pasted into personal account breaches controls",
+  "status": "imported"
+ },
+ "fou:ao6-19": {
+  "domainId": "D6",
+  "taskId": "6.1",
+  "why": "provider usage policy defines prohibited uses businesses must respect",
+  "status": "imported"
+ },
+ "fou:ao6-20": {
+  "domainId": "D6",
+  "taskId": "6.1",
+  "why": "risk assessment factors for a new use case",
+  "status": "imported"
+ },
+ "fou:ao6-21": {
+  "domainId": "D6",
+  "taskId": "6.3",
+  "why": "ownership and risk-based review as governance controls",
+  "status": "imported",
+  "note": "Stem ends with a stray ' )' artifact from the source; strip it on import."
+ },
+ "fou:ao6-22": {
+  "domainId": "D6",
+  "taskId": "6.1",
+  "why": "possibly unlawful task needs expert legal check, not Claude's view",
+  "status": "imported"
+ },
+ "fou:ao6-23": {
+  "domainId": "D6",
+  "taskId": "6.3",
+  "why": "admin controls used to enforce organizational AI policy",
+  "status": "imported"
+ },
+ "fou:ao6-24": {
+  "domainId": "D6",
+  "taskId": "6.1",
+  "why": "decisions about individuals need safeguards and human oversight",
+  "status": "imported"
+ },
+ "fou:ao6-25": {
+  "domainId": "D6",
+  "taskId": "6.3",
+  "why": "consulting policy owners when unsure if a use is allowed",
+  "status": "imported"
+ },
+ "fou:ao6-26": {
+  "domainId": "D6",
+  "taskId": "6.2",
+  "why": "health data rules, approved tools and clinical review",
+  "status": "imported"
+ },
+ "fou:ao6-27": {
+  "domainId": "D6",
+  "taskId": "6.1",
+  "why": "more autonomous, consequential uses need stronger safeguards",
+  "status": "imported"
+ },
+ "fou:ao6-28": {
+  "domainId": "D6",
+  "taskId": "6.3",
+  "why": "diligence: expert verification and honesty before using AI training material",
+  "status": "imported"
+ },
+ "fou:ao6-29": {
+  "domainId": "D6",
+  "taskId": "6.3",
+  "why": "incident reporting process as governance mechanism",
+  "status": "imported"
+ },
+ "fou:ao6-30": {
+  "domainId": "D6",
+  "taskId": "6.1",
+  "why": "targeting on sensitive inferences needs legal and ethical review",
+  "status": "imported"
+ },
+ "fou:ao7-01": {
+  "domainId": "D3",
+  "taskId": "3.3",
+  "why": "long chat degrading; summarize and restart in a fresh chat",
+  "status": "imported"
+ },
+ "fou:ao7-02": {
+  "domainId": "D1",
+  "taskId": "1.2",
+  "why": "truncated long output handled with a follow-up to continue",
+  "status": "imported"
+ },
+ "fou:ao7-03": {
+  "domainId": "D1",
+  "taskId": "1.3",
+  "why": "over-cautious refusal fixed by adding missing legitimate context",
+  "status": "imported"
+ },
+ "fou:ao7-04": {
+  "domainId": "D5",
+  "taskId": "5.2",
+  "why": "curating oversized upload by splitting or extracting relevant parts",
+  "status": "imported"
+ },
+ "fou:ao7-05": {
+  "domainId": "D1",
+  "taskId": "1.3",
+  "why": "generic answers fixed by explicitly pointing prompt to the source",
+  "status": "imported"
+ },
+ "fou:ao7-06": {
+  "domainId": "D5",
+  "taskId": "5.4",
+  "why": "connector failure traced to expired authorization; reauthorize",
+  "status": "imported"
+ },
+ "fou:ao7-07": {
+  "domainId": "D4",
+  "taskId": "4.3",
+  "why": "shared tested template for consistency across team members",
+  "status": "imported"
+ },
+ "fou:ao7-08": {
+  "domainId": "D3",
+  "taskId": "3.2",
+  "why": "turning off extended thinking or faster model for simple tasks",
+  "status": "imported"
+ },
+ "fou:ao7-09": {
+  "domainId": "D1",
+  "taskId": "1.3",
+  "why": "unwanted tables traced to unspecified output format",
+  "status": "imported"
+ },
+ "fou:ao7-10": {
+  "domainId": "D1",
+  "taskId": "1.3",
+  "why": "testing prompt on varied inputs and refining where it fails",
+  "status": "imported"
+ },
+ "fou:ao7-11": {
+  "domainId": "D1",
+  "taskId": "1.3",
+  "why": "wrong response language fixed by specifying it explicitly",
+  "status": "imported"
+ },
+ "fou:ao7-12": {
+  "domainId": "D1",
+  "taskId": "1.3",
+  "why": "misread values traced to poor input; supply clearer image or data",
+  "status": "imported"
+ },
+ "fou:ao7-13": {
+  "domainId": "D1",
+  "taskId": "1.3",
+  "why": "overlong answers fixed by length constraint and audience",
+  "status": "imported",
+  "note": "Stem ends with a stray ' )' artifact from the source; strip it on import."
+ },
+ "fou:ao7-14": {
+  "domainId": "D3",
+  "taskId": "3.2",
+  "why": "working within plan usage limits; efficient use versus higher plan",
+  "status": "needs-fix",
+  "note": "out of scope for 12/7: the item turns on plan usage limits and upgrading plans, which change often and are close to the figure recall the guide excludes; reviewer note: Topic (plan usage limits, upgrading plans) sits at the edge of the 12/7 scope; no figure recall is needed, so kept, but consider dropping if usage-limit items are unwanted."
+ },
+ "fou:ao7-15": {
+  "domainId": "D1",
+  "taskId": "1.3",
+  "why": "ambiguity resolved with clarifying questions instead of repeated guesses",
+  "status": "imported"
+ },
+ "fou:ao7-16": {
+  "domainId": "D4",
+  "taskId": "4.3",
+  "why": "streamlining bottlenecks in a recurring workflow",
+  "status": "imported"
+ },
+ "fou:ao7-17": {
+  "domainId": "D2",
+  "taskId": "2.2",
+  "why": "answer contradicts uploaded source; check against passage and verify",
+  "status": "imported"
+ },
+ "fou:ao7-18": {
+  "domainId": "D4",
+  "taskId": "4.3",
+  "why": "saving a multi-step workflow as template, Project or Skill",
+  "status": "imported"
+ },
+ "fou:ao7-19": {
+  "domainId": "D5",
+  "taskId": "5.4",
+  "why": "retrieval failure traced to missing, unreadable or stale knowledge file",
+  "status": "imported"
+ },
+ "fou:ao7-20": {
+  "domainId": "D4",
+  "taskId": "4.3",
+  "why": "stable example set to compare prompt versions for a recurring task",
+  "status": "imported"
+ },
+ "fou:ao7-21": {
+  "domainId": "D1",
+  "taskId": "1.3",
+  "why": "iterate on a broken Artifact with error details rather than restart",
+  "status": "imported"
+ },
+ "fou:ao7-22": {
+  "domainId": "D1",
+  "taskId": "1.1",
+  "why": "including example outputs in the prompt improves quality",
+  "status": "imported"
+ },
+ "ame:practice-questions #2": {
+  "domainId": "D2",
+  "taskId": "2.2",
+  "why": "unsourced plausible figures must be verified against an authoritative source",
+  "status": "imported",
+  "explanation": "Unsourced quantitative claims are a classic hallucination surface; the professional move is verification against an authoritative source, keeping what survives. Plausibility is not accuracy, deleting everything discards genuinely verifiable material, and consistency across regenerations does not establish truth."
+ },
+ "ame:practice-questions #3": {
+  "domainId": "D1",
+  "taskId": "1.3",
+  "why": "fixing a structure and tone miss by adding missing specification",
+  "status": "imported",
+  "explanation": "Structure, explicit constraints, and an example of the target format are the most effective fixes for a formatting and tone miss. Re-rolling leaves the deficiency in place, a larger model does not learn unstated requirements, and over-fragmentation destroys coherence."
+ },
+ "ame:practice-questions #4": {
+  "domainId": "D1",
+  "taskId": "1.2",
+  "why": "breaking a vague compound request into staged steps",
+  "status": "imported",
+  "explanation": "Decomposition turns a vague compound request into a sequence of verifiable steps, each with a concrete output. Vague intensifiers do not add structure, repetition multiplies the vagueness, and more input without more structure usually worsens focus."
+ },
+ "ame:practice-questions #6": {
+  "domainId": "D4",
+  "taskId": "4.3",
+  "why": "durable recurring monthly close run inside a configured Project",
+  "status": "imported",
+  "explanation": "Durable, repeated workflows belong in a Project where instructions and knowledge persist and improve. Re-pasting monthly rebuilds context by hand every time, full autonomy over financial figures without review ignores appropriate-use judgment, and spellchecking forfeits the actual value."
+ },
+ "ame:practice-questions #7": {
+  "domainId": "D4",
+  "taskId": "4.2",
+  "why": "mapping which onboarding steps Claude can do versus humans retain",
+  "status": "imported",
+  "explanation": "The Associate's core skill is translating a business ask into a realistic division of labor: where Claude adds value, where humans stay, and what the limits are. Unqualified yes and unqualified no both skip the analysis, and Anthropic support does not know your process."
+ },
+ "ame:practice-questions #8": {
+  "domainId": "D5",
+  "taskId": "5.2",
+  "why": "replacing an outdated handbook to keep Project knowledge current",
+  "status": "imported",
+  "explanation": "Project knowledge is maintained, not self-updating; stale sources are a quality defect the configurer owns. Claude does not fetch your internal documents on its own, keeping both versions invites contradictory answers, and pushing the burden onto every user is not maintenance."
+ },
+ "ame:practice-questions #10": {
+  "domainId": "D5",
+  "taskId": "5.4",
+  "why": "regression after new Project documents; attribute to the knowledge layer",
+  "status": "imported",
+  "explanation": "The change that coincided with the regression is the first suspect: new knowledge can crowd out or conflict with the relevant sources. Rewriting the prompt, upgrading the model, or rebuilding everything all treat symptoms before diagnosing the actual change."
+ },
+ "ame:practice-questions #11": {
+  "domainId": "D2",
+  "taskId": "2.1",
+  "why": "keeping a declared gap rather than hiding incompleteness",
+  "status": "needs-fix",
+  "explanation": "A declared gap is information: it tells the reader where the analysis is thin. Deleting it hides a limitation, an unmarked estimate manufactures data, and pressing the model to fill the cell invites fabrication rather than retrieval.",
+  "note": "explanation contradicts the key: it says an \"unmarked estimate manufactures data\" while the keyed option marks the figure as approximate; reconcile the explanation with the key"
+ },
+ "ame:practice-questions #12": {
+  "domainId": "D2",
+  "taskId": "2.2",
+  "why": "inconsistent figures across runs signal ungrounded claims needing source check",
+  "status": "imported",
+  "explanation": "Disagreement between runs shows the figure is not grounded in a reliable source, so neither is established. Preferring the larger number is arbitrary, averaging treats two unverified numbers as measurements, and context length is unrelated to whether the figure is true."
+ },
+ "ame:practice-questions #13": {
+  "domainId": "D2",
+  "taskId": "2.1",
+  "why": "checking extraction completeness against the source",
+  "status": "imported",
+  "explanation": "Extraction fails by omission more often than by error, and a tidy output gives no signal about completeness. Formatting is cosmetic, self-report is not evidence, and temperature changes phrasing rather than recall."
+ },
+ "ame:practice-questions #14": {
+  "domainId": "D2",
+  "taskId": "2.2",
+  "why": "resolving a summary conflict by checking the source passage",
+  "status": "imported",
+  "explanation": "The disagreement is resolvable by returning to the passage in question, which settles it on evidence. Deferring either way decides without checking, and canvassing opinion substitutes plausibility for the source."
+ },
+ "ame:practice-questions #15": {
+  "domainId": "D2",
+  "taskId": "2.2",
+  "why": "treating unsourced reasoning as hypothesis requiring source verification",
+  "status": "imported",
+  "explanation": "Unsourced reasoning is a starting point, useful for structuring an enquiry but not for deciding. Internal consistency is not accuracy, discarding it overlooks that the reasoning may still be useful, and citations produced on demand need the same verification as the claim."
+ },
+ "ame:practice-questions #16": {
+  "domainId": "D4",
+  "taskId": "4.3",
+  "why": "one maintained deliverable definition keeps a recurring workflow consistent",
+  "status": "imported",
+  "explanation": "A stable, maintained definition of the deliverable is what keeps output consistent as people and inputs change. Model size does not fix an undefined task, higher frequency multiplies an unclear output, and per-person prompts guarantee drift."
+ },
+ "ame:practice-questions #17": {
+  "domainId": "D4",
+  "taskId": "4.2",
+  "why": "accountable escalation decision stays with humans",
+  "status": "imported",
+  "explanation": "The escalation decision carries accountability and depends on relationships and context the model does not hold. Drafting, reformatting, and extraction are all bounded tasks with checkable output."
+ },
+ "ame:practice-questions #18": {
+  "domainId": "D4",
+  "taskId": "4.3",
+  "why": "shared prompt fails for other users due to unstated context",
+  "status": "imported",
+  "explanation": "One person succeeding with the same prompt usually means they are contributing unstated context, such as knowing which file to attach or what good looks like. A model change does not supply missing context, the task is not unsuitable since it clearly works, and input length is a symptom rather than a cause."
+ },
+ "ame:practice-questions #19": {
+  "domainId": "D4",
+  "taskId": "4.2",
+  "why": "human approval for irreversible or externally consequential actions",
+  "status": "imported",
+  "explanation": "Approval earns its cost where a mistake is expensive or hard to undo. Blanket approval and blanket removal both ignore the specific risk, and a time-based rule removes the check regardless of what the action does."
+ },
+ "ame:practice-questions #20": {
+  "domainId": "D6",
+  "taskId": "6.2",
+  "why": "anonymising customer data before using it in a prompt",
+  "status": "imported",
+  "explanation": "Working on anonymised data and reattaching identifiers afterwards achieves the task without exposing the personal data. Assumptions about storage are not a control, an instruction to the model is not a safeguard, and deleting afterwards does not undo the disclosure."
+ },
+ "ame:practice-questions #21": {
+  "domainId": "D6",
+  "taskId": "6.3",
+  "why": "prompt instructions are not enforceable controls; governance outside the prompt",
+  "status": "imported",
+  "explanation": "Prompt instructions influence behavior and are not guarantees, so anything that must hold is enforced in the surrounding system. Placement and repetition change the strength of the steer, not its nature, and treating it as enforcement is the error the question tests."
+ },
+ "ame:practice-questions #22": {
+  "domainId": "D6",
+  "taskId": "6.3",
+  "why": "reviewer stays accountable for a filed regulated document",
+  "status": "imported",
+  "explanation": "Accountability sits with the person who files, and the tool used does not transfer it. Policy compliance, prompt content, and version records are all reasonable practices that do not replace responsibility for the document."
+ },
+ "ame:practice-questions #23": {
+  "domainId": "D6",
+  "taskId": "6.3",
+  "why": "when disclosure of AI assistance is warranted",
+  "status": "imported",
+  "explanation": "Disclosure matters where provenance would change how a reader weighs the work. A universal rule makes the signal meaningless, and confining it to external publication or written policy misses internal cases where it genuinely matters."
+ },
+ "ame:practice-questions #24": {
+  "domainId": "D1",
+  "taskId": "1.3",
+  "why": "fixing overlong output with a concrete length constraint",
+  "status": "imported",
+  "explanation": "Concrete limits are checkable and reproducible in a way that adjectives are not. “Be concise” is interpreted differently each run, summarising afterwards adds a step and a second failure point, and a smaller model trades accuracy for brevity."
+ },
+ "ame:practice-questions #25": {
+  "domainId": "D1",
+  "taskId": "1.1",
+  "why": "specifying output format with a filled example",
+  "status": "imported",
+  "explanation": "An example specifies the target unambiguously and is the strongest available signal for format. Prose description leaves room for interpretation, a vague request leaves more, and generating twice does not define the target at all."
+ },
+ "ame:practice-questions #26": {
+  "domainId": "D1",
+  "taskId": "1.2",
+  "why": "splitting an overloaded prompt into checked stages",
+  "status": "imported",
+  "explanation": "Splitting the work reduces how much must hold at once and gives a checkpoint between stages. Emphasis, ordering, and a meta-rule all leave the same load in a single step."
+ },
+ "ame:practice-questions #27": {
+  "domainId": "D1",
+  "taskId": "1.1",
+  "why": "stating purpose and criteria in a review prompt",
+  "status": "imported",
+  "explanation": "Purpose and criteria tell the model what to look for, which is what a review depends on. Thoroughness is unmeasurable, extra documents add noise without criteria, and formatting shapes presentation rather than substance."
+ },
+ "ame:practice-questions #28": {
+  "domainId": "D3",
+  "taskId": "3.2",
+  "why": "choosing a model by reliable long-document reasoning over cost or speed",
+  "status": "imported",
+  "explanation": "The binding constraint is reliable comprehension across a long document, which is what the choice must satisfy. Cost and speed matter only among models that can do the task, and splitting risks losing the cross-document reasoning the question needs."
+ },
+ "ame:practice-questions #29": {
+  "domainId": "D3",
+  "taskId": "3.1",
+  "why": "Project for exploratory human work versus system integration",
+  "status": "imported",
+  "note": "Mentions an API integration as the contrast; answerable by judgement without API knowledge, so kept.",
+  "explanation": "Projects suit human, iterative work where the context is curated and reused by people. High volume, programmatic handoff, and scheduling all describe system integration, which is what the API is for."
+ },
+ "ame:practice-questions #30": {
+  "domainId": "D3",
+  "taskId": "3.2",
+  "why": "rule out prompt causes before upgrading model tier",
+  "status": "imported",
+  "explanation": "Inconsistency usually traces to an underspecified task or variable inputs, which a larger model does not fix. Cost, availability, and speed are inputs to a decision that has not yet been shown to be the right one."
+ },
+ "ame:practice-questions #31": {
+  "domainId": "D5",
+  "taskId": "5.1",
+  "why": "what belongs in Project knowledge versus per-request prompts",
+  "status": "imported",
+  "explanation": "Project knowledge holds what recurs, so each conversation starts from the same base. Today's question, a single formatting preference, and a one-off document all belong in the prompt that needs them."
+ },
+ "ame:practice-questions #32": {
+  "domainId": "D5",
+  "taskId": "5.4",
+  "why": "Project answers degrade from accumulated overlapping knowledge",
+  "status": "imported",
+  "explanation": "Accumulated, unmaintained knowledge dilutes retrieval, and the symptom is exactly this drift toward vagueness. A version change is unrelated to what was added, and both too few documents and overly specific prompts contradict the described trend."
+ },
+ "ame:practice-questions #33": {
+  "domainId": "D5",
+  "taskId": "5.2",
+  "why": "Project knowledge must be deliberately maintained as sources change",
+  "status": "imported",
+  "explanation": "Project knowledge is a curated copy and stays as accurate as the person maintaining it. It does not sync, waiting for visible errors means acting after the damage, and periodic rebuilds are wasteful and still unscheduled against real change."
+ },
+ "ame:practice-questions #34": {
+  "domainId": "D5",
+  "taskId": "5.4",
+  "why": "degraded established workflow: identify which layer changed first",
+  "status": "imported",
+  "explanation": "A working system that degrades points to a change, and identifying it is faster and safer than rebuilding. Rewriting, switching models, and adding context all alter the system before the cause is known."
+ },
+ "ame:practice-questions #35": {
+  "domainId": "D4",
+  "taskId": "4.3",
+  "why": "making a recurring process efficient by locating the real bottleneck",
+  "status": "imported",
+  "explanation": "Locating the actual delay comes before optimising anything, and in practice the surrounding steps often dominate. Changing the model or the prompt assumes the model is the bottleneck, and abandoning discards a process that already produces acceptable output."
+ },
+ "ame:mock-exam-1 #2": {
+  "domainId": "D1",
+  "taskId": "1.1",
+  "why": "role, audience, structure and length constraints in a prompt",
+  "status": "imported",
+  "note": "Source explanation appears truncated after the first distractor sentence; only the letter was removed.",
+  "explanation": "Role, audience, explicit structure, and length constraints are what turn a vague request into a usable draft. Intensifiers like \"detailed and thorough\" add no structure"
+ },
+ "ame:mock-exam-1 #4": {
+  "domainId": "D5",
+  "taskId": "5.4",
+  "why": "outdated answers traced to stale Project knowledge",
+  "status": "imported"
+ },
+ "ame:mock-exam-1 #6": {
+  "domainId": "D1",
+  "taskId": "1.3",
+  "why": "repeated format miss fixed by stating the format explicitly",
+  "status": "imported"
+ },
+ "ame:mock-exam-1 #7": {
+  "domainId": "D2",
+  "taskId": "2.2",
+  "why": "specific consequential numbers, dates, citations need verification",
+  "status": "imported"
+ },
+ "ame:mock-exam-1 #8": {
+  "domainId": "D4",
+  "taskId": "4.4",
+  "why": "telling a manager realistically what Claude can and cannot do",
+  "status": "imported"
+ },
+ "ame:mock-exam-1 #9": {
+  "domainId": "D5",
+  "taskId": "5.3",
+  "why": "shared conventions in Project instructions, specifics in the prompt",
+  "status": "imported"
+ },
+ "ame:mock-exam-1 #10": {
+  "domainId": "D2",
+  "taskId": "2.1",
+  "why": "omission is a completeness failure found only via the source",
+  "status": "imported"
+ },
+ "ame:mock-exam-1 #11": {
+  "domainId": "D5",
+  "taskId": "5.4",
+  "why": "regression after adding documents; investigate the knowledge layer",
+  "status": "imported"
+ },
+ "ame:mock-exam-1 #12": {
+  "domainId": "D3",
+  "taskId": "3.1",
+  "why": "choosing a Project over one-off chat for recurring structured work",
+  "status": "imported"
+ },
+ "ame:mock-exam-1 #13": {
+  "domainId": "D2",
+  "taskId": "2.3",
+  "why": "customer-facing output needs verification and second-person review",
+  "status": "imported"
+ },
+ "ame:mock-exam-1 #14": {
+  "domainId": "D4",
+  "taskId": "4.2",
+  "why": "prompting Claude to redesign a process, not just speed it",
+  "status": "imported"
+ },
+ "ame:mock-exam-1 #15": {
+  "domainId": "D6",
+  "taskId": "6.3",
+  "why": "recognising a system integration request is outside your scope",
+  "status": "imported",
+  "note": "Explanation references other certification tracks (Developer/Architect); fine as a scope boundary, but D6 mapping is a judgement call (could be 4.4)."
+ },
+ "ame:mock-exam-2 #1": {
+  "domainId": "D2",
+  "taskId": "2.2",
+  "why": "agreement with expectation is not evidence of accuracy",
+  "status": "imported",
+  "explanation": "Agreement with what you already believed is the easiest error to miss, since nothing prompts a check. Neither confirmation, rewording, nor an assumption about retrieval establishes that the claim is true"
+ },
+ "ame:mock-exam-2 #2": {
+  "domainId": "D2",
+  "taskId": "2.2",
+  "why": "self-check is not independent confirmation",
+  "status": "imported",
+  "explanation": "Self-review is not an independent source and cannot establish correctness. Detail and model choice do not make a self-check independent"
+ },
+ "ame:mock-exam-2 #3": {
+  "domainId": "D2",
+  "taskId": "2.2",
+  "why": "unverifiable figure removed and labelled before circulation",
+  "status": "imported",
+  "explanation": "An unverifiable claim should not be presented as fact, and a labeled gap is honest. A blanket disclaimer does not address the specific figure, an unfounded estimate misrepresents it, and a citation produced on demand needs the same verification"
+ },
+ "ame:mock-exam-2 #4": {
+  "domainId": "D4",
+  "taskId": "4.2",
+  "why": "delegating bounded drafting while accountable decisions stay human",
+  "status": "imported",
+  "explanation": "Drafting from agreed inputs is bounded and checkable. Approval, sign-off, and the decision about what to investigate all carry accountability"
+ },
+ "ame:mock-exam-2 #5": {
+  "domainId": "D4",
+  "taskId": "4.2",
+  "why": "redesigning workflow so output fits where work happens",
+  "status": "imported",
+  "explanation": "Adoption usually fails on fit with the existing process rather than on output quality. Model and prompt length address quality that is already acceptable, and training treats a symptom"
+ },
+ "ame:mock-exam-2 #6": {
+  "domainId": "D6",
+  "taskId": "6.2",
+  "why": "anonymised free text can still identify people",
+  "status": "imported",
+  "explanation": "Removing names does not remove identifying detail from free text, which is why a review step remains. Treating anonymisation as complete is the error tested, and neither storage assumptions nor reliability is the governance issue here"
+ },
+ "ame:mock-exam-2 #7": {
+  "domainId": "D6",
+  "taskId": "6.3",
+  "why": "accountable owner decides if output is fit to send",
+  "status": "imported",
+  "explanation": "Accountability for the outgoing communication decides the question. Prompt authorship is incidental, self-assessment is not independent, and prior approval of a workflow does not review this instance"
+ },
+ "ame:mock-exam-2 #8": {
+  "domainId": "D1",
+  "taskId": "1.3",
+  "why": "attributing quality drop to dilution in much longer input",
+  "status": "imported",
+  "explanation": "Dilution across a much longer input is the usual cause of this pattern. The model has not changed, prompt length is not the variable that changed, and length alone is not determinative"
+ },
+ "ame:mock-exam-2 #9": {
+  "domainId": "D4",
+  "taskId": "4.3",
+  "why": "fixed prompt and output structure for consistency across many runs",
+  "status": "imported",
+  "explanation": "Consistency across a set comes from holding the instruction and the output shape constant. Model size does not create consistency, one long conversation invites drift, and sampling is a review policy rather than a design"
+ },
+ "ame:mock-exam-2 #10": {
+  "domainId": "D3",
+  "taskId": "3.2",
+  "why": "smallest sufficient tier for simple, latency-bound work",
+  "status": "imported",
+  "explanation": "With a hard latency requirement and a simple task, the smallest sufficient model is the fit. The most capable model spends latency for accuracy that is not needed, batching breaks interactivity, and more context adds cost and time"
+ },
+ "ame:mock-exam-2 #11": {
+  "domainId": "D3",
+  "taskId": "3.2",
+  "why": "benchmarks don't replace evaluating models on your own task",
+  "status": "imported",
+  "explanation": "Benchmarks indicate general capability and cannot stand in for measurement on the actual task. Treating them as predictive or irrelevant are both wrong, and they do not set price"
+ },
+ "ame:mock-exam-2 #12": {
+  "domainId": "D5",
+  "taskId": "5.2",
+  "why": "duplicated knowledge copies drift and diverge",
+  "status": "imported",
+  "explanation": "Duplicated knowledge diverges as each copy is maintained separately, producing inconsistent answers. Storage and speed are minor, and projects do not leak into one another"
+ },
+ "ame:mock-exam-2 #13": {
+  "domainId": "D5",
+  "taskId": "5.1",
+  "why": "configuring a Project with only what each run needs",
+  "status": "imported",
+  "explanation": "A deliberate, minimal base keeps retrieval sharp and is maintainable. Uploading everything and accumulating without review both dilute, and instruction length is not the question"
+ },
+ "ame:mock-exam-2 #14": {
+  "domainId": "D5",
+  "taskId": "5.4",
+  "why": "reproducing a reported failure by gathering prompt, inputs, configuration",
+  "status": "imported",
+  "explanation": "Reproduction depends on the exact conditions, and gathering them is the only way to diagnose. Dismissing the report discards the signal, and a model change or a warning acts before the cause is known"
+ },
+ "ame:mock-exam-2 #15": {
+  "domainId": "D1",
+  "taskId": "1.3",
+  "why": "tolerating run-to-run variation with tighter task constraints",
+  "status": "imported",
+  "explanation": "Generation is not deterministic, so the design must tolerate variation within acceptable bounds. Treating it as breakage misreads normal behavior, a universal temperature rule is too blunt, and input length is unrelated"
+ },
+ "ame:mock-exam-3 #1": {
+  "domainId": "D2",
+  "taskId": "2.2",
+  "why": "one verified claim does not verify the others",
+  "status": "imported",
+  "explanation": "Verification does not generalise from one claim to the others. Treating it as a proxy for the whole is the error tested, and naming a source does not verify the remaining claims"
+ },
+ "ame:mock-exam-3 #2": {
+  "domainId": "D6",
+  "taskId": "6.1",
+  "why": "reading a refusal as a policy or capability limit",
+  "status": "imported",
+  "note": "Source tags Output Evaluation; mapped to 6.1 because the item is about reading a refusal as a policy/limit signal.",
+  "explanation": "A refusal with a reason is a signal about the task, not an obstacle to route around. Working around it ignores the reason, and neither prompt length nor model choice is indicated"
+ },
+ "ame:mock-exam-3 #3": {
+  "domainId": "D2",
+  "taskId": "2.2",
+  "why": "retrieve and read supporting passages to verify a conclusion",
+  "status": "imported",
+  "explanation": "Retrieving the evidence and reading it keeps the judgment with you. A summary and a direct verdict hand the judgment to the model, and a confidence score is not evidence"
+ },
+ "ame:mock-exam-3 #4": {
+  "domainId": "D4",
+  "taskId": "4.2",
+  "why": "question whether a process is needed before automating it",
+  "status": "imported",
+  "explanation": "Automating unnecessary work makes waste faster. Proceeding regardless skips the question, and redistributing it does not address whether it is needed"
+ },
+ "ame:mock-exam-3 #5": {
+  "domainId": "D4",
+  "taskId": "4.2",
+  "why": "introduce Claude with a bounded, checkable step first",
+  "status": "imported",
+  "explanation": "A bounded first step produces evidence and trust cheaply. Full automation first risks everything at once, the hardest step is the least likely to succeed early, and uncoordinated adoption produces drift"
+ },
+ "ame:mock-exam-3 #6": {
+  "domainId": "D6",
+  "taskId": "6.2",
+  "why": "data policy applies to submitting customer email content",
+  "status": "imported",
+  "explanation": "Submitting the content is the act the policy governs. Framing it as summarising or by where the output goes misreads the policy, and it is not limited to named individuals"
+ },
+ "ame:mock-exam-3 #7": {
+  "domainId": "D6",
+  "taskId": "6.3",
+  "why": "refusing to misrepresent AI output as human-written",
+  "status": "imported",
+  "explanation": "Actively misrepresenting provenance is the issue, and it belongs to the person accountable for the relationship. Editing and internal records do not make the representation true, and quality is not the point"
+ },
+ "ame:mock-exam-3 #8": {
+  "domainId": "D1",
+  "taskId": "1.3",
+  "why": "missing recommendation traced to unstated output requirement",
+  "status": "imported",
+  "explanation": "Output shape follows the instruction, and no decision was requested. Incapability is not the issue, and neither temperature nor input length determines whether a recommendation is given"
+ },
+ "ame:mock-exam-3 #9": {
+  "domainId": "D1",
+  "taskId": "1.1",
+  "why": "naming the audience and their prior knowledge",
+  "status": "imported",
+  "explanation": "Naming the reader and their prior knowledge is what calibrates level. Clarity, length, and vocabulary are consequences rather than the instruction"
+ },
+ "ame:mock-exam-3 #10": {
+  "domainId": "D3",
+  "taskId": "3.2",
+  "why": "matching model tier to task complexity and cost",
+  "status": "imported",
+  "explanation": "Fit-to-task is the principle, and simple work does not benefit from extra capability. Capability is not free, larger models are not less accurate on simple tasks, and manual work is not the alternative"
+ },
+ "ame:mock-exam-3 #11": {
+  "domainId": "D3",
+  "taskId": "3.1",
+  "why": "interface/capability choice matters more than model when context is bottleneck",
+  "status": "imported",
+  "explanation": "Where adoption or context-supply is the bottleneck, interface dominates. Treating the model as decisive misses that, and neither team size nor cost defines the case"
+ },
+ "ame:mock-exam-3 #12": {
+  "domainId": "D5",
+  "taskId": "5.2",
+  "why": "removing superseded versions when updating Project knowledge",
+  "status": "imported",
+  "explanation": "Superseded material remains retrievable and contradicts the current version. Storage and speed are minor, and the project does not refuse"
+ },
+ "ame:mock-exam-3 #13": {
+  "domainId": "D5",
+  "taskId": "5.1",
+  "why": "test for what belongs in Project knowledge",
+  "status": "imported",
+  "explanation": "Recurrence across conversations is what distinguishes shared knowledge from prompt content. Length, recency, and sensitivity are unrelated to that test"
+ },
+ "ame:mock-exam-3 #14": {
+  "domainId": "D5",
+  "taskId": "5.4",
+  "why": "changed behaviour traced to changed inputs or Project configuration",
+  "status": "imported",
+  "explanation": "A behavioral change points to a change in inputs or configuration. Deprecation, network, and limits produce errors rather than shorter answers"
+ },
+ "ame:mock-exam-3 #15": {
+  "domainId": "D1",
+  "taskId": "1.3",
+  "why": "diagnosis starts from the exact prompt and response",
+  "status": "imported",
+  "explanation": "The exact exchange is what makes the claim examinable. Model, length, and retrying may matter later but none of them establishes what happened"
+ },
+ "evg:Question 4": {
+  "domainId": "D1",
+  "taskId": "1.1",
+  "why": "prompt structure for summarising a contract for lay audience",
+  "status": "needs-fix",
+  "note": "Out of scope: the key depends on API prompt-engineering mechanics (XML-tagged <instructions>/<document> sections, long-document-first placement) rather than Associate-level judgement; the brief lists XML-tag mechanics as an API technique.",
+  "explanation": "Anthropic recommends XML-tagged structure with the long document near the top and the query at the end (which can improve quality). A vague one-line request, a prompt with no format, and a role alone with no structure are weaker. [Source: Prompting best practices — https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices]"
+ },
+ "evg:Question 5": {
+  "domainId": "D1",
+  "taskId": "1.1",
+  "why": "few-shot example practices for steering output",
+  "status": "needs-fix",
+  "note": "Out of scope: answer requires recalling a specific example count (3-5) and the <example> XML-tag convention from the API prompting docs, i.e. developer trivia.",
+  "explanation": "Anthropic recommends 3–5 relevant, diverse examples that mirror the actual use case, each wrapped in `<example>` tags so Claude can distinguish them from instructions. A single matching example is too narrow; a laundry list of 10+ is discouraged in favor of diverse, canonical examples. [Source: Prompting best practices — https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices]"
+ },
+ "evg:Question 6": {
+  "domainId": "D2",
+  "taskId": "2.2",
+  "why": "grounding a long-document summary in extracted quotes",
+  "status": "imported",
+  "note": "Stem cites a >20k-token threshold and a temperature distractor from API docs, but the key (quote-grounding) is answerable by judgement; consider dropping the token figure. | fact-check edit: dropped the \"(>20k token)\" figure from the stem (12/7 guide: no recall of published figures); key unchanged",
+  "explanation": "For long documents, asking Claude to extract word-for-word quotes first grounds the summary in actual text. Confidence expressions are unreliable; raising temperature increases variability; removing the system prompt removes useful constraints. [Source: Reduce hallucinations — https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations]",
+  "stem": "Which is the most reliable way to reduce hallucinations when Claude summarizes a very long document?"
+ },
+ "evg:Question 7": {
+  "domainId": "D6",
+  "taskId": "6.1",
+  "why": "Usage Policy safeguards for high-risk investment-advice use case",
+  "status": "imported",
+  "note": "Usage Policy content is in scope; the 'customer-facing chatbot' framing is developer-flavoured but the answer is policy judgement.",
+  "explanation": "Finance/investment advice is a High-Risk Use Case requiring human-in-the-loop review by a qualified professional and AI disclosure. A general disclaimer alone does not satisfy the human-in-the-loop requirement; a disclaimer that the advice \"might be wrong\" is insufficient; switching models does not address the policy requirement. [Source: Usage Policy — https://www.anthropic.com/legal/aup]"
+ },
+ "evg:Question 8": {
+  "domainId": "D2",
+  "taskId": "2.4",
+  "why": "guaranteeing schema-conformant structured JSON output",
+  "status": "needs-fix",
+  "note": "Out of scope: answer depends on API internals (Structured Outputs / constrained decoding for schema-guaranteed JSON), not a claude.ai business-user capability.",
+  "explanation": "Structured Outputs uses constrained decoding to guarantee schema-conformant JSON. Defensive parsing is fragile; best-of-N wastes compute; and a more capable model reduces but does not guarantee schema-conformant JSON the way constrained decoding does. [Source: Structured outputs — https://platform.claude.com/docs/en/build-with-claude/structured-outputs]"
+ },
+ "evg:Question 9": {
+  "domainId": "D3",
+  "taskId": "3.1",
+  "why": "code execution for CSV analysis and charts",
+  "status": "imported",
+  "note": "Citation points to the API code execution tool doc; the claude.ai feature equivalent makes the item in scope. | fact-check edit: \"Artifacts display content but don't compute\" overstated (artifacts can draw charts with code); reworded, and the source now cites the Help Center article instead of the API tool doc; key unchanged",
+  "explanation": "Code execution runs Python in a sandboxed environment with data libraries (pandas, matplotlib), ideal for analyzing a large CSV and producing charts. An artifact can display a chart, but the analysis over the data file needs code execution; Memory persists context; Research searches sources. [Source: Create and edit files with Claude — https://support.claude.com/en/articles/12111783]"
+ },
+ "evg:Question 10": {
+  "domainId": "D4",
+  "taskId": "4.2",
+  "why": "start with simplest augmentation before adding complexity",
+  "status": "imported",
+  "note": "Source is the 'Building effective agents' engineering post; the principle is general enough for Associate level.",
+  "explanation": "Anthropic's guidance: find the simplest solution that works before adding complexity; start with direct calls and augmentation. Full replacement is premature; a thick harness constrains the model; waiting for a framework delays value. [Source: Building effective agents — https://www.anthropic.com/engineering/building-effective-agents]"
+ },
+ "evg:Question 11": {
+  "domainId": "D5",
+  "taskId": "5.2",
+  "why": "handling stale content in a knowledge source",
+  "status": "needs-fix",
+  "note": "Keyed answer ('attach a fresh store, keep the original as read-only') comes from the Managed Agents memory-store docs (SDK/API internals) and does not describe how claude.ai Project knowledge works; stem says Project but the key is a managed-agent mechanism.",
+  "explanation": "Prune/condense stale content; attach a fresh store for new content and keep the original as read-only reference. Deleting everything loses history; ignoring in prompt doesn't fix the knowledge base; appending without curation worsens context rot. [Source: Using agent memory — https://platform.claude.com/docs/en/managed-agents/memory]"
+ },
+ "evg:Question 12": {
+  "domainId": "D5",
+  "taskId": "5.2",
+  "why": "which sources can sync into Project knowledge",
+  "status": "needs-fix",
+  "note": "Sourced from the Compliance API activity list (out of scope), and the key is doubtful: Gmail is a claude.ai connector, not a Project knowledge sync source (Projects sync from Google Drive and GitHub), so the two-answer key is not reliably correct.",
+  "explanation": "Confirmed sync source providers include Google Drive and Gmail (alongside GitHub, Slack, Salesforce, Google Calendar, Asana, Outline, and MCP resources). Pinterest and public social media feeds are not supported sync sources. [Source: Compliance activities — https://platform.claude.com/docs/en/api/compliance/activities]"
+ },
+ "evg:Question 13": {
+  "domainId": "D6",
+  "taskId": "6.2",
+  "why": "contractual training limits on commercial customer data",
+  "status": "imported",
+  "note": "Commercial terms on training are contractual data limits (6.2); framed around the API, but the fact applies to commercial plans generally.",
+  "explanation": "Commercial Terms state \"Anthropic may not train models on Customer Content from Services.\" The opt-out concern applies to consumer Claude.ai, not commercial API. [Source: Commercial Terms — https://www.anthropic.com/legal/commercial-terms]"
+ },
+ "evg:Question 14": {
+  "domainId": "D6",
+  "taskId": "6.1",
+  "why": "Constitution priority ordering when principles conflict",
+  "status": "needs-fix",
+  "note": "Out-of-scope recall: answer is a memorised ordering from Claude's Constitution (model-behaviour trivia), not a judgement an Associate applies to a business use case."
+ },
+ "evg:Question 15": {
+  "domainId": "D1",
+  "taskId": "1.3",
+  "why": "iterating on inconsistent JSON values with concrete error feedback",
+  "status": "needs-fix",
+  "note": "Developer/API framing (max_tokens, JSON output mode, context-window distractors) and for totals that must add up the 12/7 guide favours code-executed computation over a self-correction retry, so the key is at best one of several defensible answers.",
+  "explanation": "Include concrete validation errors in a retry prompt and have Claude self-correct — effective for arithmetic/structural errors. Giving more output room, abandoning JSON, or increasing context do not fix an arithmetic inconsistency. [Source: Prompting best practices — https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices]"
+ }
+}

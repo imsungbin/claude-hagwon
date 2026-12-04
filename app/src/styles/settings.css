@@ -1,0 +1,358 @@
+/* Settings and sources: working pages of the book. Sheets for choices, hairlines between groups,
+   no rails or outlines (DESIGN.md → The picture book). */
+
+@layer screens {
+  /* ═══ Settings ══════════════════════════════════════════════════════════ */
+
+  .settings-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-2) var(--space-6);
+    margin-bottom: var(--space-8);
+  }
+
+  .settings-autosave {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1-5);
+    color: var(--color-ink-2);
+    font-size: var(--text-sm);
+    line-height: var(--leading-sm);
+  }
+
+  .settings-layout {
+    display: grid;
+    grid-template-columns: 12rem minmax(0, 1fr);
+    align-items: start;
+    gap: var(--space-12);
+  }
+
+  .settings-toc {
+    position: sticky;
+    top: calc(var(--bar-height) + var(--space-6));
+  }
+
+  .settings-toc ul {
+    display: grid;
+    gap: var(--space-0-5);
+  }
+
+  .settings-toc a {
+    display: block;
+    padding: var(--space-1-5) var(--space-3);
+    margin-inline-start: calc(-1 * var(--space-3));
+    border-radius: var(--radius-button);
+    color: var(--color-ink-2);
+    font-size: var(--text-sm);
+    line-height: var(--leading-sm);
+    text-decoration: none;
+    transition:
+      color var(--dur-ui) var(--ease-out),
+      background-color var(--dur-ui) var(--ease-out);
+  }
+
+  .settings-toc a:hover {
+    color: var(--color-ink);
+    background-color: var(--color-hover);
+  }
+
+  .settings-sections {
+    display: grid;
+    gap: 0;
+    min-width: 0;
+    max-width: 44rem;
+  }
+
+  .settings-group {
+    display: grid;
+    gap: var(--space-6);
+    padding: var(--space-10) 0;
+    border-top: 1px solid var(--color-rule);
+    scroll-margin-top: calc(var(--bar-height) + var(--space-4));
+  }
+
+  .settings-group:first-child {
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .settings-group > h2 {
+    font-family: var(--font-display);
+    font-weight: var(--weight-regular);
+    font-size: var(--text-2xl);
+    line-height: var(--leading-2xl);
+  }
+
+  .settings-field {
+    display: grid;
+    gap: var(--space-3);
+    justify-items: start;
+  }
+
+  .settings-field > legend,
+  .settings-field > label,
+  .select-field > label,
+  .toggle-field > label {
+    font-weight: var(--weight-strong);
+  }
+
+  .settings-field > legend {
+    margin-bottom: var(--space-3);
+  }
+
+  /* The presets are a sheet laid on the page; the chosen one takes the peach shape. */
+  .choice-list {
+    display: grid;
+    gap: var(--space-0-5);
+    width: 100%;
+    padding: var(--space-1-5);
+    border: 1px solid var(--line-soft);
+    border-radius: calc(var(--radius) + var(--space-1-5));
+    background-color: var(--color-paper);
+    box-shadow: var(--shadow-ground);
+  }
+
+  .choice {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: start;
+    gap: var(--space-3);
+    padding: var(--space-3) var(--space-4);
+    border-radius: var(--radius-control);
+    cursor: pointer;
+    transition: background-color var(--dur-ui) var(--ease-out);
+  }
+
+  .choice > input {
+    margin-top: 0.125rem;
+  }
+
+  .choice:hover {
+    background-color: var(--color-hover);
+  }
+
+  .choice:has(input:checked) {
+    background-color: var(--color-accent-tint);
+  }
+
+  .choice:has(input:focus-visible) {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: -2px;
+  }
+
+  .choice[data-disabled='true'] {
+    cursor: default;
+  }
+
+  .choice[data-disabled='true']:hover {
+    background-color: transparent;
+  }
+
+  .choice-text {
+    display: grid;
+    gap: var(--space-0-5);
+  }
+
+  .choice-title {
+    font-weight: var(--weight-strong);
+  }
+
+  .choice-hint {
+    color: var(--color-ink-2);
+    font-size: var(--text-sm);
+    line-height: var(--leading-sm);
+  }
+
+  .settings-pair {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-4);
+  }
+
+  .select-field {
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .select-field select {
+    width: 100%;
+  }
+
+  .settings-note {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-2);
+    color: var(--color-ink-2);
+    font-size: var(--text-sm);
+    line-height: var(--leading-sm);
+  }
+
+  .settings-note .icon {
+    margin-top: 0.125rem;
+  }
+
+  .toggle-field {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      'label control'
+      'hint control';
+    align-items: center;
+    column-gap: var(--space-6);
+    row-gap: var(--space-1);
+  }
+
+  .toggle-field > label {
+    grid-area: label;
+    cursor: pointer;
+  }
+
+  .toggle-field > input {
+    grid-area: control;
+  }
+
+  .toggle-field > .field-hint {
+    grid-area: hint;
+    max-width: 36rem;
+  }
+
+  .toggle-field + .toggle-field {
+    padding-top: var(--space-6);
+    border-top: 1px solid var(--color-rule);
+  }
+
+  .settings-goal input {
+    width: 7rem;
+  }
+
+  .settings-lede {
+    color: var(--color-ink-2);
+    max-width: var(--measure);
+  }
+
+  .data-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+
+  .file-field {
+    position: relative;
+    cursor: pointer;
+  }
+
+  .file-field > input {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    width: 100%;
+    cursor: pointer;
+  }
+
+  .file-field:has(input:focus-visible) {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+
+  /* Empty, it takes no space but stays in the accessibility tree, so the live region is
+     already there when a message lands (a region that appears with its text is often missed). */
+  .settings-status:empty {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .settings-status {
+    font-weight: var(--weight-strong);
+  }
+
+  @media (max-width: 52rem) {
+    .settings-layout {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-6);
+    }
+
+    .settings-toc {
+      position: static;
+    }
+
+    .settings-toc ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+      border-inline-start: 0;
+    }
+
+    .settings-toc a {
+      margin: 0;
+      padding: var(--space-1) var(--space-3);
+      background-color: var(--color-raised);
+    }
+  }
+
+  @media (max-width: 40rem) {
+    .settings-pair {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .settings-field .segmented {
+      display: grid;
+      grid-auto-flow: row;
+      width: 100%;
+    }
+
+    .settings-field .segmented > label {
+      min-height: 2.75rem;
+    }
+  }
+
+  /* ═══ Sources ═══════════════════════════════════════════════════════════ */
+
+  .page-sources {
+    display: grid;
+    gap: var(--space-6);
+    justify-items: start;
+  }
+
+  .page-sources > h1 {
+    margin-bottom: 0;
+  }
+
+  .sources-unofficial {
+    max-width: var(--measure);
+  }
+
+  .sources-table th[scope='row'] {
+    font-weight: var(--weight-strong);
+  }
+
+  /* The table scrolls inside its own box on narrow screens, never the page. */
+  .sources-table-wrap {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  .sources-table a {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    overflow-wrap: break-word;
+  }
+
+  .sources-table td,
+  .sources-table th {
+    vertical-align: middle;
+  }
+
+  .sources-changes {
+    max-width: var(--measure);
+    color: var(--color-ink-2);
+    font-size: var(--text-sm);
+    line-height: var(--leading-sm);
+  }
+}

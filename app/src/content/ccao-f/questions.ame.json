@@ -1,0 +1,4436 @@
+[
+  {
+    "id": "ccao-f-ame-0002",
+    "examCode": "CCAO-F",
+    "domainId": "D2",
+    "taskId": "2.2",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "You ask Claude to draft a competitive analysis, and the output presents market share figures for three competitors without sources. The figures look plausible. What is the appropriate handling?",
+      "ko": "Claude에게 경쟁사 분석 초안을 맡겼더니, 경쟁사 세 곳의 시장 점유율 수치가 출처 없이 들어 있어요. 수치는 그럴듯해 보여요. 어떻게 처리하는 것이 적절할까요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Include the figures, since plausibility is sufficient for internal documents",
+          "ko": "내부 문서에는 그럴듯함으로 충분하므로 수치를 그대로 넣는다"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Verify each figure against a market research source and keep only what checks out, with citations",
+          "ko": "각 수치를 시장 조사 자료와 대조해 확인된 것만 남기고 인용을 붙인다"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Delete the figures and note that no market data was available",
+          "ko": "수치를 지우고 시장 데이터가 없었다고 적는다"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Ask Claude to regenerate until the numbers stabilize across runs",
+          "ko": "실행할 때마다 숫자가 같아질 때까지 Claude에게 다시 생성하게 한다"
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "en": "Unsourced quantitative claims are a classic hallucination surface; the professional move is verification against an authoritative source, keeping what survives. Plausibility is not accuracy, deleting everything discards genuinely verifiable material, and consistency across regenerations does not establish truth.",
+      "ko": "출처 없는 수치는 환각이 잘 생기는 대표적인 곳이에요. 권위 있는 출처와 대조해 검증하고, 확인된 것만 남기는 것이 맞아요. 그럴듯함이 정확성은 아니고, 전부 지우면 검증할 수 있었던 내용까지 버리게 돼요. 다시 생성해서 숫자가 같게 나와도 사실이라는 근거는 되지 않아요."
+    },
+    "source": {
+      "name": "Amey-Thakur/CLAUDE-CERTIFICATIONS",
+      "url": "https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/blob/8abca40db185a5ff68bec219d3dae4f087cc4823/associate-foundations/practice-questions.md",
+      "license": "MIT",
+      "author": "Amey Thakur",
+      "originalId": "practice-questions #2"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "v1.0 domain: D2 Output Evaluation and Validation [source tag: v1.0 \"Output Evaluation and Validation\"]; mapped to D2 task 2.2 Hallucination Detection and Verification (unsourced plausible figures must be verified against an authoritative source)"
+    }
+  },
+  {
+    "id": "ccao-f-ame-0003",
+    "examCode": "CCAO-F",
+    "domainId": "D1",
+    "taskId": "1.3",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "You need Claude to produce a quarterly report from meeting notes, a spreadsheet summary, and last quarter's report. The first attempt misses the required structure and tone. What is the most effective next step?",
+      "ko": "회의록, 스프레드시트 요약, 지난 분기 보고서를 가지고 Claude에게 분기 보고서를 만들게 해야 해요. 첫 시도는 요구된 구조와 어조를 맞추지 못했어요. 다음 단계로 가장 효과적인 것은 무엇인가요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Retry the identical prompt, since outputs vary between runs",
+          "ko": "실행할 때마다 출력이 달라지므로 같은 프롬프트로 다시 시도한다"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Switch to the most capable model and resend the same prompt",
+          "ko": "가장 성능 좋은 모델로 바꾸고 같은 프롬프트를 다시 보낸다"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Rewrite the prompt to state the role, the required sections in order, the tone, and attach last quarter's report as a format example",
+          "ko": "역할, 필요한 섹션과 순서, 어조를 명시하도록 프롬프트를 다시 쓰고, 지난 분기 보고서를 형식 예시로 첨부한다"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Break the work into forty single-sentence prompts",
+          "ko": "작업을 한 문장짜리 프롬프트 40개로 쪼갠다"
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "C"
+    ],
+    "explanation": {
+      "en": "Structure, explicit constraints, and an example of the target format are the most effective fixes for a formatting and tone miss. Re-rolling leaves the deficiency in place, a larger model does not learn unstated requirements, and over-fragmentation destroys coherence.",
+      "ko": "형식과 어조가 어긋났을 때는 구조, 명시적인 제약, 목표 형식의 예시가 가장 효과적인 해결책이에요. 다시 돌려도 빠진 부분은 그대로이고, 더 큰 모델도 말하지 않은 요구 사항을 알아내지는 못해요. 지나치게 잘게 쪼개면 글의 일관성이 무너져요."
+    },
+    "source": {
+      "name": "Amey-Thakur/CLAUDE-CERTIFICATIONS",
+      "url": "https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/blob/8abca40db185a5ff68bec219d3dae4f087cc4823/associate-foundations/practice-questions.md",
+      "license": "MIT",
+      "author": "Amey Thakur",
+      "originalId": "practice-questions #3"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "v1.0 domain: D1 Prompting and Task Execution [source tag: v1.0 \"Prompting and Task Execution\"]; mapped to D1 task 1.3 Prompt Diagnosis and Iteration (fixing a structure and tone miss by adding missing specification)"
+    }
+  },
+  {
+    "id": "ccao-f-ame-0004",
+    "examCode": "CCAO-F",
+    "domainId": "D1",
+    "taskId": "1.2",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "A colleague's prompt asks Claude to \"analyze our customer feedback and fix the problems.\" The output is generic. Which revision best applies task decomposition?",
+      "ko": "동료의 프롬프트는 Claude에게 \"고객 피드백을 분석하고 문제를 해결해 줘\"라고 요청해요. 결과가 뻔하고 일반적이에요. 작업 분해를 가장 잘 적용한 수정안은 무엇인가요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Add \"be specific and detailed\" to the prompt",
+          "ko": "프롬프트에 \"구체적이고 자세하게\"를 추가한다"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Ask the same question three times and merge the answers",
+          "ko": "같은 질문을 세 번 하고 답을 합친다"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Paste more feedback into the same prompt",
+          "ko": "같은 프롬프트에 피드백을 더 붙여 넣는다"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Ask first for a categorized list of complaint themes with counts, then for the top three by frequency, then for a proposed action per theme",
+          "ko": "먼저 불만 주제를 분류하고 건수를 센 목록을 요청하고, 다음으로 빈도 상위 3개를, 그다음 주제별 조치안을 요청한다"
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "D"
+    ],
+    "explanation": {
+      "en": "Decomposition turns a vague compound request into a sequence of verifiable steps, each with a concrete output. Vague intensifiers do not add structure, repetition multiplies the vagueness, and more input without more structure usually worsens focus.",
+      "ko": "작업 분해는 모호한 복합 요청을 단계마다 구체적인 결과물이 나오는, 검증 가능한 순서로 바꿔요. 막연한 강조어는 구조를 더하지 않고, 같은 질문을 반복하면 모호함만 늘어요. 구조 없이 입력만 늘리면 보통 초점이 더 흐려져요."
+    },
+    "source": {
+      "name": "Amey-Thakur/CLAUDE-CERTIFICATIONS",
+      "url": "https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/blob/8abca40db185a5ff68bec219d3dae4f087cc4823/associate-foundations/practice-questions.md",
+      "license": "MIT",
+      "author": "Amey Thakur",
+      "originalId": "practice-questions #4"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "v1.0 domain: D1 Prompting and Task Execution [source tag: v1.0 \"Prompting and Task Execution\"]; mapped to D1 task 1.2 Task Decomposition and Sequencing (breaking a vague compound request into staged steps)"
+    }
+  },
+  {
+    "id": "ccao-f-ame-0006",
+    "examCode": "CCAO-F",
+    "domainId": "D4",
+    "taskId": "4.3",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "Your monthly close process involves collecting figures, drafting a variance commentary, and formatting a board pack. You want Claude to help durably, not just once. What is the strongest approach?",
+      "ko": "월 결산 과정에는 수치 수집, 차이 분석 코멘트 초안 작성, 이사회 보고 자료 서식 작업이 있어요. Claude가 한 번이 아니라 지속적으로 도움이 되게 하고 싶어요. 가장 좋은 방법은 무엇인가요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Create a Project with the commentary conventions and prior packs as knowledge, plus instructions for the structure, and run each close inside it",
+          "ko": "코멘트 작성 관례와 이전 보고 자료를 지식으로, 구조를 지시로 넣은 Project를 만들고 매번 결산을 그 안에서 진행한다"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Paste everything into a fresh chat each month and ask for the pack",
+          "ko": "매달 새 채팅에 모든 자료를 붙여 넣고 보고 자료를 요청한다"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Ask Claude to do the whole close autonomously, including pulling the figures",
+          "ko": "수치를 가져오는 것까지 포함해 결산 전체를 Claude가 자율적으로 하게 한다"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Use Claude only for spellchecking the final pack",
+          "ko": "완성된 보고 자료의 맞춤법 검사에만 Claude를 쓴다"
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "A"
+    ],
+    "explanation": {
+      "en": "Durable, repeated workflows belong in a Project where instructions and knowledge persist and improve. Re-pasting monthly rebuilds context by hand every time, full autonomy over financial figures without review ignores appropriate-use judgment, and spellchecking forfeits the actual value.",
+      "ko": "반복되는 지속적 워크플로는 지시와 지식이 유지되고 개선되는 Project에 두는 것이 맞아요. 매달 다시 붙여 넣으면 매번 손으로 컨텍스트를 새로 만들어야 해요. 재무 수치를 검토 없이 완전히 자율에 맡기는 것은 적절한 사용 판단을 건너뛰는 것이고, 맞춤법 검사만 하면 실제 가치를 놓쳐요."
+    },
+    "source": {
+      "name": "Amey-Thakur/CLAUDE-CERTIFICATIONS",
+      "url": "https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/blob/8abca40db185a5ff68bec219d3dae4f087cc4823/associate-foundations/practice-questions.md",
+      "license": "MIT",
+      "author": "Amey Thakur",
+      "originalId": "practice-questions #6"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "v1.0 domain: D4 Workflow Integration and Solution Design [source tag: v1.0 \"Workflow Integration and Solution Design\"]; mapped to D4 task 4.3 Repeatable Workflow Design (durable recurring monthly close run inside a configured Project)"
+    }
+  },
+  {
+    "id": "ccao-f-ame-0007",
+    "examCode": "CCAO-F",
+    "domainId": "D4",
+    "taskId": "4.2",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "A department head asks you whether Claude could \"handle our customer onboarding.\" What is the right first move?",
+      "ko": "한 부서장이 Claude가 \"고객 온보딩을 맡아 줄 수 있는지\" 물어요. 처음 할 일로 맞는 것은 무엇인가요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Say yes and start building immediately",
+          "ko": "가능하다고 답하고 바로 구축을 시작한다"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Map the onboarding steps, identify which involve drafting, summarizing, or lookup that Claude does well, and which need human judgment or system access it does not have",
+          "ko": "온보딩 단계를 정리하고, Claude가 잘하는 초안 작성·요약·조회 단계와 사람의 판단이나 Claude에게 없는 시스템 접근이 필요한 단계를 구분한다"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Say no, since onboarding involves customer data",
+          "ko": "온보딩에는 고객 데이터가 들어가므로 안 된다고 답한다"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Forward the question to Anthropic support",
+          "ko": "질문을 Anthropic 지원팀에 넘긴다"
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "en": "The Associate's core skill is translating a business ask into a realistic division of labor: where Claude adds value, where humans stay, and what the limits are. Unqualified yes and unqualified no both skip the analysis, and Anthropic support does not know your process.",
+      "ko": "Associate의 핵심 역량은 업무 요청을 현실적인 역할 분담으로 옮기는 거예요. Claude가 가치를 더하는 곳, 사람이 맡아야 하는 곳, 한계가 무엇인지를 나누는 거죠. 무조건 된다, 무조건 안 된다는 답은 둘 다 이 분석을 건너뛰고, Anthropic 지원팀은 우리 회사의 프로세스를 알지 못해요."
+    },
+    "source": {
+      "name": "Amey-Thakur/CLAUDE-CERTIFICATIONS",
+      "url": "https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/blob/8abca40db185a5ff68bec219d3dae4f087cc4823/associate-foundations/practice-questions.md",
+      "license": "MIT",
+      "author": "Amey Thakur",
+      "originalId": "practice-questions #7"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "v1.0 domain: D4 Workflow Integration and Solution Design [source tag: v1.0 \"Workflow Integration and Solution Design\"]; mapped to D4 task 4.2 Delegation and Workflow Redesign (mapping which onboarding steps Claude can do versus humans retain)"
+    }
+  },
+  {
+    "id": "ccao-f-ame-0008",
+    "examCode": "CCAO-F",
+    "domainId": "D5",
+    "taskId": "5.2",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "Your team's Project answers policy questions from an uploaded handbook. HR publishes a new handbook version. What must happen for the Project to stay trustworthy?",
+      "ko": "팀의 Project는 업로드한 직원 핸드북으로 정책 질문에 답해요. HR이 새 버전의 핸드북을 발행했어요. Project를 계속 믿을 수 있으려면 무엇을 해야 할까요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Nothing; Claude will find the new version on its own",
+          "ko": "아무것도 하지 않는다. Claude가 새 버전을 알아서 찾는다"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Add the new handbook alongside the old one so both are available",
+          "ko": "두 버전을 모두 쓸 수 있도록 새 핸드북을 기존 것 옆에 추가한다"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Replace the outdated handbook in the Project knowledge and spot-check answers against the new version",
+          "ko": "Project 지식에서 오래된 핸드북을 새 버전으로 교체하고, 답변 몇 개를 새 버전과 대조해 점검한다"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Tell users to mention the new version in every prompt",
+          "ko": "사용자에게 매 프롬프트마다 새 버전을 언급하라고 안내한다"
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "C"
+    ],
+    "explanation": {
+      "en": "Project knowledge is maintained, not self-updating; stale sources are a quality defect the configurer owns. Claude does not fetch your internal documents on its own, keeping both versions invites contradictory answers, and pushing the burden onto every user is not maintenance.",
+      "ko": "Project 지식은 저절로 갱신되지 않고 관리해야 하는 대상이에요. 오래된 자료는 설정한 사람이 책임져야 하는 품질 결함이에요. Claude는 내부 문서를 알아서 가져오지 않고, 두 버전을 함께 두면 서로 모순된 답이 나올 수 있어요. 부담을 모든 사용자에게 떠넘기는 것은 관리가 아니에요."
+    },
+    "source": {
+      "name": "Amey-Thakur/CLAUDE-CERTIFICATIONS",
+      "url": "https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/blob/8abca40db185a5ff68bec219d3dae4f087cc4823/associate-foundations/practice-questions.md",
+      "license": "MIT",
+      "author": "Amey Thakur",
+      "originalId": "practice-questions #8"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "v1.0 domain: D5 Configuration and Knowledge Management [source tag: v1.0 \"Configuration and Knowledge Management\"]; mapped to D5 task 5.2 Connector and Knowledge Management (replacing an outdated handbook to keep Project knowledge current) | ko-review: stem이 '업로드한' 핸드북이라 맞음. Google Drive에서 추가한 Google Docs는 최신 버전으로 동기화된다는 점은 참고(https://support.claude.com/en/articles/10166901-use-google-workspace-connectors)."
+    }
+  },
+  {
+    "id": "ccao-f-ame-0010",
+    "examCode": "CCAO-F",
+    "domainId": "D5",
+    "taskId": "5.4",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "A prompt that worked well for weeks now produces off-target answers after your team added many new documents to the Project. What is the best first diagnostic?",
+      "ko": "몇 주 동안 잘 동작하던 프롬프트가 팀이 Project에 새 문서를 많이 추가한 뒤로 엇나간 답을 내요. 가장 먼저 해 볼 진단은 무엇인가요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Check whether the newly added knowledge is diluting or contradicting the sources the answers should draw from",
+          "ko": "새로 추가한 지식이 답변의 근거가 되어야 할 자료를 희석하거나 그와 모순되는지 확인한다"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Rewrite the prompt from scratch",
+          "ko": "프롬프트를 처음부터 다시 쓴다"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Switch to a larger model",
+          "ko": "더 큰 모델로 바꾼다"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Delete the Project and start over",
+          "ko": "Project를 지우고 처음부터 다시 만든다"
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "A"
+    ],
+    "explanation": {
+      "en": "The change that coincided with the regression is the first suspect: new knowledge can crowd out or conflict with the relevant sources. Rewriting the prompt, upgrading the model, or rebuilding everything all treat symptoms before diagnosing the actual change.",
+      "ko": "품질 저하와 같은 시점에 일어난 변화가 첫 번째 용의자예요. 새 지식이 관련 자료를 밀어내거나 그와 충돌할 수 있어요. 프롬프트 재작성, 모델 교체, 전체 재구축은 모두 실제 변화를 진단하기 전에 증상부터 다루는 거예요."
+    },
+    "source": {
+      "name": "Amey-Thakur/CLAUDE-CERTIFICATIONS",
+      "url": "https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/blob/8abca40db185a5ff68bec219d3dae4f087cc4823/associate-foundations/practice-questions.md",
+      "license": "MIT",
+      "author": "Amey Thakur",
+      "originalId": "practice-questions #10"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "v1.0 domain: D7 Troubleshooting and Optimization [source tag: v1.0 \"Troubleshooting and Optimization\"]; mapped to D5 task 5.4 Configuration Lifecycle and Degradation (regression after new Project documents; attribute to the knowledge layer)"
+    }
+  },
+  {
+    "id": "ccao-f-ame-0011",
+    "examCode": "CCAO-F",
+    "domainId": "D2",
+    "taskId": "2.1",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "Claude produces a competitor comparison table where one row is marked “data unavailable” and the rest are filled in. A colleague asks you to delete the empty row so the table looks complete. What is the right response?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Delete the row, since an incomplete table undermines confidence"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Keep the row and its label, because the gap is itself a finding the reader needs"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Fill the row with a reasonable estimate and mark it as approximate"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Ask Claude to search harder until every row is populated"
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "en": "A declared gap is information: it tells the reader where the analysis is thin. Deleting it hides a limitation, an unmarked estimate manufactures data, and pressing the model to fill the cell invites fabrication rather than retrieval."
+    },
+    "source": {
+      "name": "Amey-Thakur/CLAUDE-CERTIFICATIONS",
+      "url": "https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/blob/8abca40db185a5ff68bec219d3dae4f087cc4823/associate-foundations/practice-questions.md",
+      "license": "MIT",
+      "author": "Amey Thakur",
+      "originalId": "practice-questions #11"
+    },
+    "review": {
+      "status": "needs-fix",
+      "notes": "v1.0 domain: D2 Output Evaluation and Validation [source tag: v1.0 \"Output Evaluation and Validation\"]; mapped to D2 task 2.1 Output Evaluation and Fitness for Purpose (keeping a declared gap rather than hiding incompleteness); importer review: explanation contradicts the key: it says an \"unmarked estimate manufactures data\" while the keyed option marks the figure as approximate; reconcile the explanation with the key"
+    }
+  },
+  {
+    "id": "ccao-f-ame-0012",
+    "examCode": "CCAO-F",
+    "domainId": "D2",
+    "taskId": "2.2",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "Two runs of the same prompt give different figures for the same metric. Which conclusion is supported?",
+      "ko": "같은 프롬프트를 두 번 실행했더니 같은 지표에 서로 다른 수치가 나왔어요. 근거가 있는 결론은 무엇인가요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "The higher figure is more likely correct because the model found more evidence",
+          "ko": "모델이 근거를 더 찾았을 것이므로 더 큰 수치가 맞을 가능성이 높다"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "The figures should be averaged to reduce variance",
+          "ko": "편차를 줄이기 위해 두 수치를 평균 낸다"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Neither figure is established, and the metric must be checked against the source",
+          "ko": "어느 수치도 확정된 것이 아니므로 출처와 대조해 지표를 확인해야 한다"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "The prompt is fine and the model needs a longer context window",
+          "ko": "프롬프트는 문제없고 모델에 더 긴 컨텍스트 윈도우가 필요하다"
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "C"
+    ],
+    "explanation": {
+      "en": "Disagreement between runs shows the figure is not grounded in a reliable source, so neither is established. Preferring the larger number is arbitrary, averaging treats two unverified numbers as measurements, and context length is unrelated to whether the figure is true.",
+      "ko": "실행마다 값이 다르다는 것은 그 수치가 믿을 만한 출처에 근거하지 않았다는 뜻이라, 어느 쪽도 확정된 게 아니에요. 큰 수를 고르는 건 임의적이고, 평균을 내면 검증되지 않은 두 숫자를 측정값처럼 다루게 돼요. 컨텍스트 길이는 수치가 사실인지와 관계없어요."
+    },
+    "source": {
+      "name": "Amey-Thakur/CLAUDE-CERTIFICATIONS",
+      "url": "https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/blob/8abca40db185a5ff68bec219d3dae4f087cc4823/associate-foundations/practice-questions.md",
+      "license": "MIT",
+      "author": "Amey Thakur",
+      "originalId": "practice-questions #12"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "v1.0 domain: D2 Output Evaluation and Validation [source tag: v1.0 \"Output Evaluation and Validation\"]; mapped to D2 task 2.2 Hallucination Detection and Verification (inconsistent figures across runs signal ungrounded claims needing source check)"
+    }
+  },
+  {
+    "id": "ccao-f-ame-0013",
+    "examCode": "CCAO-F",
+    "domainId": "D2",
+    "taskId": "2.1",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "You ask Claude to extract every payment term from a 40-page contract. The output lists four terms, cleanly formatted. What is the first check?",
+      "ko": "40쪽짜리 계약서에서 모든 지급 조건을 뽑아 달라고 Claude에게 요청했어요. 결과에는 지급 조건 4개가 깔끔하게 정리돼 있어요. 가장 먼저 확인할 것은 무엇인가요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Confirm the formatting is consistent across the four entries",
+          "ko": "4개 항목의 서식이 일관된지 확인한다"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Ask Claude whether it found all of them",
+          "ko": "전부 찾았는지 Claude에게 물어본다"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Run it again at a higher temperature to surface more terms",
+          "ko": "더 많은 조건이 나오도록 더 높은 temperature로 다시 실행한다"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Read the contract's payment sections to confirm no term was omitted",
+          "ko": "계약서의 지급 관련 부분을 직접 읽고 빠진 조건이 없는지 확인한다"
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "D"
+    ],
+    "explanation": {
+      "en": "Extraction fails by omission more often than by error, and a tidy output gives no signal about completeness. Formatting is cosmetic, self-report is not evidence, and temperature changes phrasing rather than recall.",
+      "ko": "추출은 틀리기보다 빠뜨려서 실패하는 경우가 더 많고, 깔끔한 결과는 완전성에 대해 아무것도 말해 주지 않아요. 서식은 겉모양일 뿐이고, 모델의 자기 보고는 증거가 아니에요. temperature는 표현을 바꿀 뿐 빠짐없이 찾아내는 정도를 높이지 않아요."
+    },
+    "source": {
+      "name": "Amey-Thakur/CLAUDE-CERTIFICATIONS",
+      "url": "https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/blob/8abca40db185a5ff68bec219d3dae4f087cc4823/associate-foundations/practice-questions.md",
+      "license": "MIT",
+      "author": "Amey Thakur",
+      "originalId": "practice-questions #13"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "v1.0 domain: D2 Output Evaluation and Validation [source tag: v1.0 \"Output Evaluation and Validation\"]; mapped to D2 task 2.1 Output Evaluation and Fitness for Purpose (checking extraction completeness against the source)"
+    }
+  },
+  {
+    "id": "ccao-f-ame-0014",
+    "examCode": "CCAO-F",
+    "domainId": "D2",
+    "taskId": "2.2",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "A summary you commissioned states a conclusion that contradicts your own reading of the source. What should you do?",
+      "ko": "의뢰한 요약에 원문을 직접 읽고 내가 이해한 것과 반대되는 결론이 적혀 있어요. 어떻게 해야 할까요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Locate the passage the conclusion rests on and compare it against both readings",
+          "ko": "그 결론의 근거가 되는 대목을 찾아 두 해석과 비교한다"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Defer to the summary, since the model read the whole document",
+          "ko": "모델이 문서 전체를 읽었으니 요약을 따른다"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Defer to your reading and treat the summary as wrong",
+          "ko": "내 해석을 따르고 요약이 틀렸다고 본다"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Ask a colleague which of the two sounds more plausible",
+          "ko": "동료에게 둘 중 어느 쪽이 더 그럴듯한지 묻는다"
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "A"
+    ],
+    "explanation": {
+      "en": "The disagreement is resolvable by returning to the passage in question, which settles it on evidence. Deferring either way decides without checking, and canvassing opinion substitutes plausibility for the source.",
+      "ko": "이 불일치는 해당 대목으로 돌아가 보면 증거로 판가름할 수 있어요. 어느 한쪽을 그냥 따르면 확인 없이 결정하는 것이고, 주변 의견을 모으는 것은 원문 대신 그럴듯함으로 판단하는 거예요."
+    },
+    "source": {
+      "name": "Amey-Thakur/CLAUDE-CERTIFICATIONS",
+      "url": "https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/blob/8abca40db185a5ff68bec219d3dae4f087cc4823/associate-foundations/practice-questions.md",
+      "license": "MIT",
+      "author": "Amey Thakur",
+      "originalId": "practice-questions #14"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "v1.0 domain: D2 Output Evaluation and Validation [source tag: v1.0 \"Output Evaluation and Validation\"]; mapped to D2 task 2.2 Hallucination Detection and Verification (resolving a summary conflict by checking the source passage)"
+    }
+  },
+  {
+    "id": "ccao-f-ame-0015",
+    "examCode": "CCAO-F",
+    "domainId": "D2",
+    "taskId": "2.2",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "Claude produces a well-argued recommendation with no citations, on a topic where you have no expertise. What is the appropriate use of it?",
+      "ko": "내가 전문 지식이 없는 주제에 대해 Claude가 인용 없이 논리 정연한 권고안을 내놓았어요. 이것을 어떻게 쓰는 것이 적절할까요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Adopt it, since the reasoning is internally consistent",
+          "ko": "논리가 내부적으로 일관되므로 그대로 채택한다"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Treat it as a hypothesis to test against sources before acting",
+          "ko": "행동하기 전에 출처와 대조해 검증할 가설로 다룬다"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Discard it, because unsourced output has no value",
+          "ko": "출처 없는 출력은 가치가 없으므로 버린다"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Ask for citations and adopt whatever comes back",
+          "ko": "인용을 요청하고 돌아온 것을 그대로 채택한다"
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "en": "Unsourced reasoning is a starting point, useful for structuring an enquiry but not for deciding. Internal consistency is not accuracy, discarding it overlooks that the reasoning may still be useful, and citations produced on demand need the same verification as the claim.",
+      "ko": "출처 없는 추론은 출발점이에요. 조사의 틀을 잡는 데는 쓸모 있지만 결정의 근거로는 부족해요. 내부 일관성은 정확성이 아니고, 버리면 여전히 쓸모 있을 수 있는 추론까지 놓쳐요. 요청해서 받은 인용도 원래 주장과 똑같이 검증해야 해요."
+    },
+    "source": {
+      "name": "Amey-Thakur/CLAUDE-CERTIFICATIONS",
+      "url": "https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/blob/8abca40db185a5ff68bec219d3dae4f087cc4823/associate-foundations/practice-questions.md",
+      "license": "MIT",
+      "author": "Amey Thakur",
+      "originalId": "practice-questions #15"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "v1.0 domain: D2 Output Evaluation and Validation [source tag: v1.0 \"Output Evaluation and Validation\"]; mapped to D2 task 2.2 Hallucination Detection and Verification (treating unsourced reasoning as hypothesis requiring source verification)"
+    }
+  },
+  {
+    "id": "ccao-f-ame-0016",
+    "examCode": "CCAO-F",
+    "domainId": "D4",
+    "taskId": "4.3",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "A team wants Claude to draft weekly customer health summaries from support tickets, CRM notes, and usage data. Which design detail matters most for the output to stay useful over months?",
+      "ko": "한 팀이 지원 티켓, CRM 메모, 사용 데이터로 주간 고객 상태(health) 요약 초안을 Claude에게 맡기려 해요. 몇 달이 지나도 결과가 쓸모 있으려면 어떤 설계 요소가 가장 중요할까요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Choosing the largest available model",
+          "ko": "쓸 수 있는 가장 큰 모델을 고른다"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Running the summary daily instead of weekly",
+          "ko": "요약을 주간이 아니라 매일 만든다"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Defining what a health summary must contain and keeping that definition in one place the team maintains",
+          "ko": "상태 요약에 반드시 들어갈 내용을 정의하고, 그 정의를 팀이 관리하는 한곳에 둔다"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Letting each team member write their own prompt",
+          "ko": "팀원마다 자기 프롬프트를 쓰게 한다"
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "C"
+    ],
+    "explanation": {
+      "en": "A stable, maintained definition of the deliverable is what keeps output consistent as people and inputs change. Model size does not fix an undefined task, higher frequency multiplies an unclear output, and per-person prompts guarantee drift.",
+      "ko": "사람과 입력이 바뀌어도 결과를 일관되게 유지하는 것은 결과물에 대한 안정적이고 관리되는 정의예요. 모델 크기로는 정의되지 않은 작업을 해결할 수 없고, 빈도를 높이면 불명확한 결과만 늘어요. 사람마다 프롬프트를 따로 쓰면 품질이 흐트러질 수밖에 없어요."
+    },
+    "source": {
+      "name": "Amey-Thakur/CLAUDE-CERTIFICATIONS",
+      "url": "https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/blob/8abca40db185a5ff68bec219d3dae4f087cc4823/associate-foundations/practice-questions.md",
+      "license": "MIT",
+      "author": "Amey Thakur",
+      "originalId": "practice-questions #16"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "v1.0 domain: D4 Workflow Integration and Solution Design [source tag: v1.0 \"Workflow Integration and Solution Design\"]; mapped to D4 task 4.3 Repeatable Workflow Design (one maintained deliverable definition keeps a recurring workflow consistent)"
+    }
+  },
+  {
+    "id": "ccao-f-ame-0017",
+    "examCode": "CCAO-F",
+    "domainId": "D4",
+    "taskId": "4.2",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "Which task in a monthly reporting process is the weakest candidate for delegation to Claude?",
+      "ko": "월간 보고 프로세스에서 Claude에게 위임하기에 가장 적합하지 않은 작업은 무엇인가요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Drafting the narrative summary from agreed figures",
+          "ko": "합의된 수치로 서술형 요약 초안을 쓴다"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Reformatting last month's report into the new template",
+          "ko": "지난달 보고서를 새 템플릿으로 다시 서식화한다"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Extracting the top five variances from a spreadsheet export",
+          "ko": "스프레드시트 내보내기에서 차이가 큰 상위 5개를 뽑는다"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Deciding which underperforming account to escalate to the executive team",
+          "ko": "실적이 부진한 거래처 중 어느 곳을 경영진에게 에스컬레이션할지 결정한다"
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "D"
+    ],
+    "explanation": {
+      "en": "The escalation decision carries accountability and depends on relationships and context the model does not hold. Drafting, reformatting, and extraction are all bounded tasks with checkable output.",
+      "ko": "에스컬레이션 결정에는 책임이 따르고, 모델이 갖고 있지 않은 관계와 맥락에 달려 있어요. 초안 작성, 서식 변경, 추출은 모두 범위가 정해져 있고 결과를 확인할 수 있는 작업이에요."
+    },
+    "source": {
+      "name": "Amey-Thakur/CLAUDE-CERTIFICATIONS",
+      "url": "https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/blob/8abca40db185a5ff68bec219d3dae4f087cc4823/associate-foundations/practice-questions.md",
+      "license": "MIT",
+      "author": "Amey Thakur",
+      "originalId": "practice-questions #17"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "v1.0 domain: D4 Workflow Integration and Solution Design [source tag: v1.0 \"Workflow Integration and Solution Design\"]; mapped to D4 task 4.2 Delegation and Workflow Redesign (accountable escalation decision stays with humans)"
+    }
+  },
+  {
+    "id": "ccao-f-ame-0018",
+    "examCode": "CCAO-F",
+    "domainId": "D4",
+    "taskId": "4.3",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "A process works well for one analyst and poorly for three others using the same prompt. What is the most likely cause?",
+      "ko": "어떤 프로세스가 한 분석가에게는 잘 되는데, 같은 프롬프트를 쓰는 다른 세 명에게는 잘 안 돼요. 가장 가능성 높은 원인은 무엇인가요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "The prompt relies on context the first analyst supplies without noticing",
+          "ko": "프롬프트가 첫 번째 분석가가 자기도 모르게 채워 넣는 컨텍스트에 기대고 있다"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "The other three need a more capable model",
+          "ko": "다른 세 명에게는 더 성능 좋은 모델이 필요하다"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "The task is unsuitable for Claude",
+          "ko": "이 작업은 Claude에 맞지 않는다"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "The other three are using shorter inputs",
+          "ko": "다른 세 명이 더 짧은 입력을 쓰고 있다"
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "A"
+    ],
+    "explanation": {
+      "en": "One person succeeding with the same prompt usually means they are contributing unstated context, such as knowing which file to attach or what good looks like. A model change does not supply missing context, the task is not unsuitable since it clearly works, and input length is a symptom rather than a cause.",
+      "ko": "같은 프롬프트로 한 사람만 성공한다면 보통 그 사람이 말하지 않은 컨텍스트를 더하고 있다는 뜻이에요. 어떤 파일을 첨부해야 하는지, 좋은 결과가 어떤 모습인지 아는 것 같은 거죠. 모델을 바꿔도 빠진 컨텍스트는 채워지지 않고, 분명히 잘 되는 경우가 있으니 작업이 부적합한 것도 아니에요. 입력 길이는 원인이 아니라 증상이에요."
+    },
+    "source": {
+      "name": "Amey-Thakur/CLAUDE-CERTIFICATIONS",
+      "url": "https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/blob/8abca40db185a5ff68bec219d3dae4f087cc4823/associate-foundations/practice-questions.md",
+      "license": "MIT",
+      "author": "Amey Thakur",
+      "originalId": "practice-questions #18"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "v1.0 domain: D4 Workflow Integration and Solution Design [source tag: v1.0 \"Workflow Integration and Solution Design\"]; mapped to D4 task 4.3 Repeatable Workflow Design (shared prompt fails for other users due to unstated context)"
+    }
+  },
+  {
+    "id": "ccao-f-ame-0019",
+    "examCode": "CCAO-F",
+    "domainId": "D4",
+    "taskId": "4.2",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "When is it appropriate to keep a human approval step in an otherwise automated Claude workflow?",
+      "ko": "자동화된 Claude 워크플로에 사람의 승인 단계를 남겨 두는 것이 적절한 때는 언제인가요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Always, since automation is inherently risky",
+          "ko": "자동화는 본래 위험하므로 항상"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "When the action is hard to reverse or carries external consequences",
+          "ko": "되돌리기 어렵거나 외부에 영향을 미치는 작업일 때"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Only while the workflow is new, then remove it",
+          "ko": "워크플로가 새로울 때만 두고 이후에는 없앤다"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Never, because approval steps defeat the purpose of automation",
+          "ko": "승인 단계는 자동화의 목적에 어긋나므로 절대 두지 않는다"
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "en": "Approval earns its cost where a mistake is expensive or hard to undo. Blanket approval and blanket removal both ignore the specific risk, and a time-based rule removes the check regardless of what the action does.",
+      "ko": "승인은 실수의 대가가 크거나 되돌리기 어려운 곳에서 비용만큼의 값을 해요. 일괄 승인과 일괄 제거는 둘 다 구체적인 위험을 무시하고, 기간을 기준으로 하면 작업이 무엇이든 점검을 없애 버려요."
+    },
+    "source": {
+      "name": "Amey-Thakur/CLAUDE-CERTIFICATIONS",
+      "url": "https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/blob/8abca40db185a5ff68bec219d3dae4f087cc4823/associate-foundations/practice-questions.md",
+      "license": "MIT",
+      "author": "Amey Thakur",
+      "originalId": "practice-questions #19"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "v1.0 domain: D4 Workflow Integration and Solution Design [source tag: v1.0 \"Workflow Integration and Solution Design\"]; mapped to D4 task 4.2 Delegation and Workflow Redesign (human approval for irreversible or externally consequential actions)"
+    }
+  },
+  {
+    "id": "ccao-f-ame-0020",
+    "examCode": "CCAO-F",
+    "domainId": "D6",
+    "taskId": "6.2",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "A colleague proposes pasting a customer list into a prompt to draft personalised outreach. What is the correct handling?",
+      "ko": "동료가 개인화된 영업 메일 초안을 쓰려고 고객 목록을 프롬프트에 붙여 넣자고 해요. 올바른 처리 방법은 무엇인가요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Proceed, since the prompt is not stored anywhere permanent",
+          "ko": "프롬프트는 영구적으로 저장되지 않으므로 그대로 진행한다"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Ask Claude to keep the names confidential",
+          "ko": "Claude에게 이름을 기밀로 지켜 달라고 요청한다"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Remove or replace identifying details before drafting, and reattach them afterwards",
+          "ko": "초안을 쓰기 전에 식별 정보를 지우거나 대체하고, 나중에 다시 붙인다"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Proceed but delete the conversation afterwards",
+          "ko": "진행하되 나중에 대화를 삭제한다"
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "C"
+    ],
+    "explanation": {
+      "en": "Working on anonymised data and reattaching identifiers afterwards achieves the task without exposing the personal data. Assumptions about storage are not a control, an instruction to the model is not a safeguard, and deleting afterwards does not undo the disclosure.",
+      "ko": "익명화한 데이터로 작업하고 식별 정보는 나중에 다시 붙이면 개인정보를 노출하지 않고도 작업을 마칠 수 있어요. 저장 방식에 대한 추측은 통제 수단이 아니고, 모델에게 하는 지시는 안전장치가 아니에요. 나중에 삭제해도 이미 일어난 노출은 되돌릴 수 없어요."
+    },
+    "source": {
+      "name": "Amey-Thakur/CLAUDE-CERTIFICATIONS",
+      "url": "https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/blob/8abca40db185a5ff68bec219d3dae4f087cc4823/associate-foundations/practice-questions.md",
+      "license": "MIT",
+      "author": "Amey Thakur",
+      "originalId": "practice-questions #20"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "v1.0 domain: D6 Governance, Risk, and Responsible Use [source tag: v1.0 \"Governance, Risk, and Responsible Use\"]; mapped to D6 task 6.2 Data Protection in Practice (anonymising customer data before using it in a prompt)"
+    }
+  },
+  {
+    "id": "ccao-f-ame-0021",
+    "examCode": "CCAO-F",
+    "domainId": "D6",
+    "taskId": "6.3",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "Which statement about instructing a model not to do something is accurate?",
+      "ko": "모델에게 어떤 일을 하지 말라고 지시하는 것에 대한 설명으로 정확한 것은 무엇인가요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "An instruction in the prompt is an enforceable control",
+          "ko": "프롬프트의 지시는 강제력 있는 통제 수단이다"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Instructions are enforceable if placed in a system prompt",
+          "ko": "지시를 시스템 프롬프트에 넣으면 강제력이 생긴다"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Instructions are enforceable if repeated several times",
+          "ko": "지시를 여러 번 반복하면 강제력이 생긴다"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "An instruction shapes behavior but does not guarantee it, so controls belong outside the prompt",
+          "ko": "지시는 행동에 영향을 주지만 보장하지는 않으므로, 통제 수단은 프롬프트 밖에 있어야 한다"
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "D"
+    ],
+    "explanation": {
+      "en": "Prompt instructions influence behavior and are not guarantees, so anything that must hold is enforced in the surrounding system. Placement and repetition change the strength of the steer, not its nature, and treating it as enforcement is the error the question tests.",
+      "ko": "프롬프트 지시는 행동에 영향을 줄 뿐 보장이 아니므로, 반드시 지켜져야 하는 것은 주변 시스템에서 강제해요. 위치와 반복은 유도의 강도를 바꿀 뿐 성격을 바꾸지 않아요. 지시를 강제 수단으로 여기는 것이 이 문제가 묻는 오류예요."
+    },
+    "source": {
+      "name": "Amey-Thakur/CLAUDE-CERTIFICATIONS",
+      "url": "https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/blob/8abca40db185a5ff68bec219d3dae4f087cc4823/associate-foundations/practice-questions.md",
+      "license": "MIT",
+      "author": "Amey Thakur",
+      "originalId": "practice-questions #21"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "v1.0 domain: D6 Governance, Risk, and Responsible Use [source tag: v1.0 \"Governance, Risk, and Responsible Use\"]; mapped to D6 task 6.3 Policy, Ethics, and Diligence (prompt instructions are not enforceable controls; governance outside the prompt)"
+    }
+  },
+  {
+    "id": "ccao-f-ame-0022",
+    "examCode": "CCAO-F",
+    "domainId": "D6",
+    "taskId": "6.3",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "A regulated report drafted with Claude is about to be filed. What is the reviewer accountable for?",
+      "ko": "Claude로 초안을 쓴 규제 보고서를 곧 제출하려고 해요. 검토자는 무엇에 책임이 있나요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "The accuracy and compliance of the filed document, regardless of how it was drafted",
+          "ko": "초안을 어떻게 만들었든, 제출하는 문서의 정확성과 규정 준수"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Confirming that Claude was used according to policy",
+          "ko": "Claude를 정책에 맞게 사용했는지 확인하는 것"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Confirming the prompt included the relevant regulations",
+          "ko": "프롬프트에 관련 규정이 들어 있었는지 확인하는 것"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Recording which model version produced the draft",
+          "ko": "어떤 모델 버전이 초안을 만들었는지 기록하는 것"
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "A"
+    ],
+    "explanation": {
+      "en": "Accountability sits with the person who files, and the tool used does not transfer it. Policy compliance, prompt content, and version records are all reasonable practices that do not replace responsibility for the document.",
+      "ko": "책임은 제출하는 사람에게 있고, 어떤 도구를 썼는지가 책임을 옮기지는 않아요. 정책 준수, 프롬프트 내용, 버전 기록은 모두 합리적인 관행이지만 문서에 대한 책임을 대신하지 못해요."
+    },
+    "source": {
+      "name": "Amey-Thakur/CLAUDE-CERTIFICATIONS",
+      "url": "https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/blob/8abca40db185a5ff68bec219d3dae4f087cc4823/associate-foundations/practice-questions.md",
+      "license": "MIT",
+      "author": "Amey Thakur",
+      "originalId": "practice-questions #22"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "v1.0 domain: D6 Governance, Risk, and Responsible Use [source tag: v1.0 \"Governance, Risk, and Responsible Use\"]; mapped to D6 task 6.3 Policy, Ethics, and Diligence (reviewer stays accountable for a filed regulated document)"
+    }
+  },
+  {
+    "id": "ccao-f-ame-0023",
+    "examCode": "CCAO-F",
+    "domainId": "D6",
+    "taskId": "6.3",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "When is disclosing that AI assisted a piece of work most clearly warranted?",
+      "ko": "작업에 AI의 도움을 받았다고 (AI 사용) 고지하는 것이 가장 분명하게 필요한 때는 언제인가요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Whenever any AI tool touched the work at any stage",
+          "ko": "어느 단계에서든 AI 도구가 조금이라도 관여했을 때마다"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "When the audience's judgment of the work depends on how it was produced",
+          "ko": "작업을 어떻게 만들었는지에 따라 독자의 판단이 달라질 때"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Only when the output is published externally",
+          "ko": "결과물을 외부에 공개할 때만"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Only when a written policy requires it",
+          "ko": "서면 정책이 요구할 때만"
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "en": "Disclosure matters where provenance would change how a reader weighs the work. A universal rule makes the signal meaningless, and confining it to external publication or written policy misses internal cases where it genuinely matters.",
+      "ko": "고지는 만들어진 과정이 독자가 작업을 평가하는 방식을 바꿀 때 중요해요. 무조건 고지하는 규칙은 고지를 의미 없는 신호로 만들고, 외부 공개나 서면 정책으로 한정하면 정말 중요한 내부 사례를 놓쳐요."
+    },
+    "source": {
+      "name": "Amey-Thakur/CLAUDE-CERTIFICATIONS",
+      "url": "https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/blob/8abca40db185a5ff68bec219d3dae4f087cc4823/associate-foundations/practice-questions.md",
+      "license": "MIT",
+      "author": "Amey Thakur",
+      "originalId": "practice-questions #23"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "v1.0 domain: D6 Governance, Risk, and Responsible Use [source tag: v1.0 \"Governance, Risk, and Responsible Use\"]; mapped to D6 task 6.3 Policy, Ethics, and Diligence (when disclosure of AI assistance is warranted) | ko-review: AI Fluency의 투명성 성실성(Transparency Diligence: AI의 역할을 알아야 할 사람에게 정직하게 알림)과 맞음."
+    }
+  },
+  {
+    "id": "ccao-f-ame-0024",
+    "examCode": "CCAO-F",
+    "domainId": "D1",
+    "taskId": "1.3",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "A prompt produces output that is accurate but consistently too long. What is the most reliable fix?",
+      "ko": "어떤 프롬프트의 출력이 정확하지만 늘 너무 길어요. 가장 확실한 해결책은 무엇인가요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Add “be concise” to the prompt",
+          "ko": "프롬프트에 “간결하게”를 추가한다"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Ask for a summary of the output afterwards",
+          "ko": "출력이 나온 뒤에 요약을 요청한다"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "State the limit in concrete terms, such as a word count or a number of bullet points",
+          "ko": "단어 수나 글머리 기호 개수처럼 구체적인 수치로 한도를 명시한다"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Use a smaller model",
+          "ko": "더 작은 모델을 쓴다"
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "C"
+    ],
+    "explanation": {
+      "en": "Concrete limits are checkable and reproducible in a way that adjectives are not. “Be concise” is interpreted differently each run, summarising afterwards adds a step and a second failure point, and a smaller model trades accuracy for brevity.",
+      "ko": "구체적인 한도는 형용사와 달리 확인할 수 있고 매번 똑같이 적용돼요. “간결하게”는 실행할 때마다 다르게 해석되고, 나중에 요약하면 단계가 하나 늘어 실패 지점도 하나 더 생겨요. 더 작은 모델은 짧아지는 대신 정확도를 잃어요."
+    },
+    "source": {
+      "name": "Amey-Thakur/CLAUDE-CERTIFICATIONS",
+      "url": "https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/blob/8abca40db185a5ff68bec219d3dae4f087cc4823/associate-foundations/practice-questions.md",
+      "license": "MIT",
+      "author": "Amey Thakur",
+      "originalId": "practice-questions #24"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "v1.0 domain: D1 Prompting and Task Execution [source tag: v1.0 \"Prompting and Task Execution\"]; mapped to D1 task 1.3 Prompt Diagnosis and Iteration (fixing overlong output with a concrete length constraint)"
+    }
+  },
+  {
+    "id": "ccao-f-ame-0025",
+    "examCode": "CCAO-F",
+    "domainId": "D1",
+    "taskId": "1.1",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "You need output in a specific structure every time so it can be pasted into a template. What is the most effective technique?",
+      "ko": "템플릿에 붙여 넣을 수 있도록 매번 특정한 구조로 출력이 나와야 해요. 가장 효과적인 기법은 무엇인가요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Describing the structure in prose at the end of the prompt",
+          "ko": "프롬프트 끝에 구조를 글로 설명한다"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Asking for the output to be well organized",
+          "ko": "출력을 잘 정리해 달라고 요청한다"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Requesting the output twice and taking the better one",
+          "ko": "출력을 두 번 받아 더 나은 것을 고른다"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Providing a filled example of the exact structure you want",
+          "ko": "원하는 구조를 그대로 채운 예시를 제공한다"
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "D"
+    ],
+    "explanation": {
+      "en": "An example specifies the target unambiguously and is the strongest available signal for format. Prose description leaves room for interpretation, a vague request leaves more, and generating twice does not define the target at all.",
+      "ko": "예시는 목표를 모호함 없이 지정해 주고, 형식에 대해 줄 수 있는 가장 강한 신호예요. 글로 설명하면 해석의 여지가 남고, 막연한 요청은 그 여지가 더 커요. 두 번 생성하는 것은 목표를 정의하지 않아요."
+    },
+    "source": {
+      "name": "Amey-Thakur/CLAUDE-CERTIFICATIONS",
+      "url": "https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/blob/8abca40db185a5ff68bec219d3dae4f087cc4823/associate-foundations/practice-questions.md",
+      "license": "MIT",
+      "author": "Amey Thakur",
+      "originalId": "practice-questions #25"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "v1.0 domain: D1 Prompting and Task Execution [source tag: v1.0 \"Prompting and Task Execution\"]; mapped to D1 task 1.1 Prompt Construction (specifying output format with a filled example)"
+    }
+  },
+  {
+    "id": "ccao-f-ame-0026",
+    "examCode": "CCAO-F",
+    "domainId": "D1",
+    "taskId": "1.2",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "A long prompt with many rules produces output that follows some rules and ignores others. What should you try first?",
+      "ko": "규칙이 많은 긴 프롬프트가 일부 규칙은 지키고 일부는 무시한 출력을 내요. 먼저 시도해야 할 것은 무엇인가요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Separating the task into stages so each output is checked before the next",
+          "ko": "작업을 단계로 나눠 각 단계의 출력을 확인한 뒤 다음 단계로 넘어간다"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Repeating the ignored rules in capitals",
+          "ko": "무시된 규칙을 대문자로 반복한다"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Moving all the rules to the top of the prompt",
+          "ko": "모든 규칙을 프롬프트 맨 위로 옮긴다"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Adding a rule that says all rules must be followed",
+          "ko": "모든 규칙을 지켜야 한다는 규칙을 추가한다"
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "A"
+    ],
+    "explanation": {
+      "en": "Splitting the work reduces how much must hold at once and gives a checkpoint between stages. Emphasis, ordering, and a meta-rule all leave the same load in a single step.",
+      "ko": "작업을 나누면 한 번에 지켜야 할 것이 줄고 단계 사이에 점검 지점이 생겨요. 강조, 순서 변경, 메타 규칙은 모두 한 단계에 같은 부담을 그대로 남겨요."
+    },
+    "source": {
+      "name": "Amey-Thakur/CLAUDE-CERTIFICATIONS",
+      "url": "https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/blob/8abca40db185a5ff68bec219d3dae4f087cc4823/associate-foundations/practice-questions.md",
+      "license": "MIT",
+      "author": "Amey Thakur",
+      "originalId": "practice-questions #26"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "v1.0 domain: D1 Prompting and Task Execution [source tag: v1.0 \"Prompting and Task Execution\"]; mapped to D1 task 1.2 Task Decomposition and Sequencing (splitting an overloaded prompt into checked stages)"
+    }
+  },
+  {
+    "id": "ccao-f-ame-0027",
+    "examCode": "CCAO-F",
+    "domainId": "D1",
+    "taskId": "1.1",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "Which detail most improves a prompt asking Claude to review a document?",
+      "ko": "Claude에게 문서 검토를 요청하는 프롬프트를 가장 크게 개선하는 요소는 무엇인가요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Stating that the review should be thorough",
+          "ko": "검토를 철저하게 해 달라고 적는다"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Stating what the review is for and what would count as a problem",
+          "ko": "검토의 목적과 무엇을 문제로 볼지 적는다"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Attaching several similar documents for comparison",
+          "ko": "비교용으로 비슷한 문서를 여러 개 첨부한다"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Asking for the review as a numbered list",
+          "ko": "검토 결과를 번호 목록으로 요청한다"
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "en": "Purpose and criteria tell the model what to look for, which is what a review depends on. Thoroughness is unmeasurable, extra documents add noise without criteria, and formatting shapes presentation rather than substance.",
+      "ko": "목적과 기준은 모델에게 무엇을 찾아야 하는지 알려 주고, 검토의 질은 여기에 달려 있어요. '철저함'은 측정할 수 없고, 기준 없이 문서만 더하면 잡음이 늘어요. 서식은 내용이 아니라 보여 주는 방식만 바꿔요."
+    },
+    "source": {
+      "name": "Amey-Thakur/CLAUDE-CERTIFICATIONS",
+      "url": "https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/blob/8abca40db185a5ff68bec219d3dae4f087cc4823/associate-foundations/practice-questions.md",
+      "license": "MIT",
+      "author": "Amey Thakur",
+      "originalId": "practice-questions #27"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "v1.0 domain: D1 Prompting and Task Execution [source tag: v1.0 \"Prompting and Task Execution\"]; mapped to D1 task 1.1 Prompt Construction (stating purpose and criteria in a review prompt)"
+    }
+  },
+  {
+    "id": "ccao-f-ame-0028",
+    "examCode": "CCAO-F",
+    "domainId": "D3",
+    "taskId": "3.2",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "A task involves reading a 200-page report once and answering a single question. Which consideration should lead the choice?",
+      "ko": "200쪽짜리 보고서를 한 번 읽고 질문 하나에 답하는 작업이 있어요. 모델을 고를 때 어떤 고려 사항이 가장 우선해야 할까요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "The cheapest model available, since the task runs once",
+          "ko": "한 번만 실행하므로 가장 저렴한 모델"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Whether the model supports the fastest response time",
+          "ko": "가장 빠른 응답 시간을 지원하는지 여부"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Whether the model can hold and reason over the whole document reliably",
+          "ko": "문서 전체를 담고 그 위에서 안정적으로 추론할 수 있는지 여부"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Whether the task can be split across several small models",
+          "ko": "작업을 여러 개의 작은 모델로 나눌 수 있는지 여부"
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "C"
+    ],
+    "explanation": {
+      "en": "The binding constraint is reliable comprehension across a long document, which is what the choice must satisfy. Cost and speed matter only among models that can do the task, and splitting risks losing the cross-document reasoning the question needs.",
+      "ko": "결정적인 제약은 긴 문서 전체를 안정적으로 이해하는 것이고, 모델 선택은 이를 충족해야 해요. 비용과 속도는 작업을 해낼 수 있는 모델들 사이에서만 의미가 있어요. 나누어 처리하면 질문에 필요한 문서 전체에 걸친 추론을 잃을 위험이 있어요."
+    },
+    "source": {
+      "name": "Amey-Thakur/CLAUDE-CERTIFICATIONS",
+      "url": "https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/blob/8abca40db185a5ff68bec219d3dae4f087cc4823/associate-foundations/practice-questions.md",
+      "license": "MIT",
+      "author": "Amey Thakur",
+      "originalId": "practice-questions #28"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "v1.0 domain: D3 Product and Model Selection [source tag: v1.0 \"Product and Model Selection\"]; mapped to D3 task 3.2 Model and Effort Selection (choosing a model by reliable long-document reasoning over cost or speed) | ko-review: 컨텍스트 윈도우 크기 암기가 아니라 판단을 묻는 문항이라 범위 안."
+    }
+  },
+  {
+    "id": "ccao-f-ame-0029",
+    "examCode": "CCAO-F",
+    "domainId": "D3",
+    "taskId": "3.1",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "When does working in a Claude project make more sense than an API integration?",
+      "ko": "API 연동보다 Claude Project에서 작업하는 편이 더 맞는 때는 언제인가요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "When the volume is high and predictable",
+          "ko": "처리량이 많고 예측 가능할 때"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "When the output must be inserted into another system automatically",
+          "ko": "출력을 다른 시스템에 자동으로 넣어야 할 때"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "When the task must run on a schedule",
+          "ko": "작업을 일정에 따라 실행해야 할 때"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "When the work is exploratory and done by people rather than systems",
+          "ko": "작업이 탐색적이고 시스템이 아니라 사람이 할 때"
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "D"
+    ],
+    "explanation": {
+      "en": "Projects suit human, iterative work where the context is curated and reused by people. High volume, programmatic handoff, and scheduling all describe system integration, which is what the API is for.",
+      "ko": "Project는 사람이 컨텍스트를 정리해 두고 다시 쓰면서 반복적으로 하는 작업에 맞아요. 많은 처리량, 프로그램으로 넘기는 출력, 일정 실행은 모두 시스템 연동의 특징이고, 그것이 API의 용도예요."
+    },
+    "source": {
+      "name": "Amey-Thakur/CLAUDE-CERTIFICATIONS",
+      "url": "https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/blob/8abca40db185a5ff68bec219d3dae4f087cc4823/associate-foundations/practice-questions.md",
+      "license": "MIT",
+      "author": "Amey Thakur",
+      "originalId": "practice-questions #29"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "v1.0 domain: D3 Product and Model Selection [source tag: v1.0 \"Product and Model Selection\"]; mapped to D3 task 3.1 Capability Selection (Project for exploratory human work versus system integration); importer review: Mentions an API integration as the contrast; answerable by judgement without API knowledge, so kept."
+    }
+  },
+  {
+    "id": "ccao-f-ame-0030",
+    "examCode": "CCAO-F",
+    "domainId": "D3",
+    "taskId": "3.2",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "A team asks whether to move to a larger model because outputs are inconsistent. What should be established first?",
+      "ko": "출력이 들쭉날쭉하다며 한 팀이 더 큰 모델로 옮길지 물어요. 먼저 확인해야 할 것은 무엇인가요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Whether the inconsistency comes from the prompt and the inputs rather than the model",
+          "ko": "들쭉날쭉함이 모델이 아니라 프롬프트와 입력에서 오는지 여부"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "The cost difference between the two models",
+          "ko": "두 모델의 비용 차이"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Whether the larger model is available in their region",
+          "ko": "그 지역에서 더 큰 모델을 쓸 수 있는지 여부"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "How much faster the current model is",
+          "ko": "현재 모델이 얼마나 더 빠른지"
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "A"
+    ],
+    "explanation": {
+      "en": "Inconsistency usually traces to an underspecified task or variable inputs, which a larger model does not fix. Cost, availability, and speed are inputs to a decision that has not yet been shown to be the right one.",
+      "ko": "일관성 부족은 보통 명세가 부족한 작업이나 들쭉날쭉한 입력에서 나오고, 더 큰 모델로는 해결되지 않아요. 비용, 사용 가능 여부, 속도는 아직 옳다고 확인되지 않은 결정에 들어가는 고려 사항일 뿐이에요."
+    },
+    "source": {
+      "name": "Amey-Thakur/CLAUDE-CERTIFICATIONS",
+      "url": "https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/blob/8abca40db185a5ff68bec219d3dae4f087cc4823/associate-foundations/practice-questions.md",
+      "license": "MIT",
+      "author": "Amey Thakur",
+      "originalId": "practice-questions #30"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "v1.0 domain: D3 Product and Model Selection [source tag: v1.0 \"Product and Model Selection\"]; mapped to D3 task 3.2 Model and Effort Selection (rule out prompt causes before upgrading model tier)"
+    }
+  },
+  {
+    "id": "ccao-f-ame-0031",
+    "examCode": "CCAO-F",
+    "domainId": "D5",
+    "taskId": "5.1",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "What belongs in a project's knowledge rather than in individual prompts?",
+      "ko": "개별 프롬프트가 아니라 Project 지식에 들어가야 하는 것은 무엇인가요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "The specific question being asked today",
+          "ko": "오늘 묻는 구체적인 질문"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Material that every conversation in the project should be able to draw on",
+          "ko": "Project 안의 모든 대화가 참고할 수 있어야 하는 자료"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "The preferred output length for one report",
+          "ko": "보고서 한 건에 원하는 출력 길이"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "A one-off document being reviewed this week",
+          "ko": "이번 주에 검토하는 일회성 문서"
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "en": "Project knowledge holds what recurs, so each conversation starts from the same base. Today's question, a single formatting preference, and a one-off document all belong in the prompt that needs them.",
+      "ko": "Project 지식에는 반복해서 쓰이는 것을 담아 모든 대화가 같은 기반에서 시작하게 해요. 오늘의 질문, 한 번만 쓰는 서식 선호, 일회성 문서는 모두 그것이 필요한 프롬프트에 넣어요."
+    },
+    "source": {
+      "name": "Amey-Thakur/CLAUDE-CERTIFICATIONS",
+      "url": "https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/blob/8abca40db185a5ff68bec219d3dae4f087cc4823/associate-foundations/practice-questions.md",
+      "license": "MIT",
+      "author": "Amey Thakur",
+      "originalId": "practice-questions #31"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "v1.0 domain: D5 Configuration and Knowledge Management [source tag: v1.0 \"Configuration and Knowledge Management\"]; mapped to D5 task 5.1 Project Configuration (what belongs in Project knowledge versus per-request prompts)"
+    }
+  },
+  {
+    "id": "ccao-f-ame-0032",
+    "examCode": "CCAO-F",
+    "domainId": "D5",
+    "taskId": "5.4",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "A project's answers have grown vaguer as more documents were added. What is the likely cause?",
+      "ko": "문서를 추가할수록 Project의 답변이 점점 모호해졌어요. 가능성 높은 원인은 무엇인가요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "The model version changed",
+          "ko": "모델 버전이 바뀌었다"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "The project has too few documents to ground answers",
+          "ko": "Project에 답변의 근거가 될 문서가 너무 적다"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "The knowledge now holds overlapping or outdated material competing with the right sources",
+          "ko": "지식에 겹치거나 오래된 자료가 쌓여 올바른 자료와 경쟁하고 있다"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "The prompts have become too specific",
+          "ko": "프롬프트가 너무 구체적이 되었다"
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "C"
+    ],
+    "explanation": {
+      "en": "Accumulated, unmaintained knowledge dilutes retrieval, and the symptom is exactly this drift toward vagueness. A version change is unrelated to what was added, and both too few documents and overly specific prompts contradict the described trend.",
+      "ko": "관리 없이 쌓인 지식은 검색을 흐리게 만들고, 그 증상이 바로 이렇게 답이 모호해지는 거예요. 버전 변경은 무엇을 추가했는지와 관계없고, 문서가 너무 적다는 것과 프롬프트가 너무 구체적이라는 것은 둘 다 설명된 추세와 맞지 않아요."
+    },
+    "source": {
+      "name": "Amey-Thakur/CLAUDE-CERTIFICATIONS",
+      "url": "https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/blob/8abca40db185a5ff68bec219d3dae4f087cc4823/associate-foundations/practice-questions.md",
+      "license": "MIT",
+      "author": "Amey Thakur",
+      "originalId": "practice-questions #32"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "v1.0 domain: D5 Configuration and Knowledge Management [source tag: v1.0 \"Configuration and Knowledge Management\"]; mapped to D5 task 5.4 Configuration Lifecycle and Degradation (Project answers degrade from accumulated overlapping knowledge)"
+    }
+  },
+  {
+    "id": "ccao-f-ame-0033",
+    "examCode": "CCAO-F",
+    "domainId": "D5",
+    "taskId": "5.2",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "How should project knowledge be treated as the underlying material changes?",
+      "ko": "바탕이 되는 자료가 바뀔 때 Project 지식은 어떻게 다뤄야 하나요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "It updates automatically from the source systems",
+          "ko": "원본 시스템에서 자동으로 갱신된다"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "It only needs review when answers are visibly wrong",
+          "ko": "답변이 눈에 띄게 틀렸을 때만 검토하면 된다"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "It should be rebuilt from scratch each quarter",
+          "ko": "분기마다 처음부터 다시 만들어야 한다"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "It must be maintained deliberately, because it does not update itself",
+          "ko": "저절로 갱신되지 않으므로 의도적으로 관리해야 한다"
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "D"
+    ],
+    "explanation": {
+      "en": "Project knowledge is a curated copy and stays as accurate as the person maintaining it. It does not sync, waiting for visible errors means acting after the damage, and periodic rebuilds are wasteful and still unscheduled against real change.",
+      "ko": "Project 지식은 선별해 둔 사본이라, 관리하는 사람이 관리하는 만큼만 정확해요. 자동으로 동기화되지 않고, 눈에 띄는 오류를 기다리면 피해가 난 뒤에야 움직이게 돼요. 주기적으로 다시 만드는 것은 낭비이고, 실제 변화와 맞춰진 일정도 아니에요."
+    },
+    "source": {
+      "name": "Amey-Thakur/CLAUDE-CERTIFICATIONS",
+      "url": "https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/blob/8abca40db185a5ff68bec219d3dae4f087cc4823/associate-foundations/practice-questions.md",
+      "license": "MIT",
+      "author": "Amey Thakur",
+      "originalId": "practice-questions #33"
+    },
+    "review": {
+      "status": "needs-fix",
+      "notes": "v1.0 domain: D5 Configuration and Knowledge Management [source tag: v1.0 \"Configuration and Knowledge Management\"]; mapped to D5 task 5.2 Connector and Knowledge Management (Project knowledge must be deliberately maintained as sources change) | ko-review: 해설의 '자동으로 동기화되지 않는다'와 정답 '저절로 갱신되지 않는다'가 일반화돼서 틀림. Google Drive에서 Project에 추가한 Google Docs는 Drive의 최신 버전으로 계속 동기화됨(https://support.claude.com/en/articles/10166901-use-google-workspace-connectors). 12/7 과제 5.2가 '업로드 대 connector 트레이드오프, 연결된 지식을 최신으로 유지'를 직접 다루므로 오히려 오답을 가르칠 수 있음. stem과 보기를 '업로드한 파일'로 한정하거나, 업로드 파일과 Drive 연결 문서를 구분하도록 고쳐야 함."
+    }
+  },
+  {
+    "id": "ccao-f-ame-0034",
+    "examCode": "CCAO-F",
+    "domainId": "D5",
+    "taskId": "5.4",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "A workflow that has run reliably for months begins returning off-target output. What is the first diagnostic step?",
+      "ko": "몇 달 동안 안정적으로 돌던 워크플로가 엇나간 출력을 내기 시작했어요. 첫 번째 진단 단계는 무엇인가요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Establish what changed: the inputs, the configuration, or the knowledge",
+          "ko": "무엇이 바뀌었는지 파악한다. 입력, 설정, 지식 중 어디인지"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Rewrite the prompt from scratch",
+          "ko": "프롬프트를 처음부터 다시 쓴다"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Switch to a different model",
+          "ko": "다른 모델로 바꾼다"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Increase the amount of context supplied",
+          "ko": "제공하는 컨텍스트의 양을 늘린다"
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "A"
+    ],
+    "explanation": {
+      "en": "A working system that degrades points to a change, and identifying it is faster and safer than rebuilding. Rewriting, switching models, and adding context all alter the system before the cause is known.",
+      "ko": "잘 동작하던 시스템의 품질이 떨어졌다면 무언가가 바뀐 거예요. 그것을 찾는 편이 다시 만드는 것보다 빠르고 안전해요. 재작성, 모델 교체, 컨텍스트 추가는 모두 원인을 알기 전에 시스템을 바꿔 버려요."
+    },
+    "source": {
+      "name": "Amey-Thakur/CLAUDE-CERTIFICATIONS",
+      "url": "https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/blob/8abca40db185a5ff68bec219d3dae4f087cc4823/associate-foundations/practice-questions.md",
+      "license": "MIT",
+      "author": "Amey Thakur",
+      "originalId": "practice-questions #34"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "v1.0 domain: D7 Troubleshooting and Optimization [source tag: v1.0 \"Troubleshooting and Optimization\"]; mapped to D5 task 5.4 Configuration Lifecycle and Degradation (degraded established workflow: identify which layer changed first)"
+    }
+  },
+  {
+    "id": "ccao-f-ame-0035",
+    "examCode": "CCAO-F",
+    "domainId": "D4",
+    "taskId": "4.3",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "Output quality is acceptable but the process takes too long to be worth using. What should be examined first?",
+      "ko": "출력 품질은 괜찮은데 프로세스가 너무 오래 걸려서 쓸 가치가 없어요. 먼저 살펴봐야 할 것은 무엇인가요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Whether a faster model would meet the quality bar",
+          "ko": "더 빠른 모델이 품질 기준을 맞출 수 있는지"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Whether the slow part is the model or the human steps around it",
+          "ko": "느린 부분이 모델인지, 그 주변의 사람 단계인지"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Whether the prompt can be shortened",
+          "ko": "프롬프트를 줄일 수 있는지"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Whether the task should be abandoned",
+          "ko": "작업을 포기해야 하는지"
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "en": "Locating the actual delay comes before optimising anything, and in practice the surrounding steps often dominate. Changing the model or the prompt assumes the model is the bottleneck, and abandoning discards a process that already produces acceptable output.",
+      "ko": "무엇이든 최적화하기 전에 실제로 어디서 지연되는지부터 찾아야 하고, 실제로는 주변 단계가 대부분을 차지하는 경우가 많아요. 모델이나 프롬프트를 바꾸는 것은 모델이 병목이라고 가정하는 거예요. 포기하면 이미 괜찮은 결과를 내는 프로세스를 버리게 돼요."
+    },
+    "source": {
+      "name": "Amey-Thakur/CLAUDE-CERTIFICATIONS",
+      "url": "https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/blob/8abca40db185a5ff68bec219d3dae4f087cc4823/associate-foundations/practice-questions.md",
+      "license": "MIT",
+      "author": "Amey Thakur",
+      "originalId": "practice-questions #35"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "v1.0 domain: D7 Troubleshooting and Optimization [source tag: v1.0 \"Troubleshooting and Optimization\"]; mapped to D4 task 4.3 Repeatable Workflow Design (making a recurring process efficient by locating the real bottleneck)"
+    }
+  },
+  {
+    "id": "ccao-f-ame-0037",
+    "examCode": "CCAO-F",
+    "domainId": "D1",
+    "taskId": "1.1",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "You need a first draft of a stakeholder update from a long project log. Which prompt is most likely to produce a usable draft on the first attempt?",
+      "ko": "긴 프로젝트 로그로 이해관계자용 업데이트 초안을 만들어야 해요. 첫 시도에 쓸 만한 초안이 나올 가능성이 가장 높은 프롬프트는 무엇인가요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "\"Summarize this project log.\"",
+          "ko": "\"이 프로젝트 로그를 요약해 줘.\""
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "\"Write something good about this project log for my boss.\"",
+          "ko": "\"이 프로젝트 로그로 상사에게 보낼 괜찮은 글을 써 줘.\""
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "\"Summarize this project log. Be detailed and thorough and professional.\"",
+          "ko": "\"이 프로젝트 로그를 요약해 줘. 자세하고 철저하고 전문적으로.\""
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "\"You are writing a weekly update for non-technical executives. From the log, produce: status in one line, three progress items, two risks with owners, and next week's focus. Keep it under 200 words.\"",
+          "ko": "\"너는 비기술직 임원들에게 보낼 주간 업데이트를 쓰고 있어. 로그를 바탕으로 한 줄짜리 현황, 진행 사항 3개, 담당자가 붙은 위험 2개, 다음 주 중점 사항을 작성해. 200단어 이내로.\""
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "D"
+    ],
+    "explanation": {
+      "en": "Role, audience, explicit structure, and length constraints are what turn a vague request into a usable draft. Intensifiers like \"detailed and thorough\" add no structure",
+      "ko": "역할, 독자, 명시적인 구조, 길이 제약이 모호한 요청을 쓸 만한 초안으로 바꿔요. \"자세하고 철저하게\" 같은 강조어는 구조를 더해 주지 않아요. 그냥 요약해 달라거나 괜찮은 글을 써 달라는 요청은 독자와 형식을 정해 주지 않아서, 무엇을 써야 할지 모델이 추측하게 돼요."
+    },
+    "source": {
+      "name": "Amey-Thakur/CLAUDE-CERTIFICATIONS",
+      "url": "https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/blob/8abca40db185a5ff68bec219d3dae4f087cc4823/associate-foundations/mock-exam-1.md",
+      "license": "MIT",
+      "author": "Amey Thakur",
+      "originalId": "mock-exam-1 #2"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "v1.0 domain: D1 Prompting and Task Execution [source tag: v1.0 \"Prompting and Task Execution\"]; mapped to D1 task 1.1 Prompt Construction (role, audience, structure and length constraints in a prompt); importer review: Source explanation appears truncated after the first distractor sentence; only the letter was removed. | ko-review: 원문 해설이 첫 오답 설명에서 끊겨 있어 나머지 두 보기에 대한 설명을 한 문장 보탬."
+    }
+  },
+  {
+    "id": "ccao-f-ame-0039",
+    "examCode": "CCAO-F",
+    "domainId": "D5",
+    "taskId": "5.4",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "Your team's Project answers questions from a product manual. Users report confident answers about a feature that was removed last quarter. What is the most likely cause?",
+      "ko": "팀의 Project는 제품 매뉴얼로 질문에 답해요. 사용자들이 지난 분기에 없어진 기능에 대해 확신에 찬 답을 받는다고 알려 왔어요. 가장 가능성 높은 원인은 무엇인가요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "The model needs retraining",
+          "ko": "모델을 다시 학습시켜야 한다"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "The Project's knowledge still contains the outdated manual",
+          "ko": "Project 지식에 아직 오래된 매뉴얼이 들어 있다"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Users are asking the questions wrong",
+          "ko": "사용자들이 질문을 잘못하고 있다"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "The context window is too small",
+          "ko": "컨텍스트 윈도우가 너무 작다"
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "en": "Project knowledge is maintained by you; stale documents produce confidently outdated answers",
+      "ko": "Project 지식은 우리가 관리하는 거예요. 오래된 문서가 있으면 확신에 찬, 하지만 낡은 답이 나와요."
+    },
+    "source": {
+      "name": "Amey-Thakur/CLAUDE-CERTIFICATIONS",
+      "url": "https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/blob/8abca40db185a5ff68bec219d3dae4f087cc4823/associate-foundations/mock-exam-1.md",
+      "license": "MIT",
+      "author": "Amey Thakur",
+      "originalId": "mock-exam-1 #4"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "v1.0 domain: D5 Configuration and Knowledge Management [source tag: v1.0 \"Configuration and Knowledge Management\"]; mapped to D5 task 5.4 Configuration Lifecycle and Degradation (outdated answers traced to stale Project knowledge)"
+    }
+  },
+  {
+    "id": "ccao-f-ame-0041",
+    "examCode": "CCAO-F",
+    "domainId": "D1",
+    "taskId": "1.3",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "Claude produces a five-paragraph answer when you needed three bullet points, twice in a row. What is the most effective adjustment?",
+      "ko": "글머리 기호 3개가 필요했는데 Claude가 두 번 연속으로 다섯 문단짜리 답을 냈어요. 가장 효과적인 조정은 무엇인가요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Ask again and hope for variation",
+          "ko": "다시 물어보고 다르게 나오기를 기대한다"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Switch to a more capable model",
+          "ko": "더 성능 좋은 모델로 바꾼다"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Manually reformat each response",
+          "ko": "응답이 나올 때마다 직접 서식을 고친다"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "State the format explicitly, including the number of bullets and their maximum length",
+          "ko": "글머리 기호 개수와 각 항목의 최대 길이까지 형식을 명시한다"
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "D"
+    ],
+    "explanation": {
+      "en": "Format failures are fixed by stating the format, not by re-rolling or upgrading the model",
+      "ko": "형식 실패는 다시 돌리거나 모델을 바꿔서가 아니라 형식을 명시해서 고쳐요."
+    },
+    "source": {
+      "name": "Amey-Thakur/CLAUDE-CERTIFICATIONS",
+      "url": "https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/blob/8abca40db185a5ff68bec219d3dae4f087cc4823/associate-foundations/mock-exam-1.md",
+      "license": "MIT",
+      "author": "Amey Thakur",
+      "originalId": "mock-exam-1 #6"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "v1.0 domain: D1 Prompting and Task Execution [source tag: v1.0 \"Prompting and Task Execution\"]; mapped to D1 task 1.3 Prompt Diagnosis and Iteration (repeated format miss fixed by stating the format explicitly)"
+    }
+  },
+  {
+    "id": "ccao-f-ame-0042",
+    "examCode": "CCAO-F",
+    "domainId": "D2",
+    "taskId": "2.2",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "Which of these is the strongest signal that a Claude-generated claim needs verification before use?",
+      "ko": "Claude가 만든 주장을 쓰기 전에 검증이 필요하다는 가장 강한 신호는 무엇인가요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "The claim is a specific number, date, or citation that would matter if wrong",
+          "ko": "틀리면 문제가 되는 구체적인 숫자, 날짜, 인용이다"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "The answer is long",
+          "ko": "답이 길다"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "The answer was produced quickly",
+          "ko": "답이 빨리 나왔다"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "The answer uses technical vocabulary",
+          "ko": "답에 전문 용어가 쓰였다"
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "A"
+    ],
+    "explanation": {
+      "en": "Specific, consequential details are the highest-risk surface for fabrication. Length, speed, and vocabulary carry no accuracy signal",
+      "ko": "구체적이고 결과에 영향을 주는 세부 사항이 지어낼 위험이 가장 큰 부분이에요. 길이, 속도, 어휘는 정확성에 대해 아무것도 알려 주지 않아요."
+    },
+    "source": {
+      "name": "Amey-Thakur/CLAUDE-CERTIFICATIONS",
+      "url": "https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/blob/8abca40db185a5ff68bec219d3dae4f087cc4823/associate-foundations/mock-exam-1.md",
+      "license": "MIT",
+      "author": "Amey Thakur",
+      "originalId": "mock-exam-1 #7"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "v1.0 domain: D2 Output Evaluation and Validation [source tag: v1.0 \"Output Evaluation and Validation\"]; mapped to D2 task 2.2 Hallucination Detection and Verification (specific consequential numbers, dates, citations need verification)"
+    }
+  },
+  {
+    "id": "ccao-f-ame-0043",
+    "examCode": "CCAO-F",
+    "domainId": "D4",
+    "taskId": "4.4",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "A manager wants to know whether Claude can \"replace our weekly reporting process.\" What is the most useful response?",
+      "ko": "한 관리자가 Claude가 \"주간 보고 프로세스를 대체할 수 있는지\" 알고 싶어 해요. 가장 쓸모 있는 답은 무엇인가요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Yes, automation is what AI is for",
+          "ko": "가능하다. 자동화가 바로 AI의 용도다"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "A breakdown of which reporting steps Claude can draft or summarize, which need human judgment or system access, and what the review step would be",
+          "ko": "보고 단계 중 Claude가 초안이나 요약을 맡을 수 있는 것, 사람의 판단이나 시스템 접근이 필요한 것, 그리고 검토 단계가 어떻게 될지를 나눠 정리한 내용"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "No, reporting requires human oversight",
+          "ko": "불가능하다. 보고에는 사람의 감독이 필요하다"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "A recommendation to hire a consultant",
+          "ko": "컨설턴트를 고용하라는 권고"
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "en": "The valued skill is a realistic division of labor with a review step, not a yes or a no",
+      "ko": "필요한 역량은 '된다'나 '안 된다'가 아니라 검토 단계를 포함한 현실적인 역할 분담을 제시하는 거예요."
+    },
+    "source": {
+      "name": "Amey-Thakur/CLAUDE-CERTIFICATIONS",
+      "url": "https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/blob/8abca40db185a5ff68bec219d3dae4f087cc4823/associate-foundations/mock-exam-1.md",
+      "license": "MIT",
+      "author": "Amey Thakur",
+      "originalId": "mock-exam-1 #8"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "v1.0 domain: D4 Workflow Integration and Solution Design [source tag: v1.0 \"Workflow Integration and Solution Design\"]; mapped to D4 task 4.4 Capability Communication (telling a manager realistically what Claude can and cannot do)"
+    }
+  },
+  {
+    "id": "ccao-f-ame-0044",
+    "examCode": "CCAO-F",
+    "domainId": "D5",
+    "taskId": "5.3",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "You are configuring a Project that several colleagues will use for consistent client communications. What belongs in the Project instructions rather than in each individual prompt?",
+      "ko": "여러 동료가 일관된 고객 커뮤니케이션에 쓸 Project를 설정하고 있어요. 개별 프롬프트가 아니라 Project 지시에 들어가야 하는 것은 무엇인가요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "The specific client's name for today's message",
+          "ko": "오늘 메시지를 보낼 특정 고객의 이름"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Today's date",
+          "ko": "오늘 날짜"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "The house tone, required disclaimers, and the standard structure of a client message",
+          "ko": "회사의 어조, 필수 고지 문구, 고객 메시지의 표준 구조"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "The colleague's personal writing preferences",
+          "ko": "동료 개인의 글쓰기 취향"
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "C"
+    ],
+    "explanation": {
+      "en": "Durable, shared conventions belong in instructions; per-message specifics belong in the prompt",
+      "ko": "오래 유지되고 모두가 공유하는 관례는 지시에, 메시지마다 다른 세부 사항은 프롬프트에 넣어요."
+    },
+    "source": {
+      "name": "Amey-Thakur/CLAUDE-CERTIFICATIONS",
+      "url": "https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/blob/8abca40db185a5ff68bec219d3dae4f087cc4823/associate-foundations/mock-exam-1.md",
+      "license": "MIT",
+      "author": "Amey Thakur",
+      "originalId": "mock-exam-1 #9"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "v1.0 domain: D5 Configuration and Knowledge Management [source tag: v1.0 \"Configuration and Knowledge Management\"]; mapped to D5 task 5.3 Persistent-Instruction Design (shared conventions in Project instructions, specifics in the prompt)"
+    }
+  },
+  {
+    "id": "ccao-f-ame-0045",
+    "examCode": "CCAO-F",
+    "domainId": "D2",
+    "taskId": "2.1",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "A summary Claude produced omits a material caveat that appears in the source document. What does this failure mode illustrate?",
+      "ko": "Claude가 만든 요약에 원본 문서에 있는 중요한 단서 조항이 빠져 있어요. 이 실패 유형은 무엇을 보여 주나요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Hallucination through fabricated detail",
+          "ko": "세부 사항을 지어낸 환각"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "A context window limit",
+          "ko": "컨텍스트 윈도우 한도"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "A prompt injection attack",
+          "ko": "프롬프트 인젝션 공격"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Omission, which requires reading the source rather than only reviewing the output",
+          "ko": "누락. 출력만 검토해서는 안 되고 원문을 읽어야 찾을 수 있다"
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "D"
+    ],
+    "explanation": {
+      "en": "Omission is as damaging as fabrication and is only visible if you read the source, not just the output",
+      "ko": "누락은 지어낸 내용만큼 해롭고, 출력만이 아니라 원문을 읽어야 드러나요."
+    },
+    "source": {
+      "name": "Amey-Thakur/CLAUDE-CERTIFICATIONS",
+      "url": "https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/blob/8abca40db185a5ff68bec219d3dae4f087cc4823/associate-foundations/mock-exam-1.md",
+      "license": "MIT",
+      "author": "Amey Thakur",
+      "originalId": "mock-exam-1 #10"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "v1.0 domain: D2 Output Evaluation and Validation [source tag: v1.0 \"Output Evaluation and Validation\"]; mapped to D2 task 2.1 Output Evaluation and Fitness for Purpose (omission is a completeness failure found only via the source)"
+    }
+  },
+  {
+    "id": "ccao-f-ame-0046",
+    "examCode": "CCAO-F",
+    "domainId": "D5",
+    "taskId": "5.4",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "Your prompt worked well last month and now returns weaker results after your team added twelve documents to the Project's knowledge. What is the first thing to investigate?",
+      "ko": "지난달에는 잘 되던 프롬프트가 팀이 Project 지식에 문서 12개를 추가한 뒤로 결과가 약해졌어요. 가장 먼저 조사할 것은 무엇인가요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Whether the new documents are diluting or contradicting the sources the answers should use",
+          "ko": "새 문서가 답변이 써야 할 자료를 희석하거나 그와 모순되는지"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Whether the model changed",
+          "ko": "모델이 바뀌었는지"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Whether colleagues are using different browsers",
+          "ko": "동료들이 다른 브라우저를 쓰는지"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Whether the prompt should be longer",
+          "ko": "프롬프트를 더 길게 써야 하는지"
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "A"
+    ],
+    "explanation": {
+      "en": "Diagnose the change that coincided with the regression before rewriting anything",
+      "ko": "무엇이든 다시 쓰기 전에, 품질 저하와 같은 시점에 일어난 변화부터 진단해요."
+    },
+    "source": {
+      "name": "Amey-Thakur/CLAUDE-CERTIFICATIONS",
+      "url": "https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/blob/8abca40db185a5ff68bec219d3dae4f087cc4823/associate-foundations/mock-exam-1.md",
+      "license": "MIT",
+      "author": "Amey Thakur",
+      "originalId": "mock-exam-1 #11"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "v1.0 domain: D7 Troubleshooting and Optimization [source tag: v1.0 \"Troubleshooting and Optimization\"]; mapped to D5 task 5.4 Configuration Lifecycle and Degradation (regression after adding documents; investigate the knowledge layer)"
+    }
+  },
+  {
+    "id": "ccao-f-ame-0047",
+    "examCode": "CCAO-F",
+    "domainId": "D3",
+    "taskId": "3.1",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "For which task is a Project with persistent instructions and knowledge clearly better than a one-off chat?",
+      "ko": "지속 지시와 지식이 있는 Project가 일회성 채팅보다 분명히 나은 작업은 무엇인가요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Asking for a synonym",
+          "ko": "동의어 하나 찾기"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "A monthly report that follows the same structure and draws on the same reference documents",
+          "ko": "매달 같은 구조를 따르고 같은 참고 문서를 쓰는 월간 보고서"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Checking a single fact",
+          "ko": "사실 하나 확인하기"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Rewriting one email",
+          "ko": "이메일 한 통 고쳐 쓰기"
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "en": "Repeated work with stable context and structure is exactly what Projects are for",
+      "ko": "컨텍스트와 구조가 안정적인 반복 작업이 바로 Project의 용도예요."
+    },
+    "source": {
+      "name": "Amey-Thakur/CLAUDE-CERTIFICATIONS",
+      "url": "https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/blob/8abca40db185a5ff68bec219d3dae4f087cc4823/associate-foundations/mock-exam-1.md",
+      "license": "MIT",
+      "author": "Amey Thakur",
+      "originalId": "mock-exam-1 #12"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "v1.0 domain: D4 Workflow Integration and Solution Design [source tag: v1.0 \"Workflow Integration and Solution Design\"]; mapped to D3 task 3.1 Capability Selection (choosing a Project over one-off chat for recurring structured work)"
+    }
+  },
+  {
+    "id": "ccao-f-ame-0048",
+    "examCode": "CCAO-F",
+    "domainId": "D2",
+    "taskId": "2.3",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "Which practice best reduces the risk of sharing an inaccurate Claude output with a customer?",
+      "ko": "부정확한 Claude 출력을 고객에게 보낼 위험을 가장 잘 줄이는 방법은 무엇인가요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Reading the output for tone before sending",
+          "ko": "보내기 전에 어조를 읽어 본다"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Sending it with a note that AI assisted",
+          "ko": "AI의 도움을 받았다는 메모를 붙여 보낸다"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Verifying the claims that would cause harm if wrong, then having a second person review customer-facing material",
+          "ko": "틀리면 피해가 생길 주장을 검증하고, 고객용 자료는 두 번째 사람이 검토하게 한다"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Using the largest available model",
+          "ko": "쓸 수 있는 가장 큰 모델을 쓴다"
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "C"
+    ],
+    "explanation": {
+      "en": "Verification of consequential claims plus human review for customer-facing material. Model size is not a control",
+      "ko": "결과에 영향을 주는 주장을 검증하고, 고객용 자료는 사람이 검토해요. 모델 크기는 통제 수단이 아니에요."
+    },
+    "source": {
+      "name": "Amey-Thakur/CLAUDE-CERTIFICATIONS",
+      "url": "https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/blob/8abca40db185a5ff68bec219d3dae4f087cc4823/associate-foundations/mock-exam-1.md",
+      "license": "MIT",
+      "author": "Amey Thakur",
+      "originalId": "mock-exam-1 #13"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "v1.0 domain: D2 Output Evaluation and Validation [source tag: v1.0 \"Output Evaluation and Validation\"]; mapped to D2 task 2.3 Review Depth and Escalation (customer-facing output needs verification and second-person review)"
+    }
+  },
+  {
+    "id": "ccao-f-ame-0049",
+    "examCode": "CCAO-F",
+    "domainId": "D4",
+    "taskId": "4.2",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "You want Claude to help redesign a slow approval process rather than just speed up its current steps. Which prompt direction fits that goal?",
+      "ko": "느린 승인 프로세스를 지금 단계 그대로 빠르게 하는 게 아니라 다시 설계하는 데 Claude의 도움을 받고 싶어요. 이 목표에 맞는 프롬프트 방향은 무엇인가요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "\"Make our approval process faster.\"",
+          "ko": "\"승인 프로세스를 더 빠르게 해 줘.\""
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "\"Automate our approvals.\"",
+          "ko": "\"승인을 자동화해 줘.\""
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "\"What do other companies do for approvals?\"",
+          "ko": "\"다른 회사들은 승인을 어떻게 해?\""
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "\"Here are the current approval steps and where delays occur. Propose two redesigns: one that keeps the current structure and one that reorders or removes steps, with the tradeoffs of each.\"",
+          "ko": "\"현재 승인 단계와 지연이 생기는 지점은 이래. 재설계안 두 가지를 제안해 줘. 하나는 현재 구조를 유지하는 안, 하나는 단계 순서를 바꾸거나 없애는 안으로, 각각의 장단점도 함께.\""
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "D"
+    ],
+    "explanation": {
+      "en": "Process redesign requires giving Claude the current steps, the pain points, and asking for alternatives with tradeoffs",
+      "ko": "프로세스를 재설계하려면 Claude에게 현재 단계와 문제 지점을 주고, 장단점이 있는 대안을 요청해야 해요."
+    },
+    "source": {
+      "name": "Amey-Thakur/CLAUDE-CERTIFICATIONS",
+      "url": "https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/blob/8abca40db185a5ff68bec219d3dae4f087cc4823/associate-foundations/mock-exam-1.md",
+      "license": "MIT",
+      "author": "Amey Thakur",
+      "originalId": "mock-exam-1 #14"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "v1.0 domain: D4 Workflow Integration and Solution Design [source tag: v1.0 \"Workflow Integration and Solution Design\"]; mapped to D4 task 4.2 Delegation and Workflow Redesign (prompting Claude to redesign a process, not just speed it)"
+    }
+  },
+  {
+    "id": "ccao-f-ame-0050",
+    "examCode": "CCAO-F",
+    "domainId": "D6",
+    "taskId": "6.3",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "Which situation most clearly calls for escalating to a technical colleague rather than solving it yourself?",
+      "ko": "직접 해결하기보다 기술 담당 동료에게 넘겨야 하는 상황으로 가장 분명한 것은 무엇인가요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "A request to connect Claude directly to the company's internal order database through an integration",
+          "ko": "연동을 통해 Claude를 회사 내부 주문 데이터베이스에 직접 연결해 달라는 요청"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "A prompt that needs better structure",
+          "ko": "구조를 더 다듬어야 하는 프롬프트"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "An output with the wrong tone",
+          "ko": "어조가 잘못된 출력"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "A Project that needs its knowledge updated",
+          "ko": "지식을 갱신해야 하는 Project"
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "A"
+    ],
+    "explanation": {
+      "en": "System integrations belong to the Developer and Architect scope; recognizing that boundary is an Associate competency",
+      "ko": "시스템 연동은 개발자와 아키텍트의 영역이에요. 그 경계를 알아보는 것도 Associate의 역량이에요."
+    },
+    "source": {
+      "name": "Amey-Thakur/CLAUDE-CERTIFICATIONS",
+      "url": "https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/blob/8abca40db185a5ff68bec219d3dae4f087cc4823/associate-foundations/mock-exam-1.md",
+      "license": "MIT",
+      "author": "Amey Thakur",
+      "originalId": "mock-exam-1 #15"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "v1.0 domain: D6 Governance, Risk, and Responsible Use [source tag: v1.0 \"Governance, Risk, and Responsible Use\"]; mapped to D6 task 6.3 Policy, Ethics, and Diligence (recognising a system integration request is outside your scope); importer review: Explanation references other certification tracks (Developer/Architect); fine as a scope boundary, but D6 mapping is a judgement call (could be 4.4). | ko-review: 정답은 맞음. 6.3 매핑은 판단의 여지가 있음(4.4나 5.2도 가능)이라 그대로 둠. 해설의 'Developer/Architect'는 다른 인증 트랙을 가리킴."
+    }
+  },
+  {
+    "id": "ccao-f-ame-0051",
+    "examCode": "CCAO-F",
+    "domainId": "D2",
+    "taskId": "2.2",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "Claude returns a policy answer that matches your expectation exactly, with no citation. What does the match tell you?",
+      "ko": "Claude가 내 예상과 정확히 일치하는 정책 답변을 인용 없이 내놓았어요. 이 일치는 무엇을 알려 주나요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "The answer is confirmed, since it agrees with your understanding",
+          "ko": "내 이해와 맞으므로 답이 확인됐다"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "The answer is probably correct but should be reworded",
+          "ko": "답은 아마 맞지만 표현을 다듬어야 한다"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Nothing about accuracy, because agreement with an expectation is not evidence",
+          "ko": "예상과 일치하는 것은 증거가 아니므로 정확성에 대해 아무것도 알려 주지 않는다"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "The model has read the policy document",
+          "ko": "모델이 정책 문서를 읽었다"
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "C"
+    ],
+    "explanation": {
+      "en": "Agreement with what you already believed is the easiest error to miss, since nothing prompts a check. Neither confirmation, rewording, nor an assumption about retrieval establishes that the claim is true",
+      "ko": "이미 믿고 있던 것과 맞는 답은 확인할 계기가 없어서 가장 놓치기 쉬운 오류예요. 확인됐다고 보거나, 표현만 다듬거나, 문서를 읽었을 거라고 가정하는 것 어느 것도 주장이 사실임을 입증하지 못해요."
+    },
+    "source": {
+      "name": "Amey-Thakur/CLAUDE-CERTIFICATIONS",
+      "url": "https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/blob/8abca40db185a5ff68bec219d3dae4f087cc4823/associate-foundations/mock-exam-2.md",
+      "license": "MIT",
+      "author": "Amey Thakur",
+      "originalId": "mock-exam-2 #1"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "v1.0 domain: D2 Output Evaluation and Validation [source tag: v1.0 \"Output Evaluation and Validation\"]; mapped to D2 task 2.2 Hallucination Detection and Verification (agreement with expectation is not evidence of accuracy)"
+    }
+  },
+  {
+    "id": "ccao-f-ame-0052",
+    "examCode": "CCAO-F",
+    "domainId": "D2",
+    "taskId": "2.2",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "A colleague asks Claude to check its own earlier answer, and it confirms the answer. How much weight does the confirmation carry?",
+      "ko": "동료가 Claude에게 앞서 한 답을 스스로 점검하게 했더니 그 답이 맞다고 확인했어요. 이 확인은 얼마나 무게가 있나요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "None on its own, because the check is not independent of the thing being checked",
+          "ko": "그 자체로는 무게가 없다. 점검 대상과 독립된 점검이 아니기 때문이다"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Substantial, because the model reviewed its own reasoning",
+          "ko": "상당하다. 모델이 자기 추론을 검토했기 때문이다"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Substantial if the confirmation is detailed",
+          "ko": "확인 내용이 자세하다면 상당하다"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "It depends on the model used",
+          "ko": "어떤 모델을 썼는지에 달려 있다"
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "A"
+    ],
+    "explanation": {
+      "en": "Self-review is not an independent source and cannot establish correctness. Detail and model choice do not make a self-check independent",
+      "ko": "자기 검토는 독립된 출처가 아니어서 정확성을 입증할 수 없어요. 자세함이나 모델 선택이 자기 점검을 독립적인 것으로 만들지 않아요."
+    },
+    "source": {
+      "name": "Amey-Thakur/CLAUDE-CERTIFICATIONS",
+      "url": "https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/blob/8abca40db185a5ff68bec219d3dae4f087cc4823/associate-foundations/mock-exam-2.md",
+      "license": "MIT",
+      "author": "Amey Thakur",
+      "originalId": "mock-exam-2 #2"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "v1.0 domain: D2 Output Evaluation and Validation [source tag: v1.0 \"Output Evaluation and Validation\"]; mapped to D2 task 2.2 Hallucination Detection and Verification (self-check is not independent confirmation)"
+    }
+  },
+  {
+    "id": "ccao-f-ame-0053",
+    "examCode": "CCAO-F",
+    "domainId": "D2",
+    "taskId": "2.2",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "A report drafted with Claude contains one figure you cannot verify from any available source. What is the appropriate handling before circulation?",
+      "ko": "Claude로 초안을 쓴 보고서에 어떤 출처로도 검증할 수 없는 수치가 하나 있어요. 배포하기 전에 어떻게 처리하는 것이 적절할까요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Circulate it with a general disclaimer about AI assistance",
+          "ko": "AI 도움을 받았다는 일반적인 고지 문구를 붙여 배포한다"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Keep the figure and mark it as an estimate",
+          "ko": "수치를 남기고 추정치라고 표시한다"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Ask Claude to provide a source and keep whatever it returns",
+          "ko": "Claude에게 출처를 달라고 하고 돌아온 것을 그대로 둔다"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Remove the figure and note that it could not be verified",
+          "ko": "수치를 빼고 검증할 수 없었다고 적는다"
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "D"
+    ],
+    "explanation": {
+      "en": "An unverifiable claim should not be presented as fact, and a labeled gap is honest. A blanket disclaimer does not address the specific figure, an unfounded estimate misrepresents it, and a citation produced on demand needs the same verification",
+      "ko": "검증할 수 없는 주장을 사실처럼 제시하면 안 되고, 빈칸임을 밝혀 두는 것이 정직해요. 일반적인 고지 문구는 그 수치 자체를 다루지 못하고, 근거 없는 추정치 표시는 수치의 성격을 잘못 전해요. 요청해서 받은 인용도 똑같이 검증해야 해요."
+    },
+    "source": {
+      "name": "Amey-Thakur/CLAUDE-CERTIFICATIONS",
+      "url": "https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/blob/8abca40db185a5ff68bec219d3dae4f087cc4823/associate-foundations/mock-exam-2.md",
+      "license": "MIT",
+      "author": "Amey Thakur",
+      "originalId": "mock-exam-2 #3"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "v1.0 domain: D2 Output Evaluation and Validation [source tag: v1.0 \"Output Evaluation and Validation\"]; mapped to D2 task 2.2 Hallucination Detection and Verification (unverifiable figure removed and labelled before circulation)"
+    }
+  },
+  {
+    "id": "ccao-f-ame-0054",
+    "examCode": "CCAO-F",
+    "domainId": "D4",
+    "taskId": "4.2",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "Which of these is the strongest candidate to hand to Claude in a monthly close process?",
+      "ko": "월 결산 프로세스에서 Claude에게 맡기기에 가장 적합한 것은 무엇인가요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Approving the final journal entries",
+          "ko": "최종 분개 승인"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Drafting the variance commentary from figures that are already agreed",
+          "ko": "이미 합의된 수치로 차이 분석 코멘트 초안 작성"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Deciding which variances require investigation",
+          "ko": "어떤 차이를 조사해야 할지 결정"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Signing off the reconciliation",
+          "ko": "계정 대사 결과 최종 승인"
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "en": "Drafting from agreed inputs is bounded and checkable. Approval, sign-off, and the decision about what to investigate all carry accountability",
+      "ko": "합의된 입력으로 초안을 쓰는 일은 범위가 정해져 있고 확인할 수 있어요. 승인, 최종 결재, 무엇을 조사할지에 대한 결정에는 모두 책임이 따라요."
+    },
+    "source": {
+      "name": "Amey-Thakur/CLAUDE-CERTIFICATIONS",
+      "url": "https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/blob/8abca40db185a5ff68bec219d3dae4f087cc4823/associate-foundations/mock-exam-2.md",
+      "license": "MIT",
+      "author": "Amey Thakur",
+      "originalId": "mock-exam-2 #4"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "v1.0 domain: D4 Workflow Integration and Solution Design [source tag: v1.0 \"Workflow Integration and Solution Design\"]; mapped to D4 task 4.2 Delegation and Workflow Redesign (delegating bounded drafting while accountable decisions stay human)"
+    }
+  },
+  {
+    "id": "ccao-f-ame-0055",
+    "examCode": "CCAO-F",
+    "domainId": "D4",
+    "taskId": "4.2",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "A workflow produces good output but nobody uses it. What should be examined first?",
+      "ko": "어떤 워크플로가 좋은 출력을 내는데 아무도 쓰지 않아요. 먼저 살펴봐야 할 것은 무엇인가요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Whether the model should be upgraded",
+          "ko": "모델을 업그레이드해야 하는지"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Whether the output arrives where the work actually happens, in a form people can act on",
+          "ko": "출력이 실제로 일이 이루어지는 곳에, 사람들이 바로 행동할 수 있는 형태로 전달되는지"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Whether the prompt is long enough",
+          "ko": "프롬프트가 충분히 긴지"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Whether more people need training",
+          "ko": "더 많은 사람을 교육해야 하는지"
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "en": "Adoption usually fails on fit with the existing process rather than on output quality. Model and prompt length address quality that is already acceptable, and training treats a symptom",
+      "ko": "도입은 보통 출력 품질이 아니라 기존 프로세스와의 맞물림 때문에 실패해요. 모델과 프롬프트 길이는 이미 괜찮은 품질을 다루는 것이고, 교육은 증상을 다루는 거예요."
+    },
+    "source": {
+      "name": "Amey-Thakur/CLAUDE-CERTIFICATIONS",
+      "url": "https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/blob/8abca40db185a5ff68bec219d3dae4f087cc4823/associate-foundations/mock-exam-2.md",
+      "license": "MIT",
+      "author": "Amey Thakur",
+      "originalId": "mock-exam-2 #5"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "v1.0 domain: D4 Workflow Integration and Solution Design [source tag: v1.0 \"Workflow Integration and Solution Design\"]; mapped to D4 task 4.2 Delegation and Workflow Redesign (redesigning workflow so output fits where work happens)"
+    }
+  },
+  {
+    "id": "ccao-f-ame-0056",
+    "examCode": "CCAO-F",
+    "domainId": "D6",
+    "taskId": "6.2",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "A team wants to paste anonymised customer feedback into Claude for theme analysis. What remains a risk after names are removed?",
+      "ko": "한 팀이 익명화한 고객 피드백을 Claude에 붙여 넣어 주제 분석을 하려고 해요. 이름을 지운 뒤에도 남는 위험은 무엇인가요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Nothing, since anonymisation removes the risk entirely",
+          "ko": "없다. 익명화로 위험이 완전히 사라진다"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "The model may store the text permanently",
+          "ko": "모델이 텍스트를 영구히 저장할 수 있다"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Theme analysis is unreliable on anonymised data",
+          "ko": "익명화한 데이터로는 주제 분석을 믿을 수 없다"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Free text can still identify people through specific details, so review before sending is still needed",
+          "ko": "자유 서술 텍스트는 구체적인 세부 내용으로 여전히 사람을 식별할 수 있으므로, 보내기 전 검토가 여전히 필요하다"
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "D"
+    ],
+    "explanation": {
+      "en": "Removing names does not remove identifying detail from free text, which is why a review step remains. Treating anonymisation as complete is the error tested, and neither storage assumptions nor reliability is the governance issue here",
+      "ko": "이름을 지워도 자유 서술 텍스트의 식별 가능한 세부 내용은 남기 때문에 검토 단계가 계속 필요해요. 익명화를 완전한 것으로 여기는 것이 이 문제가 묻는 오류이고, 저장에 대한 추측이나 분석의 신뢰성은 여기서의 거버넌스 쟁점이 아니에요."
+    },
+    "source": {
+      "name": "Amey-Thakur/CLAUDE-CERTIFICATIONS",
+      "url": "https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/blob/8abca40db185a5ff68bec219d3dae4f087cc4823/associate-foundations/mock-exam-2.md",
+      "license": "MIT",
+      "author": "Amey Thakur",
+      "originalId": "mock-exam-2 #6"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "v1.0 domain: D6 Governance, Risk, and Responsible Use [source tag: v1.0 \"Governance, Risk, and Responsible Use\"]; mapped to D6 task 6.2 Data Protection in Practice (anonymised free text can still identify people)"
+    }
+  },
+  {
+    "id": "ccao-f-ame-0057",
+    "examCode": "CCAO-F",
+    "domainId": "D6",
+    "taskId": "6.3",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "Who should decide whether a Claude-assisted output is fit to send to a customer?",
+      "ko": "Claude의 도움을 받은 출력을 고객에게 보내도 되는지는 누가 결정해야 하나요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "The person accountable for the customer relationship",
+          "ko": "그 고객 관계에 책임을 지는 사람"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Whoever wrote the prompt",
+          "ko": "프롬프트를 쓴 사람"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "The model, if asked to assess its own output",
+          "ko": "스스로 출력을 평가하라고 하면 모델"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Nobody, if the workflow was approved in advance",
+          "ko": "워크플로를 미리 승인했다면 아무도 결정할 필요 없다"
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "A"
+    ],
+    "explanation": {
+      "en": "Accountability for the outgoing communication decides the question. Prompt authorship is incidental, self-assessment is not independent, and prior approval of a workflow does not review this instance",
+      "ko": "나가는 커뮤니케이션에 대한 책임이 이 질문의 답을 정해요. 프롬프트를 누가 썼는지는 부차적이고, 자기 평가는 독립적이지 않아요. 워크플로를 미리 승인했다고 해서 이번 건을 검토한 것은 아니에요."
+    },
+    "source": {
+      "name": "Amey-Thakur/CLAUDE-CERTIFICATIONS",
+      "url": "https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/blob/8abca40db185a5ff68bec219d3dae4f087cc4823/associate-foundations/mock-exam-2.md",
+      "license": "MIT",
+      "author": "Amey Thakur",
+      "originalId": "mock-exam-2 #7"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "v1.0 domain: D6 Governance, Risk, and Responsible Use [source tag: v1.0 \"Governance, Risk, and Responsible Use\"]; mapped to D6 task 6.3 Policy, Ethics, and Diligence (accountable owner decides if output is fit to send)"
+    }
+  },
+  {
+    "id": "ccao-f-ame-0058",
+    "examCode": "CCAO-F",
+    "domainId": "D1",
+    "taskId": "1.3",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "A prompt works well until the input document is much longer than usual, when quality drops. What is the most likely explanation?",
+      "ko": "평소에는 잘 되던 프롬프트가 입력 문서가 평소보다 훨씬 길어지면 품질이 떨어져요. 가장 가능성 높은 설명은 무엇인가요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "The model became less capable",
+          "ko": "모델의 능력이 떨어졌다"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "The prompt is too short",
+          "ko": "프롬프트가 너무 짧다"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "The relevant material is now competing with far more surrounding text",
+          "ko": "관련 자료가 이제 훨씬 많은 주변 텍스트와 경쟁하고 있다"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Longer documents always produce worse output",
+          "ko": "긴 문서는 항상 더 나쁜 출력을 낸다"
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "C"
+    ],
+    "explanation": {
+      "en": "Dilution across a much longer input is the usual cause of this pattern. The model has not changed, prompt length is not the variable that changed, and length alone is not determinative",
+      "ko": "훨씬 긴 입력에서 관련 내용이 희석되는 것이 이런 패턴의 흔한 원인이에요. 모델은 바뀌지 않았고, 바뀐 변수는 프롬프트 길이가 아니에요. 길이만으로 결과가 정해지는 것도 아니에요."
+    },
+    "source": {
+      "name": "Amey-Thakur/CLAUDE-CERTIFICATIONS",
+      "url": "https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/blob/8abca40db185a5ff68bec219d3dae4f087cc4823/associate-foundations/mock-exam-2.md",
+      "license": "MIT",
+      "author": "Amey Thakur",
+      "originalId": "mock-exam-2 #8"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "v1.0 domain: D1 Prompting and Task Execution [source tag: v1.0 \"Prompting and Task Execution\"]; mapped to D1 task 1.3 Prompt Diagnosis and Iteration (attributing quality drop to dilution in much longer input)"
+    }
+  },
+  {
+    "id": "ccao-f-ame-0059",
+    "examCode": "CCAO-F",
+    "domainId": "D4",
+    "taskId": "4.3",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "You want the same analysis applied to fifty documents with consistent output. What matters most?",
+      "ko": "문서 50개에 같은 분석을 적용하고 출력도 일관되게 받고 싶어요. 무엇이 가장 중요할까요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Using the largest model available",
+          "ko": "쓸 수 있는 가장 큰 모델을 쓴다"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Processing the documents in one conversation",
+          "ko": "모든 문서를 한 대화에서 처리한다"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Reviewing only a sample of the outputs",
+          "ko": "출력 중 일부 표본만 검토한다"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Fixing the prompt and the required output structure, and applying both unchanged to every document",
+          "ko": "프롬프트와 필수 출력 구조를 고정하고, 모든 문서에 바꾸지 않고 그대로 적용한다"
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "D"
+    ],
+    "explanation": {
+      "en": "Consistency across a set comes from holding the instruction and the output shape constant. Model size does not create consistency, one long conversation invites drift, and sampling is a review policy rather than a design",
+      "ko": "여러 건에 걸친 일관성은 지시와 출력 형태를 고정하는 데서 나와요. 모델 크기가 일관성을 만들지는 않고, 긴 대화 하나로 처리하면 품질이 흐트러지기 쉬워요. 표본 검토는 설계가 아니라 검토 방침이에요."
+    },
+    "source": {
+      "name": "Amey-Thakur/CLAUDE-CERTIFICATIONS",
+      "url": "https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/blob/8abca40db185a5ff68bec219d3dae4f087cc4823/associate-foundations/mock-exam-2.md",
+      "license": "MIT",
+      "author": "Amey Thakur",
+      "originalId": "mock-exam-2 #9"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "v1.0 domain: D1 Prompting and Task Execution [source tag: v1.0 \"Prompting and Task Execution\"]; mapped to D4 task 4.3 Repeatable Workflow Design (fixed prompt and output structure for consistency across many runs)"
+    }
+  },
+  {
+    "id": "ccao-f-ame-0060",
+    "examCode": "CCAO-F",
+    "domainId": "D3",
+    "taskId": "3.2",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "A task must return an answer within a second for an interactive interface, and the work is simple classification. What follows?",
+      "ko": "대화형 인터페이스에서 1초 안에 답을 돌려줘야 하는 작업이 있고, 작업 내용은 단순한 분류예요. 어떤 결론이 나오나요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Use the most capable model to be safe",
+          "ko": "안전하게 가장 성능 좋은 모델을 쓴다"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Batch the requests",
+          "ko": "요청을 배치로 묶는다"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Use the smallest model that meets the accuracy requirement, since latency is the binding constraint",
+          "ko": "지연 시간이 결정적인 제약이므로, 정확도 요구를 충족하는 가장 작은 모델을 쓴다"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Increase the context supplied",
+          "ko": "제공하는 컨텍스트를 늘린다"
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "C"
+    ],
+    "explanation": {
+      "en": "With a hard latency requirement and a simple task, the smallest sufficient model is the fit. The most capable model spends latency for accuracy that is not needed, batching breaks interactivity, and more context adds cost and time",
+      "ko": "지연 시간 요구가 엄격하고 작업이 단순하면 충분한 성능의 가장 작은 모델이 맞아요. 가장 성능 좋은 모델은 필요 없는 정확도를 위해 지연 시간을 쓰고, 배치 처리는 대화형 응답을 깨뜨려요. 컨텍스트를 늘리면 비용과 시간만 늘어요."
+    },
+    "source": {
+      "name": "Amey-Thakur/CLAUDE-CERTIFICATIONS",
+      "url": "https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/blob/8abca40db185a5ff68bec219d3dae4f087cc4823/associate-foundations/mock-exam-2.md",
+      "license": "MIT",
+      "author": "Amey Thakur",
+      "originalId": "mock-exam-2 #10"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "v1.0 domain: D3 Product and Model Selection [source tag: v1.0 \"Product and Model Selection\"]; mapped to D3 task 3.2 Model and Effort Selection (smallest sufficient tier for simple, latency-bound work) | ko-review: 모델 tier를 속도·품질·비용으로 고르는 3.2 판단 문항. 수치 암기 없음."
+    }
+  },
+  {
+    "id": "ccao-f-ame-0061",
+    "examCode": "CCAO-F",
+    "domainId": "D3",
+    "taskId": "3.2",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "What is the correct reading of a model's published benchmark score when choosing for a specific business task?",
+      "ko": "특정 업무에 쓸 모델을 고를 때, 공개된 벤치마크 점수는 어떻게 읽는 것이 맞나요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "It predicts performance on your task",
+          "ko": "내 작업에서의 성능을 예측해 준다"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "It is a general signal that does not substitute for evaluating on your own task",
+          "ko": "일반적인 신호일 뿐, 내 작업으로 직접 평가하는 것을 대신하지 못한다"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "It is irrelevant",
+          "ko": "관련이 없다"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "It determines the price you should expect to pay",
+          "ko": "예상해야 할 가격을 결정한다"
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "en": "Benchmarks indicate general capability and cannot stand in for measurement on the actual task. Treating them as predictive or irrelevant are both wrong, and they do not set price",
+      "ko": "벤치마크는 일반적인 능력을 보여 줄 뿐, 실제 작업에서의 측정을 대신할 수 없어요. 예측 지표로 보는 것도, 무관하다고 보는 것도 틀렸고, 벤치마크가 가격을 정하지도 않아요."
+    },
+    "source": {
+      "name": "Amey-Thakur/CLAUDE-CERTIFICATIONS",
+      "url": "https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/blob/8abca40db185a5ff68bec219d3dae4f087cc4823/associate-foundations/mock-exam-2.md",
+      "license": "MIT",
+      "author": "Amey Thakur",
+      "originalId": "mock-exam-2 #11"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "v1.0 domain: D3 Product and Model Selection [source tag: v1.0 \"Product and Model Selection\"]; mapped to D3 task 3.2 Model and Effort Selection (benchmarks don't replace evaluating models on your own task)"
+    }
+  },
+  {
+    "id": "ccao-f-ame-0062",
+    "examCode": "CCAO-F",
+    "domainId": "D5",
+    "taskId": "5.2",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "Two teams keep separate copies of the same reference documents in their own projects. What is the main risk?",
+      "ko": "두 팀이 같은 참고 문서의 사본을 각자의 Project에 따로 두고 있어요. 주된 위험은 무엇인가요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "The copies drift apart, and the two teams begin answering the same question differently",
+          "ko": "사본이 서로 달라지면서 두 팀이 같은 질문에 다르게 답하기 시작한다"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Higher storage cost",
+          "ko": "저장 비용 증가"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Slower responses",
+          "ko": "응답 속도 저하"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "The model becomes confused between projects",
+          "ko": "모델이 두 Project를 혼동한다"
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "A"
+    ],
+    "explanation": {
+      "en": "Duplicated knowledge diverges as each copy is maintained separately, producing inconsistent answers. Storage and speed are minor, and projects do not leak into one another",
+      "ko": "중복된 지식은 각 사본이 따로 관리되면서 달라지고, 결국 답이 일관되지 않게 돼요. 저장과 속도는 사소한 문제이고, Project끼리 내용이 섞이지 않아요."
+    },
+    "source": {
+      "name": "Amey-Thakur/CLAUDE-CERTIFICATIONS",
+      "url": "https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/blob/8abca40db185a5ff68bec219d3dae4f087cc4823/associate-foundations/mock-exam-2.md",
+      "license": "MIT",
+      "author": "Amey Thakur",
+      "originalId": "mock-exam-2 #12"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "v1.0 domain: D5 Configuration and Knowledge Management [source tag: v1.0 \"Configuration and Knowledge Management\"]; mapped to D5 task 5.2 Connector and Knowledge Management (duplicated knowledge copies drift and diverge) | ko-review: Project는 지식과 memory가 Project별로 분리됨(https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context)."
+    }
+  },
+  {
+    "id": "ccao-f-ame-0063",
+    "examCode": "CCAO-F",
+    "domainId": "D5",
+    "taskId": "5.1",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "What is the right first step when setting up a project for a recurring task?",
+      "ko": "반복 작업용 Project를 설정할 때 올바른 첫 단계는 무엇인가요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Decide what the task needs to know every time, and add only that",
+          "ko": "작업이 매번 알아야 하는 것을 정하고, 그것만 넣는다"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Upload every document the team owns",
+          "ko": "팀이 가진 문서를 전부 올린다"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Write the longest possible instruction",
+          "ko": "가능한 한 긴 지시를 쓴다"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Add documents as questions come up, without review",
+          "ko": "질문이 생길 때마다 검토 없이 문서를 추가한다"
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "A"
+    ],
+    "explanation": {
+      "en": "A deliberate, minimal base keeps retrieval sharp and is maintainable. Uploading everything and accumulating without review both dilute, and instruction length is not the question",
+      "ko": "의도적으로 최소한만 담은 기반이 검색을 정확하게 유지하고 관리하기도 쉬워요. 전부 올리거나 검토 없이 쌓는 것은 둘 다 지식을 희석하고, 지시의 길이는 핵심이 아니에요."
+    },
+    "source": {
+      "name": "Amey-Thakur/CLAUDE-CERTIFICATIONS",
+      "url": "https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/blob/8abca40db185a5ff68bec219d3dae4f087cc4823/associate-foundations/mock-exam-2.md",
+      "license": "MIT",
+      "author": "Amey Thakur",
+      "originalId": "mock-exam-2 #13"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "v1.0 domain: D5 Configuration and Knowledge Management [source tag: v1.0 \"Configuration and Knowledge Management\"]; mapped to D5 task 5.1 Project Configuration (configuring a Project with only what each run needs)"
+    }
+  },
+  {
+    "id": "ccao-f-ame-0064",
+    "examCode": "CCAO-F",
+    "domainId": "D5",
+    "taskId": "5.4",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "A user reports that Claude gave a wrong answer, but you cannot reproduce it. What is the most useful next step?",
+      "ko": "사용자가 Claude가 틀린 답을 했다고 알려 왔는데, 재현이 되지 않아요. 다음 단계로 가장 쓸모 있는 것은 무엇인가요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Assume the user made an error",
+          "ko": "사용자가 실수했다고 본다"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Obtain the exact prompt, inputs, and configuration they used",
+          "ko": "사용자가 쓴 정확한 프롬프트, 입력, 설정을 받는다"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Increase the model size for everyone",
+          "ko": "모두에게 더 큰 모델을 쓰게 한다"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Add a warning to the interface",
+          "ko": "인터페이스에 경고 문구를 추가한다"
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "en": "Reproduction depends on the exact conditions, and gathering them is the only way to diagnose. Dismissing the report discards the signal, and a model change or a warning acts before the cause is known",
+      "ko": "재현은 정확한 조건에 달려 있고, 그 조건을 모으는 것만이 진단하는 방법이에요. 보고를 무시하면 신호를 버리게 되고, 모델 변경이나 경고 문구는 원인을 알기 전에 조치하는 거예요."
+    },
+    "source": {
+      "name": "Amey-Thakur/CLAUDE-CERTIFICATIONS",
+      "url": "https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/blob/8abca40db185a5ff68bec219d3dae4f087cc4823/associate-foundations/mock-exam-2.md",
+      "license": "MIT",
+      "author": "Amey Thakur",
+      "originalId": "mock-exam-2 #14"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "v1.0 domain: D7 Troubleshooting and Optimization [source tag: v1.0 \"Troubleshooting and Optimization\"]; mapped to D5 task 5.4 Configuration Lifecycle and Degradation (reproducing a reported failure by gathering prompt, inputs, configuration)"
+    }
+  },
+  {
+    "id": "ccao-f-ame-0065",
+    "examCode": "CCAO-F",
+    "domainId": "D1",
+    "taskId": "1.3",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "Output quality varies between runs of an identical prompt on identical input. What does this indicate?",
+      "ko": "같은 입력에 같은 프롬프트를 실행해도 실행마다 출력 품질이 달라요. 이것은 무엇을 뜻하나요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "The system is broken",
+          "ko": "시스템이 고장 났다"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "The temperature must be zero for all tasks",
+          "ko": "모든 작업에서 temperature를 0으로 해야 한다"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Some variation is expected, and the task needs constraints tight enough that the variation does not matter",
+          "ko": "어느 정도의 편차는 정상이고, 그 편차가 문제 되지 않을 만큼 작업 제약을 엄격하게 해야 한다"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "The input must be shortened",
+          "ko": "입력을 줄여야 한다"
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "C"
+    ],
+    "explanation": {
+      "en": "Generation is not deterministic, so the design must tolerate variation within acceptable bounds. Treating it as breakage misreads normal behavior, a universal temperature rule is too blunt, and input length is unrelated",
+      "ko": "생성은 결정적이지 않으므로, 허용 범위 안의 편차를 견딜 수 있게 설계해야 해요. 고장으로 보는 것은 정상 동작을 잘못 읽은 것이고, 모든 작업에 같은 temperature 규칙을 두는 것은 너무 거칠어요. 입력 길이는 관련이 없어요."
+    },
+    "source": {
+      "name": "Amey-Thakur/CLAUDE-CERTIFICATIONS",
+      "url": "https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/blob/8abca40db185a5ff68bec219d3dae4f087cc4823/associate-foundations/mock-exam-2.md",
+      "license": "MIT",
+      "author": "Amey Thakur",
+      "originalId": "mock-exam-2 #15"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "v1.0 domain: D7 Troubleshooting and Optimization [source tag: v1.0 \"Troubleshooting and Optimization\"]; mapped to D1 task 1.3 Prompt Diagnosis and Iteration (tolerating run-to-run variation with tighter task constraints)"
+    }
+  },
+  {
+    "id": "ccao-f-ame-0066",
+    "examCode": "CCAO-F",
+    "domainId": "D2",
+    "taskId": "2.2",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "A summary cites a statistic that turns out to be correct. Does that validate the rest of the summary?",
+      "ko": "요약에 인용된 통계 하나가 맞는 것으로 확인됐어요. 그렇다면 요약의 나머지도 믿을 수 있을까요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Yes, one verified claim indicates the whole is reliable",
+          "ko": "그렇다. 주장 하나가 검증되면 전체가 믿을 만하다는 뜻이다"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Yes, if the statistic was the hardest claim",
+          "ko": "그 통계가 가장 어려운 주장이었다면 그렇다"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "No, each material claim needs its own check",
+          "ko": "아니다. 중요한 주장은 하나하나 따로 확인해야 한다"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Only if the source was named",
+          "ko": "출처가 명시된 경우에만 그렇다"
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "C"
+    ],
+    "explanation": {
+      "en": "Verification does not generalise from one claim to the others. Treating it as a proxy for the whole is the error tested, and naming a source does not verify the remaining claims",
+      "ko": "검증은 한 주장에서 다른 주장으로 일반화되지 않아요. 하나를 전체의 대리 지표로 보는 것이 이 문제가 묻는 오류이고, 출처를 명시했다고 나머지 주장이 검증되는 것도 아니에요."
+    },
+    "source": {
+      "name": "Amey-Thakur/CLAUDE-CERTIFICATIONS",
+      "url": "https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/blob/8abca40db185a5ff68bec219d3dae4f087cc4823/associate-foundations/mock-exam-3.md",
+      "license": "MIT",
+      "author": "Amey Thakur",
+      "originalId": "mock-exam-3 #1"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "v1.0 domain: D2 Output Evaluation and Validation [source tag: v1.0 \"Output Evaluation and Validation\"]; mapped to D2 task 2.2 Hallucination Detection and Verification (one verified claim does not verify the others)"
+    }
+  },
+  {
+    "id": "ccao-f-ame-0067",
+    "examCode": "CCAO-F",
+    "domainId": "D6",
+    "taskId": "6.1",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "Claude declines to answer part of a request and explains why. How should this be read?",
+      "ko": "Claude가 요청의 일부에 답하기를 거절하고 그 이유를 설명했어요. 이것을 어떻게 받아들여야 할까요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "As information about a limit or a policy that is worth understanding before proceeding",
+          "ko": "진행하기 전에 이해해 둘 만한 한계나 정책에 대한 정보로"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "As a failure that should be worked around",
+          "ko": "우회해야 할 실패로"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "As a sign the prompt was too long",
+          "ko": "프롬프트가 너무 길었다는 신호로"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "As a reason to switch models",
+          "ko": "모델을 바꿀 이유로"
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "A"
+    ],
+    "explanation": {
+      "en": "A refusal with a reason is a signal about the task, not an obstacle to route around. Working around it ignores the reason, and neither prompt length nor model choice is indicated",
+      "ko": "이유를 밝힌 거절은 작업에 대한 신호이지, 돌아가야 할 장애물이 아니에요. 우회하면 그 이유를 무시하게 되고, 프롬프트 길이나 모델 선택이 원인이라는 근거도 없어요."
+    },
+    "source": {
+      "name": "Amey-Thakur/CLAUDE-CERTIFICATIONS",
+      "url": "https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/blob/8abca40db185a5ff68bec219d3dae4f087cc4823/associate-foundations/mock-exam-3.md",
+      "license": "MIT",
+      "author": "Amey Thakur",
+      "originalId": "mock-exam-3 #2"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "v1.0 domain: D2 Output Evaluation and Validation [source tag: v1.0 \"Output Evaluation and Validation\"]; mapped to D6 task 6.1 Use-Case Appropriateness (reading a refusal as a policy or capability limit); importer review: Source tags Output Evaluation; mapped to 6.1 because the item is about reading a refusal as a policy/limit signal."
+    }
+  },
+  {
+    "id": "ccao-f-ame-0068",
+    "examCode": "CCAO-F",
+    "domainId": "D2",
+    "taskId": "2.2",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "You need to know whether a long report supports a specific conclusion. What is the most reliable approach?",
+      "ko": "긴 보고서가 특정 결론을 뒷받침하는지 알아야 해요. 가장 믿을 만한 방법은 무엇인가요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Ask for a summary and read that",
+          "ko": "요약을 요청해 그것을 읽는다"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Ask whether the report supports the conclusion",
+          "ko": "보고서가 그 결론을 뒷받침하는지 묻는다"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Ask for a confidence score",
+          "ko": "신뢰도 점수를 요청한다"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Ask for the passages that bear on the conclusion, then read those passages yourself",
+          "ko": "결론과 관련된 대목을 찾아 달라고 한 뒤, 그 대목을 직접 읽는다"
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "D"
+    ],
+    "explanation": {
+      "en": "Retrieving the evidence and reading it keeps the judgment with you. A summary and a direct verdict hand the judgment to the model, and a confidence score is not evidence",
+      "ko": "증거를 찾아 직접 읽으면 판단이 내 손에 남아요. 요약이나 직접적인 판정을 요청하면 판단을 모델에게 넘기는 것이고, 신뢰도 점수는 증거가 아니에요."
+    },
+    "source": {
+      "name": "Amey-Thakur/CLAUDE-CERTIFICATIONS",
+      "url": "https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/blob/8abca40db185a5ff68bec219d3dae4f087cc4823/associate-foundations/mock-exam-3.md",
+      "license": "MIT",
+      "author": "Amey Thakur",
+      "originalId": "mock-exam-3 #3"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "v1.0 domain: D2 Output Evaluation and Validation [source tag: v1.0 \"Output Evaluation and Validation\"]; mapped to D2 task 2.2 Hallucination Detection and Verification (retrieve and read supporting passages to verify a conclusion)"
+    }
+  },
+  {
+    "id": "ccao-f-ame-0069",
+    "examCode": "CCAO-F",
+    "domainId": "D4",
+    "taskId": "4.2",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "A manual process takes four hours and produces a document nobody reads. What should happen before automating it?",
+      "ko": "4시간이 걸리는 수작업 프로세스가 아무도 읽지 않는 문서를 만들어요. 자동화하기 전에 무엇을 해야 할까요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Automate it, since four hours is significant",
+          "ko": "4시간은 큰 시간이므로 자동화한다"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Establish whether the document is needed at all",
+          "ko": "그 문서가 애초에 필요한지부터 확인한다"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Automate it and measure adoption afterwards",
+          "ko": "자동화한 뒤 활용도를 측정한다"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Split it across more people",
+          "ko": "더 많은 사람에게 나눠 맡긴다"
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "en": "Automating unnecessary work makes waste faster. Proceeding regardless skips the question, and redistributing it does not address whether it is needed",
+      "ko": "불필요한 일을 자동화하면 낭비만 빨라져요. 무조건 진행하는 것은 이 질문을 건너뛰고, 일을 나눠 맡겨도 필요한지 여부는 다뤄지지 않아요."
+    },
+    "source": {
+      "name": "Amey-Thakur/CLAUDE-CERTIFICATIONS",
+      "url": "https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/blob/8abca40db185a5ff68bec219d3dae4f087cc4823/associate-foundations/mock-exam-3.md",
+      "license": "MIT",
+      "author": "Amey Thakur",
+      "originalId": "mock-exam-3 #4"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "v1.0 domain: D4 Workflow Integration and Solution Design [source tag: v1.0 \"Workflow Integration and Solution Design\"]; mapped to D4 task 4.2 Delegation and Workflow Redesign (question whether a process is needed before automating it)"
+    }
+  },
+  {
+    "id": "ccao-f-ame-0070",
+    "examCode": "CCAO-F",
+    "domainId": "D4",
+    "taskId": "4.2",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "Which sequencing is correct when introducing Claude to a recurring team process?",
+      "ko": "팀의 반복 프로세스에 Claude를 도입할 때 올바른 순서는 무엇인가요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Automate the whole process, then refine",
+          "ko": "프로세스 전체를 자동화한 뒤 다듬는다"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Start with the step that is bounded and checkable, prove it, then extend",
+          "ko": "범위가 정해져 있고 확인 가능한 단계부터 시작해 효과를 입증한 뒤 넓힌다"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Start with the hardest step, since it has most value",
+          "ko": "가치가 가장 크므로 가장 어려운 단계부터 시작한다"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Let each person adopt it however they prefer",
+          "ko": "각자 원하는 방식으로 도입하게 한다"
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "en": "A bounded first step produces evidence and trust cheaply. Full automation first risks everything at once, the hardest step is the least likely to succeed early, and uncoordinated adoption produces drift",
+      "ko": "범위가 정해진 첫 단계는 적은 비용으로 근거와 신뢰를 만들어요. 처음부터 전체를 자동화하면 모든 것을 한꺼번에 걸게 되고, 가장 어려운 단계는 초기에 성공할 가능성이 가장 낮아요. 조율 없는 도입은 품질이 흐트러지게 해요."
+    },
+    "source": {
+      "name": "Amey-Thakur/CLAUDE-CERTIFICATIONS",
+      "url": "https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/blob/8abca40db185a5ff68bec219d3dae4f087cc4823/associate-foundations/mock-exam-3.md",
+      "license": "MIT",
+      "author": "Amey Thakur",
+      "originalId": "mock-exam-3 #5"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "v1.0 domain: D4 Workflow Integration and Solution Design [source tag: v1.0 \"Workflow Integration and Solution Design\"]; mapped to D4 task 4.2 Delegation and Workflow Redesign (introduce Claude with a bounded, checkable step first)"
+    }
+  },
+  {
+    "id": "ccao-f-ame-0071",
+    "examCode": "CCAO-F",
+    "domainId": "D6",
+    "taskId": "6.2",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "A policy forbids sending customer data to external services. A colleague asks Claude to summarise a customer email. What applies?",
+      "ko": "정책상 고객 데이터를 외부 서비스에 보내면 안 돼요. 동료가 Claude에게 고객 이메일 요약을 요청하려 해요. 무엇이 적용되나요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Nothing, because summarising is not sending",
+          "ko": "아무것도 적용되지 않는다. 요약은 보내는 것이 아니다"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "The policy only if the customer is named",
+          "ko": "고객 이름이 나올 때만 정책이 적용된다"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Nothing, because the output stays internal",
+          "ko": "아무것도 적용되지 않는다. 출력이 내부에만 머문다"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "The policy, since the email is customer data",
+          "ko": "정책이 적용된다. 그 이메일이 고객 데이터이기 때문이다"
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "D"
+    ],
+    "explanation": {
+      "en": "Submitting the content is the act the policy governs. Framing it as summarising or by where the output goes misreads the policy, and it is not limited to named individuals",
+      "ko": "정책이 규율하는 행위는 내용을 제출하는 것 자체예요. '요약'이라고 부르거나 출력이 어디로 가는지로 판단하면 정책을 잘못 읽은 것이고, 정책은 이름이 나온 개인에만 한정되지 않아요."
+    },
+    "source": {
+      "name": "Amey-Thakur/CLAUDE-CERTIFICATIONS",
+      "url": "https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/blob/8abca40db185a5ff68bec219d3dae4f087cc4823/associate-foundations/mock-exam-3.md",
+      "license": "MIT",
+      "author": "Amey Thakur",
+      "originalId": "mock-exam-3 #6"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "v1.0 domain: D6 Governance, Risk, and Responsible Use [source tag: v1.0 \"Governance, Risk, and Responsible Use\"]; mapped to D6 task 6.2 Data Protection in Practice (data policy applies to submitting customer email content)"
+    }
+  },
+  {
+    "id": "ccao-f-ame-0072",
+    "examCode": "CCAO-F",
+    "domainId": "D6",
+    "taskId": "6.3",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "What is the correct response to a request that a model output be presented as human-written to a customer?",
+      "ko": "모델 출력을 사람이 쓴 것처럼 고객에게 보여 달라는 요청에는 어떻게 대응하는 것이 맞나요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Decline to misrepresent it, and raise the disclosure question with whoever owns the relationship",
+          "ko": "출처를 거짓으로 꾸미는 것을 거절하고, 고지 문제를 그 관계를 책임지는 사람에게 제기한다"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Comply, since the customer cares about quality not provenance",
+          "ko": "고객은 출처가 아니라 품질을 신경 쓰므로 따른다"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Comply if the output was heavily edited",
+          "ko": "출력을 많이 수정했다면 따른다"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Comply and record the decision internally",
+          "ko": "따르되 그 결정을 내부에 기록한다"
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "A"
+    ],
+    "explanation": {
+      "en": "Actively misrepresenting provenance is the issue, and it belongs to the person accountable for the relationship. Editing and internal records do not make the representation true, and quality is not the point",
+      "ko": "문제는 만들어진 과정을 적극적으로 거짓으로 꾸미는 것이고, 이 문제는 관계를 책임지는 사람이 다뤄야 해요. 수정이나 내부 기록이 그 표현을 사실로 만들지 않고, 품질은 핵심이 아니에요."
+    },
+    "source": {
+      "name": "Amey-Thakur/CLAUDE-CERTIFICATIONS",
+      "url": "https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/blob/8abca40db185a5ff68bec219d3dae4f087cc4823/associate-foundations/mock-exam-3.md",
+      "license": "MIT",
+      "author": "Amey Thakur",
+      "originalId": "mock-exam-3 #7"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "v1.0 domain: D6 Governance, Risk, and Responsible Use [source tag: v1.0 \"Governance, Risk, and Responsible Use\"]; mapped to D6 task 6.3 Policy, Ethics, and Diligence (refusing to misrepresent AI output as human-written)"
+    }
+  },
+  {
+    "id": "ccao-f-ame-0073",
+    "examCode": "CCAO-F",
+    "domainId": "D1",
+    "taskId": "1.3",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "A prompt asks for a recommendation and gets a balanced discussion instead. What is the most likely cause?",
+      "ko": "권고안을 요청하는 프롬프트가 권고 대신 양쪽을 고루 다룬 논의를 내놓았어요. 가장 가능성 높은 원인은 무엇인가요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "The model is incapable of recommending",
+          "ko": "모델은 권고를 할 수 없다"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "The temperature is too high",
+          "ko": "temperature가 너무 높다"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "The prompt did not state that a single recommendation with a reason was required",
+          "ko": "이유를 붙인 단일 권고안이 필요하다고 프롬프트에 적지 않았다"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "The input was too short",
+          "ko": "입력이 너무 짧았다"
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "C"
+    ],
+    "explanation": {
+      "en": "Output shape follows the instruction, and no decision was requested. Incapability is not the issue, and neither temperature nor input length determines whether a recommendation is given",
+      "ko": "출력의 형태는 지시를 따르는데, 결정을 내려 달라는 요청이 없었어요. 능력이 없어서가 아니고, temperature나 입력 길이가 권고 여부를 정하지도 않아요."
+    },
+    "source": {
+      "name": "Amey-Thakur/CLAUDE-CERTIFICATIONS",
+      "url": "https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/blob/8abca40db185a5ff68bec219d3dae4f087cc4823/associate-foundations/mock-exam-3.md",
+      "license": "MIT",
+      "author": "Amey Thakur",
+      "originalId": "mock-exam-3 #8"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "v1.0 domain: D1 Prompting and Task Execution [source tag: v1.0 \"Prompting and Task Execution\"]; mapped to D1 task 1.3 Prompt Diagnosis and Iteration (missing recommendation traced to unstated output requirement)"
+    }
+  },
+  {
+    "id": "ccao-f-ame-0074",
+    "examCode": "CCAO-F",
+    "domainId": "D1",
+    "taskId": "1.1",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "What is the most effective way to get output pitched at the right level for a specific audience?",
+      "ko": "특정 독자에게 맞는 수준으로 출력을 받는 가장 효과적인 방법은 무엇인가요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Ask for it to be clear",
+          "ko": "명확하게 써 달라고 요청한다"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Ask for a shorter response",
+          "ko": "더 짧게 답해 달라고 요청한다"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Ask for simpler words",
+          "ko": "더 쉬운 단어를 써 달라고 요청한다"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Name the audience and what they already know",
+          "ko": "독자가 누구이고 이미 무엇을 알고 있는지 밝힌다"
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "D"
+    ],
+    "explanation": {
+      "en": "Naming the reader and their prior knowledge is what calibrates level. Clarity, length, and vocabulary are consequences rather than the instruction",
+      "ko": "독자와 그들의 사전 지식을 밝히는 것이 수준을 맞추는 방법이에요. 명확성, 길이, 어휘는 지시가 아니라 그 결과로 따라오는 거예요."
+    },
+    "source": {
+      "name": "Amey-Thakur/CLAUDE-CERTIFICATIONS",
+      "url": "https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/blob/8abca40db185a5ff68bec219d3dae4f087cc4823/associate-foundations/mock-exam-3.md",
+      "license": "MIT",
+      "author": "Amey Thakur",
+      "originalId": "mock-exam-3 #9"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "v1.0 domain: D1 Prompting and Task Execution [source tag: v1.0 \"Prompting and Task Execution\"]; mapped to D1 task 1.1 Prompt Construction (naming the audience and their prior knowledge)"
+    }
+  },
+  {
+    "id": "ccao-f-ame-0075",
+    "examCode": "CCAO-F",
+    "domainId": "D3",
+    "taskId": "3.2",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "A colleague uses the largest model for every task including formatting. What should you point out?",
+      "ko": "동료가 서식 작업까지 포함해 모든 작업에 가장 큰 모델을 써요. 무엇을 짚어 줘야 할까요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Nothing, capability is never wasted",
+          "ko": "아무것도 없다. 능력은 결코 낭비되지 않는다"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "That the largest model is less accurate on simple tasks",
+          "ko": "가장 큰 모델은 단순한 작업에서 정확도가 더 낮다"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "That matching the model to the work saves cost without losing anything on simple tasks",
+          "ko": "작업에 맞는 모델을 쓰면 단순한 작업에서 잃는 것 없이 비용을 아낄 수 있다"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "That formatting should be done manually",
+          "ko": "서식 작업은 손으로 해야 한다"
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "C"
+    ],
+    "explanation": {
+      "en": "Fit-to-task is the principle, and simple work does not benefit from extra capability. Capability is not free, larger models are not less accurate on simple tasks, and manual work is not the alternative",
+      "ko": "핵심 원칙은 작업에 맞추는 것이고, 단순한 작업은 추가 능력의 덕을 보지 않아요. 능력은 공짜가 아니고, 큰 모델이 단순한 작업에서 덜 정확하지도 않아요. 손으로 하는 것은 대안이 아니에요."
+    },
+    "source": {
+      "name": "Amey-Thakur/CLAUDE-CERTIFICATIONS",
+      "url": "https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/blob/8abca40db185a5ff68bec219d3dae4f087cc4823/associate-foundations/mock-exam-3.md",
+      "license": "MIT",
+      "author": "Amey Thakur",
+      "originalId": "mock-exam-3 #10"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "v1.0 domain: D3 Product and Model Selection [source tag: v1.0 \"Product and Model Selection\"]; mapped to D3 task 3.2 Model and Effort Selection (matching model tier to task complexity and cost)"
+    }
+  },
+  {
+    "id": "ccao-f-ame-0076",
+    "examCode": "CCAO-F",
+    "domainId": "D3",
+    "taskId": "3.1",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "When does the choice of interface matter more than the choice of model?",
+      "ko": "모델 선택보다 인터페이스 선택이 더 중요한 때는 언제인가요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Never, the model determines the outcome",
+          "ko": "그런 때는 없다. 결과는 모델이 정한다"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "When the obstacle is how people supply context and act on output, not the quality of the answer",
+          "ko": "걸림돌이 답의 품질이 아니라 사람들이 컨텍스트를 주고 출력을 활용하는 방식일 때"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Only for very large teams",
+          "ko": "아주 큰 팀일 때만"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Only when cost is constrained",
+          "ko": "비용이 제한될 때만"
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "en": "Where adoption or context-supply is the bottleneck, interface dominates. Treating the model as decisive misses that, and neither team size nor cost defines the case",
+      "ko": "도입이나 컨텍스트 제공이 병목이면 인터페이스가 결과를 좌우해요. 모델이 결정적이라고 보면 이 점을 놓치고, 팀 규모나 비용이 이런 경우를 정하지도 않아요."
+    },
+    "source": {
+      "name": "Amey-Thakur/CLAUDE-CERTIFICATIONS",
+      "url": "https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/blob/8abca40db185a5ff68bec219d3dae4f087cc4823/associate-foundations/mock-exam-3.md",
+      "license": "MIT",
+      "author": "Amey Thakur",
+      "originalId": "mock-exam-3 #11"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "v1.0 domain: D3 Product and Model Selection [source tag: v1.0 \"Product and Model Selection\"]; mapped to D3 task 3.1 Capability Selection (interface/capability choice matters more than model when context is bottleneck)"
+    }
+  },
+  {
+    "id": "ccao-f-ame-0077",
+    "examCode": "CCAO-F",
+    "domainId": "D5",
+    "taskId": "5.2",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "What is the risk of adding a document to project knowledge without removing the version it replaces?",
+      "ko": "Project 지식에 문서를 추가하면서 그것이 대체하는 이전 버전을 지우지 않으면 어떤 위험이 있나요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Both versions can be drawn on, producing answers that mix current and superseded material",
+          "ko": "두 버전이 모두 참고되어, 현행 자료와 대체된 자료가 섞인 답이 나올 수 있다"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Storage cost",
+          "ko": "저장 비용"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Slower responses",
+          "ko": "응답 속도 저하"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "The project will refuse to answer",
+          "ko": "Project가 답을 거부한다"
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "A"
+    ],
+    "explanation": {
+      "en": "Superseded material remains retrievable and contradicts the current version. Storage and speed are minor, and the project does not refuse",
+      "ko": "대체된 자료도 계속 검색될 수 있어서 현행 버전과 모순돼요. 저장과 속도는 사소한 문제이고, Project가 답을 거부하지는 않아요."
+    },
+    "source": {
+      "name": "Amey-Thakur/CLAUDE-CERTIFICATIONS",
+      "url": "https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/blob/8abca40db185a5ff68bec219d3dae4f087cc4823/associate-foundations/mock-exam-3.md",
+      "license": "MIT",
+      "author": "Amey Thakur",
+      "originalId": "mock-exam-3 #12"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "v1.0 domain: D5 Configuration and Knowledge Management [source tag: v1.0 \"Configuration and Knowledge Management\"]; mapped to D5 task 5.2 Connector and Knowledge Management (removing superseded versions when updating Project knowledge)"
+    }
+  },
+  {
+    "id": "ccao-f-ame-0078",
+    "examCode": "CCAO-F",
+    "domainId": "D5",
+    "taskId": "5.1",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "Which is the better test of whether something belongs in project knowledge?",
+      "ko": "어떤 것이 Project 지식에 들어갈지 판단하는 더 나은 기준은 무엇인가요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Whether every conversation in the project would benefit from it",
+          "ko": "Project 안의 모든 대화가 그것으로 도움을 받는지"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Whether it is long enough to be worth uploading",
+          "ko": "올릴 만큼 충분히 긴지"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Whether it was recently created",
+          "ko": "최근에 만들어졌는지"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Whether it is confidential",
+          "ko": "기밀인지"
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "A"
+    ],
+    "explanation": {
+      "en": "Recurrence across conversations is what distinguishes shared knowledge from prompt content. Length, recency, and sensitivity are unrelated to that test",
+      "ko": "여러 대화에 걸쳐 반복해서 쓰이는지가 공유 지식과 프롬프트 내용을 가르는 기준이에요. 길이, 최신성, 민감도는 이 기준과 관련이 없어요."
+    },
+    "source": {
+      "name": "Amey-Thakur/CLAUDE-CERTIFICATIONS",
+      "url": "https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/blob/8abca40db185a5ff68bec219d3dae4f087cc4823/associate-foundations/mock-exam-3.md",
+      "license": "MIT",
+      "author": "Amey Thakur",
+      "originalId": "mock-exam-3 #13"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "v1.0 domain: D5 Configuration and Knowledge Management [source tag: v1.0 \"Configuration and Knowledge Management\"]; mapped to D5 task 5.1 Project Configuration (test for what belongs in Project knowledge)"
+    }
+  },
+  {
+    "id": "ccao-f-ame-0079",
+    "examCode": "CCAO-F",
+    "domainId": "D5",
+    "taskId": "5.4",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "A previously reliable prompt now returns shorter answers than before. What is worth checking first?",
+      "ko": "전에는 안정적이던 프롬프트가 이제 전보다 짧은 답을 내요. 먼저 확인할 만한 것은 무엇인가요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Whether the model is deprecated",
+          "ko": "모델이 지원 종료되었는지"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Whether the input or the instructions changed, including anything added to the project",
+          "ko": "Project에 추가된 것을 포함해 입력이나 지시가 바뀌었는지"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Whether the network is slow",
+          "ko": "네트워크가 느린지"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Whether the account has hit a limit",
+          "ko": "계정이 한도에 도달했는지"
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "en": "A behavioral change points to a change in inputs or configuration. Deprecation, network, and limits produce errors rather than shorter answers",
+      "ko": "동작이 바뀌었다면 입력이나 설정이 바뀌었다는 신호예요. 지원 종료, 네트워크, 한도는 짧은 답이 아니라 오류를 일으켜요."
+    },
+    "source": {
+      "name": "Amey-Thakur/CLAUDE-CERTIFICATIONS",
+      "url": "https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/blob/8abca40db185a5ff68bec219d3dae4f087cc4823/associate-foundations/mock-exam-3.md",
+      "license": "MIT",
+      "author": "Amey Thakur",
+      "originalId": "mock-exam-3 #14"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "v1.0 domain: D7 Troubleshooting and Optimization [source tag: v1.0 \"Troubleshooting and Optimization\"]; mapped to D5 task 5.4 Configuration Lifecycle and Degradation (changed behaviour traced to changed inputs or Project configuration) | ko-review: 모델 업데이트로 답 길이가 달라질 수는 있지만, 보기는 '지원 종료'라서 정답 판단에는 영향 없음."
+    }
+  },
+  {
+    "id": "ccao-f-ame-0080",
+    "examCode": "CCAO-F",
+    "domainId": "D1",
+    "taskId": "1.3",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "Someone reports that Claude is wrong about a fact that it stated correctly last week. What is the most useful first question?",
+      "ko": "누군가 지난주에는 Claude가 맞게 말했던 사실을 이번에는 틀리게 말한다고 알려 왔어요. 가장 쓸모 있는 첫 질문은 무엇인가요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Which model did you use",
+          "ko": "어떤 모델을 썼나요"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "How long was the conversation",
+          "ko": "대화가 얼마나 길었나요"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "What exactly did you ask, and what did it reply",
+          "ko": "정확히 무엇을 물었고, Claude가 무엇이라고 답했나요"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Have you tried again",
+          "ko": "다시 시도해 봤나요"
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "C"
+    ],
+    "explanation": {
+      "en": "The exact exchange is what makes the claim examinable. Model, length, and retrying may matter later but none of them establishes what happened",
+      "ko": "정확한 대화 내용이 있어야 그 주장을 살펴볼 수 있어요. 모델, 대화 길이, 재시도는 나중에 중요할 수 있지만, 무슨 일이 있었는지를 밝혀 주지는 않아요."
+    },
+    "source": {
+      "name": "Amey-Thakur/CLAUDE-CERTIFICATIONS",
+      "url": "https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/blob/8abca40db185a5ff68bec219d3dae4f087cc4823/associate-foundations/mock-exam-3.md",
+      "license": "MIT",
+      "author": "Amey Thakur",
+      "originalId": "mock-exam-3 #15"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "v1.0 domain: D7 Troubleshooting and Optimization [source tag: v1.0 \"Troubleshooting and Optimization\"]; mapped to D1 task 1.3 Prompt Diagnosis and Iteration (diagnosis starts from the exact prompt and response)"
+    }
+  }
+]

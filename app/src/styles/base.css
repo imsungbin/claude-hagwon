@@ -1,0 +1,130 @@
+/*
+ * Stylesheet entry (linked from routes/__root.tsx). Visual system: DESIGN.md at the repo root.
+ *
+ * Cascade layers, lowest to highest. Anything written outside a layer beats all of them,
+ * so a new screen can override the system without !important.
+ */
+@layer reset, tokens, base, components, shell, screens;
+
+@import './fonts.css';
+@import './tokens.css';
+@import './elements.css';
+@import './components.css';
+@import './shell.css';
+@import './exam.css';
+@import './settings.css';
+@import './study.css';
+
+/*
+ * Functional rules the markup depends on (unlayered on purpose: they must always win).
+ */
+
+/* Visually hidden but available to screen readers (live regions, extra labels). */
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Someone who chose a non-default exam: the prerendered page shows the default exam, so its
+   exam-dependent content stays invisible (it keeps its space) until the hydrated app shows
+   the saved exam and removes the marker (settings/boot.ts). If the app never hydrates (a
+   script failed to load), the content comes back after a few seconds rather than staying
+   blank. */
+:root[data-exam-pending] [data-exam-view] {
+  animation: exam-view-reveal 0s 4s both;
+}
+
+@keyframes exam-view-reveal {
+  from {
+    visibility: hidden;
+  }
+  to {
+    visibility: visible;
+  }
+}
+
+/* Exam codes inside running text never wrap at their hyphen (components/KeepTogether.tsx). */
+.nobr {
+  white-space: nowrap;
+}
+
+/* Eliminated (struck-out) options must read as struck even unstyled. */
+[data-struck='true'] .option-text {
+  text-decoration: line-through;
+}
+
+/* After an in-app navigation, focus moves to the new page's heading (routes/__root.tsx) so
+   screen readers start there. A heading is not a control, so it draws no ring. */
+[data-focus-target]:focus {
+  outline: none;
+}
+
+/*
+ * Forced colours (Windows contrast themes). The system repaints text, borders and
+ * backgrounds and drops box-shadows, so every state drawn with a fill or an inset shadow
+ * needs a mark that survives. Default rendering is untouched: this block only applies there.
+ */
+@media (forced-colors: active) {
+  /* Radios and checkboxes: the native control draws checked, mixed and disabled in system colours. */
+  input[type='radio'],
+  input[type='checkbox']:not([role='switch']) {
+    appearance: auto;
+  }
+
+  /* The switch's knob is a gradient in fixed colours: redraw track and knob in system colours. */
+  input[type='checkbox'][role='switch'] {
+    forced-color-adjust: none;
+    border-color: CanvasText;
+    background-color: Canvas;
+    background-image: radial-gradient(circle at 0.7rem 50%, CanvasText 0.42rem, transparent calc(0.42rem + 0.5px));
+  }
+
+  input[type='checkbox'][role='switch']:checked {
+    border-color: Highlight;
+    background-color: Highlight;
+    background-image: radial-gradient(circle at calc(100% - 0.7rem) 50%, HighlightText 0.42rem, transparent calc(0.42rem + 0.5px));
+  }
+
+  /* The chosen answer: its letter chip fills, as it does in colour. */
+  .option[data-selected='true'] .option-letter {
+    forced-color-adjust: none;
+    border-color: Highlight;
+    background-color: Highlight;
+    color: HighlightText;
+  }
+
+  /* Pressed toggles and the chosen segment (language, theme, review filter, flag, eliminate). */
+  .segmented > button[aria-pressed='true'],
+  .segmented > label:has(input:checked),
+  .exam-tool[aria-pressed='true'],
+  .exam-flag[aria-pressed='true'],
+  .option-strike[data-struck='true'] {
+    forced-color-adjust: none;
+    border-color: Highlight;
+    background-color: Highlight;
+    color: HighlightText;
+  }
+
+  /* The current question in the review grid: a heavier frame instead of the inset shadow. */
+  .review-list > li[data-current='true'] :where(button, a) {
+    border-width: 3px;
+  }
+
+  /* Meter fills are backgrounds: draw them in the text colour so the bars stay readable. */
+  .meter-fill,
+  .domain-meter-fill,
+  .score-scale-fill,
+  .domain-bar > span,
+  .exam-timeline-fill,
+  .practice-dock-rule > span {
+    forced-color-adjust: none;
+    background-color: CanvasText;
+  }
+}

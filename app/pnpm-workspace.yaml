@@ -1,0 +1,21 @@
+# pnpm settings (pnpm 10+ reads settings from here; .npmrc is only for auth/registry).
+# This is a single-package project: no `packages:` list.
+
+# Refuse versions published less than 24h ago (supply-chain malware window).
+minimumReleaseAge: 1440
+# Fail if a package's trust evidence (provenance / trusted publisher) is weaker than in earlier versions.
+trustPolicy: no-downgrade
+# Transitive deps may only come from the registry (no git/tarball URLs).
+blockExoticSubdeps: true
+# Fail install when a dependency has unapproved build scripts.
+strictDepBuilds: true
+# Enforce package.json "engines" (Node version).
+engineStrict: true
+# Packages allowed to run install scripts. Keep empty unless a package truly needs one.
+allowBuilds: {}
+
+# eslint-plugin-jsx-a11y 6.10.2 (latest) still declares eslint ^9; it uses no API that ESLint 10
+# removed, and `pnpm lint` exercises it on every run.
+peerDependencyRules:
+  allowedVersions:
+    eslint-plugin-jsx-a11y>eslint: '10'

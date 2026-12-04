@@ -1,0 +1,919 @@
+{
+  "$schema": "https://inlang.com/schema/inlang-message-format",
+  "app_name": "Claude Certification Practice",
+  "nav_label": "Main menu",
+  "nav_home": "Home",
+  "nav_exam": "Mock exam",
+  "nav_study": "Study",
+  "nav_settings": "Settings",
+  "nav_skip": "Skip to content",
+  "shell_theme_to_dark": "Switch to dark theme",
+  "shell_theme_to_light": "Switch to light theme",
+  "footer_disclaimer": "Not affiliated with Anthropic. An unofficial, independent study service.",
+  "footer_sources": "Question sources and licenses",
+  "footer_data": "Export or reset your data",
+  "storage_memory_warning": "This browser can't save data. Your progress will be lost when you close the page.",
+  "storage_recovered_warning": "Some saved data couldn't be read and was reset. The rest of your progress is unchanged.",
+  "not_found": "Page not found.",
+  "not_found_desc": "The address may have changed, or the page doesn't exist. Start again from home or the mock exam.",
+  "not_found_exam": "Go to mock exam",
+  "error_title": "This screen couldn't be shown.",
+  "error_desc": "Something unexpected went wrong. Your progress is still saved in this browser. Reload, or go back home. If it keeps happening, export your progress first.",
+  "error_reload": "Reload",
+  "error_export": "Export progress",
+  "error_export_failed": "Couldn't export your progress.",
+  "common_loading": "Loading…",
+  "common_cancel": "Cancel",
+  "common_back_home": "Back to home",
+  "common_opens_new_tab": "opens in a new tab",
+  "exam_switch_label": "Preparing for",
+  "exam_switch_locked": "A {code} mock exam is in progress, so the exam can't be changed now. Finish or abandon it first.",
+  "exam_switch_locked_formal": "A {code} mock exam is in progress, so the exam can't be changed now. Finish or abandon it first.",
+  "lang_name_ko": "Korean",
+  "lang_name_en": "English",
+  "meta_home": "Claude Certification Practice",
+  "meta_description": "Mock exams and practice for the Claude certification exam: timed full-length mock exams, instant-feedback practice, and review of missed questions. An unofficial study tool, not affiliated with Anthropic.",
+  "meta_exam": "Mock exam · Claude Certification Practice",
+  "meta_session": "Exam in progress · Claude Certification Practice",
+  "meta_result": "Exam result · Claude Certification Practice",
+  "meta_study": "Study · Claude Certification Practice",
+  "meta_practice": "Practice · Claude Certification Practice",
+  "meta_settings": "Settings · Claude Certification Practice",
+  "meta_sources": "Sources · Claude Certification Practice",
+  "meta_not_found": "Page not found · Claude Certification Practice",
+  "content_fallback_marker": "No translation, showing original",
+  "bank_fixture_notice": "Showing development sample questions. These are not real study questions.",
+  "bank_empty": "The question bank is empty for now.",
+  "bank_error": "Couldn't load the questions.",
+  "bank_retry": "Try again",
+  "source_label": "Source",
+  "source_author": "Author",
+  "source_license": "License",
+  "source_original_id": "Original ID",
+  "license_mit": "MIT",
+  "license_cc_by": "CC BY 4.0",
+  "license_original": "Written for this service",
+  "domain_label": "Domain",
+  "question_choose_one": "Choose one answer.",
+  "question_select_n": "Select {count}.",
+  "question_selected_of": "{selected} of {count} selected.",
+  "question_limit_reached": "To pick another option, deselect one first.",
+  "option_strike": "Eliminate option {option}",
+  "option_unstrike": "Restore option {option}",
+  "option_strike_short": "Eliminate",
+  "option_unstrike_short": "Restore",
+  "option_struck": "eliminated",
+  "option_correct": "Correct answer",
+  "option_your_choice": "Your choice",
+  "explanation_heading": "Explanation",
+  "explanation_rationales": "Why each option",
+  "explanation_show": "Show explanation",
+  "explanation_hide": "Hide explanation",
+  "explanation_letters_note": "Letters cited in this explanation refer to the original option order. Options are shuffled on this screen.",
+  "explanation_letters_map_label": "Original letter → letter on screen",
+  "explanation_letters_map_item": "Original {from} → now {to}",
+  "option_rationale_label": "About this option",
+  "question_scenario_label": "Scenario",
+  "home_title": "Claude Certification Practice",
+  "home_intro": "Take exam-like mock tests, then revisit what you missed in study mode.",
+  "home_exam_heading": "Mock exam",
+  "home_exam_desc": "{questions} questions · {minutes} min · pass at {passing}",
+  "home_exam_start": "Set up a mock exam",
+  "home_exam_resume": "Resume your exam in progress",
+  "home_last_attempt": "Last result: {score} (estimated)",
+  "home_study_heading": "Study",
+  "home_study_desc": "Revisit missed questions at spaced intervals, a little every day.",
+  "home_study_start": "Start studying",
+  "exam_title": "Mock exam",
+  "exam_facts_heading": "Format",
+  "exam_fact_questions": "Questions",
+  "exam_fact_duration": "Time limit",
+  "exam_fact_passing": "Passing score",
+  "exam_fact_scale": "Score range",
+  "exam_fact_scale_value": "{min}–{max}",
+  "exam_fact_questions_value": "{count}",
+  "exam_fact_duration_value": "{minutes} min",
+  "exam_fact_passing_value": "{score}",
+  "exam_domains_heading": "Domain weights",
+  "exam_domain_share": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "about {count} question",
+        "countPlural=other": "about {count} questions"
+      }
+    }
+  ],
+  "exam_domain_share_note": "Question counts split {total} questions by weight. The real exam does not publish counts per domain.",
+  "exam_rules_heading": "How it works",
+  "exam_rule_timer": "Once you start, a {minutes}-minute countdown runs and can't be paused. Time keeps running if you close the page.",
+  "exam_rule_navigation": "Move back and forth, and flag questions to revisit.",
+  "exam_rule_multiple": "Multiple-response questions say how many to select; all must be right to score.",
+  "exam_rule_tools": "You can eliminate options and keep scratch notes.",
+  "exam_rule_time_notices": "A time notice appears at the top of the screen 15, 5 and 1 minutes before the end. There is no sound.",
+  "exam_rule_scenarios": "{count} of {total} scenarios are drawn at random (according to community sources; not officially confirmed).",
+  "exam_rule_unscored": [
+    {
+      "declarations": [
+        "input total",
+        "input scored",
+        "input unscored",
+        "local unscoredPlural = unscored: plural"
+      ],
+      "selectors": [
+        "unscoredPlural"
+      ],
+      "match": {
+        "unscoredPlural=one": "{scored} of the {total} questions are scored. The other one is unscored, as on the real exam, and is not identified during the exam.",
+        "unscoredPlural=other": "{scored} of the {total} questions are scored. The other {unscored} are unscored, as on the real exam, and are not identified during the exam."
+      }
+    }
+  ],
+  "exam_rule_feedback": "Answers and explanations are hidden until you submit.",
+  "exam_rule_autosubmit": "The exam submits itself when time runs out.",
+  "exam_rule_estimate": "Scores are estimates. Anthropic does not publish how scores are scaled.",
+  "exam_language_heading": "Language",
+  "exam_language_questions": "Questions: {lang}",
+  "exam_language_explanations": "Explanations (after submitting): {lang}",
+  "exam_language_questions_label": "Questions",
+  "exam_language_explanations_label": "Explanations (after submitting)",
+  "exam_language_locked_note": "The real exam is English-only, so mock exam questions are shown in English.",
+  "exam_language_change": "Change language settings",
+  "exam_shuffle_label": "Shuffle option order",
+  "exam_start": "Start exam",
+  "exam_start_heading": "Ready to start",
+  "exam_bank_count": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "{count} question available",
+        "countPlural=other": "{count} questions available"
+      }
+    }
+  ],
+  "exam_bank_short": "Not enough questions: this exam will have {count} (the real one has {needed}).",
+  "exam_active_heading": "You have an exam in progress",
+  "exam_active_other_heading": "A {code} exam is in progress",
+  "exam_active_other_desc": "Only one mock exam can run at a time. Finish or abandon this one to start {exam}.",
+  "exam_active_desc": "Started {started} · answered {answered}/{total}",
+  "exam_active_answered": "Answered",
+  "exam_active_answered_value": "{answered} of {total}",
+  "exam_active_started": "Started",
+  "exam_resume": "Resume",
+  "exam_abandon": "Abandon exam",
+  "exam_abandon_title": "Abandon this exam?",
+  "exam_abandon_desc": "Your answers and notes will be discarded and no result will be recorded.",
+  "exam_abandon_confirm": "Abandon",
+  "exam_history_heading": "Past exams",
+  "exam_history_empty": "No exams taken yet.",
+  "exam_history_col_date": "Date",
+  "exam_history_col_score": "Score (est.)",
+  "exam_history_col_result": "Result",
+  "exam_history_view": "View result",
+  "result_pass_short": "At or above passing",
+  "result_fail_short": "Below passing",
+  "session_heading": "Mock exam",
+  "session_question_of": "Question {current} of {total}",
+  "session_time_remaining": "Time remaining",
+  "session_time_announce": [
+    {
+      "declarations": [
+        "input minutes",
+        "local minutesPlural = minutes: plural"
+      ],
+      "selectors": [
+        "minutesPlural"
+      ],
+      "match": {
+        "minutesPlural=one": "{minutes} minute remaining.",
+        "minutesPlural=other": "{minutes} minutes remaining."
+      }
+    }
+  ],
+  "session_notice_15": "15 minutes remaining.",
+  "session_notice_5": "5 minutes remaining. Check for unanswered questions.",
+  "session_notice_1": "1 minute remaining. Your answers will be submitted automatically when time runs out.",
+  "session_notice_dismiss": "OK",
+  "session_flag": "Flag for review",
+  "session_flagged": "Flagged",
+  "session_prev": "Previous",
+  "session_next": "Next",
+  "session_review": "Review",
+  "session_review_last": "Go to review",
+  "session_answered_count": "{answered}/{total} answered",
+  "session_back_to_question": "Back to question",
+  "session_notes": "Notes",
+  "session_notes_hint": "Scratch notes for this exam only. They're discarded when the exam ends.",
+  "session_tools_label": "Exam tools",
+  "session_fullscreen_enter": "Full screen",
+  "session_fullscreen_exit": "Exit full screen",
+  "session_close_panel": "Close",
+  "session_nav_label": "Question navigation",
+  "session_keys": "Keyboard shortcuts",
+  "session_keys_next": "Next question",
+  "session_keys_prev": "Previous question",
+  "session_keys_flag": "Toggle flag",
+  "session_keys_select": "Select option",
+  "session_keys_help": "Show/hide shortcuts",
+  "session_none": "No exam in progress.",
+  "session_go_setup": "Go to mock exam",
+  "session_leave": "Leave for now",
+  "session_leave_note": "The clock keeps running while you're away. You can resume from the mock exam page.",
+  "session_broken": "Some questions in this exam no longer exist. Please abandon it and start a new one.",
+  "session_submit": "Submit exam",
+  "session_submit_title": "Submit the exam?",
+  "session_submit_desc": "You have {unanswered} unanswered and {flagged} flagged questions. You can't change answers after submitting.",
+  "session_submit_confirm": "Submit",
+  "review_heading": "Review",
+  "review_filter_label": "Filter",
+  "review_filter_all": "All ({count})",
+  "review_filter_unanswered": "Unanswered ({count})",
+  "review_filter_flagged": "Flagged ({count})",
+  "review_item": "Question {number}",
+  "review_status_answered": "Answered",
+  "review_status_unanswered": "Unanswered",
+  "review_status_incomplete": "{selected} of {count} selected",
+  "review_empty": "No questions match.",
+  "review_legend_label": "Legend",
+  "review_legend_incomplete": "Partly answered",
+  "review_legend_current": "Current question",
+  "result_title": "Exam result",
+  "result_not_found": "Result not found.",
+  "result_score_label": "Scaled score (estimate)",
+  "result_score_value": "{score} / {max}",
+  "result_score_max": "/ {max}",
+  "result_estimate_note": "Anthropic does not publish its score scaling. This is an estimate that maps your share of correct answers linearly onto {min}–{max}.",
+  "result_unscored_note": [
+    {
+      "declarations": [
+        "input total",
+        "input scored",
+        "input unscored",
+        "local unscoredPlural = unscored: plural"
+      ],
+      "selectors": [
+        "unscoredPlural"
+      ],
+      "match": {
+        "unscoredPlural=one": "One of the {total} questions was unscored, standing in for the real exam's unidentified unscored items. The score and domain results use the {scored} scored questions.",
+        "unscoredPlural=other": "{unscored} of the {total} questions were unscored, standing in for the real exam's unidentified unscored items. The score and domain results use the {scored} scored questions."
+      }
+    }
+  ],
+  "result_passed": "At or above the passing score ({passing})",
+  "result_failed": "Below the passing score ({passing})",
+  "result_gap_above": [
+    {
+      "declarations": [
+        "input points",
+        "local pointsPlural = points: plural"
+      ],
+      "selectors": [
+        "pointsPlural"
+      ],
+      "match": {
+        "pointsPlural=one": "{points} point above",
+        "pointsPlural=other": "{points} points above"
+      }
+    }
+  ],
+  "result_gap_below": [
+    {
+      "declarations": [
+        "input points",
+        "local pointsPlural = points: plural"
+      ],
+      "selectors": [
+        "pointsPlural"
+      ],
+      "match": {
+        "pointsPlural=one": "{points} point short",
+        "pointsPlural=other": "{points} points short"
+      }
+    }
+  ],
+  "result_correct": "{correct} of {total} correct",
+  "result_time_used": "Time used: {time}",
+  "result_fact_correct": "Correct answers",
+  "result_fact_correct_value": "{correct} of {total}",
+  "result_fact_unscored": "Correct, unscored",
+  "result_unscored_tag": "Unscored",
+  "result_unscored_legend": "Unscored question",
+  "result_fact_time": "Time used",
+  "result_fact_language": "Question language",
+  "result_auto_submitted": "Submitted automatically when time ran out.",
+  "result_next_label": "What's next",
+  "result_domains_heading": "Results by domain",
+  "result_domains_target": "The dashed line marks the accuracy that maps to the {passing} pass mark (about {percent}). It's an estimate, not an official threshold.",
+  "result_domains_below_list": "Below the line: {list}",
+  "result_domains_none_below": "Every domain is at or above the line.",
+  "result_scenarios_heading": "Scenarios in this exam",
+  "result_scenario_stat": "{correct} of {total} correct",
+  "result_col_domain": "Domain",
+  "result_col_correct": "Correct",
+  "result_col_accuracy": "Accuracy",
+  "result_questions_heading": "Question review",
+  "result_show_wrong_only": "Show only incorrect",
+  "result_show_wrong_only_count": "Show only incorrect ({count})",
+  "result_jump_label": "Jump to a question",
+  "result_question_correct": "Correct",
+  "result_question_wrong": "Incorrect",
+  "result_question_blank": "Not answered",
+  "result_your_answer": "Your answer: {answer}",
+  "result_correct_answer": "Correct answer: {answer}",
+  "result_no_answer": "No answer",
+  "result_flagged": "You flagged this",
+  "result_pass_line": "Pass {score}",
+  "result_queue_note": "Questions you answered incorrectly were added to your study review queue. Unanswered questions were not.",
+  "result_missing": "{count} question(s) no longer in the bank were not scored.",
+  "result_question_unavailable": "This question is no longer in the bank.",
+  "result_back_exam": "Back to mock exam",
+  "result_go_study": "Review missed questions",
+  "study_title": "Study",
+  "study_stats_label": "Today's progress",
+  "study_due_today": "Due for review today",
+  "study_streak": "Streak",
+  "study_streak_days": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "{count} day",
+        "countPlural=other": "{count} days"
+      }
+    }
+  ],
+  "study_streak_pending": "Answer one question today to keep it going.",
+  "study_streak_best": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "Best: {count} day",
+        "countPlural=other": "Best: {count} days"
+      }
+    }
+  ],
+  "study_goal": "Today's goal",
+  "study_goal_progress": "{done} / {goal} questions",
+  "study_goal_met": "Today's goal is done.",
+  "study_xp": "XP",
+  "study_xp_value": "Today {today} · Total {total}",
+  "study_xp_rules": "You earn XP by getting previously missed questions right on review and by reading explanations.",
+  "study_queue_label": "Review queue",
+  "study_queue": "In review {inQueue} · Mastered {mastered}",
+  "study_domains_heading": "Accuracy by domain",
+  "study_domain_no_data": "No data yet",
+  "study_domain_count": "{correct}/{answered}",
+  "study_start_heading": "Start a session",
+  "study_start_review": "Start review ({count})",
+  "study_review_empty": "Nothing due for review today.",
+  "study_start_random": "Practice {count} random questions",
+  "study_domain_select": "Domain",
+  "study_start_domain": "Practice this domain",
+  "study_resume_heading": "Practice in progress",
+  "study_resume_desc": "{done} of {total} done",
+  "study_resume": "Resume",
+  "study_language_note": "Question language: {question} · Explanation language: {explanation}",
+  "practice_title": "Practice",
+  "practice_mode_review": "Review",
+  "practice_mode_domain": "Domain practice",
+  "practice_mode_random": "Random practice",
+  "practice_progress": "{current} / {total}",
+  "practice_check": "Check answer",
+  "practice_correct": "Correct.",
+  "practice_wrong": "Not quite.",
+  "practice_wrong_note": "This question goes into your review queue and comes back tomorrow.",
+  "practice_xp_gained": "+{xp} XP",
+  "practice_next": "Next question",
+  "practice_finish": "Finish",
+  "practice_done_title": "Practice complete",
+  "practice_done_summary": "{correct} of {total} correct",
+  "practice_done_xp": "XP earned this session: {xp}",
+  "practice_back": "Back to study",
+  "practice_quit": "End practice",
+  "practice_none": "No practice in progress.",
+  "practice_empty": "There's nothing to practice right now.",
+  "settings_title": "Settings",
+  "settings_autosave": "Changes are saved automatically.",
+  "settings_toc_label": "Settings sections",
+  "settings_display_heading": "Display",
+  "settings_cert_heading": "Certification",
+  "settings_exam_choice_label": "Exam you're preparing for",
+  "settings_exam_choice_hint": "{code} · {questions} questions · {minutes} min",
+  "settings_exam_choice_note": "Home, the mock exam, study and the sources page follow this exam. The review queue, domain accuracy and exam history are kept per exam; the daily goal and streak count across exams.",
+  "settings_ui_heading": "Interface language",
+  "settings_ui_auto": "Follow browser",
+  "settings_ui_ko": "한국어 (Korean)",
+  "settings_ui_en": "English",
+  "settings_theme_heading": "Theme",
+  "settings_theme_system": "Match system",
+  "settings_theme_light": "Light",
+  "settings_theme_dark": "Dark",
+  "settings_content_heading": "Question & explanation language",
+  "settings_preset_label": "Preset",
+  "settings_preset_exam_like": "Exam-like (questions in English · explanations in Korean)",
+  "settings_preset_all_ko": "All Korean",
+  "settings_preset_all_en": "All English",
+  "settings_preset_custom": "Custom",
+  "settings_preset_exam_like_hint": "Read questions in English like the real exam and explanations in Korean. Recommended.",
+  "settings_preset_all_ko_hint": "Questions and explanations in Korean. Questions without a translation show the English original.",
+  "settings_preset_all_en_hint": "Questions and explanations in the original English.",
+  "settings_preset_custom_hint": "Selected when you pick the two languages below yourself.",
+  "settings_question_label": "Question language",
+  "settings_explanation_label": "Explanation language",
+  "settings_fallback_note": "If a Korean translation is missing, the English original is shown with a \"No translation\" note.",
+  "settings_exam_heading": "Mock exam",
+  "settings_exam_lock": "Always show mock exam questions in English",
+  "settings_exam_lock_hint": "Even if you study in Korean, mock exams stay English like the real exam.",
+  "settings_shuffle": "Shuffle option order (mock exams and study)",
+  "settings_shuffle_hint": "On by default because source answer keys cluster on one letter. When off, options keep the source order (A, B, C, D).",
+  "settings_study_heading": "Study",
+  "settings_goal_label": "Daily goal (questions)",
+  "settings_goal_hint": "Between {min} and {max} questions.",
+  "settings_data_heading": "Data",
+  "settings_storage_note": "Progress is stored only in this browser, with no account.",
+  "settings_export": "Export progress (JSON)",
+  "settings_import_label": "Import from a backup file",
+  "settings_import_ok": "Imported.",
+  "settings_import_error_json": "Couldn't read that JSON file.",
+  "settings_import_error_format": "That isn't a backup from this app.",
+  "settings_import_error_newer": "That backup is from a newer version and can't be imported.",
+  "settings_import_error_empty": "The backup has nothing to import.",
+  "settings_import_error_invalid": "The backup's data is damaged or in the wrong shape, so nothing was imported. Your current progress is unchanged.",
+  "settings_reset": "Reset all data",
+  "settings_reset_title": "Delete all data?",
+  "settings_reset_desc": "Settings, exam results, study progress and any exam in progress will be deleted. This can't be undone.",
+  "settings_reset_confirm": "Delete everything",
+  "settings_reset_done": "All data deleted.",
+  "mascot_label_idle": "Tori, reading a book",
+  "mascot_label_happy": "Tori, happy",
+  "mascot_label_cheer": "Tori, cheering you on",
+  "mascot_label_think": "Tori, thinking",
+  "mascot_label_sad_soft": "Tori, comforting you",
+  "mascot_label_sleep": "Tori, asleep",
+  "mascot_label_dig": "Tori, digging up an acorn",
+  "mascot_label_celebrate": "Tori, celebrating",
+  "mascot_label_with_acorns": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "{label}, {count} acorn",
+        "countPlural=other": "{label}, {count} acorns"
+      }
+    }
+  ],
+  "mascot_acorns": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "{count} acorn",
+        "countPlural=other": "{count} acorns"
+      }
+    }
+  ],
+  "mascot_welcome_1": "Hi there! Let's go gather some acorns.",
+  "mascot_welcome_2": "How many questions shall we start with today?",
+  "mascot_welcome_3": "Even a short session today makes tomorrow easier.",
+  "mascot_welcome_4": "Good to see you. Let's ease in.",
+  "mascot_correct_1": "That's right!",
+  "mascot_correct_2": "Correct. You clearly know this one.",
+  "mascot_correct_3": "Nice. Keep this rhythm going.",
+  "mascot_correct_4": "Clean answer! Ready for the next one?",
+  "mascot_wrong_1": "That's okay. I'll bury this one, and we'll dig it up tomorrow.",
+  "mascot_wrong_2": "That one's easy to mix up. Let's read the explanation together.",
+  "mascot_wrong_3": "Missed questions make the best acorns. I'll keep this one safe.",
+  "mascot_wrong_4": "Better to miss it here than on exam day.",
+  "mascot_wrong_5": "So close. Once you see why, it'll feel easier next time.",
+  "mascot_streak_1": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "{count} day in a row! Consistency wins.",
+        "countPlural=other": "{count} days in a row! Consistency wins."
+      }
+    }
+  ],
+  "mascot_streak_2": "Day {count} already. Thanks for showing up again.",
+  "mascot_streak_3": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "{count} day without a miss. Let's keep it rolling.",
+        "countPlural=other": "{count} days without a miss. Let's keep it rolling."
+      }
+    }
+  ],
+  "mascot_goal_1": "Today's goal: done! Nice work.",
+  "mascot_goal_2": "Goal reached. Keep going if you like, or call it a day.",
+  "mascot_goal_3": "That's today's share done. See you tomorrow!",
+  "mascot_goal_4": "You did it! Today's work is safely stored away.",
+  "mascot_review_due_1": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "I buried {count} acorn for you. Shall we dig it up?",
+        "countPlural=other": "I buried {count} acorns for you. Shall we dig them up?"
+      }
+    }
+  ],
+  "mascot_review_due_2": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "{count} acorn is ready to dig up.",
+        "countPlural=other": "{count} acorns are ready to dig up."
+      }
+    }
+  ],
+  "mascot_review_due_3": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "{count} review question is waiting. Let's dig it up.",
+        "countPlural=other": "{count} review questions are waiting. Let's dig them up one at a time."
+      }
+    }
+  ],
+  "mascot_review_empty_1": "No acorns to dig up right now. Feel free to take a breather.",
+  "mascot_review_empty_2": "Nothing to review right now. Want to try some new questions?",
+  "mascot_review_empty_3": "When the next acorns are ready, I'll gather them here.",
+  "mascot_exam_start_1": "Into the exam room you go. Good luck!",
+  "mascot_exam_start_2": "Focus like it's the real thing. I'm rooting for you!",
+  "mascot_exam_start_3": "I'll stay out of the way during the exam. See you after!",
+  "mascot_exam_start_4": "I'll wait outside. You've got this!",
+  "mascot_exam_exit_1": "It's fine to stop partway. Try again when you're ready.",
+  "mascot_exam_exit_2": "Welcome back! Warm up in study mode and give it another go.",
+  "mascot_exam_exit_3": "It's okay to stop here today. A short study session keeps you sharp.",
+  "mascot_exam_pass_1": "You cleared the passing score! Congratulations.",
+  "mascot_exam_pass_2": "You did it! Take this same feeling into the real exam.",
+  "mascot_exam_pass_3": "Passed! One more look at your weaker domains will make you even steadier.",
+  "mascot_exam_pass_4": "Go ahead and celebrate today. You earned it.",
+  "mascot_exam_not_yet_1": "Not past the passing score this time. I've buried every question you got wrong as an acorn.",
+  "mascot_exam_not_yet_2": "Not yet. But now you know where to focus.",
+  "mascot_exam_not_yet_3": "Better to find out now than on exam day. Let's start with your weaker domains.",
+  "mascot_exam_not_yet_4": "It's okay. Let's go through the explanations, one acorn at a time.",
+  "sources_title": "Question sources and licenses",
+  "sources_intro": "Questions here come from community repositories published under open licenses (MIT, CC BY 4.0). Result and study screens also show the source of every question.",
+  "sources_unofficial": "Neither this service nor these repositories is affiliated with Anthropic. These are practice questions, not real exam content.",
+  "sources_col_source": "Repository",
+  "sources_col_count": "Questions",
+  "sources_changes": "Question wording is unchanged. We reformatted the questions, rearranged the explanations for this service, and added the Korean translations.",
+  "acorn_path_label": "When a missed question comes back",
+  "acorn_path_cellar_label": "Acorns by review interval",
+  "acorn_path_missed": "Missed",
+  "acorn_path_after_days": [
+    {
+      "declarations": [
+        "input days",
+        "local daysPlural = days: plural"
+      ],
+      "selectors": [
+        "daysPlural"
+      ],
+      "match": {
+        "daysPlural=one": "{days} day",
+        "daysPlural=other": "{days} days"
+      }
+    }
+  ],
+  "acorn_path_mastered": "Graduated",
+  "acorn_path_count": "{count}",
+  "home_fresh_title": "Practice like it's exam day. Learn from every miss.",
+  "home_fresh_lede": "An unofficial practice site for the {exam} ({code}) exam. Sit mock exams in English under real conditions, read the explanations in Korean or English, and let Tori bring back every question you miss right when it's due.",
+  "home_hall_heading": "Mock exam",
+  "home_hall_questions": "questions",
+  "home_hall_minutes": "minutes",
+  "home_hall_passing": "to pass (out of {max}, estimated)",
+  "home_hall_desc": "Real exam conditions: no answers until you submit, and time is called at 15, 5 and 1 minutes left.",
+  "home_hall_cta": "Go to the mock exam",
+  "home_hall_running": "Exam in progress",
+  "home_hall_running_other": "{code} exam in progress",
+  "home_hall_answered": "{answered} of {total} answered",
+  "home_hall_last": "Last mock exam",
+  "home_hall_score_max": "/ {max}, estimated",
+  "home_hall_passed": "Above the pass mark",
+  "home_hall_below": "{points} points below the pass mark",
+  "home_hall_result_link": "See the result and explanations",
+  "home_hall_none": "No mock exam yet.",
+  "home_hall_weak": "Weakest domain",
+  "home_room_heading": "Study room",
+  "home_room_point_feedback": "One question at a time, with the answer and the why right away",
+  "home_room_point_acorns": "Misses are buried as acorns and dug up on schedule",
+  "home_room_point_goal": "A daily goal and a streak keep you coming back",
+  "home_room_cta": "Try {count} questions",
+  "home_facts_heading": "The question bank",
+  "home_fact_bank": "Verified questions",
+  "home_fact_domains": "Domains",
+  "home_fact_scenarios": "Scenarios",
+  "home_language_default": "Questions appear in English, as in the real exam; explanations in {explanation}.",
+  "home_language_custom": "Practice questions appear in {question}, explanations in {explanation}.",
+  "home_language_change": "Change in Settings",
+  "home_storage_note": "No account needed: your progress stays in this browser.",
+  "home_sources_link": "Question sources and licenses",
+  "home_path_heading": "Every miss becomes an acorn",
+  "home_path_desc": "Tori buries every question you miss. Get it right on its day and it's buried deeper, for longer; miss it again and it starts over. Five right in a row and it graduates.",
+  "home_hub_title": "Today",
+  "today_line_exam": "Off you go. I'll be waiting right here!",
+  "today_line_practice": "Back from a break? Let's finish it together.",
+  "today_line_weak": "Let's fill it in together, step by step.",
+  "today_exam_title": "Mock exam in progress",
+  "today_exam_title_other": "{code} mock exam in progress",
+  "today_exam_reason": "The exam clock keeps running.",
+  "today_exam_reason_clock": "{time} left. The exam clock keeps running.",
+  "today_exam_cta": "Back to the exam",
+  "today_practice_title": "Pick up where you left off",
+  "today_practice_reason": "{mode} · {done} of {total} done",
+  "today_practice_cta": "Continue",
+  "today_practice_discard": "Discard",
+  "today_review_title": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "{count} acorn to dig up",
+        "countPlural=other": "{count} acorns to dig up"
+      }
+    }
+  ],
+  "today_review_reason": "Questions you missed before: +{xp} XP for each you get right.",
+  "today_review_cta": "Dig them up",
+  "today_first_title": "Your first {count}",
+  "today_first_reason": "{count} questions across all domains. Any you miss are buried and come back tomorrow.",
+  "today_first_cta": "Start",
+  "today_weak_title": "Shore up {domain}",
+  "today_weak_reason": "{name}: {percent} correct, your lowest right now.",
+  "today_weak_cta": "Practice {domain}",
+  "today_random_title": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "{count} question to today's goal",
+        "countPlural=other": "{count} questions to today's goal"
+      }
+    }
+  ],
+  "today_random_reason": "{count} questions across all domains.",
+  "today_random_cta": "Answer {count}",
+  "today_rest_title": "Today's goal: done",
+  "today_rest_reason": "You answered {count} today. More is fine; so is a break.",
+  "today_rest_cta": "{count} more",
+  "today_goal_label": "Today's goal",
+  "today_goal_value": "{done}/{goal}",
+  "today_goal_met": "Done",
+  "today_streak_label": "Streak",
+  "today_streak_value": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "{count} day",
+        "countPlural=other": "{count} days"
+      }
+    }
+  ],
+  "today_streak_today": "Today counted",
+  "today_streak_pending": "One question today keeps it",
+  "today_streak_start": "Starts today",
+  "today_acorns_label": "Buried acorns",
+  "today_acorns_value": "{count}",
+  "today_acorns_mastered": "{count} graduated",
+  "today_xp_label": "XP today",
+  "today_xp_total": "{total} total",
+  "study_more_heading": "More practice",
+  "study_domain_practice_heading": "By domain",
+  "study_domains_key": "The dashed line marks the accuracy that maps to the pass mark (about {percent}). It's an estimate.",
+  "study_domain_row_label": "Practice {id} {name}. {percent} correct, {correct} of {answered}",
+  "study_domain_row_label_empty": "Practice {id} {name}. No answers yet",
+  "study_domain_below": "Below pass level",
+  "study_domain_go": "Practice",
+  "study_random_title": "{count} random questions",
+  "study_random_desc": "Across all domains",
+  "study_exam_title": "Mock exam",
+  "study_exam_desc": "{questions} questions · {minutes} min · real conditions",
+  "study_cellar_heading": "Buried acorns",
+  "study_cellar_summary": "{inQueue} buried · {mastered} graduated",
+  "study_cellar_next_tomorrow": "Next dig: {count} tomorrow.",
+  "study_cellar_next_days": [
+    {
+      "declarations": [
+        "input days",
+        "local daysPlural = days: plural"
+      ],
+      "selectors": [
+        "daysPlural"
+      ],
+      "match": {
+        "daysPlural=one": "Next dig: {count} in {days} day.",
+        "daysPlural=other": "Next dig: {count} in {days} days."
+      }
+    }
+  ],
+  "study_cellar_empty": "No acorns yet. Questions you miss gather here.",
+  "study_xp_heading": "XP",
+  "study_xp_rule": "+{recovered} for getting a missed question right on its day, +{explanation} for reading an explanation. Volume alone earns nothing.",
+  "study_language_change": "Change",
+  "practice_mode_missed": "Missed questions",
+  "practice_leave": "Leave",
+  "practice_sheet_label": "Question {current}",
+  "practice_keys_pick": "pick",
+  "practice_keys_check": "check",
+  "practice_verdict_correct": "Correct",
+  "practice_verdict_missed": "Missed this one",
+  "practice_fate_buried": "Buried. Back tomorrow.",
+  "practice_fate_reburied": "Buried shallow again. Back tomorrow.",
+  "practice_fate_moved": [
+    {
+      "declarations": [
+        "input days",
+        "local daysPlural = days: plural"
+      ],
+      "selectors": [
+        "daysPlural"
+      ],
+      "match": {
+        "daysPlural=one": "Buried deeper. Back in {days} day.",
+        "daysPlural=other": "Buried deeper. Back in {days} days."
+      }
+    }
+  ],
+  "practice_fate_mastered": "Graduated! It leaves your reviews.",
+  "practice_fate_early": [
+    {
+      "declarations": [
+        "input days",
+        "local daysPlural = days: plural"
+      ],
+      "selectors": [
+        "daysPlural"
+      ],
+      "match": {
+        "daysPlural=one": "Not due yet: back in {days} day.",
+        "daysPlural=other": "Not due yet: back in {days} days."
+      }
+    }
+  ],
+  "practice_starting": "Getting your questions ready…",
+  "practice_start_empty": "Nothing to practice right now.",
+  "practice_none_friendly": "There's no practice in progress.",
+  "practice_done_heading": "Practice done!",
+  "practice_done_correct_label": "Correct",
+  "practice_done_correct_value": "{correct}/{total}",
+  "practice_done_xp_label": "XP earned",
+  "practice_done_dug_label": "Acorns dug up",
+  "practice_done_buried_label": "Acorns buried",
+  "practice_done_line_clean": "Not a single miss! Keep that feeling.",
+  "practice_done_line_mixed": "Every miss is buried. We'll meet them again on their day.",
+  "practice_done_back": "Back to the study room",
+  "practice_done_again": "Go again",
+  "slot_buried_note": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "The question you got wrong is buried as an acorn; it comes up in reviews from tomorrow.",
+        "countPlural=other": "The {count} questions you got wrong are buried as acorns; they come up in reviews from tomorrow."
+      }
+    }
+  ],
+  "slot_blank_note": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "The question you left blank isn't buried; you can practise it right now.",
+        "countPlural=other": "The {count} questions you left blank aren't buried; you can practise them right now."
+      }
+    }
+  ],
+  "slot_retry_cta": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "Retry the missed question now",
+        "countPlural=other": "Retry the {count} missed questions now"
+      }
+    }
+  ],
+  "slot_study_link": "Go to the study room",
+  "acorn_path_interval": [
+    {
+      "declarations": [
+        "input days",
+        "local daysPlural = days: plural"
+      ],
+      "selectors": [
+        "daysPlural"
+      ],
+      "match": {
+        "daysPlural=one": "{days}-day",
+        "daysPlural=other": "{days}-day"
+      }
+    }
+  ],
+  "today_line_review_1": "Let's dig them up one by one.",
+  "today_line_review_2": "Perfect timing to dig them up.",
+  "practice_done_deeper_label": "Buried deeper",
+  "practice_done_graduated_label": "Graduated",
+  "practice_done_reburied_label": "Buried again",
+  "practice_dock_explain": "Explanation",
+  "practice_dock_explain_hide": "Hide",
+  "practice_dock_next": "Next",
+  "practice_dock_finish": "Finish"
+}

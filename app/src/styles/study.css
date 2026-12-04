@@ -1,0 +1,2023 @@
+/*
+ * The picture book (the user's reference, 2026-12-02): home's two doors, the study room,
+ * practice, the door into the exam hall, and Tori's return on the result page.
+ * DESIGN.md → The picture book.
+ *
+ * Tori's places are plates: the book's warm page with its grain. Lists lie on lighter sheets
+ * with a soft ground shadow; the review schedule is a stack of hardcovers; practice is a clean
+ * sheet over a dark book-cloth dock. Nothing is outlined: shapes are told apart by fill.
+ */
+
+@layer tokens {
+  [data-mode='study'] {
+    /* Accuracy and goals are data: book-cloth ink on a tan track. Persimmon is for acting. */
+    --color-meter: var(--color-ink-2);
+    --color-progress: var(--color-accent-fill);
+    --color-progress-track: var(--color-raised);
+    /* Persimmon as an icon or a text colour on the paper (the act colour's text-safe tone). */
+    --color-act-ink: var(--color-accent-ink);
+  }
+
+  /* The practice dock is dark book cloth in both themes: its states use the night set. */
+  .practice-dock {
+    color-scheme: dark;
+    --color-correct: oklch(0.8 0.09 132);
+    --color-wrong: oklch(0.8 0.08 2);
+    --color-progress: var(--color-primary);
+    --color-progress-track: var(--color-board-rule);
+  }
+}
+
+@layer screens {
+  /* ═══ Plates: Tori's warm page ══════════════════════════════════════════ */
+
+  .plate {
+    position: relative;
+    border-radius: var(--radius-book-lg);
+    background-color: var(--color-plate);
+    color: var(--color-ink);
+  }
+
+  /* Tori sits on two hardcovers, cocoa under tan, drawn like the stack's books (boards top
+     and bottom, the lower one darker, a spine, cream pages open at the fore-edge), with a tan
+     ground shadow on the page. The books keep their colours at night. */
+  :is(.today-board-tori, .room-board-tori, .done-board-tori) {
+    --seat: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 56'%3E%3Crect x='14' y='29' width='174' height='5.5' rx='2.5' fill='%235c493b'/%3E%3Crect x='14' y='48' width='174' height='7.5' rx='2.5' fill='%233a2d25'/%3E%3Crect x='14' y='29' width='34' height='26.5' rx='4' fill='%234d3d32'/%3E%3Crect x='48' y='34.5' width='137' height='13.5' fill='%23f4e3cf'/%3E%3Cpath d='M156 39h25M163 43.5h18' stroke='%23dcc4a8' stroke-width='1.2' stroke-linecap='round'/%3E%3Crect x='28' y='3' width='148' height='5' rx='2.5' fill='%23dbbf9f'/%3E%3Crect x='28' y='22.5' width='148' height='6.5' rx='2.5' fill='%23a9845f'/%3E%3Crect x='28' y='3' width='30' height='26' rx='4' fill='%23cba480'/%3E%3Crect x='58' y='8' width='115' height='14.5' fill='%23f8ecdd'/%3E%3Cpath d='M146 12.5h24M153 17h17' stroke='%23e0cbb2' stroke-width='1.2' stroke-linecap='round'/%3E%3C/svg%3E");
+    padding-bottom: calc(var(--seat-room, 144px) * 0.33);
+  }
+
+  .today-board-tori {
+    --seat-room: 144px;
+  }
+
+  .room-board-tori {
+    --seat-room: 136px;
+  }
+
+  .done-board-tori {
+    --seat-room: 128px;
+  }
+
+  :is(.today-board-tori, .room-board-tori, .done-board-tori) .tori::before,
+  :is(.today-board-tori, .room-board-tori, .done-board-tori) .tori::after {
+    content: '';
+    position: absolute;
+    pointer-events: none;
+  }
+
+  /* The ground shadow is painted first, so it lies under the books and under Tori. */
+  :is(.today-board-tori, .room-board-tori, .done-board-tori) .tori::before {
+    top: 117%;
+    left: 2%;
+    width: 98%;
+    height: 9%;
+    border-radius: 50%;
+    background-color: var(--color-ground-shadow);
+    filter: blur(5px);
+  }
+
+  :is(.today-board-tori, .room-board-tori, .done-board-tori) .tori::after {
+    top: 95%;
+    left: 0;
+    width: 100%;
+    height: 28%;
+    background: var(--seat) center top / 100% 100% no-repeat;
+  }
+
+  /* Tori's lines are said in Jua. */
+  :is(.today-board-tori, .room-board-tori, .done-board-tori, .mascot-slot-tori) .tori-says-text {
+    font-family: var(--font-display);
+    font-size: var(--text-lg);
+  }
+
+  /* ═══ Goal ring ═════════════════════════════════════════════════════════ */
+
+  .goal-ring {
+    position: relative;
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+  }
+
+  .goal-ring > svg,
+  .goal-ring-check {
+    grid-area: 1 / 1;
+  }
+
+  .goal-ring-track {
+    stroke: var(--color-progress-track);
+  }
+
+  .goal-ring-fill {
+    stroke: var(--color-progress);
+  }
+
+  .goal-ring-check {
+    color: var(--color-correct);
+  }
+
+  .goal-ring[data-met='true'] .goal-ring-fill {
+    stroke: var(--color-correct);
+  }
+
+  /* ═══ Today's plate (home hub and the study room) ═══════════════════════ */
+
+  .today-board {
+    display: grid;
+    padding: var(--space-10) var(--space-10) 0;
+    container: today-plate / inline-size;
+  }
+
+  .today-board-stage {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    align-items: end;
+    gap: var(--space-6) var(--space-12);
+  }
+
+  /* Tori stands on the shelf line; the top padding is headroom for a celebration jump. */
+  .today-board-tori {
+    align-self: end;
+    padding-top: var(--space-4);
+  }
+
+  .today-board-next {
+    display: grid;
+    align-self: center;
+    justify-items: start;
+    align-content: center;
+    gap: var(--space-3);
+    padding-bottom: var(--space-8);
+  }
+
+  .today-board-title {
+    font-family: var(--font-display);
+    font-weight: var(--weight-regular);
+    font-size: var(--text-4xl);
+    line-height: var(--leading-4xl);
+    letter-spacing: 0;
+    color: var(--color-ink);
+  }
+
+  .today-board-reason {
+    max-width: 36ch;
+    color: var(--color-ink-2);
+    font-size: var(--text-lg);
+    line-height: var(--leading-lg);
+  }
+
+  .today-board-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3);
+    margin-top: var(--space-3);
+  }
+
+  .today-board[data-loading='true'] {
+    min-height: 21rem;
+  }
+
+  .today-board[data-loading='true'] .today-board-stage {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+  }
+
+  /* The ledge: a tan shelf line across the plate, with today's goal, streak, acorns and XP
+     sitting on it as seals and figures. */
+  .today-ledge {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) repeat(3, minmax(0, 1fr));
+    align-items: center;
+    margin: 0 calc(-1 * var(--space-10));
+    padding: var(--space-5) var(--space-10) var(--space-6);
+    border-top: 3px solid color-mix(in oklch, var(--tan) 75%, var(--color-plate));
+  }
+
+  .today-ledge > li {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    min-width: 0;
+    padding-inline: var(--space-4);
+  }
+
+  .today-ledge > li:first-child {
+    padding-inline-start: 0;
+  }
+
+  .today-ledge > li + li {
+    border-inline-start: 1px solid var(--color-rule-strong);
+  }
+
+  /* A brown line icon set inline with its figure: words and numbers on the shelf, no tiles. */
+  .today-ledge-icon {
+    flex: none;
+    align-self: center;
+    color: var(--color-ink-2);
+  }
+
+  .today-ledge [data-stat='streak'][data-today-active='false'] .today-ledge-icon {
+    color: var(--color-ink-3);
+  }
+
+  .today-ledge-text {
+    display: grid;
+    min-width: 0;
+  }
+
+  .today-ledge-label,
+  .today-ledge-note {
+    font-size: var(--text-xs);
+    line-height: var(--leading-xs);
+    color: var(--color-ink-2);
+  }
+
+  .today-ledge-figures {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 var(--space-1-5);
+  }
+
+  .today-ledge-note {
+    margin-inline-start: var(--space-0-5);
+  }
+
+  .today-ledge-value {
+    font-size: var(--text-md);
+    line-height: var(--leading-md);
+    font-weight: var(--weight-strong);
+    font-variant-numeric: tabular-nums;
+    color: var(--color-ink);
+  }
+
+  /* Today's goal leads the ledge; streak, acorns and XP follow it, quieter. */
+  .today-ledge [data-stat='goal'] {
+    gap: var(--space-4);
+  }
+
+  .today-ledge [data-stat='goal'] .today-ledge-label {
+    font-size: var(--text-sm);
+    line-height: var(--leading-sm);
+  }
+
+  .today-ledge [data-stat='goal'] .today-ledge-note {
+    white-space: nowrap;
+  }
+
+  /* A narrow plate (the home hub beside the test sheet, or any plate under 52rem of content)
+     gives today's goal its own row, so its figure and note keep one line and clear the
+     dividers; the three followers share the row below. */
+  @container today-plate (max-width: 52rem) {
+    .today-ledge {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      row-gap: var(--space-4);
+    }
+
+    .today-ledge [data-stat='goal'] {
+      grid-column: 1 / -1;
+    }
+
+    .today-ledge > li:nth-child(2) {
+      padding-inline-start: 0;
+      border-inline-start: 0;
+    }
+  }
+
+  .today-ledge [data-stat='goal'] .today-ledge-value {
+    font-family: var(--font-display);
+    font-weight: var(--weight-regular);
+    font-size: var(--text-3xl);
+    line-height: var(--leading-3xl);
+  }
+
+  /* ═══ Home ══════════════════════════════════════════════════════════════ */
+
+  .page-home {
+    padding-top: var(--space-16);
+  }
+
+  .home-head {
+    display: grid;
+    gap: var(--space-5);
+    max-width: 50rem;
+  }
+
+  .home-head h1 {
+    font-family: var(--font-display);
+    font-weight: var(--weight-regular);
+    font-size: var(--text-5xl);
+    line-height: var(--leading-5xl);
+    letter-spacing: 0;
+  }
+
+  .home-doors {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+    gap: var(--space-8);
+    margin-top: var(--space-12);
+  }
+
+  .home-hub {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(17rem, 1fr);
+    align-items: stretch;
+    gap: var(--space-8);
+  }
+
+  /* The study room's door (first visit): a plate where Tori reads on his books, his one
+     action under him, and the room's three promises below. */
+  .room-board {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-5);
+    padding: var(--space-10) var(--space-10) var(--space-8);
+  }
+
+  .room-board-title {
+    font-family: var(--font-display);
+    font-weight: var(--weight-regular);
+    font-size: var(--text-3xl);
+    line-height: var(--leading-3xl);
+    letter-spacing: 0;
+    color: var(--color-ink);
+  }
+
+  .room-points {
+    display: grid;
+    gap: var(--space-3);
+    align-self: stretch;
+    margin-top: auto;
+    padding-top: var(--space-5);
+    border-top: 1px solid var(--color-rule-strong);
+    color: var(--color-ink-2);
+  }
+
+  .room-points li {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-3);
+  }
+
+  /* The promises are decoration, not states: cocoa line icons. Green is kept for correct and
+     success (a right answer, the met goal ring, a graduated acorn); persimmon for the action. */
+  .room-points .icon {
+    margin-top: 2px;
+    color: var(--color-ink-2);
+  }
+
+  /* The exam hall's door: the test sheet itself. Warm off-white, crisp 4px corners, a hairline,
+     ink only (the exam register's tokens), lying on the page with a quiet paper shadow. */
+  .hall-board {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+    padding: var(--space-10);
+    border: 1px solid var(--color-rule-strong);
+    border-radius: var(--radius);
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    box-shadow:
+      0 1px 2px oklch(0.4 0.03 56 / 0.08),
+      0 18px 32px -22px oklch(0.4 0.03 56 / 0.4);
+  }
+
+  .hall-board-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-1) var(--space-3);
+  }
+
+  .hall-board-head h2 {
+    font-size: var(--text-3xl);
+    line-height: var(--leading-3xl);
+    letter-spacing: var(--tracking-tight);
+  }
+
+  .hall-code {
+    padding: var(--space-0-5) var(--space-2);
+    border: 1px solid var(--color-ink);
+    border-radius: var(--radius-exam-sm);
+    font-size: var(--text-sm);
+    line-height: var(--leading-sm);
+    font-weight: var(--weight-strong);
+    letter-spacing: var(--tracking-label);
+  }
+
+  .hall-figures {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-block: 1px solid var(--color-rule-strong);
+  }
+
+  .hall-figures li {
+    display: grid;
+    align-content: start;
+    gap: var(--space-1);
+    padding: var(--space-3) var(--space-4);
+    border-inline-start: 1px solid var(--color-rule);
+  }
+
+  .hall-figures li:first-child {
+    padding-inline-start: 0;
+    border-inline-start: 0;
+  }
+
+  .hall-figure-value {
+    font-size: var(--text-4xl);
+    line-height: var(--leading-4xl);
+    font-weight: var(--weight-strong);
+    letter-spacing: var(--tracking-tight);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .hall-figure-label {
+    font-size: var(--text-sm);
+    line-height: var(--leading-sm);
+    color: var(--color-ink-2);
+  }
+
+  .hall-desc {
+    max-width: 46ch;
+    color: var(--color-ink-2);
+  }
+
+  .hall-timetable {
+    position: relative;
+    height: 1.75rem;
+  }
+
+  .hall-timetable-rule {
+    position: absolute;
+    inset: 0 0 auto;
+    height: 3px;
+    border-radius: 2px;
+    background-color: var(--color-rule-strong);
+  }
+
+  /* Each announcement is an ink tick with its minutes hanging under it. */
+  .hall-timetable-mark {
+    position: absolute;
+    top: -3px;
+    width: 0;
+    height: 9px;
+  }
+
+  .hall-timetable-mark::before {
+    content: '';
+    position: absolute;
+    inset: 0 auto 0 -1px;
+    width: 2px;
+    background-color: var(--color-ink);
+  }
+
+  .hall-timetable-mark > span {
+    position: absolute;
+    top: 12px;
+    left: 50%;
+    translate: -50% 0;
+    font-size: var(--text-xs);
+    line-height: var(--leading-xs);
+    color: var(--color-ink-2);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .hall-board .hall-cta {
+    align-self: flex-start;
+    margin-top: auto;
+  }
+
+  /* On a first visit the sheet is an object lying beside Tori's plate: it ends with its own
+     content (the action right under the timetable) instead of stretching to the plate's height. */
+  .home-doors > .hall-board {
+    align-self: start;
+  }
+
+  .hall-running,
+  .hall-last {
+    display: grid;
+    justify-items: start;
+    gap: var(--space-2);
+  }
+
+  .hall-status,
+  .hall-answered {
+    font-size: var(--text-sm);
+    line-height: var(--leading-sm);
+    color: var(--color-ink-2);
+  }
+
+  .hall-date {
+    margin-inline-start: var(--space-1);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .hall-score {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-2);
+  }
+
+  .hall-score-value,
+  .hall-clock {
+    font-size: var(--text-5xl);
+    line-height: var(--leading-5xl);
+    font-weight: var(--weight-strong);
+    letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .hall-score-max {
+    color: var(--color-ink-2);
+  }
+
+  .hall-verdict {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-weight: var(--weight-strong);
+  }
+
+  .hall-link {
+    font-size: var(--text-sm);
+    line-height: var(--leading-sm);
+  }
+
+  .hall-weak {
+    display: grid;
+    gap: var(--space-1);
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--color-rule);
+  }
+
+  .hall-weak-label {
+    font-size: var(--text-xs);
+    line-height: var(--leading-xs);
+    color: var(--color-ink-2);
+  }
+
+  .hall-weak-id {
+    font-weight: var(--weight-strong);
+  }
+
+  /* Below the doors on a first visit. */
+  .home-facts {
+    margin-top: var(--space-16);
+  }
+
+  .home-facts .facts {
+    max-width: 42rem;
+  }
+
+  .home-notes {
+    display: grid;
+    gap: var(--space-2);
+    margin-top: var(--space-5);
+    color: var(--color-ink-2);
+    font-size: var(--text-sm);
+    line-height: var(--leading-sm);
+  }
+
+  .home-notes li {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-2);
+  }
+
+  .home-path {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: var(--space-8) var(--space-16);
+    margin-top: var(--space-20);
+    padding-top: var(--space-12);
+    border-top: 1px solid var(--color-rule);
+  }
+
+  .home-path h2 {
+    margin-bottom: var(--space-3);
+    font-family: var(--font-display);
+    font-weight: var(--weight-regular);
+    font-size: var(--text-3xl);
+    line-height: var(--leading-3xl);
+  }
+
+  .home-path p {
+    max-width: 44ch;
+    color: var(--color-ink-2);
+    font-size: var(--text-lg);
+    line-height: var(--leading-lg);
+  }
+
+  /* ═══ The acorn stack (review schedule; with counts, the learner's own) ══ */
+
+  /* Hardcovers from the reference, stacked by hand on the page: box 1 (due tomorrow) on top,
+     box 5 (16 days) at the bottom, each in its own book cloth with the cream page block
+     showing. The labels and figures carry the meaning; the books are drawn shapes. */
+  .acorn-stack {
+    position: relative;
+    isolation: isolate;
+    width: min(100%, 24rem);
+    padding-bottom: var(--space-3);
+  }
+
+  /* The schedule alone (home) is a smaller stack: its books hold no figures yet. */
+  .acorn-stack[data-counts='false'] {
+    width: min(100%, 19rem);
+  }
+
+  .acorn-stack-list {
+    display: grid;
+    gap: 0;
+  }
+
+  .acorn-stack-end {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    color: var(--color-ink-2);
+    font-size: var(--text-sm);
+    line-height: var(--leading-sm);
+  }
+
+  .acorn-stack-end[data-step='missed'] {
+    margin-bottom: var(--space-3);
+  }
+
+  .acorn-stack-end[data-step='missed'] .acorn-stack-icon {
+    color: var(--color-wrong);
+  }
+
+  .acorn-stack-end[data-step='mastered'] {
+    margin-top: var(--space-6);
+  }
+
+  .acorn-stack-end[data-step='mastered'] .acorn-stack-icon {
+    color: var(--color-correct);
+  }
+
+  .acorn-stack-count {
+    margin-inline-start: auto;
+    color: var(--color-ink);
+    font-weight: var(--weight-strong);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* A hardcover lying on the page: a top board, a darker bottom board and a spine in the book's
+     cloth, and the cream page block open at the fore-edge, set a little inside the boards. */
+  .acorn-book {
+    --cover: var(--cocoa);
+    --spine-ink: var(--paper);
+    position: relative;
+    display: grid;
+    grid-template-columns: 5.25rem minmax(0, 1fr);
+    width: var(--book-w, 100%);
+    min-height: calc(2.75rem + var(--acorns, 0) * 0.25rem);
+    margin-inline-start: var(--book-x, 0%);
+    padding: 5px 0 6px;
+    border-radius: 7px 3px 3px 7px;
+    background:
+      linear-gradient(var(--cover), var(--cover)) top / 100% 5px no-repeat,
+      linear-gradient(color-mix(in oklch, var(--cover) 78%, var(--cocoa-deep)), color-mix(in oklch, var(--cover) 78%, var(--cocoa-deep))) bottom / 100% 6px no-repeat;
+  }
+
+  /* Each book its own cloth and size, as a stack is never squared up. */
+  .acorn-book[data-box='1'] {
+    --cover: var(--persimmon);
+    --spine-ink: var(--cocoa-deep);
+    --book-w: 86%;
+    --book-x: 7%;
+  }
+
+  .acorn-book[data-box='2'] {
+    --cover: var(--tan);
+    --spine-ink: var(--cocoa-deep);
+    --book-w: 94%;
+    --book-x: 2%;
+  }
+
+  .acorn-book[data-box='3'] {
+    --cover: var(--cocoa-2);
+    --book-w: 90%;
+    --book-x: 6%;
+  }
+
+  .acorn-book[data-box='4'] {
+    --cover: var(--peach);
+    --spine-ink: var(--cocoa-deep);
+    --book-w: 100%;
+    --book-x: 0%;
+  }
+
+  .acorn-book[data-box='5'] {
+    --cover: var(--cocoa);
+    --book-w: 96%;
+    --book-x: 3%;
+  }
+
+  .acorn-book-spine {
+    display: flex;
+    align-items: center;
+    align-self: stretch;
+    margin-block: -5px -6px;
+    padding-inline: var(--space-3) var(--space-2);
+    border-radius: 7px 0 0 7px;
+    background-color: var(--cover);
+    background-image: var(--book-grain);
+    background-size: var(--grain-size) var(--grain-size);
+    color: var(--spine-ink);
+    font-family: var(--font-display);
+    font-size: var(--text-md);
+    line-height: var(--leading-md);
+    white-space: nowrap;
+  }
+
+  /* The page block: flat cream pages, as in the reference. Objects keep their colours at
+     night, so the figures on it stay cocoa in both themes. */
+  /* Two short page strokes at the fore-edge; the figure sits just inside them. */
+  .acorn-book-pages {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    margin-inline-end: 3px;
+    padding-inline: var(--space-3) 2.25rem;
+    background-color: var(--paper-page);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 12'%3E%3Cpath d='M1 4h24M7 8h18' stroke='%23d6bea4' stroke-width='1.2' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 6px center;
+    background-size: 26px 12px;
+    color: var(--cocoa-deep);
+  }
+
+  .acorn-book-count {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    padding: 0 var(--space-2);
+    border-radius: var(--radius-pill);
+    background-color: var(--paper-page);
+    font-size: var(--text-sm);
+    line-height: var(--leading-sm);
+    font-weight: var(--weight-strong);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .acorn-book[data-empty='true'] .acorn-book-count {
+    color: var(--umber);
+    font-weight: var(--weight-regular);
+  }
+
+  /* The stack's ground shadow, under the bottom book. */
+  .acorn-book[data-box='5']::after {
+    content: '';
+    position: absolute;
+    right: -5%;
+    bottom: -13px;
+    left: -7%;
+    height: 14px;
+    border-radius: 50%;
+    background-color: var(--color-ground-shadow);
+    filter: blur(5px);
+    z-index: -1;
+    pointer-events: none;
+  }
+
+  /* ═══ The study room ════════════════════════════════════════════════════ */
+
+  .page-study {
+    padding-top: var(--space-10);
+  }
+
+  /* The exam switch above the home hub's and the study room's boards. */
+  .page-exam-switch {
+    margin-bottom: var(--space-6);
+  }
+
+  .study-desk {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    align-items: start;
+    gap: var(--space-12);
+    margin-top: var(--space-12);
+  }
+
+  /* The lists are a sheet laid on the page. */
+  .study-more {
+    padding: var(--space-8);
+    border-radius: var(--radius-book-lg);
+    background-color: var(--color-paper);
+    box-shadow: var(--shadow-ground);
+  }
+
+  /* The cellar is objects on the page itself: the book stack and two notes. */
+  .study-cellar {
+    padding-top: var(--space-8);
+  }
+
+  .study-section-title {
+    margin-bottom: var(--space-5);
+    font-family: var(--font-display);
+    font-weight: var(--weight-regular);
+    font-size: var(--text-3xl);
+    line-height: var(--leading-3xl);
+  }
+
+  .study-subtitle {
+    margin: var(--space-10) 0 var(--space-3);
+    font-size: var(--text-md);
+    line-height: var(--leading-md);
+  }
+
+  .study-section-title + .study-subtitle {
+    margin-top: 0;
+  }
+
+  /* Domain meter list: one scale, one target line, rows that start practice. */
+  .domain-meters-key {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    margin-bottom: var(--space-3);
+    color: var(--color-ink-2);
+    font-size: var(--text-sm);
+    line-height: var(--leading-sm);
+  }
+
+  .domain-meters-key-line {
+    flex: none;
+    width: 0;
+    height: 1.25rem;
+    border-inline-start: 2px dashed var(--color-act-ink);
+  }
+
+  .domain-meter-list {
+    display: grid;
+    border-top: 1px solid var(--color-rule);
+  }
+
+  .domain-meter-list > li {
+    border-bottom: 1px solid var(--color-rule);
+  }
+
+  .domain-meter {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    grid-template-areas:
+      'name figure go'
+      'track track go';
+    align-items: center;
+    gap: var(--space-2) var(--space-4);
+    margin-inline: calc(-1 * var(--space-3));
+    padding: var(--space-3);
+    border-radius: var(--radius-sm);
+    color: inherit;
+    text-decoration: none;
+    transition: background-color var(--dur-ui) var(--ease-out);
+  }
+
+  .domain-meter:hover {
+    color: inherit;
+    background-color: var(--color-hover);
+  }
+
+  .domain-meter-name {
+    grid-area: name;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-1) var(--space-2);
+    min-width: 0;
+  }
+
+  .domain-meter-label {
+    min-width: 0;
+  }
+
+  .domain-meter-name .domain-id {
+    font-weight: var(--weight-strong);
+  }
+
+  .domain-meter-below {
+    align-self: center;
+    color: var(--color-wrong);
+    background-color: var(--color-wrong-tint);
+  }
+
+  .domain-meter-figure {
+    grid-area: figure;
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-2);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .domain-meter-pct {
+    font-weight: var(--weight-strong);
+  }
+
+  .domain-meter-count {
+    color: var(--color-ink-2);
+    font-size: var(--text-sm);
+  }
+
+  .domain-meter-go {
+    grid-area: go;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    color: var(--color-act-ink);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-strong);
+  }
+
+  .domain-meter-track {
+    grid-area: track;
+    position: relative;
+    height: 8px;
+    border-radius: var(--radius-pill);
+    background-color: var(--color-progress-track);
+  }
+
+  .domain-meter-fill {
+    position: absolute;
+    inset: 0 auto 0 0;
+    border-radius: var(--radius-pill);
+    background-color: var(--color-meter);
+  }
+
+  [data-has-data='false'] .domain-meter-track {
+    background-color: transparent;
+    box-shadow: inset 0 0 0 1px var(--color-rule-strong);
+  }
+
+  [data-has-data='false'] .domain-meter-pct {
+    font-weight: var(--weight-regular);
+    color: var(--color-ink-2);
+  }
+
+  .domain-meter-track::after {
+    content: '';
+    position: absolute;
+    top: -4px;
+    bottom: -4px;
+    left: var(--target);
+    border-inline-start: 2px dashed var(--color-act-ink);
+    translate: -1px 0;
+  }
+
+  /* Other ways in: random ten, the mock exam. */
+  .study-ways {
+    display: grid;
+    margin-top: var(--space-8);
+    border-top: 1px solid var(--color-rule);
+  }
+
+  .study-ways > li {
+    border-bottom: 1px solid var(--color-rule);
+  }
+
+  .study-way {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--space-4);
+    margin-inline: calc(-1 * var(--space-3));
+    padding: var(--space-4) var(--space-3);
+    border-radius: var(--radius-sm);
+    color: inherit;
+    text-decoration: none;
+    transition: background-color var(--dur-ui) var(--ease-out);
+  }
+
+  .study-way:hover {
+    color: inherit;
+    background-color: var(--color-hover);
+  }
+
+  .study-way-icon {
+    box-sizing: content-box;
+    padding: var(--space-2);
+    border-radius: 50%;
+    background-color: var(--color-accent-tint);
+    color: var(--color-act-ink);
+  }
+
+  .study-way-go {
+    color: var(--color-act-ink);
+  }
+
+  .study-way-text {
+    display: grid;
+  }
+
+  .study-way-title {
+    font-weight: var(--weight-strong);
+  }
+
+  .study-way-desc {
+    color: var(--color-ink-2);
+    font-size: var(--text-sm);
+    line-height: var(--leading-sm);
+  }
+
+  /* The acorn cellar. */
+  .study-cellar-summary {
+    margin-bottom: var(--space-6);
+    color: var(--color-ink-2);
+  }
+
+  .study-cellar-next {
+    margin-top: var(--space-5);
+    color: var(--color-ink-2);
+    font-size: var(--text-sm);
+    line-height: var(--leading-sm);
+  }
+
+  /* No acorns yet: Tori asleep on the page and one line. */
+  .study-cellar-empty {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    color: var(--color-ink-2);
+  }
+
+  .study-note {
+    max-width: 48ch;
+    color: var(--color-ink-2);
+    font-size: var(--text-sm);
+    line-height: var(--leading-sm);
+  }
+
+  .study-note + .study-note {
+    margin-top: var(--space-3);
+  }
+
+  /* ═══ Practice ══════════════════════════════════════════════════════════ */
+
+  .app:has(.page-practice) > main {
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* At least a screen tall, so the dock always rests on the screen's bottom edge: a short
+     question never leaves it floating over the footer, and nothing that changes in the sheet
+     on check (the selection count steps aside) can move it. */
+  .page-practice {
+    display: flex;
+    flex: 1 0 auto;
+    flex-direction: column;
+    min-height: 100dvh;
+  }
+
+  /* The bar over the page: a printed line, not a lid. */
+  .practice-bar {
+    border-bottom: 1px solid var(--color-rule);
+  }
+
+  .practice-bar-inner {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2) var(--space-5);
+    max-width: calc(var(--paper-max) + 2 * var(--page-gutter));
+    min-height: 3.75rem;
+    margin-inline: auto;
+    padding: var(--space-2) var(--page-gutter);
+  }
+
+  .practice-leave {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1-5);
+    min-height: 2.5rem;
+    margin-inline-start: calc(-1 * var(--space-3));
+    padding: 0 var(--space-3);
+    border-radius: var(--radius-button);
+    color: var(--color-ink-2);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-strong);
+    text-decoration: none;
+    transition:
+      color var(--dur-ui) var(--ease-out),
+      background-color var(--dur-ui) var(--ease-out);
+  }
+
+  .practice-leave:hover {
+    background-color: var(--color-hover);
+    color: var(--color-ink);
+  }
+
+  .practice-title {
+    margin-inline-end: auto;
+    font-family: var(--font-display);
+    font-weight: var(--weight-regular);
+    font-size: var(--text-xl);
+    line-height: var(--leading-xl);
+    letter-spacing: 0;
+    color: var(--color-ink);
+  }
+
+  .practice-title-domain {
+    color: var(--color-ink-2);
+  }
+
+  .practice-count {
+    color: var(--color-ink-2);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-strong);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .practice-xp-live {
+    display: flex;
+    min-width: 0;
+  }
+
+  .practice-xp {
+    padding: 0 var(--space-3);
+    border-radius: var(--radius-pill);
+    background-color: var(--color-xp);
+    color: var(--color-on-xp);
+    font-size: var(--text-sm);
+    line-height: var(--leading-md);
+    font-weight: var(--weight-strong);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* A clean sheet laid on the page. */
+  .practice-desk {
+    flex: 1 0 auto;
+    padding: var(--space-8) var(--page-gutter) var(--space-12);
+  }
+
+  .practice-sheet {
+    display: grid;
+    gap: var(--space-8);
+    max-width: var(--paper-max);
+    margin-inline: auto;
+    padding: var(--space-8) var(--space-10) var(--space-10);
+    border-radius: var(--radius-book-lg);
+    background-color: var(--color-paper);
+    box-shadow: var(--shadow-ground);
+  }
+
+  /* Focus lands here programmatically for each new question; the ring would only be noise. */
+  .practice-sheet:focus {
+    outline: none;
+  }
+
+  .practice-sheet-domain {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+    color: var(--color-ink-2);
+    font-size: var(--text-sm);
+    line-height: var(--leading-sm);
+  }
+
+  .practice-explanation {
+    padding-top: var(--space-6);
+    border-top: 1px solid var(--color-rule);
+    scroll-margin-top: calc(var(--bar-height) + var(--space-4));
+  }
+
+  /* Answers as soft tiles told apart by fill, not lines. The tile is the control (its radio or
+     checkbox stays focusable, visually hidden, in both states), and every state is drawn with
+     an inset ring and a fill, so checking restyles the tiles in place and never rewraps them. */
+  .page-practice .option-list {
+    gap: var(--space-3);
+  }
+
+  .page-practice .option,
+  .page-practice .option:first-child {
+    position: relative;
+    border: 0;
+    border-radius: var(--radius-book);
+    background-color: var(--color-tile);
+  }
+
+  .page-practice .option:has(.option-label:hover):not([data-struck='true'], :has(input:disabled)) {
+    background-color: color-mix(in oklch, var(--color-tile) 88%, var(--color-ink));
+  }
+
+  .page-practice .option-label {
+    position: relative;
+    grid-template-columns: auto minmax(0, 1fr);
+    min-height: 3.5rem;
+    padding: var(--space-4);
+    border-radius: var(--radius-book);
+  }
+
+  .page-practice .option-label > input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    border: 0;
+  }
+
+  .page-practice .option-letter {
+    border: 0;
+    border-radius: 9px;
+    background-color: var(--color-paper);
+    color: var(--color-ink-2);
+  }
+
+  .page-practice .question:not([data-reveal]) .option[data-selected='true'] {
+    background-color: var(--color-accent-tint);
+    box-shadow: inset 0 0 0 2px var(--color-accent-fill);
+  }
+
+  .page-practice .option[data-selected='true'] .option-letter {
+    background-color: var(--color-primary);
+    color: var(--color-on-primary);
+  }
+
+  .page-practice .option[data-correct='true'] {
+    background-color: var(--color-correct-tint);
+    box-shadow: inset 0 0 0 2px var(--color-correct);
+  }
+
+  .page-practice .option[data-correct='true'] .option-letter {
+    background-color: var(--color-correct);
+    color: var(--color-paper);
+  }
+
+  .page-practice .option[data-correct='false'][data-selected='true'] {
+    background-color: var(--color-wrong-tint);
+    box-shadow: inset 0 0 0 2px var(--color-wrong);
+  }
+
+  .page-practice .option[data-correct='false'][data-selected='true'] .option-letter {
+    background-color: var(--color-wrong);
+    color: var(--color-paper);
+  }
+
+  .page-practice .option:has(input:focus-visible) {
+    outline-offset: 3px;
+    border-radius: var(--radius-book);
+  }
+
+  /* Result badges are pinned on the tile's top edge, so they take no width from the answer. */
+  .page-practice .option-badges {
+    position: absolute;
+    top: 0;
+    right: var(--space-5);
+    flex-wrap: nowrap;
+    padding: 0;
+    gap: 0;
+    translate: 0 -50%;
+  }
+
+  .page-practice .option-badge {
+    border-radius: var(--radius-pill);
+    background-color: var(--color-paper);
+  }
+
+  .page-practice .option-badge + .option-badge {
+    border-inline-start: 0;
+    border-start-start-radius: 0;
+    border-end-start-radius: 0;
+  }
+
+  .page-practice .option-badge:has(+ .option-badge) {
+    border-start-end-radius: 0;
+    border-end-end-radius: 0;
+  }
+
+  /* The dock: dark book cloth at the foot of the page, progress along its top edge, the
+     check, then Tori's reaction beside the verdict. */
+  .practice-dock {
+    position: sticky;
+    bottom: 0;
+    z-index: var(--z-bar);
+  }
+
+  .practice-dock-rule {
+    height: 3px;
+    background-color: var(--color-progress-track);
+  }
+
+  .practice-dock-rule > span {
+    display: block;
+    height: 100%;
+    background-color: var(--color-progress);
+    transform-origin: left center;
+    transition: transform var(--dur-slow) var(--ease-emphasis);
+  }
+
+  /* One fixed 6rem box for both states (answering, feedback) from 40rem, in every language:
+     the message area (key hints, or Tori with the verdict and one detail line) and the actions
+     (check, or explanation and next) share one row, so checking restyles the dock and never
+     reflows the page. The detail may wrap to two lines on narrow tablets and still fits. */
+  .practice-dock-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: 'message actions';
+    align-items: center;
+    gap: var(--space-2) var(--space-6);
+    max-width: calc(var(--paper-max) + 2 * var(--page-gutter));
+    min-height: 6rem;
+    margin-inline: auto;
+    padding: var(--space-3) var(--page-gutter) calc(var(--space-3) + env(safe-area-inset-bottom, 0px));
+  }
+
+  .practice-dock-inner > :is(.practice-keys, .practice-feedback) {
+    grid-area: message;
+  }
+
+  .practice-dock-inner > :is(.practice-check, .practice-dock-actions) {
+    grid-area: actions;
+    justify-self: end;
+  }
+
+  .practice-keys {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-1);
+    color: var(--color-on-board-2);
+    font-size: var(--text-sm);
+    line-height: var(--leading-sm);
+  }
+
+  .practice-dock kbd {
+    border-color: var(--color-board-rule);
+    background-color: var(--color-board-raised);
+    color: var(--color-on-board);
+  }
+
+  /* On the cloth: persimmon is the one action; the explanation is a lighter cloth shape. */
+  .practice-dock :where(button, .cta) {
+    box-shadow: none;
+  }
+
+  .practice-dock :where(button, .cta):not([data-variant='primary']) {
+    background-color: var(--color-board-raised);
+    color: var(--color-on-board);
+  }
+
+  .practice-dock :where(button, .cta):not([data-variant='primary']):hover {
+    background-color: color-mix(in oklch, var(--color-board-raised) 80%, var(--color-on-board));
+  }
+
+  .practice-dock :where(button, .cta):disabled {
+    background-color: var(--color-board-raised);
+    background-image: none;
+    color: var(--color-on-board-2);
+  }
+
+  .practice-check {
+    min-width: 11rem;
+  }
+
+  .practice-feedback {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    min-width: 0;
+  }
+
+  .practice-feedback-text {
+    display: grid;
+    gap: var(--space-0-5);
+    min-width: 0;
+  }
+
+  .practice-verdict {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-family: var(--font-display);
+    font-size: var(--text-xl);
+    line-height: var(--leading-xl);
+  }
+
+  .practice-feedback[data-correct='true'] .practice-verdict {
+    color: var(--color-correct);
+  }
+
+  .practice-feedback[data-correct='false'] .practice-verdict {
+    color: var(--color-wrong);
+  }
+
+  .practice-line {
+    color: var(--color-on-board);
+    font-size: var(--text-sm);
+    line-height: var(--leading-sm);
+  }
+
+  .practice-fate {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-1-5);
+    color: var(--color-on-board-2);
+    font-size: var(--text-sm);
+    line-height: var(--leading-sm);
+  }
+
+  .practice-fate .icon {
+    margin-top: 2px;
+    color: var(--color-primary);
+  }
+
+  .practice-dock-actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  .xp-chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 0 var(--space-2);
+    border-radius: var(--radius-pill);
+    background-color: var(--color-xp);
+    color: var(--color-on-xp);
+    font-size: var(--text-xs);
+    line-height: var(--leading-sm);
+    font-weight: var(--weight-strong);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* XP earned: a honey chip rises off the dock and fades. */
+  .xp-toast {
+    position: absolute;
+    right: max(var(--page-gutter), calc((100% - var(--paper-max)) / 2));
+    bottom: calc(100% + var(--space-3));
+    margin: 0;
+    padding: var(--space-1) var(--space-3);
+    border-radius: var(--radius-pill);
+    background-color: var(--color-xp);
+    color: var(--color-on-xp);
+    font-weight: var(--weight-strong);
+    font-variant-numeric: tabular-nums;
+    box-shadow: var(--shadow-ply-1);
+    pointer-events: none;
+    animation: study-xp-toast 1600ms var(--ease-emphasis) both;
+  }
+
+  @keyframes study-xp-toast {
+    0% {
+      opacity: 0;
+      transform: translateY(10px) scale(0.92);
+    }
+    14%,
+    78% {
+      opacity: 1;
+      transform: none;
+    }
+    100% {
+      opacity: 0;
+      transform: translateY(-6px);
+    }
+  }
+
+  @keyframes study-xp-toast-still {
+    0%,
+    80% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+    }
+  }
+
+  /* Loading and empty notices. */
+  .page-practice-notice {
+    display: grid;
+    place-items: center;
+    min-height: 50vh;
+  }
+
+  .practice-notice {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-5);
+  }
+
+  .practice-notice-body {
+    display: grid;
+    justify-items: start;
+    gap: var(--space-4);
+  }
+
+  /* ═══ End of a practice ═════════════════════════════════════════════════ */
+
+  .page-practice-done {
+    max-width: calc(56rem + 2 * var(--page-gutter));
+  }
+
+  .done-board {
+    padding: var(--space-10) var(--space-10) 0;
+  }
+
+  .done-board-stage {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: end;
+    gap: var(--space-6) var(--space-10);
+  }
+
+  .done-board-tori {
+    padding-top: var(--space-5);
+  }
+
+  .done-board-body {
+    padding-bottom: var(--space-8);
+  }
+
+  .done-board-title {
+    font-family: var(--font-display);
+    font-weight: var(--weight-regular);
+    font-size: var(--text-4xl);
+    line-height: var(--leading-4xl);
+    letter-spacing: 0;
+    color: var(--color-ink);
+  }
+
+  .done-facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(4.5rem, 1fr));
+    gap: var(--space-4);
+    margin-top: var(--space-5);
+  }
+
+  /* Labels share one row and values another, so a wrapped label never drops its value. */
+  .done-facts > div {
+    display: grid;
+    grid-row: span 2;
+    grid-template-rows: subgrid;
+    align-content: end;
+  }
+
+  .done-facts dt {
+    align-self: end;
+    color: var(--color-ink-2);
+    font-size: var(--text-xs);
+    line-height: var(--leading-xs);
+  }
+
+  .done-facts dd {
+    font-family: var(--font-display);
+    font-size: var(--text-3xl);
+    line-height: var(--leading-3xl);
+    color: var(--color-ink);
+  }
+
+  .done-board-ledge {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    margin: 0 calc(-1 * var(--space-10));
+    padding: var(--space-5) var(--space-10) var(--space-6);
+    border-top: 3px solid color-mix(in oklch, var(--tan) 75%, var(--color-plate));
+    color: var(--color-ink-2);
+  }
+
+  .done-board-ledge strong {
+    color: var(--color-ink);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .done-actions {
+    margin-top: var(--space-8);
+  }
+
+  /* ═══ The door into the exam hall ═══════════════════════════════════════ */
+
+  /* Tori's warm page over everything; as he steps off, the exam's quiet paper fades in over
+     it, so the hall arrives already sober. */
+  .exam-door {
+    position: fixed;
+    inset: 0;
+    z-index: calc(var(--z-dialog) + 10);
+    display: grid;
+    place-items: center;
+    padding: var(--page-gutter);
+    overflow: hidden;
+    background-color: var(--color-plate);
+  }
+
+  .exam-door::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-color: var(--exam-ground);
+    opacity: 0;
+    animation: study-door-quiet 260ms 180ms var(--ease-out) forwards;
+  }
+
+  .exam-door-stage {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: flex-end;
+    gap: var(--space-6);
+  }
+
+  /* A tan shelf line under Tori's feet, edge to edge; it stays while the paper quiets. */
+  .exam-door-stage::after {
+    content: '';
+    position: absolute;
+    right: -100vw;
+    bottom: 0;
+    left: -100vw;
+    height: 3px;
+    border-radius: 2px;
+    background-color: color-mix(in oklch, var(--tan) 70%, transparent);
+  }
+
+  .exam-door-line {
+    position: relative;
+    max-width: 18em;
+    margin-bottom: var(--space-12);
+    padding: var(--space-3) var(--space-5);
+    border-radius: 1.1em;
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-display);
+    font-size: var(--text-xl);
+    line-height: var(--leading-xl);
+    box-shadow: var(--shadow-ply-1);
+    animation: study-door-wipe 120ms 280ms var(--ease-out) forwards;
+  }
+
+  /* The bubble's tail, pointing at Tori. */
+  .exam-door-line::after {
+    content: '';
+    position: absolute;
+    right: -6px;
+    bottom: 18px;
+    width: 14px;
+    height: 14px;
+    border-radius: 0 0 3px;
+    background-color: var(--color-paper);
+    rotate: -45deg;
+  }
+
+  .exam-door-tori {
+    position: relative;
+    z-index: 1;
+    animation: study-door-step-off 340ms 80ms cubic-bezier(0.5, 0, 0.75, 0) forwards;
+  }
+
+  /* Timeline (press = 0): Tori steps off 80–420ms, the line wipes 280–400ms, the paper quiets
+     180–440ms, the hall arrives at 440ms with this 160ms crossfade (door path only; a skip or
+     the running exam arrives with a cut). */
+  html[data-exam-door]::view-transition-group(*),
+  html[data-exam-door]::view-transition-image-pair(*),
+  html[data-exam-door]::view-transition-old(*),
+  html[data-exam-door]::view-transition-new(*) {
+    animation-duration: 160ms;
+    animation-timing-function: var(--ease-out);
+  }
+
+  @keyframes study-door-quiet {
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes study-door-wipe {
+    to {
+      opacity: 0;
+      transform: translateY(-4px);
+    }
+  }
+
+  @keyframes study-door-step-off {
+    25% {
+      transform: translate(6px, -12px) rotate(3deg);
+    }
+    100% {
+      opacity: 0;
+      transform: translate(55vw, 0) rotate(8deg);
+    }
+  }
+
+  /* ═══ Tori's return on the result page ══════════════════════════════════ */
+
+  /* The one warm corner of the sober report: Tori, his line, the acorn notes and one
+     persimmon way back into the book. */
+  .mascot-slot[data-mascot-slot='result'] {
+    display: grid;
+    align-content: center;
+    gap: var(--space-4);
+    width: min(22rem, 100%);
+    padding-top: var(--space-3);
+  }
+
+  .mascot-slot-tori {
+    --tori-says-max: 15rem;
+  }
+
+  .mascot-slot-tori .tori-says-text {
+    font-size: var(--text-md);
+  }
+
+  .mascot-slot-next {
+    display: grid;
+    justify-items: start;
+    gap: var(--space-3);
+  }
+
+  .mascot-slot-note {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-1-5);
+    color: var(--color-ink-2);
+    font-size: var(--text-sm);
+    line-height: var(--leading-sm);
+  }
+
+  .mascot-slot-note .icon {
+    margin-top: 2px;
+    color: var(--color-act-ink);
+  }
+
+  /* Blank answers are not buried: a neutral dash, and the two notes read as one group. */
+  .mascot-slot-note[data-note='blank'] .icon {
+    color: var(--color-ink-3);
+  }
+
+  .mascot-slot-note + .mascot-slot-note {
+    margin-top: calc(-1 * var(--space-2));
+  }
+
+  .mascot-slot-cta {
+    white-space: normal;
+    text-align: start;
+  }
+
+  .mascot-slot-link {
+    color: var(--color-act-ink);
+    font-weight: var(--weight-strong);
+  }
+
+  /* ═══ Responsive ════════════════════════════════════════════════════════ */
+
+  @media (max-width: 64rem) {
+    .home-hub {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    /* The goal takes the first row; the three followers share the second. */
+    .today-ledge {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      row-gap: var(--space-4);
+    }
+
+    .today-ledge [data-stat='goal'] {
+      grid-column: 1 / -1;
+    }
+
+    .today-ledge > li:nth-child(2) {
+      padding-inline-start: 0;
+      border-inline-start: 0;
+    }
+  }
+
+  @media (max-width: 52rem) {
+    .home-doors,
+    .home-path,
+    .study-desk,
+    .today-board-stage,
+    .done-board-stage {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .today-board-next,
+    .done-board-body {
+      padding-bottom: var(--space-6);
+    }
+
+    .today-board-stage {
+      align-items: start;
+    }
+
+    .today-board-tori,
+    .done-board-tori {
+      grid-row: 1;
+    }
+
+    .study-cellar {
+      padding-top: 0;
+    }
+
+    .mascot-slot[data-mascot-slot='result'] {
+      width: 100%;
+      margin-top: var(--space-6);
+    }
+  }
+
+  @media (max-width: 40rem) {
+    /* Phones: the promise, then the first door and its action inside the first screen. */
+    .page-home {
+      padding-top: var(--space-6);
+    }
+
+    .home-head {
+      gap: var(--space-3);
+    }
+
+    .home-head h1 {
+      font-size: var(--text-3xl);
+      line-height: var(--leading-3xl);
+    }
+
+    .home-head .lead {
+      font-size: var(--text-md);
+      line-height: var(--leading-md);
+    }
+
+    .home-doors {
+      gap: var(--space-6);
+      margin-top: var(--space-8);
+    }
+
+    .hall-board {
+      gap: var(--space-4);
+    }
+
+    /* The timetable repeats the notice line above it; phones keep the words. */
+    .hall-timetable {
+      display: none;
+    }
+
+    :is(.today-board, .done-board) {
+      padding: var(--space-6) var(--space-5) 0;
+    }
+
+    :is(.room-board, .hall-board) {
+      padding: var(--space-6) var(--space-5);
+    }
+
+    .study-more {
+      padding: var(--space-6) var(--space-4);
+    }
+
+    .today-ledge > li {
+      gap: var(--space-2);
+      padding-inline: var(--space-2);
+    }
+
+    /* Three narrow cells: the note drops under its figure. */
+    .today-ledge > li:not([data-stat='goal']) .today-ledge-note {
+      flex-basis: 100%;
+      margin-inline-start: 0;
+    }
+
+    :is(.today-ledge, .done-board-ledge) {
+      margin-inline: calc(-1 * var(--space-5));
+      padding-inline: var(--space-5);
+    }
+
+    .today-board-title {
+      font-size: var(--text-3xl);
+      line-height: var(--leading-3xl);
+    }
+
+    .today-board-actions > .cta {
+      flex: 1 1 auto;
+    }
+
+    .hall-figure-value {
+      font-size: var(--text-3xl);
+      line-height: var(--leading-3xl);
+    }
+
+    .hall-figures li {
+      padding-inline: var(--space-3);
+    }
+
+    /* Practice owns the phone screen: the site header, the tab bar and the footer step aside,
+       the bar (with 나가기) is the top and the dock the bottom. Without the footer the dock
+       always rests on the screen's bottom edge, so a short question never leaves it floating,
+       and the feedback dock grows upward only. */
+    .app:has(.page-practice) :is(.site-nav, .site-header, .site-footer) {
+      display: none;
+    }
+
+    .app[data-shell='site']:has(.page-practice) {
+      padding-bottom: 0;
+    }
+
+    .domain-meter {
+      grid-template-columns: minmax(0, 1fr) auto auto;
+      grid-template-areas:
+        'name name go'
+        'track figure go';
+      column-gap: var(--space-3);
+    }
+
+    .practice-bar-inner {
+      gap: var(--space-2) var(--space-3);
+    }
+
+    .practice-leave > span {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+    }
+
+    .practice-desk {
+      padding: var(--space-2) var(--space-2) var(--space-8);
+    }
+
+    .practice-sheet {
+      gap: var(--space-5);
+      padding: var(--space-3) var(--space-4) var(--space-5);
+      border-radius: var(--radius-book);
+    }
+
+    /* Thumbs first: tighter rhythm inside the sheet so two answers clear the dock. */
+    .page-practice .question {
+      gap: var(--space-3);
+    }
+
+    .page-practice .question-instruction {
+      margin-bottom: var(--space-2);
+    }
+
+    .page-practice .option-label {
+      padding: var(--space-3) var(--space-4);
+    }
+
+    .practice-keys {
+      display: none;
+    }
+
+    /* Phones: the bar sizes to its content and the buttons fill the thumb row: 75px while
+       answering, 151px with feedback (Tori, the verdict and one detail over the buttons). It rests
+       on the screen's bottom edge and grows upward only; on check the page scrolls just enough
+       to keep the correct answer (and the chosen one, when both fit) above it (session.tsx). */
+    .practice-dock-inner {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: auto auto;
+      grid-template-areas:
+        'message'
+        'actions';
+      row-gap: 0;
+      min-height: 4.5rem;
+    }
+
+    /* The key hints are hidden on phones, so the empty message row must not add a gap. */
+    .practice-dock-inner > .practice-feedback {
+      margin-bottom: var(--space-3);
+    }
+
+    .practice-dock-inner > :is(.practice-check, .practice-dock-actions) {
+      justify-self: stretch;
+    }
+
+    .practice-dock-actions > .practice-next {
+      flex: 1 1 auto;
+    }
+
+    .done-facts {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .done-facts dd {
+      font-size: var(--text-2xl);
+      line-height: var(--leading-2xl);
+    }
+  }
+
+  /* The narrowest phones (under 360px): Tori at full size leaves his bubble under 100px, one
+     word to a line. A smaller Tori gives it about 130px, as at 360px.
+     --tori-size is an inline style (the size prop), so only !important can override it. */
+  @media (max-width: 22.4375rem) {
+    :is(.today-board-tori, .room-board-tori, .done-board-tori) {
+      --seat-room: 100px;
+    }
+
+    :is(.today-board-tori, .room-board-tori, .done-board-tori) .tori {
+      --tori-size: 100px !important;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .xp-toast {
+      animation-name: study-xp-toast-still;
+    }
+
+    .practice-dock-rule > span {
+      transition: none;
+    }
+  }
+}

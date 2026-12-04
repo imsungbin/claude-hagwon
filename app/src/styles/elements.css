@@ -1,0 +1,236 @@
+/* Reset and element defaults. Everything here uses :where() so any class wins. */
+
+@layer reset {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  :where(body, h1, h2, h3, h4, h5, p, ul, ol, dl, dd, figure, blockquote, pre) {
+    margin: 0;
+  }
+
+  /* Lists with a class, and lists in navigation, are layout; plain lists (Markdown content)
+     keep their markers. */
+  :where(ul[class], ol[class], nav ul, nav ol) {
+    list-style: none;
+    padding: 0;
+  }
+
+  :where(img, svg, video) {
+    max-width: 100%;
+  }
+
+  :where(button, input, select, textarea) {
+    font: inherit;
+    color: inherit;
+    letter-spacing: inherit;
+  }
+
+  :where(button) {
+    cursor: pointer;
+  }
+
+  :where(table) {
+    border-collapse: collapse;
+  }
+
+  :where(fieldset) {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    min-width: 0;
+  }
+
+  :where(legend) {
+    padding: 0;
+  }
+
+  [hidden]:not([hidden='until-found']) {
+    display: none !important;
+  }
+}
+
+@layer base {
+  :where(html) {
+    font-family: var(--font-sans);
+    font-size: 100%;
+    line-height: var(--leading-md);
+    color: var(--color-ink);
+    background-color: var(--color-ground);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    scrollbar-color: var(--color-rule-strong) transparent;
+    accent-color: var(--color-accent-fill);
+    caret-color: var(--color-accent-ink);
+  }
+
+  /* The page is clean paper; grain lives only in drawn fills. */
+  :where(body) {
+    min-height: 100dvh;
+    background-color: var(--color-ground);
+    color: var(--color-ink);
+    /* Hangul breaks between words, not syllables; long identifiers may still wrap. */
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
+
+  ::selection {
+    background-color: var(--color-text-selection);
+    color: var(--color-ink);
+  }
+
+  ::placeholder {
+    color: var(--color-ink-3);
+    opacity: 1;
+  }
+
+  :where(h1, h2, h3, h4) {
+    font-weight: var(--weight-strong);
+    text-wrap: balance;
+  }
+
+  :where(h1) {
+    font-size: var(--text-3xl);
+    line-height: var(--leading-3xl);
+    letter-spacing: var(--tracking-tight);
+  }
+
+  :where(h2) {
+    font-size: var(--text-xl);
+    line-height: var(--leading-xl);
+  }
+
+  :where(h3) {
+    font-size: var(--text-md);
+    line-height: var(--leading-md);
+  }
+
+  :where(p, li, dd) {
+    text-wrap: pretty;
+  }
+
+  /* Links are ink with a persimmon underline (ink in the exam). */
+  :where(a) {
+    color: inherit;
+    text-decoration-line: underline;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 0.24em;
+    text-decoration-color: color-mix(in oklch, var(--color-accent-fill) 70%, transparent);
+    transition:
+      text-decoration-color var(--dur-ui) var(--ease-out),
+      color var(--dur-ui) var(--ease-out);
+  }
+
+  :where(a:hover) {
+    color: var(--color-accent-ink);
+    text-decoration-color: currentColor;
+  }
+
+  :where(:focus-visible) {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+
+  :where(code, kbd, samp, pre) {
+    font-family: var(--font-mono);
+  }
+
+  :where(code) {
+    font-size: 0.9em;
+    padding: 0.05em 0.32em;
+    border-radius: 4px;
+    background-color: var(--color-code-bg);
+    overflow-wrap: anywhere;
+    word-break: normal;
+  }
+
+  :where(pre) {
+    font-size: var(--text-sm);
+    line-height: 1.375rem;
+    padding: var(--space-3) var(--space-4);
+    border: 1px solid var(--line-soft);
+    border-radius: var(--radius-sm);
+    background-color: var(--color-code-bg);
+    overflow-x: auto;
+    tab-size: 2;
+    white-space: pre;
+    word-break: normal;
+  }
+
+  :where(pre code) {
+    padding: 0;
+    background: none;
+    font-size: inherit;
+    overflow-wrap: normal;
+  }
+
+  /* A key: a small soft tile, one hairline all round. */
+  :where(kbd) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 1.5rem;
+    height: 1.5rem;
+    padding: 0 var(--space-1-5);
+    font-size: var(--text-xs);
+    font-weight: var(--weight-strong);
+    line-height: 1;
+    color: var(--color-ink);
+    background-color: var(--color-paper);
+    border: 1px solid var(--color-rule-strong);
+    border-radius: 6px;
+  }
+
+  :where(strong, b) {
+    font-weight: var(--weight-strong);
+  }
+
+  :where(small) {
+    font-size: var(--text-sm);
+    line-height: var(--leading-sm);
+  }
+
+  :where(hr) {
+    border: 0;
+    border-top: 1px solid var(--color-rule);
+    margin: var(--space-8) 0;
+  }
+
+  :where(table) {
+    width: 100%;
+    font-variant-numeric: tabular-nums;
+  }
+
+  :where(th) {
+    text-align: start;
+    font-weight: var(--weight-strong);
+  }
+
+  :where(th, td) {
+    padding: var(--space-3) var(--space-3);
+    border-bottom: 1px solid var(--color-rule);
+    vertical-align: top;
+  }
+
+  :where(thead th) {
+    font-size: var(--text-sm);
+    line-height: var(--leading-sm);
+    color: var(--color-ink-2);
+    border-bottom-color: var(--color-rule-strong);
+  }
+
+  /* Content language: English question text gets Latin-friendly wrapping. */
+  :where([lang='en']) {
+    word-break: normal;
+    hyphens: manual;
+  }
+}

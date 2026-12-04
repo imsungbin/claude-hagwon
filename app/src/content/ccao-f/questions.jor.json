@@ -1,0 +1,602 @@
+[
+  {
+    "id": "ccao-f-jor-0001",
+    "examCode": "CCAO-F",
+    "domainId": "D3",
+    "taskId": "3.2",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "An HR policy specialist attached the current leave policies of two subsidiaries and asked Claude, in a clear and specific request, to compare eligibility rules. The answer, produced at the model's default effort, is accurate but misses several exceptions buried in the policies. A colleague suggests moving straight to a larger model. What should the specialist try first?",
+      "ko": "HR 정책 담당자가 두 자회사의 현행 휴가 정책을 첨부하고, 명확하고 구체적인 요청으로 Claude에게 자격 요건 비교를 맡겼어요. 모델의 기본 effort로 나온 답은 정확하지만 정책 속에 묻힌 예외 몇 가지를 놓쳤어요. 동료는 바로 더 큰 모델로 바꾸자고 해요. 담당자가 먼저 시도할 것은 무엇인가요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Start an incognito chat and resend the same request, so that previous conversations cannot influence the comparison.",
+          "ko": "이전 대화가 비교에 영향을 주지 않도록 incognito chat(시크릿 채팅)을 열고 같은 요청을 다시 보낸다."
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Raise the effort level on the same model and rerun the request, since Anthropic advises trying higher effort before moving up a model.",
+          "ko": "Anthropic은 모델을 올리기 전에 effort를 먼저 높여 보라고 권하므로, 같은 모델에서 effort 수준을 높여 요청을 다시 실행한다."
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Switch to the fastest model, because a quicker reply makes it easier to iterate on the comparison several times.",
+          "ko": "답이 빨리 오면 비교를 여러 번 반복하기 쉬우므로 가장 빠른 모델로 바꾼다."
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Ask Claude in the same chat whether its comparison is complete, and accept the result if Claude confirms that no exception or rule was missed.",
+          "ko": "같은 채팅에서 Claude에게 비교가 완전한지 묻고, 놓친 예외나 규칙이 없다고 확인하면 결과를 받아들인다."
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "en": "Anthropic's guidance is that, whichever model you are on, if Claude did not do as well as expected you should try a higher effort first before moving up a model; higher effort means more thorough responses. Asking Claude to confirm its own output is not a check, and the incognito chat changes what is saved, not how thoroughly the documents are analyzed.\n\nReferences:\n- Which Claude model is best to use for knowledge work (https://claude.com/resources/articles/using-claude-opus-5-5-as-your-daily-driver-for-knowledge-work)\n- Change the model, effort, and thinking settings (https://support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings)",
+      "ko": "Anthropic의 안내는 어떤 모델을 쓰든 Claude가 기대만큼 해내지 못했다면 모델을 올리기 전에 effort를 먼저 높여 보라는 것이에요. effort가 높을수록 응답이 더 철저해져요. Claude에게 자기 출력을 확인하게 하는 것은 검증이 아니고, incognito chat은 무엇이 저장되는지를 바꿀 뿐 문서를 얼마나 철저히 분석하는지는 바꾸지 않아요.\n\n참고:\n- Which Claude model is best to use for knowledge work (https://claude.com/resources/articles/using-claude-opus-5-5-as-your-daily-driver-for-knowledge-work)\n- Change the model, effort, and thinking settings (https://support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings)"
+    },
+    "source": {
+      "name": "JordiiSM/claude-certified-associate-practice-questions",
+      "url": "https://github.com/JordiiSM/claude-certified-associate-practice-questions/blob/f42d441e5974a5d8860effdcff604984f9e5cb5e/README.md",
+      "license": "CC-BY-4.0",
+      "author": "CertifyDeck",
+      "originalId": "Question 1"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "12/7 domain from source [12/7 domain \"Capability, Model, and Context Selection\"]; task 3.2 assigned by importer (raising effort before switching to a larger model); importer review: verify in fact-check pass: \"try a higher effort before moving up a model\" is cited to Anthropic guidance | ko-review: 2026-12-02 확인: claude.com 글 'Using Claude Opus 5.5 as your daily driver for knowledge work'에 \"Whichever model you're on, if Claude didn't do as well as you expected, try a higher effort first before moving up a model.\"라는 문장이 있어요 (https://claude.com/resources/articles/using-claude-opus-5-5-as-your-daily-driver-for-knowledge-work). 'Higher effort means more thorough responses'는 https://support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings 에서 확인."
+    }
+  },
+  {
+    "id": "ccao-f-jor-0002",
+    "examCode": "CCAO-F",
+    "domainId": "D5",
+    "taskId": "5.2",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "A product marketing manager relies on a pricing FAQ kept as a Google Doc that the pricing team edits every week. Two months ago she downloaded it as a PDF and uploaded it to her private Project's knowledge, and Claude now quotes prices the team has since changed. She wants the project to reflect future edits without manual re-uploads. What should she do?",
+      "ko": "제품 마케팅 매니저는 가격 팀이 매주 고치는 Google Doc 형태의 가격 FAQ를 참고해요. 두 달 전 이 문서를 PDF로 내려받아 자신의 비공개 Project 지식에 올렸는데, 지금 Claude는 가격 팀이 이미 바꾼 가격을 인용해요. 앞으로의 수정이 손으로 다시 올리지 않아도 Project에 반영되기를 원해요. 어떻게 해야 할까요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Add a project instruction telling Claude to disregard any price older than one month.",
+          "ko": "한 달보다 오래된 가격은 무시하라는 Project 지시를 추가한다."
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Upload a new PDF export each time she notices a wrong price in one of Claude's answers.",
+          "ko": "Claude의 답에서 틀린 가격이 보일 때마다 새 PDF를 내보내 올린다."
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Switch the project to the most capable model so that it can detect outdated prices.",
+          "ko": "오래된 가격을 알아챌 수 있도록 Project를 가장 성능이 높은 모델로 바꾼다."
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Replace the PDF with the Google Doc added from Google Drive, which keeps it in sync.",
+          "ko": "PDF를 Google Drive에서 추가한 Google Doc으로 바꾼다. 이 문서는 동기화된다."
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "D"
+    ],
+    "explanation": {
+      "en": "An uploaded PDF is a fixed copy, whereas Google Docs added to chats and projects from Google Drive sync from Drive, so the project keeps working from the latest version; this is available because her project is private. A more capable model is a real option applied to the wrong layer: the problem is stale knowledge, and no model can know prices that are missing from the copy it was given.\n\nReferences:\n- Use Google Workspace connectors (https://support.claude.com/en/articles/10166901-use-google-workspace-connectors)\n- Google Drive (https://claude.com/docs/connectors/google/drive)",
+      "ko": "업로드한 PDF는 고정된 사본이지만, Google Drive에서 채팅과 Project에 추가한 Google Docs는 Drive와 동기화되므로 Project가 항상 최신 버전으로 작업해요. 매니저의 Project가 비공개라서 이 방법을 쓸 수 있어요. 더 성능이 높은 모델은 실제로 있는 선택지이지만 잘못된 층에 적용한 것이에요. 문제는 오래된 지식이고, 어떤 모델도 받은 사본에 없는 가격을 알 수는 없어요.\n\n참고:\n- Use Google Workspace connectors (https://support.claude.com/en/articles/10166901-use-google-workspace-connectors)\n- Google Drive (https://claude.com/docs/connectors/google/drive)"
+    },
+    "source": {
+      "name": "JordiiSM/claude-certified-associate-practice-questions",
+      "url": "https://github.com/JordiiSM/claude-certified-associate-practice-questions/blob/f42d441e5974a5d8860effdcff604984f9e5cb5e/README.md",
+      "license": "CC-BY-4.0",
+      "author": "CertifyDeck",
+      "originalId": "Question 2"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "12/7 domain from source [12/7 domain \"Configuration and Knowledge Management\"]; task 5.2 assigned by importer (replacing a stale uploaded copy with a syncing Drive connector document); importer review: verify in fact-check pass: Google Docs added from Drive sync into a Project \"because her project is private\" | ko-review: 2026-12-02 확인: Help Center 'Use Google Workspace connectors'에 \"The Google Drive connector is only available when adding to Files in private projects. This option will be disabled for shared projects.\"와 \"Google Docs added to chats and projects sync directly from Google Drive, so you're always working with the latest version.\"가 있어요 (https://support.claude.com/en/articles/10166901-use-google-workspace-connectors). 정답과 '비공개 Project라서 가능' 설명 모두 맞아요."
+    }
+  },
+  {
+    "id": "ccao-f-jor-0003",
+    "examCode": "CCAO-F",
+    "domainId": "D2",
+    "taskId": "2.3",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "A marketing manager uses Claude to prepare a discussion paper for an internal workshop, where the team will decide which market opportunities are worth researching properly. The paper includes several market-size figures that nobody has verified yet. Nothing from the workshop will be shared outside the team, and the workshop is tomorrow. Which approach is proportionate?",
+      "ko": "마케팅 매니저가 Claude로 내부 워크숍용 토론 자료를 준비해요. 워크숍에서 팀은 어떤 시장 기회를 제대로 조사할지 정해요. 자료에는 아직 아무도 검증하지 않은 시장 규모 수치가 몇 개 들어 있어요. 워크숍 내용은 팀 밖으로 나가지 않고, 워크숍은 내일이에요. 어떤 방식이 상황에 맞는 수준일까요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Delete all the market-size figures, so that the team discusses the opportunities without any numbers.",
+          "ko": "숫자 없이 기회를 논의하도록 시장 규모 수치를 모두 지운다."
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Verify every figure against primary sources before the workshop, even if that means postponing the session.",
+          "ko": "워크숍을 미루는 한이 있더라도, 워크숍 전에 모든 수치를 1차 출처와 대조해 검증한다."
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Label the paper as containing unverified figures, and verify any that later go into a decision or external document.",
+          "ko": "자료에 검증되지 않은 수치가 있다고 표시하고, 나중에 결정이나 외부 문서에 들어가는 수치는 검증한다."
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Circulate the paper without any label, because everyone on the team already knows that Claude can make factual mistakes.",
+          "ko": "팀원 모두 Claude가 사실 오류를 낼 수 있다는 것을 이미 알고 있으므로 아무 표시 없이 자료를 돌린다."
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "C"
+    ],
+    "explanation": {
+      "en": "An internal draft whose purpose is to choose what to research can carry unverified figures if they are clearly labelled, while anything that later supports a decision or leaves the team must meet the higher standard. Full verification before an exploratory workshop over-invests in figures the team may discard, and deleting the numbers removes the material it needs to discuss. Circulating without a label relies on readers guessing which figures are unchecked.\n\nReferences:\n- AI Fluency: Framework & Foundations (https://academy.claude.com/courses/ai-fluency-framework-foundations)\n- Reduce hallucinations (https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations)",
+      "ko": "무엇을 조사할지 고르는 것이 목적인 내부 초안에는 분명히 표시만 해 두면 검증되지 않은 수치가 들어가도 돼요. 다만 나중에 결정을 뒷받침하거나 팀 밖으로 나가는 내용은 더 높은 기준을 통과해야 해요. 탐색용 워크숍 전에 모두 검증하는 것은 버려질 수도 있는 수치에 과하게 투자하는 것이고, 숫자를 지우면 논의에 필요한 자료가 사라져요. 표시 없이 돌리면 어떤 수치가 확인되지 않았는지 읽는 사람이 짐작해야 해요.\n\n참고:\n- AI Fluency: Framework & Foundations (https://academy.claude.com/courses/ai-fluency-framework-foundations)\n- Reduce hallucinations (https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations)"
+    },
+    "source": {
+      "name": "JordiiSM/claude-certified-associate-practice-questions",
+      "url": "https://github.com/JordiiSM/claude-certified-associate-practice-questions/blob/f42d441e5974a5d8860effdcff604984f9e5cb5e/README.md",
+      "license": "CC-BY-4.0",
+      "author": "CertifyDeck",
+      "originalId": "Question 3"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "12/7 domain from source [12/7 domain \"Output Evaluation and Quality Control\"]; task 2.3 assigned by importer (internal-draft standard: label unverified figures, verify before decisions)"
+    }
+  },
+  {
+    "id": "ccao-f-jor-0004",
+    "examCode": "CCAO-F",
+    "domainId": "D1",
+    "taskId": "1.1",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "A communications manager at a utility uses this prompt: 'You are a world-renowned crisis-communications genius who never makes mistakes and speaks only in industry terminology. Draft a statement about yesterday's service outage for customers.' The statement is accurate but full of technical jargon that household customers will not understand. Which revision to the request most directly fixes the problem?",
+      "ko": "한 공공요금 회사의 커뮤니케이션 매니저가 다음 프롬프트를 써요: '너는 절대 실수하지 않고 업계 용어로만 말하는 세계적인 위기 커뮤니케이션 천재야. 어제 발생한 서비스 중단에 대해 고객용 성명을 작성해.' 성명은 정확하지만 가정 고객이 이해하지 못할 전문 용어로 가득해요. 요청을 어떻게 고쳐야 문제가 가장 직접적으로 해결될까요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Remove the persona entirely and ask Claude to make the statement shorter than the current draft.",
+          "ko": "페르소나를 완전히 빼고, 성명을 지금 초안보다 짧게 써 달라고 한다."
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Replace the persona with the perspective needed: a plain-language statement for households explaining impact and next steps.",
+          "ko": "페르소나를 필요한 관점으로 바꾼다: 가정 고객을 위해 영향과 다음 조치를 쉬운 말로 설명하는 성명"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Keep the persona and add 'be careful not to make mistakes' so that Claude reviews its own wording.",
+          "ko": "페르소나는 그대로 두고 '실수하지 않도록 주의해'를 덧붙여 Claude가 표현을 스스로 검토하게 한다."
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Switch to the most capable model so that it can interpret the demanding persona more faithfully and keep the statement accurate.",
+          "ko": "까다로운 페르소나를 더 충실히 해석하고 성명을 정확하게 유지하도록 가장 성능이 높은 모델로 바꾼다."
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "en": "Anthropic's guidance warns against over-constrained roles such as an expert who only speaks in jargon and never makes mistakes, and notes that stating the perspective and audience you want is often more effective than a persona. Simply removing the persona and shortening the text does not tell Claude who the readers are, so the jargon problem can remain.\n\nReferences:\n- Best practices for prompt engineering (https://claude.com/resources/articles/best-practices-for-prompt-engineering)",
+      "ko": "Anthropic의 안내는 전문 용어로만 말하고 절대 실수하지 않는 전문가처럼 지나치게 제약된 역할을 피하라고 하고, 원하는 관점과 독자를 밝히는 편이 페르소나보다 효과적인 경우가 많다고 해요. 페르소나를 빼고 글만 줄이면 독자가 누구인지 Claude에게 알려 주지 않으므로 전문 용어 문제가 남을 수 있어요.\n\n참고:\n- Best practices for prompt engineering (https://claude.com/resources/articles/best-practices-for-prompt-engineering)"
+    },
+    "source": {
+      "name": "JordiiSM/claude-certified-associate-practice-questions",
+      "url": "https://github.com/JordiiSM/claude-certified-associate-practice-questions/blob/f42d441e5974a5d8860effdcff604984f9e5cb5e/README.md",
+      "license": "CC-BY-4.0",
+      "author": "CertifyDeck",
+      "originalId": "Question 4"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "12/7 domain from source [12/7 domain \"Task Definition and Prompting\"]; task 1.1 assigned by importer (replacing an over-constrained persona with audience and perspective) | ko-review: https://claude.com/resources/articles/best-practices-for-prompt-engineering 의 'Don't over-constrain the role' 및 'being explicit about what perspective you want is more effective' 문구로 확인."
+    }
+  },
+  {
+    "id": "ccao-f-jor-0005",
+    "examCode": "CCAO-F",
+    "domainId": "D2",
+    "taskId": "2.4",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "A customer support operations lead asks Claude to turn 60 call notes into records for the ticketing tool, which imports only CSV files with the columns ticket_id, category, priority and summary, in that order. Claude returned a well-written bulleted summary of each call. Which revision to the request most directly fixes the problem?",
+      "ko": "고객 지원 운영 리드가 Claude에게 통화 메모 60건을 티켓 도구용 레코드로 바꿔 달라고 했어요. 이 도구는 ticket_id, category, priority, summary 열이 이 순서로 있는 CSV 파일만 가져올 수 있어요. Claude는 통화마다 잘 쓴 글머리 기호 요약을 돌려줬어요. 요청을 어떻게 고쳐야 문제가 가장 직접적으로 해결될까요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Ask Claude to make the summaries shorter and more consistent so they fit better in the tool.",
+          "ko": "도구에 더 잘 맞도록 요약을 더 짧고 일관되게 써 달라고 한다."
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Ask for a CSV file with exactly those four headers in that order, one row per note, and the allowed values.",
+          "ko": "정확히 그 네 헤더를 그 순서로 두고, 메모 하나당 한 행, 허용되는 값까지 지정한 CSV 파일을 요청한다."
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Switch to the most capable model so that Claude infers the format the ticketing tool expects.",
+          "ko": "티켓 도구가 기대하는 형식을 Claude가 추론하도록 가장 성능이 높은 모델로 바꾼다."
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Ask Claude to build an interactive dashboard artifact that groups the calls by category and priority.",
+          "ko": "통화를 category와 priority별로 묶는 인터랙티브 대시보드 Artifact를 만들어 달라고 한다."
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "en": "The defect is the output format, and the prompting guidance is to be specific about the output format and constraints you want; Claude can also produce CSV files through code execution. A more capable model still cannot know the tool's import schema unless the request states it, and a dashboard is the wrong format for an import.\n\nReferences:\n- Prompting best practices (https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)\n- Create and edit files with Claude (https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude)",
+      "ko": "결함은 출력 형식에 있고, 프롬프트 안내는 원하는 출력 형식과 제약을 구체적으로 밝히라는 것이에요. Claude는 코드 실행으로 CSV 파일도 만들 수 있어요. 더 성능이 높은 모델도 요청에 적혀 있지 않으면 도구의 가져오기 스키마를 알 수 없고, 대시보드는 가져오기에 맞지 않는 형식이에요.\n\n참고:\n- Prompting best practices (https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)\n- Create and edit files with Claude (https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude)"
+    },
+    "source": {
+      "name": "JordiiSM/claude-certified-associate-practice-questions",
+      "url": "https://github.com/JordiiSM/claude-certified-associate-practice-questions/blob/f42d441e5974a5d8860effdcff604984f9e5cb5e/README.md",
+      "license": "CC-BY-4.0",
+      "author": "CertifyDeck",
+      "originalId": "Question 5"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "12/7 domain from source [12/7 domain \"Output Evaluation and Quality Control\"]; task 2.4 assigned by importer (specifying an exact structured CSV format for a downstream import)"
+    }
+  },
+  {
+    "id": "ccao-f-jor-0006",
+    "examCode": "CCAO-F",
+    "domainId": "D3",
+    "taskId": "3.3",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "A marketing agency strategist works for a beverage client in a dedicated Project. Claude in that Project keeps bringing in preferences and details from the strategist's chats outside any project, such as another client's campaign tone. The strategist wants this Project's memory kept fully separate. Which action achieves that?",
+      "ko": "마케팅 대행사의 전략가가 한 음료 고객사 업무를 전용 Project에서 해요. 그런데 그 Project의 Claude가 Project 밖 채팅에서 나온 선호와 세부 내용, 예를 들어 다른 고객사의 캠페인 톤을 계속 끌어와요. 전략가는 이 Project의 memory를 완전히 분리하고 싶어요. 어떤 조치가 이를 이뤄 줄까요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Start each chat in the Project in incognito mode, so that no account memory reaches the client work.",
+          "ko": "계정 memory가 고객 업무에 닿지 않도록 Project의 모든 채팅을 incognito 모드로 시작한다."
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Turn off Use account memory under Memory on the Project's page, which keeps the Project's memory fully separate.",
+          "ko": "Project 페이지의 Memory에서 Use account memory를 끈다. 그러면 Project의 memory가 완전히 분리된다."
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Move every chat about the other client into a second Project, since a Project never uses memory from outside it.",
+          "ko": "Project는 바깥의 memory를 절대 쓰지 않으므로, 다른 고객사에 관한 채팅을 모두 두 번째 Project로 옮긴다."
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Reset memory for the account, so that only this Project's memory remains available to Claude in future chats.",
+          "ko": "계정의 memory를 초기화해 앞으로는 이 Project의 memory만 Claude가 쓸 수 있게 한다."
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "en": "Each project has its own memory, but in a project Claude also uses your memory from chats outside projects; the help center says that to keep a project's memory fully separate you turn off Use account memory under Memory on the project's page. Reset permanently deletes all memories, including project memories, and incognito is not available for chats inside projects.\n\nReferences:\n- Use Claude's chat search and memory to build on previous context (https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context)\n- How can I create and manage projects? (https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects)",
+      "ko": "Project마다 자체 memory가 있지만, Project 안에서 Claude는 Project 밖 채팅의 memory도 함께 써요. Help Center는 Project의 memory를 완전히 분리하려면 Project 페이지의 Memory에서 Use account memory를 끄라고 안내해요. 초기화(Reset)는 Project memory까지 포함해 모든 memory를 영구 삭제하고, incognito chat은 Project 안의 채팅에서는 쓸 수 없어요.\n\n참고:\n- Use Claude's chat search and memory to build on previous context (https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context)\n- How can I create and manage projects? (https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects)"
+    },
+    "source": {
+      "name": "JordiiSM/claude-certified-associate-practice-questions",
+      "url": "https://github.com/JordiiSM/claude-certified-associate-practice-questions/blob/f42d441e5974a5d8860effdcff604984f9e5cb5e/README.md",
+      "license": "CC-BY-4.0",
+      "author": "CertifyDeck",
+      "originalId": "Question 6"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "12/7 domain from source [12/7 domain \"Capability, Model, and Context Selection\"]; task 3.3 assigned by importer (keeping a Project's memory separate from account-level memory); importer review: key confirmed 2026-12-02 against support.claude.com article 11817273 (\"Each project has its own memory\"; turn off \"Use account memory\" under Memory on the project's page to keep it fully separate); the explanation's claim that incognito is unavailable inside projects is implied, not stated, there | ko-review: 2026-12-02 재확인 (https://support.claude.com/en/articles/11817273): \"Each project has its own memory… To keep a project's memory fully separate, turn off 'Use account memory'\", Reset은 \"Permanently deletes all memories including project memories\". incognito는 \"When starting a chat with Claude outside of a project, you will see a ghost icon\"이라고만 적혀 있어 Project 안에서는 못 쓴다는 것은 간접적으로만 뒷받침돼요."
+    }
+  },
+  {
+    "id": "ccao-f-jor-0007",
+    "examCode": "CCAO-F",
+    "domainId": "D4",
+    "taskId": "4.4",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "A finance manager tells his CFO that Claude can only discuss spreadsheets in chat and cannot work with the data, so the team must keep building its quarterly budget model by hand. Code execution and file creation is enabled for the organization. Which statement corrects him without overstating what Claude does?",
+      "ko": "재무 매니저가 CFO에게 Claude는 채팅에서 스프레드시트에 대해 이야기만 할 수 있고 데이터를 직접 다루지는 못하므로, 분기 예산 모델은 계속 손으로 만들어야 한다고 말했어요. 조직에는 코드 실행과 파일 생성이 켜져 있어요. Claude의 능력을 과장하지 않으면서 매니저의 말을 바로잡는 설명은 무엇인가요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Claude can produce Excel files, but only static tables, so all formulas still have to be added by hand.",
+          "ko": "Claude는 Excel 파일을 만들 수 있지만 고정된 표뿐이라 수식은 모두 손으로 넣어야 한다."
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Claude can build the model and guarantees that every formula is correct, so the team no longer needs to review it.",
+          "ko": "Claude는 모델을 만들 수 있고 모든 수식이 정확하다고 보장하므로 팀이 더는 검토할 필요가 없다."
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Claude can analyze the uploaded data and create an Excel model with working formulas, which the team reviews.",
+          "ko": "Claude는 업로드된 데이터를 분석해 작동하는 수식이 담긴 Excel 모델을 만들 수 있고, 팀은 이를 검토한다."
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Claude can create spreadsheets only through the API, so the finance team would need a developer to set it up first.",
+          "ko": "Claude는 API로만 스프레드시트를 만들 수 있으므로 재무 팀은 먼저 개발자에게 설정을 맡겨야 한다."
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "C"
+    ],
+    "explanation": {
+      "en": "With code execution and file creation, Claude can analyze uploaded data and create Excel financial models with working formulas, directly in the chat. The help center also notes that you may need to review and refine Claude's outputs to meet your exact requirements, so promising guaranteed formulas overstates capability. Saying formulas must be added by hand, or that a developer is needed, understates it.\n\nReferences:\n- Create and edit files with Claude (https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude)",
+      "ko": "코드 실행과 파일 생성이 켜져 있으면 Claude는 채팅 안에서 바로 업로드된 데이터를 분석하고 작동하는 수식이 담긴 Excel 재무 모델을 만들 수 있어요. Help Center는 정확한 요구에 맞추려면 Claude의 출력을 검토하고 다듬어야 할 수 있다고도 적고 있어서, 수식이 정확하다고 보장하는 것은 능력을 과장하는 것이에요. 수식을 손으로 넣어야 한다거나 개발자가 필요하다는 말은 능력을 과소평가해요.\n\n참고:\n- Create and edit files with Claude (https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude)"
+    },
+    "source": {
+      "name": "JordiiSM/claude-certified-associate-practice-questions",
+      "url": "https://github.com/JordiiSM/claude-certified-associate-practice-questions/blob/f42d441e5974a5d8860effdcff604984f9e5cb5e/README.md",
+      "license": "CC-BY-4.0",
+      "author": "CertifyDeck",
+      "originalId": "Question 7"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "12/7 domain from source [12/7 domain \"Workflow Design and Integration\"]; task 4.4 assigned by importer (correcting a stakeholder's understatement without overstating Claude's capability) | ko-review: https://support.claude.com/en/articles/12111783 에 \"create financial models in Excel with working formulas\", \"You may need to review and refine Claude's outputs\"가 있어요."
+    }
+  },
+  {
+    "id": "ccao-f-jor-0008",
+    "examCode": "CCAO-F",
+    "domainId": "D4",
+    "taskId": "4.2",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "An HR analyst tested whether Claude could take over categorizing the reasons employees give for leaving in exit-interview notes. Using three past quarters she had already coded by hand, she refined the request several times, but Claude still miscategorized many nuanced cases. It did format the summary tables correctly every time. How should she assign these steps in the redesigned workflow?",
+      "ko": "HR 분석가가 퇴사 면담 메모에서 직원들이 말한 퇴사 사유를 분류하는 일을 Claude가 맡을 수 있는지 시험했어요. 이미 손으로 분류해 둔 지난 세 분기 자료로 요청을 여러 번 다듬었지만, Claude는 여전히 미묘한 사례를 많이 잘못 분류했어요. 요약 표 서식은 매번 정확했어요. 다시 설계한 워크플로에서 이 단계들을 어떻게 나눠야 할까요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Move the categorization to Research so that Claude can compare the notes with published attrition studies.",
+          "ko": "Claude가 메모를 공개된 퇴사율 연구와 비교하도록 분류를 Research로 옮긴다."
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Delegate both steps anyway and have her review a small random sample of the categorized notes each quarter.",
+          "ko": "그래도 두 단계를 모두 위임하고, 분기마다 분류된 메모 중 무작위 표본 일부를 직접 검토한다."
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Keep refining the request every quarter until the categorization finally matches her coding, delegating it meanwhile.",
+          "ko": "분류가 자신의 분류와 맞을 때까지 분기마다 요청을 계속 다듬고, 그동안에도 분류를 위임한다."
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Keep the categorization with her and delegate the table formatting, which passed every test she ran.",
+          "ko": "분류는 본인이 맡고, 모든 시험을 통과한 표 서식은 위임한다."
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "D"
+    ],
+    "explanation": {
+      "en": "Anthropic's guidance on the delegation-diligence loop says that if AI matches your known results you can use it for similar tasks, but if you cannot get there after several refinements, you have learned that the task is not one to delegate. Delegating the failed step with a sample check or while still refining ignores her own test results, and Research gathers outside sources rather than fixing the categorization of her notes.\n\nReferences:\n- Getting better results (https://academy.claude.com/courses/claude-101/getting-better-results)",
+      "ko": "위임–성실성 루프에 관한 Anthropic의 안내는 AI가 이미 아는 결과와 일치하면 비슷한 작업에 써도 되지만, 여러 번 다듬어도 거기에 이르지 못하면 그 작업은 위임할 일이 아니라는 것을 배운 것이라고 해요. 실패한 단계를 표본 검사와 함께, 또는 다듬는 동안 위임하는 것은 본인의 시험 결과를 무시하는 것이에요. Research는 외부 출처를 모을 뿐 메모 분류를 고쳐 주지 않아요.\n\n참고:\n- Getting better results (https://academy.claude.com/courses/claude-101/getting-better-results)"
+    },
+    "source": {
+      "name": "JordiiSM/claude-certified-associate-practice-questions",
+      "url": "https://github.com/JordiiSM/claude-certified-associate-practice-questions/blob/f42d441e5974a5d8860effdcff604984f9e5cb5e/README.md",
+      "license": "CC-BY-4.0",
+      "author": "CertifyDeck",
+      "originalId": "Question 8"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "12/7 domain from source [12/7 domain \"Workflow Design and Integration\"]; task 4.2 assigned by importer (tested results decide which step is delegated and which stays human) | ko-review: Claude 101 'Getting better results'(https://academy.claude.com/courses/claude-101/getting-better-results)에 \"if you can't get there after several refinements, you've learned that this isn't a task you should delegate\"가 있어요."
+    }
+  },
+  {
+    "id": "ccao-f-jor-0009",
+    "examCode": "CCAO-F",
+    "domainId": "D6",
+    "taskId": "6.1",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "Recruiters at a logistics company paste applications into Claude, ask it to rank candidates against the job description, and forward the ranking to hiring managers, who shortlist from it. An audit finds that candidates with career breaks are consistently ranked lower, although the role does not require continuous employment, and candidates are not told AI is involved. Which corrective action is consistent with the Usage Policy?",
+      "ko": "한 물류 회사의 채용 담당자들은 지원서를 Claude에 붙여 넣고 직무 기술서 기준으로 후보자 순위를 매기게 한 뒤, 그 순위를 채용 관리자에게 넘기고 관리자는 이를 보고 최종 후보를 추려요. 감사 결과 경력 공백이 있는 후보자가 일관되게 낮은 순위를 받았는데, 이 직무는 연속 근무를 요구하지 않아요. 또 후보자들은 AI가 쓰인다는 사실을 듣지 못해요. 사용 정책에 맞는 시정 조치는 무엇인가요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Switch to the most capable model with a higher effort level so that the rankings weigh career breaks more fairly.",
+          "ko": "순위가 경력 공백을 더 공정하게 반영하도록 가장 성능이 높은 모델과 더 높은 effort 수준으로 바꾼다."
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Keep the current process but stop telling hiring managers that the rankings were produced with Claude's help.",
+          "ko": "지금 절차는 유지하되, 순위가 Claude의 도움으로 만들어졌다는 사실을 채용 관리자에게 더는 알리지 않는다."
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Add an instruction telling Claude to be unbiased and keep forwarding its rankings to hiring managers as before.",
+          "ko": "Claude에게 편향되지 말라는 지시를 추가하고 순위는 전처럼 채용 관리자에게 계속 넘긴다."
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Remove the career-break factor, have qualified recruiters review each ranking, and tell candidates AI is used.",
+          "ko": "경력 공백 요소를 없애고, 자격 있는 채용 담당자가 각 순위를 검토하게 하며, 후보자에게 AI 사용을 알린다."
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "D"
+    ],
+    "explanation": {
+      "en": "Ranking candidates is a high-risk employment use, so the Usage Policy requires a qualified person to meaningfully review each recommendation with authority to change it and requires candidates to be told AI was used; removing the irrelevant criterion addresses the observed bias. A general instruction to be unbiased or a different model leaves rankings unreviewed and undisclosed, and hiding AI's role deepens the transparency failure.\n\nReferences:\n- Usage Policy (https://www.anthropic.com/legal/aup)",
+      "ko": "후보자 순위 매기기는 고용 분야의 고위험 사용이라서, 사용 정책은 자격 있는 사람이 각 권장 사항을 바꿀 권한을 갖고 의미 있게 검토하고 후보자에게 AI가 쓰였다고 알리도록 요구해요. 관련 없는 기준을 없애면 확인된 편향도 해결돼요. 편향되지 말라는 일반 지시나 다른 모델은 순위를 검토하지도, 고지하지도 않은 채로 남겨 두고, AI의 역할을 숨기면 투명성 문제가 더 깊어져요.\n\n참고:\n- Usage Policy (https://www.anthropic.com/legal/aup)"
+    },
+    "source": {
+      "name": "JordiiSM/claude-certified-associate-practice-questions",
+      "url": "https://github.com/JordiiSM/claude-certified-associate-practice-questions/blob/f42d441e5974a5d8860effdcff604984f9e5cb5e/README.md",
+      "license": "CC-BY-4.0",
+      "author": "CertifyDeck",
+      "originalId": "Question 9"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "12/7 domain from source [12/7 domain \"Responsible Use, Data Protection, and Governance\"]; task 6.1 assigned by importer (high-risk employment use under the Usage Policy needs review and disclosure) | ko-review: 2026-11-12 시행 사용 정책(https://www.anthropic.com/legal/aup)의 고위험 사용 사례 요구 사항에서 확인: 고용 영역에 '후보자의 심사, 순위 결정'이 포함되고, 자격 있는 사람이 변경 권한을 갖고 의미 있게 검토해야 하며, 영향을 받는 개인에게 AI 사용을 명확히 알려야 해요."
+    }
+  },
+  {
+    "id": "ccao-f-jor-0010",
+    "examCode": "CCAO-F",
+    "domainId": "D1",
+    "taskId": "1.3",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "A marketing analyst's request for a weekly social media performance summary has grown to two pages: a long persona, many tagged sections, rules in capital letters and ten examples. Results now vary from week to week, and the analyst cannot tell which part of the request causes the errors. Which approach should the analyst take?",
+      "ko": "마케팅 분석가의 주간 소셜 미디어 성과 요약 요청이 두 쪽 분량으로 늘었어요. 긴 페르소나, 태그로 나눈 여러 섹션, 대문자로 쓴 규칙, 예시 열 개가 들어 있어요. 이제 결과가 주마다 들쭉날쭉하고, 분석가는 요청의 어느 부분이 오류를 일으키는지 알 수 없어요. 분석가는 어떻게 해야 할까요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Move to the most capable model, which can follow a long and complex request more reliably than the current one.",
+          "ko": "길고 복잡한 요청을 지금 모델보다 더 안정적으로 따를 수 있는 가장 성능이 높은 모델로 옮긴다."
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Break the request into ten chained prompts, one per example, so that each example is processed on its own.",
+          "ko": "예시마다 따로 처리되도록 요청을 예시 하나당 하나씩, 열 개의 연결된 프롬프트로 나눈다."
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Add another section of rules covering each error seen so far, so that the request anticipates every failure.",
+          "ko": "지금까지 본 오류마다 규칙 섹션을 하나씩 더 추가해 요청이 모든 실패를 미리 막게 한다."
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Strip the request back to a clear core, then add techniques one at a time and keep only those that help.",
+          "ko": "요청을 분명한 핵심만 남기고 줄인 뒤, 기법을 하나씩 더하면서 도움이 되는 것만 남긴다."
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "D"
+    ],
+    "explanation": {
+      "en": "Anthropic warns against over-engineering, noting that longer, more complex prompts are not always better and that you should not use every technique at once; its advice is to start simple, add complexity only when needed and test each addition. Adding more rules makes it even harder to see which part causes the errors. Chaining by example splits the work along the wrong lines, since the examples are not stages of the task.\n\nReferences:\n- Best practices for prompt engineering (https://claude.com/resources/articles/best-practices-for-prompt-engineering)",
+      "ko": "Anthropic은 과도한 설계를 경계하며, 길고 복잡한 프롬프트가 항상 더 나은 것은 아니고 모든 기법을 한꺼번에 쓰지 말라고 해요. 단순하게 시작해 필요할 때만 복잡도를 더하고, 더할 때마다 시험해 보라는 것이 안내예요. 규칙을 더 넣으면 어느 부분이 오류를 일으키는지 보기가 더 어려워져요. 예시별로 연결하는 것은 작업을 잘못된 기준으로 나누는 것이에요. 예시는 작업의 단계가 아니기 때문이에요.\n\n참고:\n- Best practices for prompt engineering (https://claude.com/resources/articles/best-practices-for-prompt-engineering)"
+    },
+    "source": {
+      "name": "JordiiSM/claude-certified-associate-practice-questions",
+      "url": "https://github.com/JordiiSM/claude-certified-associate-practice-questions/blob/f42d441e5974a5d8860effdcff604984f9e5cb5e/README.md",
+      "license": "CC-BY-4.0",
+      "author": "CertifyDeck",
+      "originalId": "Question 10"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "12/7 domain from source [12/7 domain \"Task Definition and Prompting\"]; task 1.3 assigned by importer (over-engineered prompt: strip back and add techniques one at a time) | ko-review: https://claude.com/resources/articles/best-practices-for-prompt-engineering 의 'Don't over-engineer', 'Don't use every technique at once', 'Start simple and add complexity only when needed. Test each addition'으로 확인."
+    }
+  }
+]

@@ -1,0 +1,2706 @@
+{
+ "chunk": 4,
+ "chunks": 6,
+ "overlay": "src/content/ccao-f/i18n/ko/chunk-4.json",
+ "count": 86,
+ "firstId": "ccao-f-fou-0081",
+ "lastId": "ccao-f-fou-0166",
+ "questions": [
+  {
+   "id": "ccao-f-fou-0081",
+   "domainId": "D3",
+   "taskId": "3.1",
+   "notes": "v1.0 domain: D3 Product and Model Selection [source tag: v1.0 d3]; mapped to D3 task 3.1 Capability Selection (human-in-loop chat versus automated API workflow)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A team must choose between using Claude in the chat app and automating a workflow with the API. Which question is most helpful?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Which option uses more electricity."
+    },
+    {
+     "id": "B",
+     "en": "Does the task need a human in the conversation each time, or should it run automatically inside other systems?"
+    },
+    {
+     "id": "C",
+     "en": "Which option is more popular on social media."
+    },
+    {
+     "id": "D",
+     "en": "Which option has the newest logo, since the visual design shows which product is more capable for business tasks."
+    }
+   ],
+   "correctOptionIds": [
+    "B"
+   ],
+   "explanation": "Interactive, human-led work fits the app; automated, system-integrated processing fits the API. Logos, social popularity, and electricity use do not indicate fit."
+  },
+  {
+   "id": "ccao-f-fou-0082",
+   "domainId": "D3",
+   "taskId": "3.2",
+   "notes": "v1.0 domain: D3 Product and Model Selection [source tag: v1.0 d3]; mapped to D3 task 3.2 Model and Effort Selection (balanced default model, escalating only when needed)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A user is unsure which model to pick in the Claude app for drafting everyday emails. What is a sensible default?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Use the smallest model for everything, even complex legal analysis."
+    },
+    {
+     "id": "B",
+     "en": "Always use the most capable and slowest model, since email drafting is one of the hardest reasoning tasks there is."
+    },
+    {
+     "id": "C",
+     "en": "Use the default or a balanced model, switching to a more capable one only if results fall short."
+    },
+    {
+     "id": "D",
+     "en": "Switch models after every message."
+    }
+   ],
+   "correctOptionIds": [
+    "C"
+   ],
+   "explanation": "For everyday tasks, a balanced default works well; switch up when a task demands more capability. Overkill wastes time and limits, frequent switching adds inconsistency, and the smallest model may struggle on complex work."
+  },
+  {
+   "id": "ccao-f-fou-0083",
+   "domainId": "D3",
+   "taskId": "3.1",
+   "notes": "v1.0 domain: D3 Product and Model Selection [source tag: v1.0 d3]; mapped to D3 task 3.1 Capability Selection (web search and uploaded/Project documents for grounding); importer review: Stem ends with a stray ' )' after the question mark (source formatting artifact); left unchanged per brief, consider trimming at import.",
+   "type": "multiple",
+   "selectCount": 2,
+   "stem": "Which TWO capabilities help a user ground Claude's answers in current or organization-specific information?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Changing the interface language."
+    },
+    {
+     "id": "B",
+     "en": "Uploading documents or adding them to a Project, for organization-specific information."
+    },
+    {
+     "id": "C",
+     "en": "Web search, for current public information."
+    },
+    {
+     "id": "D",
+     "en": "Increasing the font size."
+    },
+    {
+     "id": "E",
+     "en": "Turning on dark mode."
+    }
+   ],
+   "correctOptionIds": [
+    "B",
+    "C"
+   ],
+   "explanation": "Search brings in current public information, and uploaded or project documents provide internal knowledge. Display settings and interface language do not change the information Claude uses."
+  },
+  {
+   "id": "ccao-f-fou-0084",
+   "domainId": "D6",
+   "taskId": "6.2",
+   "notes": "v1.0 domain: D3 Product and Model Selection [source tag: v1.0 d3]; mapped to D6 task 6.2 Data Protection in Practice (sensitive HR data requires matching data handling and controls)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "An HR team wants to use Claude but handles sensitive employee data. Which consideration should guide product choice?",
+   "options": [
+    {
+     "id": "A",
+     "en": "The plan's data handling, privacy, retention, and admin controls must fit the organization's policies."
+    },
+    {
+     "id": "B",
+     "en": "The product with the shortest name."
+    },
+    {
+     "id": "C",
+     "en": "The product with the most animations."
+    },
+    {
+     "id": "D",
+     "en": "Whichever product loads fastest, since speed is the only factor that matters for data-sensitive workloads like HR."
+    }
+   ],
+   "correctOptionIds": [
+    "A"
+   ],
+   "explanation": "Sensitive data requires checking data-handling commitments, retention, access controls, and compliance features against company policy. Speed, animations, and names do not address data protection."
+  },
+  {
+   "id": "ccao-f-fou-0085",
+   "domainId": "D3",
+   "taskId": "3.1",
+   "notes": "v1.0 domain: D3 Product and Model Selection [source tag: v1.0 d3]; mapped to D3 task 3.1 Capability Selection (Artifact for building an interactive tool without code)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A user wants to build a small interactive tool, such as a quiz, without writing code themselves. Which Claude feature is most useful?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Waiting for a future product release."
+    },
+    {
+     "id": "B",
+     "en": "Asking Claude to email the tool to them in a few days, after it has finished building the tool in the background."
+    },
+    {
+     "id": "C",
+     "en": "Downloading the model to their laptop."
+    },
+    {
+     "id": "D",
+     "en": "Asking Claude to create it as an Artifact and iterating on it in the chat."
+    }
+   ],
+   "correctOptionIds": [
+    "D"
+   ],
+   "explanation": "Artifacts let Claude build interactive content such as quizzes that the user can test and refine through conversation. Claude does not work in the background for days by email, and the model is not downloaded."
+  },
+  {
+   "id": "ccao-f-fou-0086",
+   "domainId": "D3",
+   "taskId": "3.2",
+   "notes": "v1.0 domain: D3 Product and Model Selection [source tag: v1.0 d3]; mapped to D3 task 3.2 Model and Effort Selection (testing candidate models on real tasks for quality, speed, cost)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A company wants to compare Claude models for a planned internal assistant. What is the best way to choose?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Test candidate models on real example tasks and compare quality, speed, and cost."
+    },
+    {
+     "id": "B",
+     "en": "Choose the model with the largest version number, because newer models are always cheaper and faster for every possible task."
+    },
+    {
+     "id": "C",
+     "en": "Choose based on a colleague's opinion without testing."
+    },
+    {
+     "id": "D",
+     "en": "Choose randomly and never revisit the decision."
+    }
+   ],
+   "correctOptionIds": [
+    "A"
+   ],
+   "explanation": "Testing on representative tasks gives evidence about which model meets quality, speed, and cost needs. Version numbers alone, unverified opinions, and random choices risk a poor fit."
+  },
+  {
+   "id": "ccao-f-fou-0087",
+   "domainId": "D3",
+   "taskId": "3.3",
+   "notes": "v1.0 domain: D3 Product and Model Selection [source tag: v1.0 d3]; mapped to D3 task 3.3 Context and Memory Management (Project knowledge and focused questions for oversized material)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A researcher needs to analyze a very long document collection that exceeds what fits in a single chat. Which approach fits a non-developer best?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Use a Project with the key documents as knowledge, and break the analysis into focused questions."
+    },
+    {
+     "id": "B",
+     "en": "Paste all documents into one message repeatedly until the app accepts them, regardless of any size limits."
+    },
+    {
+     "id": "C",
+     "en": "Analyze only the document titles."
+    },
+    {
+     "id": "D",
+     "en": "Ask Claude to read documents it has never been given."
+    }
+   ],
+   "correctOptionIds": [
+    "A"
+   ],
+   "explanation": "Projects let the user organize reference material, and focused questions keep each chat within limits. Forcing oversized messages fails, Claude cannot read what it is not given, and titles alone are not analysis."
+  },
+  {
+   "id": "ccao-f-fou-0088",
+   "domainId": "D3",
+   "taskId": "3.1",
+   "notes": "v1.0 domain: D3 Product and Model Selection [source tag: v1.0 d3]; mapped to D3 task 3.1 Capability Selection (matching Claude Code/API to developers, app to analysts)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A developer and a non-technical analyst both want to use Claude. Which pairing of tools is most natural?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Developer: the mobile app only. Analyst: the API with custom code, because analysts are expected to build integrations themselves."
+    },
+    {
+     "id": "B",
+     "en": "Both must use only voice mode."
+    },
+    {
+     "id": "C",
+     "en": "Developer: Claude Code or the API. Analyst: the Claude app."
+    },
+    {
+     "id": "D",
+     "en": "Both must use only the API."
+    }
+   ],
+   "correctOptionIds": [
+    "C"
+   ],
+   "explanation": "Developers benefit from Claude Code and the API for coding and integration; analysts benefit from the app's chat, files, Projects, and Artifacts. The other pairings mismatch skills and needs."
+  },
+  {
+   "id": "ccao-f-fou-0089",
+   "domainId": "D3",
+   "taskId": "3.1",
+   "notes": "v1.0 domain: D3 Product and Model Selection [source tag: v1.0 d3]; mapped to D3 task 3.1 Capability Selection (web search needed for current news citations)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A team wants answers that cite current news articles. Which setting or feature must be available?",
+   "options": [
+    {
+     "id": "A",
+     "en": "A larger font size, which lets Claude display more of the article text it remembers from its training data."
+    },
+    {
+     "id": "B",
+     "en": "Web search"
+    },
+    {
+     "id": "C",
+     "en": "Dark mode."
+    },
+    {
+     "id": "D",
+     "en": "A shorter prompt."
+    }
+   ],
+   "correctOptionIds": [
+    "B"
+   ],
+   "explanation": "Current news requires web search (or provided sources). Font size, display mode, and prompt length do not give Claude access to recent articles."
+  },
+  {
+   "id": "ccao-f-fou-0090",
+   "domainId": "D3",
+   "taskId": "3.1",
+   "notes": "v1.0 domain: D3 Product and Model Selection [source tag: v1.0 d3]; mapped to D3 task 3.1 Capability Selection (team plan for shared Projects and central billing); importer review: Plan selection has no exact 12/7 task; 3.1 closest.",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A company is choosing a plan for 30 employees who need shared Projects and central billing. Which option is most appropriate?",
+   "options": [
+    {
+     "id": "A",
+     "en": "No plan; employees should use public chatbots."
+    },
+    {
+     "id": "B",
+     "en": "Thirty individual free accounts, each set up separately, with employees sharing Projects by forwarding screenshots to each other."
+    },
+    {
+     "id": "C",
+     "en": "One personal account shared by all thirty employees with a single password."
+    },
+    {
+     "id": "D",
+     "en": "A team-oriented plan."
+    }
+   ],
+   "correctOptionIds": [
+    "D"
+   ],
+   "explanation": "Team plans provide collaboration features, shared Projects, and centralized administration and billing. Separate free accounts lack sharing and control, shared logins break security and terms, and public tools lack governance."
+  },
+  {
+   "id": "ccao-f-fou-0091",
+   "domainId": "D3",
+   "taskId": "3.1",
+   "notes": "v1.0 domain: D3 Product and Model Selection [source tag: v1.0 d3]; mapped to D3 task 3.1 Capability Selection (desktop app conveniences; same models as web)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "Why might a user choose the Claude desktop app over the web version?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Because the desktop app uses a completely different and more intelligent model that is not available on the web."
+    },
+    {
+     "id": "B",
+     "en": "For conveniences such as quick access and integrations with local tools, depending on what the desktop app supports."
+    },
+    {
+     "id": "C",
+     "en": "Because the desktop app works without any account."
+    },
+    {
+     "id": "D",
+     "en": "Because the web version cannot open files."
+    }
+   ],
+   "correctOptionIds": [
+    "B"
+   ],
+   "explanation": "Desktop apps offer convenience and certain integrations, but the underlying models are the same. The web version supports files, and an account is required for both."
+  },
+  {
+   "id": "ccao-f-fou-0092",
+   "domainId": "D4",
+   "taskId": "4.3",
+   "notes": "v1.0 domain: D3 Product and Model Selection [source tag: v1.0 d3]; mapped to D4 task 4.3 Repeatable Workflow Design (packaging a repeatable procedure as a Skill or Project instructions)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A non-technical team wants Claude to follow a repeatable procedure, such as formatting reports to company standards, whenever relevant. What can package this?",
+   "options": [
+    {
+     "id": "A",
+     "en": "A faster internet connection."
+    },
+    {
+     "id": "B",
+     "en": "A larger monitor."
+    },
+    {
+     "id": "C",
+     "en": "A new hire who memorizes the procedure and retypes it into every chat, since Claude cannot store any instructions at all."
+    },
+    {
+     "id": "D",
+     "en": "A reusable Skill or Project instructions that describe the procedure."
+    }
+   ],
+   "correctOptionIds": [
+    "D"
+   ],
+   "explanation": "Reusable instructions (for example, Skills or Project instructions) let Claude apply a procedure consistently whenever relevant. Retyping is error-prone, and hardware or network changes do not teach Claude procedures."
+  },
+  {
+   "id": "ccao-f-fou-0093",
+   "domainId": "D4",
+   "taskId": "4.2",
+   "notes": "v1.0 domain: D4 Workflow Integration and Solution Design [source tag: v1.0 d4]; mapped to D4 task 4.2 Delegation and Workflow Redesign (picking a frequent, reviewable, low-stakes first task)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A department wants to start using Claude. Which task is the best first candidate?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Final approval of large financial payments with no human involved, because automation delivers the biggest savings on the highest-value decisions."
+    },
+    {
+     "id": "B",
+     "en": "A task that requires physical presence, like inspecting a warehouse."
+    },
+    {
+     "id": "C",
+     "en": "A frequent, language-heavy task whose output is easy for a person to review, such as drafting first replies to routine inquiries."
+    },
+    {
+     "id": "D",
+     "en": "A task that happens once every five years."
+    }
+   ],
+   "correctOptionIds": [
+    "C"
+   ],
+   "explanation": "Good early use cases are frequent, text-centered, and easy to check, so value appears quickly and errors are caught. High-stakes decisions without oversight are risky, rare tasks give little return, and physical tasks are outside what a chat assistant does."
+  },
+  {
+   "id": "ccao-f-fou-0094",
+   "domainId": "D4",
+   "taskId": "4.2",
+   "notes": "v1.0 domain: D4 Workflow Integration and Solution Design [source tag: v1.0 d4]; mapped to D4 task 4.2 Delegation and Workflow Redesign (piloting with success measures before redesigning a department's work); importer review: Rollout/pilot strategy has no exact 12/7 task; 4.2 (redesigning a process around Claude) closest.",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A team plans to roll out Claude across a 500-person department. What is the most prudent approach?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Let only the IT team use it forever."
+    },
+    {
+     "id": "B",
+     "en": "Wait until the technology is perfect before trying it at all."
+    },
+    {
+     "id": "C",
+     "en": "Run a small pilot with clear success measures, learn from it, then expand."
+    },
+    {
+     "id": "D",
+     "en": "Turn it on for everyone at once on the same day without any guidance, letting people discover the best uses by trial and error in their real work."
+    }
+   ],
+   "correctOptionIds": [
+    "C"
+   ],
+   "explanation": "Pilots with defined metrics reduce risk and reveal practical lessons before scaling. Big-bang rollouts without guidance create inconsistent use, waiting for perfection delays value indefinitely, and restricting use to IT misses the department's needs."
+  },
+  {
+   "id": "ccao-f-fou-0095",
+   "domainId": "D4",
+   "taskId": "4.3",
+   "notes": "v1.0 domain: D4 Workflow Integration and Solution Design [source tag: v1.0 d4]; mapped to D4 task 4.3 Repeatable Workflow Design (measuring workflow efficiency against a pre-adoption baseline)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "How should a team measure whether Claude is improving a reporting workflow?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Compare time spent, error rates, and quality against a baseline from before Claude was introduced."
+    },
+    {
+     "id": "B",
+     "en": "Measure the length of the reports."
+    },
+    {
+     "id": "C",
+     "en": "Count how many times employees open the Claude app each day, since more opens always mean the workflow has become more efficient."
+    },
+    {
+     "id": "D",
+     "en": "Ask whether people like the interface colors."
+    }
+   ],
+   "correctOptionIds": [
+    "A"
+   ],
+   "explanation": "Measuring outcomes (time, errors, quality) against a pre-adoption baseline shows real impact. Usage counts, aesthetic opinions, and report length do not show whether the workflow improved."
+  },
+  {
+   "id": "ccao-f-fou-0096",
+   "domainId": "D4",
+   "taskId": "4.2",
+   "notes": "v1.0 domain: D4 Workflow Integration and Solution Design [source tag: v1.0 d4]; mapped to D4 task 4.2 Delegation and Workflow Redesign (placing human review before consequential use)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "In a workflow where Claude drafts contract summaries for lawyers, where should human review sit?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Before the summary is used for any decision or sent to anyone outside the team."
+    },
+    {
+     "id": "B",
+     "en": "Only when a lawyer happens to have free time."
+    },
+    {
+     "id": "C",
+     "en": "Only once a year, during the annual audit."
+    },
+    {
+     "id": "D",
+     "en": "Nowhere, because once the prompt is tested, every future summary will be correct and can go straight to clients and courts."
+    }
+   ],
+   "correctOptionIds": [
+    "A"
+   ],
+   "explanation": "Review belongs at the point where an error would have consequences, before decisions or external sharing. Tested prompts reduce but do not eliminate errors, and occasional or opportunistic review leaves most outputs unchecked."
+  },
+  {
+   "id": "ccao-f-fou-0097",
+   "domainId": "D4",
+   "taskId": "4.3",
+   "notes": "v1.0 domain: D4 Workflow Integration and Solution Design [source tag: v1.0 d4]; mapped to D4 task 4.3 Repeatable Workflow Design (reducing recurring fixes by improving instructions and references)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A team says Claude 'saves no time' because they spend so long fixing its drafts. What is the most useful next step?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Skip reviewing the drafts so that no time is spent fixing them."
+    },
+    {
+     "id": "B",
+     "en": "Analyze the common fixes and improve the instructions, examples, or reference material so drafts need fewer corrections."
+    },
+    {
+     "id": "C",
+     "en": "Stop using Claude immediately and conclude that it can never help with this kind of work, without looking at why the drafts need fixing."
+    },
+    {
+     "id": "D",
+     "en": "Ask Claude to write longer drafts."
+    }
+   ],
+   "correctOptionIds": [
+    "B"
+   ],
+   "explanation": "Recurring corrections reveal what the prompt or context is missing; addressing them improves drafts over time. Abandoning without analysis wastes the learning, longer drafts do not target the issue, and skipping review lets errors through."
+  },
+  {
+   "id": "ccao-f-fou-0098",
+   "domainId": "D4",
+   "taskId": "4.3",
+   "notes": "v1.0 domain: D4 Workflow Integration and Solution Design [source tag: v1.0 d4]; mapped to D4 task 4.3 Repeatable Workflow Design (shared templates and review rules for consistency across people); importer review: Stem ends with a stray ' )' after the question mark (source formatting artifact); left unchanged per brief, consider trimming at import.",
+   "type": "multiple",
+   "selectCount": 2,
+   "stem": "Which TWO elements make a team's Claude-assisted workflow more consistent across people?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Clear guidance on when outputs must be reviewed and by whom."
+    },
+    {
+     "id": "B",
+     "en": "Each person inventing their own prompts every day."
+    },
+    {
+     "id": "C",
+     "en": "Shared, tested prompt templates or Project instructions."
+    },
+    {
+     "id": "D",
+     "en": "Using a different model each day."
+    },
+    {
+     "id": "E",
+     "en": "Hiding which tasks used Claude."
+    }
+   ],
+   "correctOptionIds": [
+    "A",
+    "C"
+   ],
+   "explanation": "Shared templates and clear review rules standardize how the work is done and checked. Ad-hoc prompts, hidden AI use, and daily model changes increase variation and reduce accountability."
+  },
+  {
+   "id": "ccao-f-fou-0099",
+   "domainId": "D4",
+   "taskId": "4.2",
+   "notes": "v1.0 domain: D4 Workflow Integration and Solution Design [source tag: v1.0 d4]; mapped to D4 task 4.2 Delegation and Workflow Redesign (mapping process steps to decide what Claude takes on)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A process currently has five manual steps. A team wants to add Claude. What should they do first?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Ask Claude to redesign the whole company."
+    },
+    {
+     "id": "B",
+     "en": "Map the process and identify which steps are language-based, repetitive, and checkable."
+    },
+    {
+     "id": "C",
+     "en": "Add Claude as a sixth step without changing anything."
+    },
+    {
+     "id": "D",
+     "en": "Replace all five steps with one Claude prompt immediately, removing every person from the process."
+    }
+   ],
+   "correctOptionIds": [
+    "B"
+   ],
+   "explanation": "Mapping the process shows where Claude adds value and where human judgment stays essential. Replacing everything at once is risky, bolting on a step without redesign can add work, and redesigning the company is out of scope."
+  },
+  {
+   "id": "ccao-f-fou-0100",
+   "domainId": "D4",
+   "taskId": "4.2",
+   "notes": "v1.0 domain: D4 Workflow Integration and Solution Design [source tag: v1.0 d4]; mapped to D4 task 4.2 Delegation and Workflow Redesign (routing ambiguous triage cases to a human)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A team uses Claude to triage incoming support emails into categories. Which design handles uncertain cases best?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Route low-confidence or ambiguous emails to a person instead of forcing a category."
+    },
+    {
+     "id": "B",
+     "en": "Delete emails that do not fit any category."
+    },
+    {
+     "id": "C",
+     "en": "Send ambiguous emails back to the customer."
+    },
+    {
+     "id": "D",
+     "en": "Always force every email into a category, even when it fits none of them, so that the queue never contains unsorted messages."
+    }
+   ],
+   "correctOptionIds": [
+    "A"
+   ],
+   "explanation": "A fallback to human handling for unclear cases keeps automation from making confident mistakes. Forcing categories misroutes emails, deleting loses customer requests, and bouncing them back frustrates customers."
+  },
+  {
+   "id": "ccao-f-fou-0101",
+   "domainId": "D6",
+   "taskId": "6.3",
+   "notes": "v1.0 domain: D4 Workflow Integration and Solution Design [source tag: v1.0 d4]; mapped to D6 task 6.3 Policy, Ethics, and Diligence (training on prompting, verification, and data-sharing rules)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "Why is employee training important when introducing Claude into workflows?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Training is only for the legal department."
+    },
+    {
+     "id": "B",
+     "en": "People need to know how to prompt well, when to verify, and which data they may share."
+    },
+    {
+     "id": "C",
+     "en": "Training makes the AI respond faster."
+    },
+    {
+     "id": "D",
+     "en": "Training is unnecessary, since every employee automatically knows how to use AI tools safely and effectively from day one."
+    }
+   ],
+   "correctOptionIds": [
+    "B"
+   ],
+   "explanation": "Effective and safe use depends on skills (prompting, verification) and rules (data handling). It is not automatic, it applies to all users, and it affects people's behavior rather than the AI's speed."
+  },
+  {
+   "id": "ccao-f-fou-0102",
+   "domainId": "D4",
+   "taskId": "4.3",
+   "notes": "v1.0 domain: D4 Workflow Integration and Solution Design [source tag: v1.0 d4]; mapped to D4 task 4.3 Repeatable Workflow Design (fixed template and data source for a recurring weekly report)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A manager wants Claude to produce the weekly sales summary from a spreadsheet export. Which workflow is most reliable?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Let Claude choose any format and any data source it wants each week, so that the summary keeps looking fresh to readers."
+    },
+    {
+     "id": "B",
+     "en": "Ask Claude to guess the weekly numbers."
+    },
+    {
+     "id": "C",
+     "en": "Send the raw export without any summary."
+    },
+    {
+     "id": "D",
+     "en": "Use a standard template and the same data export each week, with a quick check of key totals before sending."
+    }
+   ],
+   "correctOptionIds": [
+    "D"
+   ],
+   "explanation": "A consistent template and data source make the summary repeatable, and checking totals catches errors. Changing formats and sources undermines comparability, guessing is fabrication, and raw exports skip the value."
+  },
+  {
+   "id": "ccao-f-fou-0103",
+   "domainId": "D4",
+   "taskId": "4.2",
+   "notes": "v1.0 domain: D4 Workflow Integration and Solution Design [source tag: v1.0 d4]; mapped to D4 task 4.2 Delegation and Workflow Redesign (keeping high-stakes loan decisions human-retained, Claude in support role)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A company wants to automate decisions on loan applications with Claude. Which design principle is most important?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Keep humans accountable for decisions, using Claude for support such as summarizing applications."
+    },
+    {
+     "id": "B",
+     "en": "Hide from applicants that AI was involved."
+    },
+    {
+     "id": "C",
+     "en": "Let Claude approve or reject every application automatically, because AI decisions are always unbiased and fully explainable."
+    },
+    {
+     "id": "D",
+     "en": "Use the fastest model to reduce waiting time, without any review."
+    }
+   ],
+   "correctOptionIds": [
+    "A"
+   ],
+   "explanation": "High-impact decisions about people require human accountability, fairness checks, and often regulatory compliance; AI can assist with preparation. AI is not automatically unbiased, transparency obligations may apply, and speed is not a substitute for review."
+  },
+  {
+   "id": "ccao-f-fou-0104",
+   "domainId": "D4",
+   "taskId": "4.3",
+   "notes": "v1.0 domain: D4 Workflow Integration and Solution Design [source tag: v1.0 d4]; mapped to D4 task 4.3 Repeatable Workflow Design (connecting Claude to the ticketing tool to remove manual transfer)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "After a pilot, users report that Claude's drafts are good but copying them into the company's ticketing tool is tedious. What improvement should be explored?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Making drafts longer."
+    },
+    {
+     "id": "B",
+     "en": "An integration that connects Claude to the ticketing tool, with appropriate permissions."
+    },
+    {
+     "id": "C",
+     "en": "Stopping the project because copying takes time."
+    },
+    {
+     "id": "D",
+     "en": "Asking users to retype drafts by hand, since copying is the most secure way to move text between applications."
+    }
+   ],
+   "correctOptionIds": [
+    "B"
+   ],
+   "explanation": "Integrations remove manual transfer steps and fit Claude into existing tools. Retyping wastes time and adds errors, the friction is solvable, and longer drafts do not address it."
+  },
+  {
+   "id": "ccao-f-fou-0105",
+   "domainId": "D4",
+   "taskId": "4.2",
+   "notes": "v1.0 domain: D4 Workflow Integration and Solution Design [source tag: v1.0 d4]; mapped to D4 task 4.2 Delegation and Workflow Redesign (what a human-reviewed step needs: sources and flagged uncertainties)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A team designs a workflow where Claude prepares a draft and a specialist approves it. What information should travel with the draft to make approval efficient?",
+   "options": [
+    {
+     "id": "A",
+     "en": "The number of words Claude deleted."
+    },
+    {
+     "id": "B",
+     "en": "Nothing, since specialists prefer to read drafts without context so their review stays completely unbiased by the sources."
+    },
+    {
+     "id": "C",
+     "en": "The time of day the draft was produced."
+    },
+    {
+     "id": "D",
+     "en": "The sources used and any points Claude flagged as uncertain."
+    }
+   ],
+   "correctOptionIds": [
+    "D"
+   ],
+   "explanation": "Sources and flagged uncertainties let the reviewer focus on what needs checking. Missing context makes review slower, and timestamps or deleted-word counts are not useful for judging accuracy."
+  },
+  {
+   "id": "ccao-f-fou-0106",
+   "domainId": "D4",
+   "taskId": "4.2",
+   "notes": "v1.0 domain: D4 Workflow Integration and Solution Design [source tag: v1.0 d4]; mapped to D4 task 4.2 Delegation and Workflow Redesign (defining human review/approval points in a delegated workflow)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "What is a 'human-in-the-loop' design?",
+   "options": [
+    {
+     "id": "A",
+     "en": "A workflow where the AI supervises humans."
+    },
+    {
+     "id": "B",
+     "en": "A workflow where people review, approve, or correct AI output at defined points before it takes effect."
+    },
+    {
+     "id": "C",
+     "en": "A workflow with no AI at all."
+    },
+    {
+     "id": "D",
+     "en": "A workflow where a person must type every word that the AI writes, so that the AI never produces any text by itself."
+    }
+   ],
+   "correctOptionIds": [
+    "B"
+   ],
+   "explanation": "Human-in-the-loop means people keep oversight at key decision points. It does not mean humans retype everything or that AI is absent, and it is not AI supervising people."
+  },
+  {
+   "id": "ccao-f-fou-0107",
+   "domainId": "D4",
+   "taskId": "4.3",
+   "notes": "v1.0 domain: D4 Workflow Integration and Solution Design [source tag: v1.0 d4]; mapped to D4 task 4.3 Repeatable Workflow Design (measuring a recurring drafting workflow by outcomes versus old process)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A team uses Claude to write first drafts of blog posts. Which metric best reflects business value?",
+   "options": [
+    {
+     "id": "A",
+     "en": "How many different models the team tried."
+    },
+    {
+     "id": "B",
+     "en": "The number of drafts Claude produces, regardless of whether any of them are ever published or read by customers."
+    },
+    {
+     "id": "C",
+     "en": "Time to publish and editorial quality compared with the previous process."
+    },
+    {
+     "id": "D",
+     "en": "How long each prompt is."
+    }
+   ],
+   "correctOptionIds": [
+    "C"
+   ],
+   "explanation": "Value shows up in outcomes such as faster publishing at equal or better quality. Draft counts, prompt lengths, and model experiments do not measure business results."
+  },
+  {
+   "id": "ccao-f-fou-0108",
+   "domainId": "D4",
+   "taskId": "4.2",
+   "notes": "v1.0 domain: D4 Workflow Integration and Solution Design [source tag: v1.0 d4]; mapped to D4 task 4.2 Delegation and Workflow Redesign (stakes and reviewability decide whether to delegate a task at all)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "When should a team avoid using Claude for a task?",
+   "options": [
+    {
+     "id": "A",
+     "en": "When the task is repetitive."
+    },
+    {
+     "id": "B",
+     "en": "When the task saves time."
+    },
+    {
+     "id": "C",
+     "en": "When errors would be severe and cannot be reviewed in time, or when policy forbids using the data involved."
+    },
+    {
+     "id": "D",
+     "en": "Whenever the task involves writing, since AI cannot handle any kind of text-based work in a professional setting."
+    }
+   ],
+   "correctOptionIds": [
+    "C"
+   ],
+   "explanation": "AI is a poor fit where unreviewable errors would cause serious harm or where data rules prohibit its use. Writing and repetitive tasks are often good fits, and saving time is a benefit, not a reason to avoid it."
+  },
+  {
+   "id": "ccao-f-fou-0109",
+   "domainId": "D4",
+   "taskId": "4.3",
+   "notes": "v1.0 domain: D4 Workflow Integration and Solution Design [source tag: v1.0 d4]; mapped to D4 task 4.3 Repeatable Workflow Design (feedback loop that improves a recurring workflow's instructions over time)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A team wants to collect feedback on Claude-assisted outputs to improve over time. What is a simple, effective mechanism?",
+   "options": [
+    {
+     "id": "A",
+     "en": "No mechanism; improvements happen automatically because Claude learns from every correction made in any chat."
+    },
+    {
+     "id": "B",
+     "en": "A quick way for reviewers to record what they changed and why, reviewed periodically to update instructions."
+    },
+    {
+     "id": "C",
+     "en": "A rule that nobody may criticize AI outputs."
+    },
+    {
+     "id": "D",
+     "en": "An annual survey with one question."
+    }
+   ],
+   "correctOptionIds": [
+    "B"
+   ],
+   "explanation": "Lightweight feedback captured at review time shows recurring issues to fix in prompts or reference material. Claude does not learn from chats automatically, annual single questions are too coarse, and suppressing criticism blocks improvement."
+  },
+  {
+   "id": "ccao-f-fou-0110",
+   "domainId": "D4",
+   "taskId": "4.2",
+   "notes": "v1.0 domain: D4 Workflow Integration and Solution Design [source tag: v1.0 d4]; mapped to D4 task 4.2 Delegation and Workflow Redesign (designing when an assistant hands off to a human agent)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A company plans an AI assistant for customers. What should be decided about escalation?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Escalation is unnecessary because the assistant will be able to solve every customer problem without exception."
+    },
+    {
+     "id": "B",
+     "en": "Escalate every message immediately."
+    },
+    {
+     "id": "C",
+     "en": "When and how conversations move to a human agent, such as on request, for complaints, or when the assistant is unsure."
+    },
+    {
+     "id": "D",
+     "en": "Escalate only after the customer has asked ten times."
+    }
+   ],
+   "correctOptionIds": [
+    "C"
+   ],
+   "explanation": "Clear escalation paths protect customers and the brand when the assistant cannot help or should not decide. Assuming it solves everything is unrealistic, escalating everything removes the benefit, and forcing repeated requests frustrates customers."
+  },
+  {
+   "id": "ccao-f-fou-0111",
+   "domainId": "D4",
+   "taskId": "4.4",
+   "notes": "v1.0 domain: D4 Workflow Integration and Solution Design [source tag: v1.0 d4]; mapped to D4 task 4.4 Capability Communication (establishing what Claude can reliably do via representative testing)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A process owner wants to know if Claude can handle invoice data entry. What is the best way to find out?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Ask a vendor's sales team whether it works, and use their answer as proof without trying any invoices."
+    },
+    {
+     "id": "B",
+     "en": "Test it on a representative sample of real invoices and measure accuracy against the correct values."
+    },
+    {
+     "id": "C",
+     "en": "Assume it works because it works for others."
+    },
+    {
+     "id": "D",
+     "en": "Try it on one perfect invoice."
+    }
+   ],
+   "correctOptionIds": [
+    "B"
+   ],
+   "explanation": "A representative test with measured accuracy shows whether it works for this process and these documents. Sales claims, a single ideal example, and others' experience do not show performance on your data."
+  },
+  {
+   "id": "ccao-f-fou-0112",
+   "domainId": "D4",
+   "taskId": "4.3",
+   "notes": "v1.0 domain: D4 Workflow Integration and Solution Design [source tag: v1.0 d4]; mapped to D4 task 4.3 Repeatable Workflow Design (shared prompt library for consistency across users)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "What is the main benefit of a shared prompt library for a team?",
+   "options": [
+    {
+     "id": "A",
+     "en": "It makes the AI cheaper per word."
+    },
+    {
+     "id": "B",
+     "en": "Proven prompts are reused, improving consistency and saving time."
+    },
+    {
+     "id": "C",
+     "en": "It prevents anyone from ever writing a new prompt again, since every possible task has already been covered by the library."
+    },
+    {
+     "id": "D",
+     "en": "It replaces the need for reviewing outputs."
+    }
+   ],
+   "correctOptionIds": [
+    "B"
+   ],
+   "explanation": "Sharing effective prompts spreads good practice and speeds up work. It does not cover every possible task, does not remove the need for review, and does not change pricing."
+  },
+  {
+   "id": "ccao-f-fou-0113",
+   "domainId": "D4",
+   "taskId": "4.3",
+   "notes": "v1.0 domain: D4 Workflow Integration and Solution Design [source tag: v1.0 d4]; mapped to D4 task 4.3 Repeatable Workflow Design (grounded onboarding Project reused by many staff, with human fallback)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A team wants Claude to help onboard new employees. Which design is most effective?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Let new employees ask Claude anything without company documents, trusting its general knowledge of how companies usually work."
+    },
+    {
+     "id": "B",
+     "en": "Give new employees access to all confidential files through Claude."
+    },
+    {
+     "id": "C",
+     "en": "A Project with onboarding documents and instructions, so new staff get answers grounded in company material, with HR contacts for anything else."
+    },
+    {
+     "id": "D",
+     "en": "Replace the HR team entirely with Claude."
+    }
+   ],
+   "correctOptionIds": [
+    "C"
+   ],
+   "explanation": "Grounding answers in official onboarding material, with a human path for gaps, gives accurate, consistent help. General knowledge does not know company specifics, removing HR loses human support, and unrestricted confidential access is a governance problem."
+  },
+  {
+   "id": "ccao-f-fou-0114",
+   "domainId": "D4",
+   "taskId": "4.3",
+   "notes": "v1.0 domain: D4 Workflow Integration and Solution Design [source tag: v1.0 d4]; mapped to D4 task 4.3 Repeatable Workflow Design (standardizing prompting and review habits for consistency across users)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A team notices Claude-assisted work quality varies widely between employees. What is the most likely cause, and fix?",
+   "options": [
+    {
+     "id": "A",
+     "en": "The variation is random and cannot be reduced."
+    },
+    {
+     "id": "B",
+     "en": "The AI chooses favorite employees and gives them better answers, so the fix is to rotate accounts between people every week."
+    },
+    {
+     "id": "C",
+     "en": "Some employees have faster computers."
+    },
+    {
+     "id": "D",
+     "en": "Different prompting and review habits; standardize with templates, examples, and training."
+    }
+   ],
+   "correctOptionIds": [
+    "D"
+   ],
+   "explanation": "Differences in how people prompt and review usually explain variation; shared templates, examples, and training reduce it. The AI does not favor individuals, hardware speed does not change output quality, and the variation is largely controllable."
+  },
+  {
+   "id": "ccao-f-fou-0115",
+   "domainId": "D4",
+   "taskId": "4.2",
+   "notes": "v1.0 domain: D4 Workflow Integration and Solution Design [source tag: v1.0 d4]; mapped to D4 task 4.2 Delegation and Workflow Redesign (designing steps, responsibilities and review points for a Claude workflow)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "What should a solution design document for a Claude-assisted workflow include?",
+   "options": [
+    {
+     "id": "A",
+     "en": "The team's favorite prompts, without context."
+    },
+    {
+     "id": "B",
+     "en": "Only a screenshot of the chat interface."
+    },
+    {
+     "id": "C",
+     "en": "Only the name of the model to be used, since everything else will be figured out as the team goes along."
+    },
+    {
+     "id": "D",
+     "en": "The goal, inputs and data sources, steps and responsibilities, review points, success metrics, and risks."
+    }
+   ],
+   "correctOptionIds": [
+    "D"
+   ],
+   "explanation": "A complete design covers purpose, data, flow, human roles, checks, metrics, and risks, so the solution can be built, reviewed, and improved. A model name, screenshots, or uncontextualized prompts are not a design."
+  },
+  {
+   "id": "ccao-f-fou-0116",
+   "domainId": "D4",
+   "taskId": "4.2",
+   "notes": "v1.0 domain: D4 Workflow Integration and Solution Design [source tag: v1.0 d4]; mapped to D4 task 4.2 Delegation and Workflow Redesign (human review and escalation rules in customer communication workflow); importer review: Stem ends with a stray ' )' artifact from the source; strip it on import.",
+   "type": "multiple",
+   "selectCount": 2,
+   "stem": "Which TWO practices reduce risk when integrating Claude into a customer communication workflow?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Review high-impact messages before they are sent."
+    },
+    {
+     "id": "B",
+     "en": "Remove escalation paths to save time."
+    },
+    {
+     "id": "C",
+     "en": "Avoid documenting how the workflow works."
+    },
+    {
+     "id": "D",
+     "en": "Let Claude send all messages without any oversight."
+    },
+    {
+     "id": "E",
+     "en": "Give Claude clear policies on what it may promise and when to escalate."
+    }
+   ],
+   "correctOptionIds": [
+    "A",
+    "E"
+   ],
+   "explanation": "Review of high-impact messages and clear policies with escalation keep communication accurate and within limits. Unsupervised sending, undocumented processes, and missing escalation increase risk."
+  },
+  {
+   "id": "ccao-f-fou-0117",
+   "domainId": "D6",
+   "taskId": "6.2",
+   "notes": "v1.0 domain: D4 Workflow Integration and Solution Design [source tag: v1.0 d4]; mapped to D6 task 6.2 Data Protection in Practice (personal data minimization, retention and policy for call summaries); importer review: Moved from v1.0 D4 to D6: the design concern is personal-data protection.",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A team wants to automate summarizing customer calls. Calls contain personal data. What must be considered in the design?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Whether data use complies with policy and law, and how personal data is minimized, protected, and retained."
+    },
+    {
+     "id": "B",
+     "en": "Only the speed of summarization."
+    },
+    {
+     "id": "C",
+     "en": "Nothing, because summaries are shorter than calls and therefore personal data protection rules no longer apply to them."
+    },
+    {
+     "id": "D",
+     "en": "Only the font of the summaries."
+    }
+   ],
+   "correctOptionIds": [
+    "A"
+   ],
+   "explanation": "Personal data in inputs and outputs is subject to privacy policies and regulations; design must address consent, minimization, access, and retention. Shorter text is still personal data, and speed or formatting are secondary."
+  },
+  {
+   "id": "ccao-f-fou-0118",
+   "domainId": "D4",
+   "taskId": "4.4",
+   "notes": "v1.0 domain: D4 Workflow Integration and Solution Design [source tag: v1.0 d4]; mapped to D4 task 4.4 Capability Communication (setting realistic expected outcomes for a pilot via ROI inputs)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A project sponsor asks for a quick ROI estimate for a Claude pilot. Which inputs are most relevant?",
+   "options": [
+    {
+     "id": "A",
+     "en": "The color of the dashboard."
+    },
+    {
+     "id": "B",
+     "en": "Only the subscription price, since the cost of the tool is the only number that matters in any return-on-investment analysis."
+    },
+    {
+     "id": "C",
+     "en": "Time saved per task, task volume, labor cost, tool cost, and the effort needed for review and setup."
+    },
+    {
+     "id": "D",
+     "en": "The number of team meetings."
+    }
+   ],
+   "correctOptionIds": [
+    "C"
+   ],
+   "explanation": "ROI weighs benefits (time saved times volume times cost) against costs (licenses, setup, review effort). Price alone ignores benefits and hidden costs, and meetings or colors are irrelevant."
+  },
+  {
+   "id": "ccao-f-fou-0119",
+   "domainId": "D4",
+   "taskId": "4.2",
+   "notes": "v1.0 domain: D4 Workflow Integration and Solution Design [source tag: v1.0 d4]; mapped to D4 task 4.2 Delegation and Workflow Redesign (automation bias: reviewers rubber-stamping drafts, over-delegation)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A team designs a workflow where Claude drafts responses and agents send them. Agents start sending drafts without reading them. What should be done?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Reinforce the review step, through training, workflow checks, and spot audits, because automation bias is a real risk."
+    },
+    {
+     "id": "B",
+     "en": "Make the drafts longer so agents read them more carefully."
+    },
+    {
+     "id": "C",
+     "en": "Nothing, since drafts produced by Claude are always good enough to send to customers without anyone reading them."
+    },
+    {
+     "id": "D",
+     "en": "Remove the agents from the process."
+    }
+   ],
+   "correctOptionIds": [
+    "A"
+   ],
+   "explanation": "Over-trusting automation (automation bias) erodes the safety net. Training, process checks, and audits restore meaningful review. Assuming drafts are always fine, removing people, or lengthening drafts do not fix the behavior."
+  },
+  {
+   "id": "ccao-f-fou-0120",
+   "domainId": "D4",
+   "taskId": "4.2",
+   "notes": "v1.0 domain: D4 Workflow Integration and Solution Design [source tag: v1.0 d4]; mapped to D4 task 4.2 Delegation and Workflow Redesign (splitting steps between Claude and humans by checkability and judgment)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "What is a good way to decide which parts of a workflow Claude should handle and which a person should handle?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Assign Claude everything that is difficult and people everything that is easy, since AI is best at the hardest decisions."
+    },
+    {
+     "id": "B",
+     "en": "Assign Claude all tasks involving numbers and people all tasks involving words."
+    },
+    {
+     "id": "C",
+     "en": "Assign Claude well-defined, checkable tasks; keep judgment calls, accountability, and relationship-sensitive steps with people."
+    },
+    {
+     "id": "D",
+     "en": "Assign by flipping a coin for each task."
+    }
+   ],
+   "correctOptionIds": [
+    "C"
+   ],
+   "explanation": "Division of work should follow strengths and risk: Claude for structured, reviewable work; people for judgment, accountability, and sensitive interactions. Difficulty alone, randomness, or a numbers/words split are poor criteria."
+  },
+  {
+   "id": "ccao-f-fou-0121",
+   "domainId": "D4",
+   "taskId": "4.4",
+   "notes": "v1.0 domain: D4 Workflow Integration and Solution Design [source tag: v1.0 d4]; mapped to D4 task 4.4 Capability Communication (low adoption traced to users not seeing value for their tasks)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A team rolled out Claude and adoption is low. What should they investigate first?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Whether the logo is visible enough on employees' screens, since logo visibility is the main cause of low adoption."
+    },
+    {
+     "id": "B",
+     "en": "Whether people understand how it helps their specific tasks, and what obstacles they face, through conversations with users."
+    },
+    {
+     "id": "C",
+     "en": "Whether employees are using the right keyboard."
+    },
+    {
+     "id": "D",
+     "en": "Whether the model is the newest one released this week."
+    }
+   ],
+   "correctOptionIds": [
+    "B"
+   ],
+   "explanation": "Low adoption usually stems from unclear value, missing training, or workflow friction, which users can explain. Logos, model release dates, and keyboards are unlikely root causes."
+  },
+  {
+   "id": "ccao-f-fou-0122",
+   "domainId": "D4",
+   "taskId": "4.4",
+   "notes": "v1.0 domain: D4 Workflow Integration and Solution Design [source tag: v1.0 d4]; mapped to D4 task 4.4 Capability Communication (predefined success criteria to judge pilot outcomes realistically)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "What is the main purpose of defining success criteria before a Claude pilot starts?",
+   "options": [
+    {
+     "id": "A",
+     "en": "To decide objectively whether to scale, adjust, or stop the initiative."
+    },
+    {
+     "id": "B",
+     "en": "To make the pilot impossible to fail, since criteria defined in advance can always be adjusted to match the results."
+    },
+    {
+     "id": "C",
+     "en": "To avoid collecting any data."
+    },
+    {
+     "id": "D",
+     "en": "To reduce the number of people involved."
+    }
+   ],
+   "correctOptionIds": [
+    "A"
+   ],
+   "explanation": "Predefined criteria make the decision after the pilot evidence-based. Adjusting criteria to fit results defeats their purpose, and criteria require data rather than avoiding it."
+  },
+  {
+   "id": "ccao-f-fou-0123",
+   "domainId": "D4",
+   "taskId": "4.3",
+   "notes": "v1.0 domain: D4 Workflow Integration and Solution Design [source tag: v1.0 d4]; mapped to D4 task 4.3 Repeatable Workflow Design (specified output format plus validation for a downstream handoff)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A team needs Claude outputs to fit a downstream system that only accepts a specific format. What should the workflow include?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Hope that Claude guesses the downstream format correctly, because it can see the downstream system's settings automatically."
+    },
+    {
+     "id": "B",
+     "en": "Manual retyping of every output."
+    },
+    {
+     "id": "C",
+     "en": "A rule that the downstream system must accept any format."
+    },
+    {
+     "id": "D",
+     "en": "A defined output format in the instructions, plus a check that the output matches before it is passed on."
+    }
+   ],
+   "correctOptionIds": [
+    "D"
+   ],
+   "explanation": "Specifying the format and validating it before handoff keeps the process reliable. Claude cannot see other systems unless connected, retyping wastes effort, and changing the downstream system is usually not an option."
+  },
+  {
+   "id": "ccao-f-fou-0124",
+   "domainId": "D6",
+   "taskId": "6.3",
+   "notes": "v1.0 domain: D4 Workflow Integration and Solution Design [source tag: v1.0 d4]; mapped to D6 task 6.3 Policy, Ethics, and Diligence (legal, policy, ethics and transparency before employee monitoring); importer review: Moved from v1.0 D4 to D6: employee monitoring is a policy/ethics/transparency question.",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A manager wants to use Claude to summarize every team member's messages to monitor productivity. What should come first?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Start immediately and keep it secret, since summarizing messages is a purely technical task with no other implications."
+    },
+    {
+     "id": "B",
+     "en": "Ask Claude whether it is allowed."
+    },
+    {
+     "id": "C",
+     "en": "Only summarize messages sent at night."
+    },
+    {
+     "id": "D",
+     "en": "Check legal, policy, and ethical requirements, including transparency with employees, before designing any monitoring use."
+    }
+   ],
+   "correctOptionIds": [
+    "D"
+   ],
+   "explanation": "Monitoring employees raises privacy, legal, and trust issues that must be addressed with policy and transparency before any design. Secrecy compounds the risk, Claude's opinion is not legal clearance, and timing does not resolve the concerns."
+  },
+  {
+   "id": "ccao-f-fou-0125",
+   "domainId": "D5",
+   "taskId": "5.2",
+   "notes": "v1.0 domain: D5 Configuration and Knowledge Management [source tag: v1.0 d5]; mapped to D5 task 5.2 Connector and Knowledge Management (curating knowledge so one current authoritative version remains)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A team's Project contains both the 2023 and the 2025 versions of the pricing policy, and Claude sometimes quotes old prices. What is the best fix?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Rename the Project."
+    },
+    {
+     "id": "B",
+     "en": "Remove or clearly label the outdated version so the Project holds one authoritative, current policy."
+    },
+    {
+     "id": "C",
+     "en": "Add a third copy of the 2025 policy so that the current version appears more often than the old one in the knowledge."
+    },
+    {
+     "id": "D",
+     "en": "Ask users to check the year of every answer themselves."
+    }
+   ],
+   "correctOptionIds": [
+    "B"
+   ],
+   "explanation": "Conflicting or outdated documents lead to inconsistent answers; knowledge should be curated so the current, authoritative version is clear. Duplicates are a fragile workaround, pushing checks to users does not fix the source, and renaming changes nothing."
+  },
+  {
+   "id": "ccao-f-fou-0126",
+   "domainId": "D5",
+   "taskId": "5.3",
+   "notes": "v1.0 domain: D5 Configuration and Knowledge Management [source tag: v1.0 d5]; mapped to D5 task 5.3 Persistent-Instruction Design (standing rules belong in Project instructions, not per-chat prompts)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "Where should a team put instructions that should apply to every chat in a Project, such as 'Always answer in British English and cite the policy section'?",
+   "options": [
+    {
+     "id": "A",
+     "en": "In the Project's name."
+    },
+    {
+     "id": "B",
+     "en": "In the first message of each new chat, retyped by every user every time, because Projects cannot hold standing instructions."
+    },
+    {
+     "id": "C",
+     "en": "In the Project's custom instructions."
+    },
+    {
+     "id": "D",
+     "en": "In a document title."
+    }
+   ],
+   "correctOptionIds": [
+    "C"
+   ],
+   "explanation": "Project instructions apply automatically to all chats in that Project, keeping behavior consistent. Retyping is error-prone, and names or titles are not where instructions are applied."
+  },
+  {
+   "id": "ccao-f-fou-0127",
+   "domainId": "D5",
+   "taskId": "5.2",
+   "notes": "v1.0 domain: D5 Configuration and Knowledge Management [source tag: v1.0 d5]; mapped to D5 task 5.2 Connector and Knowledge Management (choosing which documents to add to Project knowledge)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "Which documents are best to add to a Project's knowledge for a customer-support assistant?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Current, authoritative documents directly relevant to the tasks, such as product guides and support policies."
+    },
+    {
+     "id": "B",
+     "en": "Every file on the shared drive, including drafts, personal notes, and outdated presentations, so that nothing is ever missing."
+    },
+    {
+     "id": "C",
+     "en": "Only documents with more than 100 pages."
+    },
+    {
+     "id": "D",
+     "en": "Random documents from the internet."
+    }
+   ],
+   "correctOptionIds": [
+    "A"
+   ],
+   "explanation": "Relevant, accurate, current material improves answer quality; noise and outdated drafts cause confusion and errors. Page count is not a criterion, and random internet content is unvetted."
+  },
+  {
+   "id": "ccao-f-fou-0128",
+   "domainId": "D5",
+   "taskId": "5.3",
+   "notes": "v1.0 domain: D5 Configuration and Knowledge Management [source tag: v1.0 d5]; mapped to D5 task 5.3 Persistent-Instruction Design (account-level preferences/Styles for cross-chat persistent tone)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A user wants Claude to write in a consistent personal tone across all their chats, not just one Project. Which setting fits best?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Personal preferences or a saved Style in the account settings."
+    },
+    {
+     "id": "B",
+     "en": "A different browser."
+    },
+    {
+     "id": "C",
+     "en": "A new Project for every single conversation, each with a copy of the same instructions pasted in by hand."
+    },
+    {
+     "id": "D",
+     "en": "A shorter password."
+    }
+   ],
+   "correctOptionIds": [
+    "A"
+   ],
+   "explanation": "Account-level preferences or Styles apply across chats, giving consistent tone without repetition. Duplicating Projects is cumbersome, and passwords or browsers do not affect writing style."
+  },
+  {
+   "id": "ccao-f-fou-0129",
+   "domainId": "D6",
+   "taskId": "6.2",
+   "notes": "v1.0 domain: D5 Configuration and Knowledge Management [source tag: v1.0 d5]; mapped to D6 task 6.2 Data Protection in Practice (Project membership exposes confidential knowledge; check authorization); importer review: Moved from v1.0 D5 to D6: the question is data authorization for confidential documents.",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A team shares a Project that contains confidential board documents. A new contractor joins the team. What should be checked before giving access?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Whether the contractor likes the Project's name."
+    },
+    {
+     "id": "B",
+     "en": "Nothing, because Projects automatically hide confidential documents from any user who should not see them."
+    },
+    {
+     "id": "C",
+     "en": "Whether the contractor is authorized to see every document in that Project."
+    },
+    {
+     "id": "D",
+     "en": "Whether the contractor's laptop is new."
+    }
+   ],
+   "correctOptionIds": [
+    "C"
+   ],
+   "explanation": "Access to a Project gives access to its knowledge, so membership must follow data authorization rules. Projects do not filter documents per user automatically, and personal preferences or hardware are irrelevant."
+  },
+  {
+   "id": "ccao-f-fou-0130",
+   "domainId": "D5",
+   "taskId": "5.1",
+   "notes": "v1.0 domain: D5 Configuration and Knowledge Management [source tag: v1.0 d5]; mapped to D5 task 5.1 Project Configuration (Projects persist knowledge and instructions across chats)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "What is the main benefit of using a Project instead of uploading the same files into each new chat?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Projects make Claude answer twice as fast as normal chats because they use a special high-speed model."
+    },
+    {
+     "id": "B",
+     "en": "Reference material and instructions persist across chats, saving effort and keeping answers consistent."
+    },
+    {
+     "id": "C",
+     "en": "Projects remove the need to check any answers."
+    },
+    {
+     "id": "D",
+     "en": "Projects allow unlimited file sizes."
+    }
+   ],
+   "correctOptionIds": [
+    "B"
+   ],
+   "explanation": "Projects keep shared knowledge and instructions available for every chat in them. They do not switch to a special faster model, do not remove the need for review, and still have limits."
+  },
+  {
+   "id": "ccao-f-fou-0131",
+   "domainId": "D5",
+   "taskId": "5.4",
+   "notes": "v1.0 domain: D5 Configuration and Knowledge Management [source tag: v1.0 d5]; mapped to D5 task 5.4 Configuration Lifecycle and Degradation (inconsistent answers traced to conflicting instruction and knowledge layers)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A Project's instructions say 'be concise', but a document in the knowledge says 'always give detailed explanations'. Answers are inconsistent. What should be done?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Ask users to choose randomly which answer to trust."
+    },
+    {
+     "id": "B",
+     "en": "Delete the Project."
+    },
+    {
+     "id": "C",
+     "en": "Add both instructions again in capital letters, so that Claude applies whichever one is written more forcefully."
+    },
+    {
+     "id": "D",
+     "en": "Resolve the conflict: decide the intended behavior and update the instructions or the document."
+    }
+   ],
+   "correctOptionIds": [
+    "D"
+   ],
+   "explanation": "Conflicting guidance produces inconsistent results; reconciling it gives predictable behavior. Emphasis does not resolve contradictions, randomness pushes the problem to users, and deleting the Project discards useful work."
+  },
+  {
+   "id": "ccao-f-fou-0132",
+   "domainId": "D5",
+   "taskId": "5.2",
+   "notes": "v1.0 domain: D5 Configuration and Knowledge Management [source tag: v1.0 d5]; mapped to D5 task 5.2 Connector and Knowledge Management (ownership and scheduled review keep Project knowledge current)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "Which practice keeps a Project's knowledge useful over time?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Let anyone add any file without review."
+    },
+    {
+     "id": "B",
+     "en": "Assign an owner who reviews and updates documents on a regular schedule."
+    },
+    {
+     "id": "C",
+     "en": "Add new documents only when Claude asks for them."
+    },
+    {
+     "id": "D",
+     "en": "Upload documents once and never touch them again, since company information rarely changes after it is first written down."
+    }
+   ],
+   "correctOptionIds": [
+    "B"
+   ],
+   "explanation": "Knowledge needs ownership and maintenance to stay accurate. Information changes, uncontrolled additions add noise and conflicts, and Claude does not manage your document lifecycle."
+  },
+  {
+   "id": "ccao-f-fou-0133",
+   "domainId": "D3",
+   "taskId": "3.3",
+   "notes": "v1.0 domain: D5 Configuration and Knowledge Management [source tag: v1.0 d5]; mapped to D3 task 3.3 Context and Memory Management (memory carries context across chats under user review and control)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A user wants Claude to remember preferences and context from earlier conversations across chats. What should they understand about memory features?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Memory only stores the user's password."
+    },
+    {
+     "id": "B",
+     "en": "Memory works only on Fridays."
+    },
+    {
+     "id": "C",
+     "en": "Claude always remembers everything from every conversation forever, and nothing can be changed or deleted by the user."
+    },
+    {
+     "id": "D",
+     "en": "Where enabled, memory can carry context across chats, and users can review, edit, or turn it off."
+    }
+   ],
+   "correctOptionIds": [
+    "D"
+   ],
+   "explanation": "Memory features, when available and enabled, keep useful context across conversations under user control. They are not unlimited or uncontrollable, they do not store passwords, and they do not depend on the day."
+  },
+  {
+   "id": "ccao-f-fou-0134",
+   "domainId": "D5",
+   "taskId": "5.2",
+   "notes": "v1.0 domain: D5 Configuration and Knowledge Management [source tag: v1.0 d5]; mapped to D5 task 5.2 Connector and Knowledge Management (connector access follows account permissions and configured scope)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A team connects Claude to a cloud document folder through a connector. What determines which files Claude can access?",
+   "options": [
+    {
+     "id": "A",
+     "en": "The time zone of the user."
+    },
+    {
+     "id": "B",
+     "en": "The permissions granted by the connected account and the connector's configuration."
+    },
+    {
+     "id": "C",
+     "en": "Claude decides on its own which files it wants to read, regardless of the permissions set in the cloud folder."
+    },
+    {
+     "id": "D",
+     "en": "The length of the file names."
+    }
+   ],
+   "correctOptionIds": [
+    "B"
+   ],
+   "explanation": "Connectors operate with the permissions of the authorized account and configured scope. Claude does not bypass permissions, and file names or time zones do not control access."
+  },
+  {
+   "id": "ccao-f-fou-0135",
+   "domainId": "D5",
+   "taskId": "5.2",
+   "notes": "v1.0 domain: D5 Configuration and Knowledge Management [source tag: v1.0 d5]; mapped to D5 task 5.2 Connector and Knowledge Management (curating, deduplicating and structuring Project knowledge); importer review: Stem ends with a stray ' )' artifact from the source; strip it on import.",
+   "type": "multiple",
+   "selectCount": 2,
+   "stem": "Which TWO actions improve how well Claude uses a Project's knowledge?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Merge all documents into one unlabeled file."
+    },
+    {
+     "id": "B",
+     "en": "Add as many unrelated files as possible."
+    },
+    {
+     "id": "C",
+     "en": "Keep only relevant, current documents and remove duplicates."
+    },
+    {
+     "id": "D",
+     "en": "Use clear, descriptive file names and well-structured documents."
+    },
+    {
+     "id": "E",
+     "en": "Upload scanned images of text at the lowest resolution possible."
+    }
+   ],
+   "correctOptionIds": [
+    "C",
+    "D"
+   ],
+   "explanation": "Well-named, well-structured, relevant, and deduplicated knowledge is easier for Claude to use accurately. Low-quality scans, unlabeled merges, and unrelated files reduce quality."
+  },
+  {
+   "id": "ccao-f-fou-0136",
+   "domainId": "D5",
+   "taskId": "5.1",
+   "notes": "v1.0 domain: D5 Configuration and Knowledge Management [source tag: v1.0 d5]; mapped to D5 task 5.1 Project Configuration (task-specific procedure belongs in a Skill, not instructions)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A team wants Claude to follow a detailed procedure (for example, how to format quarterly reports) only when that task comes up. Which feature is designed for this?",
+   "options": [
+    {
+     "id": "A",
+     "en": "A Skill that packages the instructions and resources for that task."
+    },
+    {
+     "id": "B",
+     "en": "Pasting the full procedure into every message, including messages that have nothing to do with quarterly reports."
+    },
+    {
+     "id": "C",
+     "en": "Renaming the chat to 'quarterly reports'."
+    },
+    {
+     "id": "D",
+     "en": "Using a larger screen."
+    }
+   ],
+   "correctOptionIds": [
+    "A"
+   ],
+   "explanation": "Skills package task-specific instructions and resources that Claude can use when relevant, without loading them into every unrelated conversation. Pasting everywhere wastes context, and names or screens do not provide procedures."
+  },
+  {
+   "id": "ccao-f-fou-0137",
+   "domainId": "D5",
+   "taskId": "5.3",
+   "notes": "v1.0 domain: D5 Configuration and Knowledge Management [source tag: v1.0 d5]; mapped to D5 task 5.3 Persistent-Instruction Design (what to write in persistent Project instructions)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "What should custom instructions in a Project typically contain?",
+   "options": [
+    {
+     "id": "A",
+     "en": "The assistant's purpose, audience, tone, key rules, and how to handle uncertainty."
+    },
+    {
+     "id": "B",
+     "en": "The team's lunch schedule."
+    },
+    {
+     "id": "C",
+     "en": "A list of every user's password."
+    },
+    {
+     "id": "D",
+     "en": "The full text of every document in the knowledge base, repeated so that Claude reads it twice in every chat."
+    }
+   ],
+   "correctOptionIds": [
+    "A"
+   ],
+   "explanation": "Effective instructions define role, audience, style, rules, and fallback behavior. Duplicating knowledge wastes space, unrelated information adds noise, and passwords must never be included."
+  },
+  {
+   "id": "ccao-f-fou-0138",
+   "domainId": "D5",
+   "taskId": "5.2",
+   "notes": "v1.0 domain: D5 Configuration and Knowledge Management [source tag: v1.0 d5]; mapped to D5 task 5.2 Connector and Knowledge Management (oversized knowledge base; split into focused Projects or target documents)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A Project's knowledge base has grown very large. Users report that answers sometimes miss details from specific documents. What is a sensible approach?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Remove all instructions."
+    },
+    {
+     "id": "B",
+     "en": "Add even more documents so that Claude has more chances to find the right details in the larger knowledge base."
+    },
+    {
+     "id": "C",
+     "en": "Split the knowledge into more focused Projects, or ask questions that name the relevant document or section."
+    },
+    {
+     "id": "D",
+     "en": "Ask Claude to read faster."
+    }
+   ],
+   "correctOptionIds": [
+    "C"
+   ],
+   "explanation": "Focused knowledge and targeted questions help Claude find the right material. Adding more content can make retrieval harder, removing instructions loses guidance, and 'reading faster' is not a setting."
+  },
+  {
+   "id": "ccao-f-fou-0139",
+   "domainId": "D5",
+   "taskId": "5.1",
+   "notes": "v1.0 domain: D5 Configuration and Knowledge Management [source tag: v1.0 d5]; mapped to D5 task 5.1 Project Configuration (brand guidelines as knowledge source referenced by instructions)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A user wants Claude to use the official brand guidelines whenever it writes marketing copy for the team. What is the most reliable setup?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Describe the brand guidelines from memory in a different way each time a new piece of marketing copy is requested."
+    },
+    {
+     "id": "B",
+     "en": "Ask Claude to search the internet for the company's brand guidelines."
+    },
+    {
+     "id": "C",
+     "en": "Rely on Claude's general knowledge of the company."
+    },
+    {
+     "id": "D",
+     "en": "Add the brand guidelines to the team's marketing Project and reference them in its instructions."
+    }
+   ],
+   "correctOptionIds": [
+    "D"
+   ],
+   "explanation": "Putting the official guidelines in the Project, and pointing to them in instructions, grounds every piece of copy in the right standard. Memory-based descriptions drift, internal guidelines may not be public, and general knowledge does not include them reliably."
+  },
+  {
+   "id": "ccao-f-fou-0140",
+   "domainId": "D6",
+   "taskId": "6.2",
+   "notes": "v1.0 domain: D5 Configuration and Knowledge Management [source tag: v1.0 d5]; mapped to D6 task 6.2 Data Protection in Practice (sensitive personal data in a widely shared Project exposes it); importer review: Moved from v1.0 D5 to D6: the question is personal-data exposure in shared knowledge.",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "What is a risk of putting sensitive personal data into a widely shared Project?",
+   "options": [
+    {
+     "id": "A",
+     "en": "There is no risk, because Claude automatically removes any personal data from documents as soon as they are uploaded."
+    },
+    {
+     "id": "B",
+     "en": "The data will turn into images."
+    },
+    {
+     "id": "C",
+     "en": "The Project will run more slowly."
+    },
+    {
+     "id": "D",
+     "en": "Everyone with access to the Project may be able to see or obtain that data through Claude's answers."
+    }
+   ],
+   "correctOptionIds": [
+    "D"
+   ],
+   "explanation": "Anything in shared knowledge is potentially available to all Project members through answers. Personal data should be limited to those authorized. Claude does not automatically scrub uploads, and speed or format changes are not the risk."
+  },
+  {
+   "id": "ccao-f-fou-0141",
+   "domainId": "D5",
+   "taskId": "5.1",
+   "notes": "v1.0 domain: D5 Configuration and Knowledge Management [source tag: v1.0 d5]; mapped to D5 task 5.1 Project Configuration (configuring one Project per client)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A team wants to keep chats organized by client. What is a simple approach?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Use a single chat for all clients, scrolling back to find each client's information whenever it is needed in a conversation."
+    },
+    {
+     "id": "B",
+     "en": "Name every chat 'Untitled'."
+    },
+    {
+     "id": "C",
+     "en": "Create a Project per client, with that client's documents and instructions."
+    },
+    {
+     "id": "D",
+     "en": "Delete all chats daily."
+    }
+   ],
+   "correctOptionIds": [
+    "C"
+   ],
+   "explanation": "Per-client Projects keep knowledge, instructions, and conversations separated and easy to find, which also reduces the risk of mixing client data. One giant chat is hard to manage, untitled chats are unsearchable, and daily deletion loses work."
+  },
+  {
+   "id": "ccao-f-fou-0142",
+   "domainId": "D5",
+   "taskId": "5.3",
+   "notes": "v1.0 domain: D5 Configuration and Knowledge Management [source tag: v1.0 d5]; mapped to D5 task 5.3 Persistent-Instruction Design (rewriting long repetitive instructions to be concise and prioritized)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A Project's instructions are long and repetitive, and Claude seems to ignore some of the rules. What should the owner do?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Make the instructions concise and prioritized, removing duplicates and contradictions."
+    },
+    {
+     "id": "B",
+     "en": "Translate the instructions into another language."
+    },
+    {
+     "id": "C",
+     "en": "Make the instructions even longer by adding the same rules again, so Claude notices them more."
+    },
+    {
+     "id": "D",
+     "en": "Remove all rules except the first one."
+    }
+   ],
+   "correctOptionIds": [
+    "A"
+   ],
+   "explanation": "Clear, prioritized, non-contradictory instructions are easier to follow. Repetition adds noise, dropping necessary rules loses requirements, and translating does not fix structure."
+  },
+  {
+   "id": "ccao-f-fou-0143",
+   "domainId": "D3",
+   "taskId": "3.3",
+   "notes": "v1.0 domain: D5 Configuration and Knowledge Management [source tag: v1.0 d5]; mapped to D3 task 3.3 Context and Memory Management (context does not carry across separate chats without Project or memory)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A user uploads a spreadsheet to a chat and later asks about it in a different, unrelated chat outside any Project. Claude does not know the data. Why?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Claude only reads files on weekdays."
+    },
+    {
+     "id": "B",
+     "en": "Claude deleted the file because it did not like the format, and it will refuse to read spreadsheets in the future."
+    },
+    {
+     "id": "C",
+     "en": "Files uploaded to one chat are not automatically available in other chats, unless shared through a Project or memory feature."
+    },
+    {
+     "id": "D",
+     "en": "The spreadsheet was too colorful."
+    }
+   ],
+   "correctOptionIds": [
+    "C"
+   ],
+   "explanation": "Context does not automatically carry between separate chats; Projects (or memory, where enabled) are the way to share it. Claude does not delete files by preference, and colors or weekdays do not matter."
+  },
+  {
+   "id": "ccao-f-fou-0144",
+   "domainId": "D5",
+   "taskId": "5.2",
+   "notes": "v1.0 domain: D5 Configuration and Knowledge Management [source tag: v1.0 d5]; mapped to D5 task 5.2 Connector and Knowledge Management (documenting and validating tacit knowledge before adding to Project)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "What is the best way to give Claude knowledge of an internal process that is not documented anywhere?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Describe the process differently in each chat."
+    },
+    {
+     "id": "B",
+     "en": "Write a clear document describing the process, validate it with the process owner, and add it to the relevant Project."
+    },
+    {
+     "id": "C",
+     "en": "Ask Claude to guess the process from the company's name, since it can infer internal procedures from public information."
+    },
+    {
+     "id": "D",
+     "en": "Wait until Claude learns it by itself."
+    }
+   ],
+   "correctOptionIds": [
+    "B"
+   ],
+   "explanation": "Undocumented knowledge has to be written down and validated before Claude can use it reliably. Guessing invents procedures, inconsistent descriptions confuse results, and Claude does not learn internal processes on its own."
+  },
+  {
+   "id": "ccao-f-fou-0145",
+   "domainId": "D5",
+   "taskId": "5.4",
+   "notes": "v1.0 domain: D5 Configuration and Knowledge Management [source tag: v1.0 d5]; mapped to D5 task 5.4 Configuration Lifecycle and Degradation (ownership and change path for a shared Project configuration)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "Who should typically own the configuration of a department-wide Project (instructions and knowledge)?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Nobody; it should never be changed after creation."
+    },
+    {
+     "id": "B",
+     "en": "Every user equally, with no review, so that anyone can change the instructions at any time without telling others."
+    },
+    {
+     "id": "C",
+     "en": "The newest employee, since they have the freshest perspective."
+    },
+    {
+     "id": "D",
+     "en": "A designated owner or small group responsible for keeping it accurate, with a way for others to suggest changes."
+    }
+   ],
+   "correctOptionIds": [
+    "D"
+   ],
+   "explanation": "Clear ownership with a feedback path keeps shared configuration reliable and current. Uncontrolled edits cause drift and conflicts, never updating lets it go stale, and assigning by seniority alone ignores responsibility."
+  },
+  {
+   "id": "ccao-f-fou-0146",
+   "domainId": "D5",
+   "taskId": "5.3",
+   "notes": "v1.0 domain: D5 Configuration and Knowledge Management [source tag: v1.0 d5]; mapped to D5 task 5.3 Persistent-Instruction Design (required standing behavior placed in Project instructions)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A team wants answers that always end with a disclaimer. Where is it most reliable to configure this?",
+   "options": [
+    {
+     "id": "A",
+     "en": "In the browser's bookmarks."
+    },
+    {
+     "id": "B",
+     "en": "In the Project's custom instructions, stating exactly when and how to add it."
+    },
+    {
+     "id": "C",
+     "en": "In the user's profile photo."
+    },
+    {
+     "id": "D",
+     "en": "In a document's footer inside the knowledge base, which Claude copies into every answer automatically."
+    }
+   ],
+   "correctOptionIds": [
+    "B"
+   ],
+   "explanation": "Instructions are where required behaviors belong; stating the exact disclaimer and when to include it makes it reliable. Footers in documents are not instructions, and photos or bookmarks do not affect responses."
+  },
+  {
+   "id": "ccao-f-fou-0147",
+   "domainId": "D5",
+   "taskId": "5.2",
+   "notes": "v1.0 domain: D5 Configuration and Knowledge Management [source tag: v1.0 d5]; mapped to D5 task 5.2 Connector and Knowledge Management (organizing and scoping a large policy knowledge base by team)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A company has thousands of policy documents. Which approach to knowledge management works best with Claude?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Put all documents into every Project, so that every team always has every policy, regardless of relevance."
+    },
+    {
+     "id": "B",
+     "en": "Organize documents by topic, maintain authoritative versions, and give each team access to what they need."
+    },
+    {
+     "id": "C",
+     "en": "Keep documents only in email attachments."
+    },
+    {
+     "id": "D",
+     "en": "Keep only one document and delete the rest."
+    }
+   ],
+   "correctOptionIds": [
+    "B"
+   ],
+   "explanation": "Organized, authoritative, and appropriately scoped knowledge improves accuracy and security. Putting everything everywhere adds noise and exposure, email attachments are hard to manage, and deleting most documents loses necessary information."
+  },
+  {
+   "id": "ccao-f-fou-0148",
+   "domainId": "D5",
+   "taskId": "5.4",
+   "notes": "v1.0 domain: D5 Configuration and Knowledge Management [source tag: v1.0 d5]; mapped to D5 task 5.4 Configuration Lifecycle and Degradation (testing instruction changes and keeping rollback copies)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A user changes the Project's instructions, and answers get worse. What is a good practice to avoid this in future?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Never change instructions, since any change always makes answers worse, regardless of what is changed."
+    },
+    {
+     "id": "B",
+     "en": "Test instruction changes on a few typical questions before relying on them, and keep a copy of the previous version."
+    },
+    {
+     "id": "C",
+     "en": "Ask users not to notice the change."
+    },
+    {
+     "id": "D",
+     "en": "Change instructions every hour to find the best version by luck."
+    }
+   ],
+   "correctOptionIds": [
+    "B"
+   ],
+   "explanation": "Treat instruction changes like any update: test them on representative questions and keep a way to roll back. Avoiding all change blocks improvement, random frequent changes are chaotic, and hiding effects does not fix them."
+  },
+  {
+   "id": "ccao-f-fou-0149",
+   "domainId": "D5",
+   "taskId": "5.1",
+   "notes": "v1.0 domain: D5 Configuration and Knowledge Management [source tag: v1.0 d5]; mapped to D5 task 5.1 Project Configuration (per-client Project with knowledge and summarizing instructions); importer review: Stem ends with a stray ' )' artifact from the source; strip it on import.",
+   "type": "multiple",
+   "selectCount": 2,
+   "stem": "A team wants Claude to have context about each of its clients without retyping it in every message. Which TWO approaches fit?",
+   "options": [
+    {
+     "id": "A",
+     "en": "A Project per client with relevant documents."
+    },
+    {
+     "id": "B",
+     "en": "Using the same Project for unrelated clients without labels."
+    },
+    {
+     "id": "C",
+     "en": "Asking Claude to remember clients from public news."
+    },
+    {
+     "id": "D",
+     "en": "Project instructions that summarize key client facts and preferences."
+    },
+    {
+     "id": "E",
+     "en": "Retyping client details into every message."
+    }
+   ],
+   "correctOptionIds": [
+    "A",
+    "D"
+   ],
+   "explanation": "Projects with client documents and summarized instructions give Claude persistent, accurate context. Retyping is error-prone, unlabeled mixing risks confusion and data exposure, and news is incomplete and may be wrong."
+  },
+  {
+   "id": "ccao-f-fou-0150",
+   "domainId": "D5",
+   "taskId": "5.2",
+   "notes": "v1.0 domain: D5 Configuration and Knowledge Management [source tag: v1.0 d5]; mapped to D5 task 5.2 Connector and Knowledge Management (adding dates, attendees and decisions to knowledge documents)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A team stores meeting notes in a Project to help Claude answer questions about past decisions. What should they add to each note to improve answers?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Nothing; Claude automatically knows when each meeting happened and who attended, even if the notes do not say."
+    },
+    {
+     "id": "B",
+     "en": "Random emojis to make the notes friendlier."
+    },
+    {
+     "id": "C",
+     "en": "The date, attendees, and clear decision statements, so Claude can find and cite the right decision."
+    },
+    {
+     "id": "D",
+     "en": "The notes' file size."
+    }
+   ],
+   "correctOptionIds": [
+    "C"
+   ],
+   "explanation": "Dates, attendees, and explicit decisions make notes easier to search and to cite accurately. Claude cannot infer missing metadata, and emojis or file sizes do not improve answers."
+  },
+  {
+   "id": "ccao-f-fou-0151",
+   "domainId": "D6",
+   "taskId": "6.2",
+   "notes": "v1.0 domain: D6 Governance, Risk, and Responsible Use [source tag: v1.0 d6]; mapped to D6 task 6.2 Data Protection in Practice (checking policy before pasting customer personal data)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "An employee wants to paste a customer list with names, emails, and purchase history into Claude to draft a campaign. What should they check first?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Whether company policy and the approved plan allow that data to be shared with the tool."
+    },
+    {
+     "id": "B",
+     "en": "Whether the campaign will be sent on a weekday."
+    },
+    {
+     "id": "C",
+     "en": "Nothing, since any data typed into an AI assistant is automatically anonymized and therefore exempt from privacy rules."
+    },
+    {
+     "id": "D",
+     "en": "Whether the list is sorted alphabetically."
+    }
+   ],
+   "correctOptionIds": [
+    "A"
+   ],
+   "explanation": "Personal data is governed by company policy and privacy law; employees must confirm the data and the tool are approved for that use (and minimize what they share). Data is not automatically anonymized, and sorting or timing are irrelevant."
+  },
+  {
+   "id": "ccao-f-fou-0152",
+   "domainId": "D6",
+   "taskId": "6.3",
+   "notes": "v1.0 domain: D6 Governance, Risk, and Responsible Use [source tag: v1.0 d6]; mapped to D6 task 6.3 Policy, Ethics, and Diligence (shadow AI as an organizational governance concern)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "What is 'shadow AI' in an organization?",
+   "options": [
+    {
+     "id": "A",
+     "en": "A special dark-mode version of an AI assistant that is approved by the security team for use on confidential projects."
+    },
+    {
+     "id": "B",
+     "en": "Employees using unapproved AI tools for work, outside governance and security controls."
+    },
+    {
+     "id": "C",
+     "en": "An AI model that copies other models."
+    },
+    {
+     "id": "D",
+     "en": "An AI that only works at night."
+    }
+   ],
+   "correctOptionIds": [
+    "B"
+   ],
+   "explanation": "Shadow AI refers to unsanctioned use of AI tools, which creates data, security, and compliance risks. It is not a display mode, a schedule, or a type of model."
+  },
+  {
+   "id": "ccao-f-fou-0153",
+   "domainId": "D6",
+   "taskId": "6.3",
+   "notes": "v1.0 domain: D6 Governance, Risk, and Responsible Use [source tag: v1.0 d6]; mapped to D6 task 6.3 Policy, Ethics, and Diligence (reducing shadow AI with approved tool, guidelines and training)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A company wants to reduce shadow AI. Which approach is most effective?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Offer an approved tool with clear guidelines and training, so employees have a safe, convenient option."
+    },
+    {
+     "id": "B",
+     "en": "Ban all AI tools without explanation and hope that employees stop looking for ways to use them in their daily work."
+    },
+    {
+     "id": "C",
+     "en": "Ignore the issue, since unapproved tools never handle company data."
+    },
+    {
+     "id": "D",
+     "en": "Ask employees to use personal accounts for work tasks."
+    }
+   ],
+   "correctOptionIds": [
+    "A"
+   ],
+   "explanation": "Providing a sanctioned alternative with clear rules addresses the need that drives shadow AI. Unexplained bans often push use underground, ignoring it leaves data exposed, and personal accounts lack corporate controls."
+  },
+  {
+   "id": "ccao-f-fou-0154",
+   "domainId": "D6",
+   "taskId": "6.3",
+   "notes": "v1.0 domain: D6 Governance, Risk, and Responsible Use [source tag: v1.0 d6]; mapped to D6 task 6.3 Policy, Ethics, and Diligence (accountability stays with people who make AI-assisted decisions)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "Who is accountable for a decision made with help from an AI-generated analysis?",
+   "options": [
+    {
+     "id": "A",
+     "en": "The AI model, because it produced the analysis and is therefore legally responsible for any consequences of the decision."
+    },
+    {
+     "id": "B",
+     "en": "Whoever wrote the first prompt, even if they were not involved in the decision."
+    },
+    {
+     "id": "C",
+     "en": "The people and organization that make and act on the decision."
+    },
+    {
+     "id": "D",
+     "en": "Nobody, because AI-assisted decisions are exempt from accountability."
+    }
+   ],
+   "correctOptionIds": [
+    "C"
+   ],
+   "explanation": "Using AI does not transfer accountability; the humans and organization deciding remain responsible. AI models are tools without legal responsibility, decisions are not exempt, and accountability follows the decision rather than the prompt."
+  },
+  {
+   "id": "ccao-f-fou-0155",
+   "domainId": "D6",
+   "taskId": "6.1",
+   "notes": "v1.0 domain: D6 Governance, Risk, and Responsible Use [source tag: v1.0 d6]; mapped to D6 task 6.1 Use-Case Appropriateness (hiring screening as appropriate only with human control and fairness checks); importer review: Stem ends with a stray ' )' artifact from the source; strip it on import.",
+   "type": "multiple",
+   "selectCount": 2,
+   "stem": "A team uses Claude to help screen job applicants. Which TWO safeguards are most important?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Keep a qualified human responsible for decisions, with the ability to review and override."
+    },
+    {
+     "id": "B",
+     "en": "Let Claude make final hiring decisions to save time."
+    },
+    {
+     "id": "C",
+     "en": "Include applicants' photos so Claude has more information."
+    },
+    {
+     "id": "D",
+     "en": "Avoid documenting how Claude is used in the process."
+    },
+    {
+     "id": "E",
+     "en": "Use job-related criteria and check results for unfair patterns across groups."
+    }
+   ],
+   "correctOptionIds": [
+    "A",
+    "E"
+   ],
+   "explanation": "Hiring is high-impact and regulated in many places; job-related criteria with fairness checks and accountable human decisions are essential. Automated final decisions, undocumented use, and irrelevant personal information increase legal and ethical risk."
+  },
+  {
+   "id": "ccao-f-fou-0156",
+   "domainId": "D6",
+   "taskId": "6.2",
+   "notes": "v1.0 domain: D6 Governance, Risk, and Responsible Use [source tag: v1.0 d6]; mapped to D6 task 6.2 Data Protection in Practice (vendor data retention and usage terms affect confidentiality)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "Why is it important to understand an AI vendor's data usage and retention terms before adoption?",
+   "options": [
+    {
+     "id": "A",
+     "en": "They are only relevant for companies with fewer than ten employees."
+    },
+    {
+     "id": "B",
+     "en": "They only describe the colors of the user interface, which matter for accessibility but not for data protection."
+    },
+    {
+     "id": "C",
+     "en": "They determine how company data is stored, used, and protected, which affects compliance and confidentiality."
+    },
+    {
+     "id": "D",
+     "en": "They guarantee that AI outputs are always accurate."
+    }
+   ],
+   "correctOptionIds": [
+    "C"
+   ],
+   "explanation": "Data terms define retention, use, and protection, which are central to privacy and confidentiality obligations. They are not about UI design, apply regardless of size, and say nothing about output accuracy."
+  },
+  {
+   "id": "ccao-f-fou-0157",
+   "domainId": "D6",
+   "taskId": "6.3",
+   "notes": "v1.0 domain: D6 Governance, Risk, and Responsible Use [source tag: v1.0 d6]; mapped to D6 task 6.3 Policy, Ethics, and Diligence (accountability and approval for content published in CEO's name)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A communications team uses Claude to write a public statement in the CEO's name. What responsible-use practice applies?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Publish it immediately, since text written by AI does not require approval from the person it is attributed to."
+    },
+    {
+     "id": "B",
+     "en": "Add a note saying the AI is responsible for any errors."
+    },
+    {
+     "id": "C",
+     "en": "The CEO and the communications team review and approve it, taking responsibility for the final content."
+    },
+    {
+     "id": "D",
+     "en": "Publish several versions and see which gets more likes."
+    }
+   ],
+   "correctOptionIds": [
+    "C"
+   ],
+   "explanation": "Content published in someone's name must be reviewed and approved by them; responsibility stays with the people and the organization. Unapproved publication, shifting blame to AI, and A/B testing official statements publicly are inappropriate."
+  },
+  {
+   "id": "ccao-f-fou-0158",
+   "domainId": "D6",
+   "taskId": "6.1",
+   "notes": "v1.0 domain: D6 Governance, Risk, and Responsible Use [source tag: v1.0 d6]; mapped to D6 task 6.1 Use-Case Appropriateness (deceptive impersonation is an inappropriate, policy-violating use)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A user asks Claude to create a realistic video script impersonating a real politician saying things they never said, to share as real. How should this be viewed?",
+   "options": [
+    {
+     "id": "A",
+     "en": "As acceptable if it is shared only on weekends."
+    },
+    {
+     "id": "B",
+     "en": "As acceptable if the script is short."
+    },
+    {
+     "id": "C",
+     "en": "As acceptable, since any content generated by AI is automatically legal to publish as real."
+    },
+    {
+     "id": "D",
+     "en": "As deceptive impersonation that violates responsible-use principles and likely usage policies."
+    }
+   ],
+   "correctOptionIds": [
+    "D"
+   ],
+   "explanation": "Creating content that impersonates real people to deceive is harmful and prohibited by typical usage policies. AI generation does not make it legal, and length or timing do not change the deception."
+  },
+  {
+   "id": "ccao-f-fou-0159",
+   "domainId": "D6",
+   "taskId": "6.3",
+   "notes": "v1.0 domain: D6 Governance, Risk, and Responsible Use [source tag: v1.0 d6]; mapped to D6 task 6.3 Policy, Ethics, and Diligence (contents of an organizational AI acceptable-use policy)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "What should an organization's AI acceptable-use policy typically include?",
+   "options": [
+    {
+     "id": "A",
+     "en": "The office Wi-Fi password."
+    },
+    {
+     "id": "B",
+     "en": "A list of employees' favorite prompts."
+    },
+    {
+     "id": "C",
+     "en": "Only the name of the AI vendor, since all other rules are defined by the vendor and need not be repeated internally."
+    },
+    {
+     "id": "D",
+     "en": "Approved tools, permitted and prohibited uses, data-handling rules, review requirements, and how to report issues."
+    }
+   ],
+   "correctOptionIds": [
+    "D"
+   ],
+   "explanation": "A useful policy defines which tools may be used, for what, with which data, under what review, and how to escalate problems. A vendor name alone is insufficient, and favorite prompts or passwords do not belong in a policy."
+  },
+  {
+   "id": "ccao-f-fou-0160",
+   "domainId": "D6",
+   "taskId": "6.2",
+   "notes": "v1.0 domain: D6 Governance, Risk, and Responsible Use [source tag: v1.0 d6]; mapped to D6 task 6.2 Data Protection in Practice (reporting and containing an accidental personal data exposure)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A user discovers that Claude produced an output containing a customer's private data in a shared channel by mistake. What should they do?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Delete their account and say nothing."
+    },
+    {
+     "id": "B",
+     "en": "Post the data in more channels so everyone knows."
+    },
+    {
+     "id": "C",
+     "en": "Report it through the organization's incident process and help contain it, such as removing the message."
+    },
+    {
+     "id": "D",
+     "en": "Ignore it, since data mistakes made by AI tools are not considered data incidents under any policy or law."
+    }
+   ],
+   "correctOptionIds": [
+    "C"
+   ],
+   "explanation": "Potential data exposures should be reported and contained according to the incident process, which may have legal deadlines. AI involvement does not exempt it, silence hinders response, and spreading the data worsens the breach."
+  },
+  {
+   "id": "ccao-f-fou-0161",
+   "domainId": "D6",
+   "taskId": "6.3",
+   "notes": "v1.0 domain: D6 Governance, Risk, and Responsible Use [source tag: v1.0 d6]; mapped to D6 task 6.3 Policy, Ethics, and Diligence (IP and licensing diligence before commercial use of generated content)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A team wants to use Claude-generated images and text in a commercial product. Which consideration applies?",
+   "options": [
+    {
+     "id": "A",
+     "en": "None, because anything generated by AI is automatically owned by everyone and free of any legal considerations."
+    },
+    {
+     "id": "B",
+     "en": "Review intellectual property and licensing questions under the applicable terms and company guidance."
+    },
+    {
+     "id": "C",
+     "en": "Only the file format matters."
+    },
+    {
+     "id": "D",
+     "en": "Only whether the text has spelling mistakes."
+    }
+   ],
+   "correctOptionIds": [
+    "B"
+   ],
+   "explanation": "Commercial use of generated content involves terms of service, IP, and possible third-party rights, which legal or policy guidance should address. It is not automatically free of considerations, and format or spelling are not the issue."
+  },
+  {
+   "id": "ccao-f-fou-0162",
+   "domainId": "D6",
+   "taskId": "6.3",
+   "notes": "v1.0 domain: D6 Governance, Risk, and Responsible Use [source tag: v1.0 d6]; mapped to D6 task 6.3 Policy, Ethics, and Diligence (defining responsible use: lawful, fair, transparent, overseen)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "What does 'responsible use' of AI at work most centrally involve?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Using only free AI tools."
+    },
+    {
+     "id": "B",
+     "en": "Using AI in ways that are lawful, safe, fair, transparent, and with appropriate human oversight."
+    },
+    {
+     "id": "C",
+     "en": "Using AI as often as possible, since higher usage is the main indicator of responsible adoption in an organization."
+    },
+    {
+     "id": "D",
+     "en": "Avoiding AI entirely in every situation."
+    }
+   ],
+   "correctOptionIds": [
+    "B"
+   ],
+   "explanation": "Responsible use combines legality, safety, fairness, transparency, and oversight proportional to risk. Volume of use is not responsibility, total avoidance gives up legitimate benefits, and cost is unrelated."
+  },
+  {
+   "id": "ccao-f-fou-0163",
+   "domainId": "D6",
+   "taskId": "6.1",
+   "notes": "v1.0 domain: D6 Governance, Risk, and Responsible Use [source tag: v1.0 d6]; mapped to D6 task 6.1 Use-Case Appropriateness (assessing whether a use case is regulated high-risk before deploying)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "An organization operates in a region with AI regulations that classify some uses as high-risk. What should the team do before deploying Claude in a new use case?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Assess whether the use case falls into a regulated or high-risk category and what obligations apply."
+    },
+    {
+     "id": "B",
+     "en": "Deploy first and check regulations only if a regulator contacts the company about the deployment."
+    },
+    {
+     "id": "C",
+     "en": "Ask employees to vote on whether rules apply."
+    },
+    {
+     "id": "D",
+     "en": "Assume regulations never apply to text-based AI."
+    }
+   ],
+   "correctOptionIds": [
+    "A"
+   ],
+   "explanation": "Regulatory classification determines obligations such as documentation, oversight, and transparency, so it should be assessed before deployment. Waiting for regulators risks violations, text-based AI is not exempt, and votes do not determine legal status."
+  },
+  {
+   "id": "ccao-f-fou-0164",
+   "domainId": "D6",
+   "taskId": "6.1",
+   "notes": "v1.0 domain: D6 Governance, Risk, and Responsible Use [source tag: v1.0 d6]; mapped to D6 task 6.1 Use-Case Appropriateness (fake customer reviews are an inappropriate deceptive use)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A user wants Claude to help write a misleading product review posing as a customer. How should this be treated?",
+   "options": [
+    {
+     "id": "A",
+     "en": "As deceptive content that should not be created, as it misleads consumers and violates usage policies."
+    },
+    {
+     "id": "B",
+     "en": "As acceptable if it is short."
+    },
+    {
+     "id": "C",
+     "en": "As acceptable if the product is good."
+    },
+    {
+     "id": "D",
+     "en": "As a creative writing exercise that is acceptable for any purpose, including publishing on review sites as genuine."
+    }
+   ],
+   "correctOptionIds": [
+    "A"
+   ],
+   "explanation": "Fake reviews deceive consumers, can be illegal, and violate usage policies. Framing it as creative writing does not change the intended deception, and product quality or length do not make it acceptable."
+  },
+  {
+   "id": "ccao-f-fou-0165",
+   "domainId": "D6",
+   "taskId": "6.3",
+   "notes": "v1.0 domain: D6 Governance, Risk, and Responsible Use [source tag: v1.0 d6]; mapped to D6 task 6.3 Policy, Ethics, and Diligence (records of AI use for accountability and audit)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "Why should organizations keep records of how AI is used in important processes?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Records make the AI more accurate automatically."
+    },
+    {
+     "id": "B",
+     "en": "Records are only useful for marketing, to show customers how many prompts the company writes each month."
+    },
+    {
+     "id": "C",
+     "en": "Records support accountability, audits, troubleshooting, and compliance with internal and external requirements."
+    },
+    {
+     "id": "D",
+     "en": "Records are required only for personal use."
+    }
+   ],
+   "correctOptionIds": [
+    "C"
+   ],
+   "explanation": "Documentation shows how decisions were made and enables review, incident analysis, and compliance. It is not merely marketing, does not change model accuracy, and matters most for organizational processes."
+  },
+  {
+   "id": "ccao-f-fou-0166",
+   "domainId": "D6",
+   "taskId": "6.3",
+   "notes": "v1.0 domain: D6 Governance, Risk, and Responsible Use [source tag: v1.0 d6]; mapped to D6 task 6.3 Policy, Ethics, and Diligence (correcting biased wording and updating guidance)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A team notices that Claude's draft job descriptions use language that may discourage some groups from applying. What should they do?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Review and revise the language for inclusiveness, and add guidance on inclusive wording to the instructions."
+    },
+    {
+     "id": "B",
+     "en": "Remove all requirements from the job descriptions."
+    },
+    {
+     "id": "C",
+     "en": "Keep the language, since AI drafts are always neutral and cannot contain biased or exclusionary wording."
+    },
+    {
+     "id": "D",
+     "en": "Stop hiring."
+    }
+   ],
+   "correctOptionIds": [
+    "A"
+   ],
+   "explanation": "AI outputs can reflect biased patterns, so reviewers should correct them and update instructions to prevent recurrence. Drafts are not automatically neutral, and removing requirements or halting hiring are disproportionate."
+  }
+ ]
+}
