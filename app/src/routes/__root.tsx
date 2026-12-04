@@ -12,6 +12,7 @@ import { useThemeSync } from '../settings/theme'
 import { Icon } from '../components/Icon'
 import { LanguageSwitch, ThemeToggle } from '../components/ShellControls'
 import { BrandMark } from '../components/BrandMark'
+import { HapticSwitch } from '../components/Haptic'
 import { NotFound } from '../components/NotFound'
 import { SHELL_ATTR, useIsShellPrerender, useShellRender } from '../lib/shell'
 
@@ -90,6 +91,7 @@ function RootComponent() {
       <p className="visually-hidden" aria-live="polite" aria-atomic="true">
         {announcement}
       </p>
+      <HapticSwitch />
     </RootDocument>
   )
 }

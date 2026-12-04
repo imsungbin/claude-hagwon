@@ -35,7 +35,8 @@
       background-color var(--dur-ui) var(--ease-out),
       border-color var(--dur-ui) var(--ease-out),
       color var(--dur-ui) var(--ease-out),
-      box-shadow var(--dur-ui) var(--ease-out);
+      box-shadow var(--dur-ui) var(--ease-out),
+      translate var(--dur-base) var(--ease-spring);
   }
 
   :where(button, .cta, .button):hover {
@@ -43,8 +44,17 @@
     border-color: var(--line-button);
   }
 
+  /* The press: the face sinks while the finger is down (2px in the book, none in the exam) and
+     springs back on release. A gesture, not a state, so the box never reflows (DESIGN.md, Press). */
   :where(button, .cta, .button):active {
     background-color: color-mix(in oklch, var(--color-raised) 72%, var(--color-ink));
+    translate: 0 var(--press-travel);
+    transition-duration: var(--dur-press);
+    transition-timing-function: var(--ease-out);
+  }
+
+  :where(button, .cta, .button):is(:disabled, [aria-disabled='true']):active {
+    translate: none;
   }
 
   :where(button, .cta, .button):disabled,
@@ -109,6 +119,36 @@
 
   :where(button, .cta, .button)[data-variant='quiet']:hover {
     background-color: var(--color-hover);
+  }
+
+  /* ── iOS tap tick (components/Haptic.tsx) ─────────────────────────────── */
+  /* One hidden native switch; a clear label over each press target toggles it. */
+  .haptic-switch {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .haptic-hit {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    border-radius: inherit;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  :where(button, .cta, .button):has(> .haptic-hit) {
+    position: relative;
+  }
+
+  :disabled > .haptic-hit {
+    pointer-events: none;
   }
 
   .actions {
