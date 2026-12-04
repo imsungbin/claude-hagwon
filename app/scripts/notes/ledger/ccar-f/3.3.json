@@ -1,0 +1,191 @@
+{
+  "examCode": "CCAR-F",
+  "taskId": "3.3",
+  "facts": [
+    {
+      "id": "f1",
+      "claim": "Rules can be scoped to specific files with a paths field in YAML frontmatter, and then apply only when Claude works with matching files.",
+      "url": "https://code.claude.com/docs/en/memory.md",
+      "checked": "2026-12-05",
+      "point": 0
+    },
+    {
+      "id": "f2",
+      "claim": "Path-scoped rules only load into context when Claude works with matching files, which reduces noise and saves context.",
+      "url": "https://code.claude.com/docs/en/memory.md",
+      "checked": "2026-12-05",
+      "point": 1
+    },
+    {
+      "id": "f3",
+      "claim": "A path-scoped rule loads when Claude uses Read, Write or Edit on a matching file.",
+      "url": "https://code.claude.com/docs/en/memory.md",
+      "checked": "2026-12-05",
+      "point": 1
+    },
+    {
+      "id": "f4",
+      "claim": "A path-scoped rule also loads when Claude views a matching file with a Bash read such as cat or head on a single file.",
+      "url": "https://code.claude.com/docs/en/memory.md",
+      "checked": "2026-12-05",
+      "point": 1
+    },
+    {
+      "id": "f5",
+      "claim": "Rules without paths frontmatter load at launch like .claude/CLAUDE.md, so only a paths field makes a rule conditional.",
+      "url": "https://code.claude.com/docs/en/memory.md",
+      "checked": "2026-12-05",
+      "point": 0
+    },
+    {
+      "id": "f6",
+      "claim": "Rule files in .claude/rules/ are found recursively, so they can be organised in subfolders such as frontend/ and backend/.",
+      "url": "https://code.claude.com/docs/en/memory.md",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f7",
+      "claim": "Project-rule glob patterns are relative to the directory that contains the rule's .claude folder.",
+      "url": "https://code.claude.com/docs/en/memory.md",
+      "checked": "2026-12-05",
+      "point": 3
+    },
+    {
+      "id": "f8",
+      "claim": "The pattern **/*.ts matches .ts files anywhere under the base directory.",
+      "url": "https://code.claude.com/docs/en/memory.md",
+      "checked": "2026-12-05",
+      "point": 4
+    },
+    {
+      "id": "f9",
+      "claim": "A pattern like src/**/* matches all files under the base directory's src/.",
+      "url": "https://code.claude.com/docs/en/memory.md",
+      "checked": "2026-12-05",
+      "point": 3
+    },
+    {
+      "id": "f10",
+      "claim": "A single * pattern such as src/components/*.tsx matches directly in that folder and not in subfolders.",
+      "url": "https://code.claude.com/docs/en/memory.md",
+      "checked": "2026-12-05",
+      "point": 4
+    },
+    {
+      "id": "f11",
+      "claim": "A paths list can hold several patterns and use brace expansion to match several extensions.",
+      "url": "https://code.claude.com/docs/en/memory.md",
+      "checked": "2026-12-05",
+      "point": 4
+    },
+    {
+      "id": "f12",
+      "claim": "paths is the only field Claude Code reads from a rule; other frontmatter fields are ignored without an error.",
+      "url": "https://code.claude.com/docs/en/memory.md",
+      "checked": "2026-12-05",
+      "point": 0
+    },
+    {
+      "id": "f13",
+      "claim": "If the frontmatter YAML does not parse, the rule loads as if it had no paths, so it loads every time.",
+      "url": "https://code.claude.com/docs/en/memory.md",
+      "checked": "2026-12-05",
+      "point": 0
+    },
+    {
+      "id": "f14",
+      "claim": "A subdirectory CLAUDE.md loads only when Claude reads, writes or edits a file in that subdirectory.",
+      "url": "https://code.claude.com/docs/en/memory.md",
+      "checked": "2026-12-05",
+      "point": 2
+    },
+    {
+      "id": "f15",
+      "claim": "Rules that matter in one part of the codebase belong in .claude/rules/ with a paths filter so they load only when Claude works there.",
+      "url": "https://code.claude.com/docs/en/best-practices.md",
+      "checked": "2026-12-05",
+      "point": 3
+    },
+    {
+      "id": "f16",
+      "claim": "Rules with paths frontmatter load only when Claude works with matching files, which saves context; CLAUDE.md is for core conventions every session needs.",
+      "url": "https://code.claude.com/docs/en/features-overview.md",
+      "checked": "2026-12-05",
+      "point": 1
+    },
+    {
+      "id": "f17",
+      "claim": "Rules fit language- or directory-specific guidelines, CLAUDE.md fits core conventions, and skills fit task-specific workflows.",
+      "url": "https://code.claude.com/docs/en/features-overview.md",
+      "checked": "2026-12-05",
+      "point": 5
+    },
+    {
+      "id": "f18",
+      "claim": "Multi-step procedures or content for one part of the codebase should move out of CLAUDE.md into a skill or a path-scoped rule.",
+      "url": "https://code.claude.com/docs/en/memory.md",
+      "checked": "2026-12-05",
+      "point": 5
+    },
+    {
+      "id": "f19",
+      "claim": "Path-scoped rules are loaded into message history when triggered and are summarised away at compaction; dropping paths or moving the rule to root CLAUDE.md makes it persist.",
+      "url": "https://code.claude.com/docs/en/context-window.md",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f20",
+      "claim": "The InstructionsLoaded hook logs which CLAUDE.md and rules files load, when and why, which helps debug path-specific rules.",
+      "url": "https://code.claude.com/docs/en/memory.md",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f21",
+      "claim": "Rules in ~/.claude/rules/ apply to every project and load before project rules; user and project rules do not override each other.",
+      "url": "https://code.claude.com/docs/en/memory.md",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f22",
+      "claim": "Skills also accept a paths field with glob patterns for the files that activate them, in the same format as path-specific rules.",
+      "url": "https://code.claude.com/docs/en/skills.md",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f23",
+      "claim": "The exam guide names the advantage of glob-pattern rules over directory-level CLAUDE.md files for conventions spanning multiple directories, such as test files spread through a codebase.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 2
+    },
+    {
+      "id": "f24",
+      "claim": "The exam guide says path-scoped rules load only when editing matching files, reducing irrelevant context and token usage.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 1
+    }
+  ],
+  "reading": [
+    {
+      "url": "https://code.claude.com/docs/en/memory.md",
+      "title": "How Claude remembers your project",
+      "why": "Section \"Path-specific rules\" defines paths frontmatter, glob table and load triggers."
+    },
+    {
+      "url": "https://code.claude.com/docs/en/best-practices.md",
+      "title": "Best practices for Claude Code",
+      "why": "Shows the short api.md rule example and why to scope rules."
+    },
+    {
+      "url": "https://code.claude.com/docs/en/features-overview.md",
+      "title": "Extend Claude Code",
+      "why": "Comparison table of CLAUDE.md, rules and skills."
+    },
+    {
+      "url": "https://code.claude.com/docs/en/context-window.md",
+      "title": "Explore the context window",
+      "why": "What survives compaction, including path-scoped rules."
+    }
+  ]
+}

@@ -10,6 +10,7 @@ import { readFileSync, readdirSync } from 'node:fs'
 import { join, relative, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import type { ExamDefinition } from '../src/data/types.ts'
+import { isOfficialUrl } from '../src/lib/refs.ts'
 
 const APP = resolve(import.meta.dirname, '..')
 const CONTENT = join(APP, 'src/content')
@@ -20,8 +21,11 @@ const STATUSES = new Set(['imported', 'verified', 'needs-fix'])
 const LOCALES = new Set(['en', 'ko'])
 const QUESTION_KEYS = new Set([
   'id', 'examCode', 'domainId', 'taskId', 'scenarioId', 'type', 'selectCount', 'stem', 'options',
-  'correctOptionIds', 'explanation', 'optionRationales', 'source', 'review',
+  'correctOptionIds', 'explanation', 'optionRationales', 'refs', 'source', 'review',
 ])
+const REF_KEYS = new Set(['url', 'title'])
+/** At most this many official pages per question (the UI shows them under the explanation). */
+const MAX_REFS = 3
 const SOURCE_KEYS = new Set(['name', 'url', 'license', 'author', 'originalId'])
 const REVIEW_KEYS = new Set(['status', 'notes'])
 
@@ -155,6 +159,33 @@ for (const rel of files) {
           if (!optionIds.includes(k)) err(`optionRationales key "${k}" is not an option id`)
           checkText(v, `optionRationales.${k}`, err)
         }
+    }
+
+    // refs (optional): official pages only
+    if (q.refs !== undefined) {
+      if (!Array.isArray(q.refs) || q.refs.length === 0) err('refs must be a non-empty array when present')
+      else {
+        if (q.refs.length > MAX_REFS) err(`refs has ${q.refs.length} items; at most ${MAX_REFS}`)
+        const seen = new Set<string>()
+        q.refs.forEach((r, ri) => {
+          if (!isObj(r)) return err(`refs[${ri}] must be an object`)
+          for (const k of Object.keys(r)) if (!REF_KEYS.has(k)) err(`refs[${ri}] unknown field "${k}"`)
+          if (typeof r.title !== 'string' || !r.title.trim()) err(`refs[${ri}].title is required`)
+          const host = (() => {
+            try {
+              return typeof r.url === 'string' && r.url.startsWith('https://') ? new URL(r.url).hostname : ''
+            } catch {
+              return ''
+            }
+          })()
+          if (!host) err(`refs[${ri}].url must be an https URL`)
+          else if (!isOfficialUrl(r.url)) err(`refs[${ri}].url host ${host} is not an official documentation host (src/lib/refs.ts)`)
+          if (typeof r.url === 'string') {
+            if (seen.has(r.url)) err(`refs[${ri}].url is listed twice`)
+            seen.add(r.url)
+          }
+        })
+      }
     }
 
     // source

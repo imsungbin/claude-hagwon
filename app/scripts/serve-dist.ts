@@ -11,8 +11,8 @@
  *    there (`/x.html` → `/x`, `/x/index.html` and `/x` → `/x/`, `/x/` → `/x` for x.html).
  * 3. Not found: the closest `404.html` up the directory tree, with status 404. Only when there
  *    is none at all, the root `index.html` with status 200 (Pages' SPA fallback).
- * Response headers come from `_headers` (path patterns with `*`, same-name values joined),
- * matched against the requested path. `_headers` and `_redirects` are never served.
+ * Response headers come from `_headers` (path patterns with `*`, same-name values joined,
+ * `! Name` detaching a header an earlier rule set), matched against the requested path. `_headers` and `_redirects` are never served.
  *
  *   node scripts/serve-dist.ts [--dir dist/client] [--port 4173] [--no-headers]
  *
@@ -42,6 +42,8 @@ const CONFIG_FILES = new Set(['/_headers', '/_redirects'])
 export interface HeaderRule {
   pattern: RegExp
   headers: [string, string][]
+  /** `! Name` lines: headers removed from what earlier matching rules set. */
+  detach?: string[]
 }
 
 const globToRegExp = (path: string) =>
@@ -58,6 +60,11 @@ export function parseHeaders(text: string): HeaderRule[] {
       rules.push(current)
       continue
     }
+    const detach = /^\s*!\s+(\S+)\s*$/.exec(line)
+    if (current && detach) {
+      ;(current.detach ??= []).push(detach[1]!.toLowerCase())
+      continue
+    }
     const i = line.indexOf(':')
     if (!current || i < 0) continue
     current.headers.push([line.slice(0, i).trim(), line.slice(i + 1).trim()])
@@ -69,6 +76,7 @@ export function headersFor(rules: readonly HeaderRule[], path: string): Record<s
   const out: Record<string, string> = {}
   for (const r of rules) {
     if (!r.pattern.test(path)) continue
+    for (const k of r.detach ?? []) delete out[k]
     for (const [k, v] of r.headers) {
       const key = k.toLowerCase()
       out[key] = out[key] ? `${out[key]}, ${v}` : v

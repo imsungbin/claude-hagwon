@@ -1,0 +1,7 @@
+# Extra official pages to cache, one URL per line; "#" starts a comment.
+# Allowed hosts: platform.claude.com, docs.claude.com, code.claude.com, modelcontextprotocol.io,
+# support.claude.com, academy.claude.com, anthropic.com, www.anthropic.com, claude.com, cc.sj-cdn.net.
+# Then run: node app/scripts/notes/fetch-docs.ts
+https://www.anthropic.com/engineering/writing-tools-for-agents
+https://www.anthropic.com/engineering/multi-agent-research-system
+https://claude.com/blog/building-multi-agent-systems-when-and-how-to-use-them

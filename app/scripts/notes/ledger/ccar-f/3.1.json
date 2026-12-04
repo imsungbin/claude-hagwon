@@ -1,0 +1,224 @@
+{
+  "examCode": "CCAR-F",
+  "taskId": "3.1",
+  "facts": [
+    {
+      "id": "f1",
+      "claim": "Claude Code stores a project CLAUDE.md in either ./CLAUDE.md or ./.claude/CLAUDE.md.",
+      "url": "https://code.claude.com/docs/en/memory.md",
+      "checked": "2026-12-05",
+      "point": 0
+    },
+    {
+      "id": "f2",
+      "claim": "The user-level file ~/.claude/CLAUDE.md holds personal preferences for all projects.",
+      "url": "https://code.claude.com/docs/en/memory.md",
+      "checked": "2026-12-05",
+      "point": 0
+    },
+    {
+      "id": "f3",
+      "claim": "Project instructions are shared through version control, so they should hold project-level standards rather than personal preferences.",
+      "url": "https://code.claude.com/docs/en/memory.md",
+      "checked": "2026-12-05",
+      "point": 1
+    },
+    {
+      "id": "f4",
+      "claim": "CLAUDE.local.md at the project root is for private per-project preferences and should be gitignored.",
+      "url": "https://code.claude.com/docs/en/memory.md",
+      "checked": "2026-12-05",
+      "point": 0
+    },
+    {
+      "id": "f5",
+      "claim": "At launch, Claude Code loads CLAUDE.md and CLAUDE.local.md from the working directory and every directory above it.",
+      "url": "https://code.claude.com/docs/en/memory.md",
+      "checked": "2026-12-05",
+      "point": 0
+    },
+    {
+      "id": "f6",
+      "claim": "CLAUDE.md files in subdirectories are not loaded at launch; they load once Claude reads, writes or edits a file in that subdirectory.",
+      "url": "https://code.claude.com/docs/en/memory.md",
+      "checked": "2026-12-05",
+      "point": 0
+    },
+    {
+      "id": "f7",
+      "claim": "CLAUDE.md files found in the hierarchy are concatenated into context rather than overriding each other, so contradictory files both reach Claude.",
+      "url": "https://code.claude.com/docs/en/memory.md",
+      "checked": "2026-12-05",
+      "point": 0
+    },
+    {
+      "id": "f8",
+      "claim": "If two CLAUDE.md instructions contradict each other, Claude may pick one arbitrarily.",
+      "url": "https://code.claude.com/docs/en/memory.md",
+      "checked": "2026-12-05",
+      "point": 4
+    },
+    {
+      "id": "f9",
+      "claim": "CLAUDE.md files can pull in other files with @path/to/import, and the imported files are loaded into context alongside the importing file.",
+      "url": "https://code.claude.com/docs/en/memory.md",
+      "checked": "2026-12-05",
+      "point": 2
+    },
+    {
+      "id": "f10",
+      "claim": "Relative @import paths resolve against the file that contains the import, not the working directory, and imports can nest up to four hops deep.",
+      "url": "https://code.claude.com/docs/en/memory.md",
+      "checked": "2026-12-05",
+      "point": 5
+    },
+    {
+      "id": "f11",
+      "claim": "Imports help organise a long CLAUDE.md but do not reduce its context cost.",
+      "url": "https://code.claude.com/docs/en/memory.md",
+      "checked": "2026-12-05",
+      "point": 2
+    },
+    {
+      "id": "f12",
+      "claim": "The docs recommend keeping each CLAUDE.md under about 200 lines because longer files cost more context and reduce adherence.",
+      "url": "https://code.claude.com/docs/en/memory.md",
+      "checked": "2026-12-05",
+      "point": 6
+    },
+    {
+      "id": "f13",
+      "claim": "Topic-specific instructions can live as markdown files in .claude/rules/, one topic per file, with names like testing.md.",
+      "url": "https://code.claude.com/docs/en/memory.md",
+      "checked": "2026-12-05",
+      "point": 3
+    },
+    {
+      "id": "f14",
+      "claim": "Rules in .claude/rules/ that have no paths frontmatter load at launch with the same priority as .claude/CLAUDE.md.",
+      "url": "https://code.claude.com/docs/en/memory.md",
+      "checked": "2026-12-05",
+      "point": 6
+    },
+    {
+      "id": "f15",
+      "claim": "User-level rules in ~/.claude/rules/ apply to every project on the machine.",
+      "url": "https://code.claude.com/docs/en/memory.md",
+      "checked": "2026-12-05",
+      "point": 1
+    },
+    {
+      "id": "f16",
+      "claim": "/memory lists the CLAUDE.md, CLAUDE.local.md and other memory file locations across user and project scopes.",
+      "url": "https://code.claude.com/docs/en/memory.md",
+      "checked": "2026-12-05",
+      "point": 7
+    },
+    {
+      "id": "f17",
+      "claim": "To debug a CLAUDE.md that Claude ignores, check the Memory files list in /context all; a file missing from it is invisible to Claude.",
+      "url": "https://code.claude.com/docs/en/memory.md",
+      "checked": "2026-12-05",
+      "point": 7
+    },
+    {
+      "id": "f18",
+      "claim": "A subdirectory CLAUDE.md does not appear in the Memory files list because it loads on demand rather than at launch.",
+      "url": "https://code.claude.com/docs/en/memory.md",
+      "checked": "2026-12-05",
+      "point": 7
+    },
+    {
+      "id": "f19",
+      "claim": "After /compact, the project-root CLAUDE.md is re-read from disk, so it survives compaction.",
+      "url": "https://code.claude.com/docs/en/memory.md",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f20",
+      "claim": "CLAUDE.md is context, not enforced configuration; blocking an action regardless of what Claude decides takes a hook.",
+      "url": "https://code.claude.com/docs/en/memory.md",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f21",
+      "claim": "Hooks, deny rules and managed settings are deterministic because Claude Code enforces them, unlike CLAUDE.md, which Claude reads and decides about.",
+      "url": "https://code.claude.com/docs/en/best-practices.md",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f22",
+      "claim": "Starting Claude from a package directory loads that package's CLAUDE.md together with the root CLAUDE.md, without the other packages' instructions.",
+      "url": "https://code.claude.com/docs/en/large-codebases.md",
+      "checked": "2026-12-05",
+      "point": 5
+    },
+    {
+      "id": "f23",
+      "claim": "By default Claude reads AGENTS.md only when there is no CLAUDE.md or CLAUDE.local.md in the working directory or above it.",
+      "url": "https://code.claude.com/docs/en/memory.md",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f24",
+      "claim": "To share one AGENTS.md with other tools, put an @AGENTS.md import in a CLAUDE.md next to it.",
+      "url": "https://code.claude.com/docs/en/memory.md",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f25",
+      "claim": "The exam guide teaches diagnosing hierarchy issues such as a new team member not receiving instructions that sit in user-level rather than project-level configuration.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 4
+    },
+    {
+      "id": "f26",
+      "claim": "The exam guide teaches using /memory to verify which memory files are loaded and to diagnose inconsistent behaviour across sessions.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 7
+    },
+    {
+      "id": "f27",
+      "claim": "The exam guide teaches using @import to include only the standards files relevant to each package's CLAUDE.md.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 5
+    },
+    {
+      "id": "f28",
+      "claim": "The exam guide says user-level settings apply only to that user; instructions in ~/.claude/CLAUDE.md are not shared with teammates via version control.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 1
+    }
+  ],
+  "reading": [
+    {
+      "url": "https://code.claude.com/docs/en/memory.md",
+      "title": "How Claude remembers your project",
+      "why": "The reference for scopes, load order, @import, .claude/rules/ and /memory in one page."
+    },
+    {
+      "url": "https://code.claude.com/docs/en/large-codebases.md",
+      "title": "Set up Claude Code in a monorepo or large codebase",
+      "why": "Shows per-package CLAUDE.md files and what loads when you start from root or from a package."
+    },
+    {
+      "url": "https://code.claude.com/docs/en/features-overview.md",
+      "title": "Extend Claude Code",
+      "why": "Explains when instructions belong in CLAUDE.md, rules or skills."
+    },
+    {
+      "url": "https://code.claude.com/docs/en/best-practices.md",
+      "title": "Best practices for Claude Code",
+      "why": "Why CLAUDE.md should stay short and when a rule belongs in a hook instead."
+    },
+    {
+      "url": "https://code.claude.com/docs/en/claude-directory.md",
+      "title": "Explore the .claude directory",
+      "why": "A map of what lives under ~/.claude and the project .claude folder."
+    }
+  ]
+}

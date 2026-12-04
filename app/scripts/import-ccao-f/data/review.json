@@ -1389,7 +1389,7 @@
   "taskId": "5.4",
   "why": "troubleshooting a Project whose output drifted with unchanged prompt",
   "status": "imported",
-  "explanation": "Notice, reproduce, hypothesise, change one variable, confirm at scale — the documented troubleshooting order.\n\nThe framework tells you what to suspect. A requirement given and then silently dropped is a **Steerability** failure, and specifically the pattern where an instruction is followed to the letter but not in spirit, or lost among competing instructions. Step 4 tests that most likely cause first.\n\nNote that reproduction precedes hypothesis. You cannot reason reliably about a failure you cannot yet trigger on demand, and the change-one-variable discipline in step 1 only means anything once you have a stable case to change it against.",
+  "explanation": "Notice, reproduce, hypothesise, change one variable, confirm at scale — the order that fits this failure.\n\nThe framework tells you what to suspect. A requirement given and then silently dropped is a **Steerability** failure, and specifically the pattern where an instruction is followed to the letter but not in spirit, or lost among competing instructions. Step 4 tests that most likely cause first.\n\nNote that reproduction precedes hypothesis. You cannot reason reliably about a failure you cannot yet trigger on demand, and the change-one-variable discipline in step 1 only means anything once you have a stable case to change it against.",
   "optionRationales": {
    "A": "**The acting-before-diagnosing trap.** Changing the prompt is the satisfying move and the premature one. If it happens to work you have learned nothing about why, and if it does not you have added a variable to a failure you had not yet characterised.",
    "C": "Confirms across the wider document set before making any change to confirm.",
@@ -1771,7 +1771,8 @@
   "domainId": "D3",
   "taskId": "3.1",
   "why": "current multi-source synthesis with citations calls for research",
-  "status": "imported"
+  "status": "imported",
+  "explanation": "The task requires current, multi-source investigation with auditable citations, which points to Research. Research runs on Claude Opus 5.5 (falling back to Opus 4.8) no matter which model is selected for the chat, so the model tier named in the option does not change how Research runs."
  },
  "ray:practice-exam-03 #33": {
   "domainId": "D4",
@@ -2722,7 +2723,8 @@
   "domainId": "D5",
   "taskId": "5.3",
   "why": "account-level preferences/Styles for cross-chat persistent tone",
-  "status": "imported"
+  "status": "imported",
+  "explanation": "Account-level preferences or Styles apply across chats, giving consistent tone without repetition. The help centre calls the account-wide setting Instructions, and Academy notes that the old Use style menu is deprecated, with Skills now doing that job. Duplicating Projects is cumbersome, and passwords or browsers do not affect writing style."
  },
  "fou:ao5-05": {
   "domainId": "D6",
@@ -3090,7 +3092,8 @@
   "domainId": "D3",
   "taskId": "3.2",
   "why": "turning off extended thinking or faster model for simple tasks",
-  "status": "imported"
+  "status": "imported",
+  "explanation": "Extended thinking and larger models trade speed for depth; simple tasks rarely need them. On models where thinking is always on there is no thinking toggle, and a lower effort level is how to make Claude think less. Longer prompts add processing, restarts do not change model speed, and language does not make the response faster."
  },
  "fou:ao7-09": {
   "domainId": "D1",

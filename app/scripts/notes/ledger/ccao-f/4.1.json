@@ -1,0 +1,153 @@
+{
+  "examCode": "CCAO-F",
+  "taskId": "4.1",
+  "facts": [
+    {
+      "id": "f1",
+      "claim": "The exam guide defines this task as applying Claude across the lifecycle of a research, analysis or planning deliverable.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f2",
+      "claim": "Problem Awareness means being clear about goals and the nature of the work before involving AI.",
+      "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-delegation",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f3",
+      "claim": "Be clear about the problem you are solving before reaching for a tool; Platform Awareness and Task Delegation follow.",
+      "url": "https://academy.claude.com/courses/ai-fluency-for-creative-work/delegation-and-diligence",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f4",
+      "claim": "A delegation plan starts from the vision for the task and what a good result looks like.",
+      "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-delegation",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f5",
+      "claim": "A generic response usually means the prompt lacked context; the fix is to add audience, role or constraints.",
+      "url": "https://academy.claude.com/courses/claude-101/getting-better-results",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f6",
+      "claim": "Saying what done looks like in the first message (goal, finished output, when to ask) is recommended over instructing one step at a time.",
+      "url": "https://claude.com/resources/articles/using-claude-opus-5-5-as-your-daily-driver-for-knowledge-work",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f7",
+      "claim": "Research is the capability for in-depth reports synthesising many sources across the web and integrations.",
+      "url": "https://support.claude.com/en/articles/11095361-when-should-i-use-web-search-extended-thinking-and-research",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f8",
+      "claim": "Research output carries citations that make verification easy.",
+      "url": "https://academy.claude.com/courses/claude-101/research-mode-for-deep-dives",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f9",
+      "claim": "When working with web search results, users should review the cited sources, because the originals may hold context the synthesis dropped.",
+      "url": "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f10",
+      "claim": "Evaluation is not optional for research output: flag specific claims for verification and question how recent the information is.",
+      "url": "https://academy.claude.com/courses/ai-fluency-for-nonprofits/researching-with-ai",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f11",
+      "claim": "AI accelerates research but the person remains the decision-maker applying professional judgment to every deliverable.",
+      "url": "https://academy.claude.com/courses/ai-fluency-for-nonprofits/researching-with-ai",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f12",
+      "claim": "Claude can analyse uploaded data files and produce charts through code execution.",
+      "url": "https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f13",
+      "claim": "The guide also names code-executed results as the format for computation that must be exact.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f14",
+      "claim": "Before trusting AI with a new analysis, validate it on past data where the correct results are known.",
+      "url": "https://academy.claude.com/courses/ai-fluency-for-nonprofits/data-analysis-with-ai",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f15",
+      "claim": "Validation builds confidence but the person stays accountable for checking results and being transparent about AI's role.",
+      "url": "https://academy.claude.com/courses/ai-fluency-for-nonprofits/data-analysis-with-ai",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f16",
+      "claim": "Generated files may need review and refinement to meet exact requirements.",
+      "url": "https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f17",
+      "claim": "When a deliverable is a spreadsheet or document, the guidance is to ask for the file itself rather than an outline.",
+      "url": "https://claude.com/resources/articles/using-claude-opus-5-5-as-your-daily-driver-for-knowledge-work",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f18",
+      "claim": "First drafts are starting points: review, identify what works, then refine with specific feedback.",
+      "url": "https://academy.claude.com/courses/claude-101/getting-better-results",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f19",
+      "claim": "Augmentation is the mode where the person and AI collaborate as partners in thinking and executing tasks.",
+      "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations/the-4d-framework",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f20",
+      "claim": "Research searches the web and the connected tools enabled for the chat.",
+      "url": "https://support.claude.com/en/articles/11088861-use-research-on-claude",
+      "checked": "2026-12-05"
+    }
+  ],
+  "reading": [
+    {
+      "url": "https://support.claude.com/en/articles/11095361-when-should-i-use-web-search-extended-thinking-and-research",
+      "title": "When should I use web search, extended thinking, and research?",
+      "why": "Which capability fits the research phase."
+    },
+    {
+      "url": "https://academy.claude.com/courses/claude-101/research-mode-for-deep-dives",
+      "title": "Research for deep dives",
+      "why": "How to prompt Research and what to expect from citations."
+    },
+    {
+      "url": "https://academy.claude.com/courses/ai-fluency-for-nonprofits/researching-with-ai",
+      "title": "Researching with AI (AI Fluency for nonprofits)",
+      "why": "Verification habits for research output."
+    },
+    {
+      "url": "https://academy.claude.com/courses/ai-fluency-for-nonprofits/data-analysis-with-ai",
+      "title": "Data analysis with AI (AI Fluency for nonprofits)",
+      "why": "Validating analysis against known results."
+    },
+    {
+      "url": "https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude",
+      "title": "Create and edit files with Claude",
+      "why": "Code-executed analysis and file output."
+    }
+  ]
+}

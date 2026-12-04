@@ -1,0 +1,189 @@
+{
+  "examCode": "CCAO-F",
+  "taskId": "1.3",
+  "facts": [
+    {
+      "id": "f1",
+      "claim": "The first prompt rarely produces a perfect result; it should be treated as the start of a conversation rather than a one-shot request.",
+      "url": "https://academy.claude.com/courses/claude-101/getting-better-results",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f2",
+      "claim": "Effective users treat first drafts as starting points: review, identify what works and what does not, then refine.",
+      "url": "https://academy.claude.com/courses/claude-101/getting-better-results",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f3",
+      "claim": "Specific feedback beats general feedback; the example given is cutting named paragraphs and making the conclusion action-oriented.",
+      "url": "https://academy.claude.com/courses/claude-101/getting-better-results",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f4",
+      "claim": "When a conversation has gone off track, opening a new chat with a clearer prompt can be faster than redirecting.",
+      "url": "https://academy.claude.com/courses/claude-101/getting-better-results",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f5",
+      "claim": "Options after a weak first response are follow-up questions, feedback, or redirecting, and restarting in a new chat is the worst case that fully refreshes context.",
+      "url": "https://academy.claude.com/courses/claude-101/your-first-conversation-with-claude",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f6",
+      "claim": "Editing and resubmitting an earlier message is a way to refine the request instead of adding a new message.",
+      "url": "https://academy.claude.com/courses/claude-101/your-first-conversation-with-claude",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f7",
+      "claim": "A generic response is attributed to a prompt lacking context about the user's situation.",
+      "url": "https://academy.claude.com/courses/claude-101/getting-better-results",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f8",
+      "claim": "A response of the wrong length is attributed to Claude guessing the length, and the fix is an explicit length.",
+      "url": "https://academy.claude.com/courses/claude-101/getting-better-results",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f9",
+      "claim": "A response in the wrong format is attributed to Claude understanding what is wanted but not how it should be presented.",
+      "url": "https://academy.claude.com/courses/claude-101/getting-better-results",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f10",
+      "claim": "Confident but wrong information appears especially with specific facts or niche topics, which is a model limitation rather than a prompt-wording problem.",
+      "url": "https://academy.claude.com/courses/claude-101/getting-better-results",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f11",
+      "claim": "When an instruction is followed literally but uselessly, the fix is to restate the goal; repeating the instruction with more force does not close the gap.",
+      "url": "https://academy.claude.com/courses/ai-capabilities-and-limitations/steerability",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f12",
+      "claim": "\"Make this shorter\" can be satisfied literally while missing the real problem, such as a structure problem.",
+      "url": "https://academy.claude.com/courses/ai-capabilities-and-limitations/steerability",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f13",
+      "claim": "Instructions work better framed as what to do rather than what not to do.",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f14",
+      "claim": "Sycophancy, verbosity, over-caution and loose confidence calibration are fingerprints left by fine-tuning on human judgments of good responses.",
+      "url": "https://academy.claude.com/courses/ai-capabilities-and-limitations/how-ai-gets-its-character",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f15",
+      "claim": "To counter agreement with a user's framing, the lesson has the user explicitly invite disagreement.",
+      "url": "https://academy.claude.com/courses/ai-capabilities-and-limitations/how-ai-gets-its-character",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f16",
+      "claim": "Real-world failures are usually two properties interacting, and naming them points to the fix: verify specifics, re-supply context, offload to code execution, or invite pushback.",
+      "url": "https://academy.claude.com/courses/ai-capabilities-and-limitations/when-properties-collide",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f17",
+      "claim": "Long-conversation drift is described as working memory interacting with steerability.",
+      "url": "https://academy.claude.com/courses/ai-capabilities-and-limitations/when-properties-collide",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f18",
+      "claim": "Long documents and buried critical information are the limitation zone for working memory, and Claude does not learn from corrections.",
+      "url": "https://academy.claude.com/courses/ai-capabilities-and-limitations/working-memory",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f19",
+      "claim": "Run-to-run variation on the same request is the sampling behavior of next-token prediction.",
+      "url": "https://academy.claude.com/courses/ai-capabilities-and-limitations/next-token-prediction",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f20",
+      "claim": "When responses are too brief or incomplete, the help centre suggests retooling the prompt and giving Claude the previous prompt and response to pick up where it left off.",
+      "url": "https://support.claude.com/en/articles/8114518-claude-s-response-to-my-prompt-is-too-brief",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f21",
+      "claim": "Prompting is iterative, and asking the AI itself to help improve a prompt is suggested.",
+      "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations/effective-prompting-techniques",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f22",
+      "claim": "Vague project instructions lead to inconsistent results.",
+      "url": "https://academy.claude.com/courses/claude-101/introduction-to-projects",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f23",
+      "claim": "In a Project, naming the specific document in the question helps Claude focus its search.",
+      "url": "https://academy.claude.com/courses/claude-101/introduction-to-projects",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f24",
+      "claim": "When an artifact shows an error, a \"Try fixing with Claude\" button copies the error into a message, but success is not guaranteed.",
+      "url": "https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f25",
+      "claim": "After evaluating, the user gives feedback on what worked and what did not and adjusts the description.",
+      "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations/the-description-discernment-loop",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f26",
+      "claim": "The exam guide frames this task as attributing a weak output to a specification gap: missing context, ambiguous instruction, absent constraint, or wrong strategy for the task type, and judging when to iterate, restart or change approach.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+      "checked": "2026-12-05"
+    }
+  ],
+  "reading": [
+    {
+      "url": "https://academy.claude.com/courses/claude-101/getting-better-results",
+      "title": "Getting better results",
+      "why": "Failure-to-fix table and the iteration mindset, including when to start fresh."
+    },
+    {
+      "url": "https://academy.claude.com/courses/ai-capabilities-and-limitations/steerability",
+      "title": "Steerability",
+      "why": "Why literal compliance misses intent and how to restate the goal."
+    },
+    {
+      "url": "https://academy.claude.com/courses/ai-capabilities-and-limitations/how-ai-gets-its-character",
+      "title": "How AI gets its character",
+      "why": "Verbosity and sycophancy as trained-in defaults."
+    },
+    {
+      "url": "https://academy.claude.com/courses/ai-capabilities-and-limitations/when-properties-collide",
+      "title": "When properties collide",
+      "why": "Naming which limitation is at work to pick the fix."
+    },
+    {
+      "url": "https://support.claude.com/en/articles/7996857-my-prompt-isn-t-giving-me-a-helpful-answer",
+      "title": "My prompt isn't giving me a helpful answer.",
+      "why": "Help-centre checklist."
+    }
+  ]
+}

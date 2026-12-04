@@ -11,6 +11,8 @@ export function practiceModeLabel(mode: PracticeMode): string {
       return m.practice_mode_domain()
     case 'missed':
       return m.practice_mode_missed()
+    case 'task':
+      return m.practice_mode_task()
     default:
       return m.practice_mode_random()
   }

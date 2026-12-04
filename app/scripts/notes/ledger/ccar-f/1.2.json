@@ -1,0 +1,358 @@
+{
+  "examCode": "CCAR-F",
+  "taskId": "1.2",
+  "facts": [
+    {
+      "id": "f1",
+      "claim": "Subagents are separate agent instances that the main agent spawns to handle focused subtasks.",
+      "url": "https://code.claude.com/docs/en/agent-sdk/subagents.md",
+      "checked": "2026-12-05",
+      "point": 0
+    },
+    {
+      "id": "f2",
+      "claim": "Each subagent starts with a fresh context; the only thing passed from parent to subagent is the Agent tool's prompt string, so needed details must be in that prompt.",
+      "url": "https://code.claude.com/docs/en/agent-sdk/subagents.md",
+      "checked": "2026-12-05",
+      "point": 1
+    },
+    {
+      "id": "f3",
+      "claim": "A subagent returns only its final response, so the main agent's context grows by a summary rather than by the subtask's transcript.",
+      "url": "https://code.claude.com/docs/en/agent-sdk/agent-loop.md",
+      "checked": "2026-12-05",
+      "point": 1
+    },
+    {
+      "id": "f4",
+      "claim": "Multiple subagents can run concurrently, so independent subtasks finish in the time of the slowest one rather than the sum.",
+      "url": "https://code.claude.com/docs/en/agent-sdk/subagents.md",
+      "checked": "2026-12-05",
+      "point": 5
+    },
+    {
+      "id": "f5",
+      "claim": "In the managed multiagent setup each agent runs in its own context-isolated session thread with its own conversation history.",
+      "url": "https://platform.claude.com/docs/en/managed-agents/multiagent-orchestration.md",
+      "checked": "2026-12-05",
+      "point": 1
+    },
+    {
+      "id": "f6",
+      "claim": "Subagents report results back to the main agent, whereas agent-team teammates share a task list and communicate directly with each other.",
+      "url": "https://code.claude.com/docs/en/agent-teams.md",
+      "checked": "2026-12-05",
+      "point": 0
+    },
+    {
+      "id": "f7",
+      "claim": "Multiagent coordination suits complex tasks that span several surfaces or consist of multiple well-scoped tasks toward one goal.",
+      "url": "https://platform.claude.com/docs/en/managed-agents/multiagent-orchestration.md",
+      "checked": "2026-12-05",
+      "point": 2
+    },
+    {
+      "id": "f8",
+      "claim": "A documented parallelization pattern is to fan out independent subtasks (for example, searching several sources) and have the coordinating agent synthesize the results.",
+      "url": "https://platform.claude.com/docs/en/managed-agents/multiagent-orchestration.md",
+      "checked": "2026-12-05",
+      "point": 2
+    },
+    {
+      "id": "f9",
+      "claim": "In the orchestrator-workers workflow a central LLM dynamically breaks down tasks, delegates them to workers and synthesizes their results.",
+      "url": "https://www.anthropic.com/engineering/building-effective-agents",
+      "checked": "2026-12-05",
+      "point": 2
+    },
+    {
+      "id": "f10",
+      "claim": "Orchestrator-workers fits complex tasks where the subtasks cannot be predicted in advance.",
+      "url": "https://www.anthropic.com/engineering/building-effective-agents",
+      "checked": "2026-12-05",
+      "point": 4
+    },
+    {
+      "id": "f11",
+      "claim": "The key difference between orchestrator-workers and plain parallelization is that the orchestrator determines subtasks from the specific input instead of using pre-defined ones.",
+      "url": "https://www.anthropic.com/engineering/building-effective-agents",
+      "checked": "2026-12-05",
+      "point": 4
+    },
+    {
+      "id": "f12",
+      "claim": "Running many subagents that each return detailed results can consume significant context, and each subagent spends its own tokens.",
+      "url": "https://code.claude.com/docs/en/sub-agents.md",
+      "checked": "2026-12-05",
+      "point": 4
+    },
+    {
+      "id": "f13",
+      "claim": "Claude Opus 4.6 has a strong tendency to use subagents, and may spawn them where a simpler, direct approach would suffice.",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md",
+      "checked": "2026-12-05",
+      "point": 4
+    },
+    {
+      "id": "f14",
+      "claim": "Anthropic's sample prompt says to use subagents when tasks can run in parallel, require isolated context, or involve independent workstreams that do not need to share state.",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md",
+      "checked": "2026-12-05",
+      "point": 4
+    },
+    {
+      "id": "f15",
+      "claim": "Delegation is worthwhile for genuinely independent, sizeable tracks of work, but multiplies cost and time when applied to small tasks.",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5.md",
+      "checked": "2026-12-05",
+      "point": 4
+    },
+    {
+      "id": "f16",
+      "claim": "The Opus 5 guidance says that if one subagent can complete the task, use one rather than several and keep spawn counts low.",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5.md",
+      "checked": "2026-12-05",
+      "point": 4
+    },
+    {
+      "id": "f17",
+      "claim": "The evaluator-optimizer workflow loops: one LLM call generates and another evaluates and gives feedback.",
+      "url": "https://www.anthropic.com/engineering/building-effective-agents",
+      "checked": "2026-12-05",
+      "point": 6
+    },
+    {
+      "id": "f18",
+      "claim": "For complex search tasks needing several rounds of searching and analysis, an evaluator decides whether further searches are warranted.",
+      "url": "https://www.anthropic.com/engineering/building-effective-agents",
+      "checked": "2026-12-05",
+      "point": 6
+    },
+    {
+      "id": "f19",
+      "claim": "A subagent can itself spawn subagents, so one prompt can grow into a tree of agents.",
+      "url": "https://code.claude.com/docs/en/agent-sdk/subagents.md",
+      "checked": "2026-12-05",
+      "point": 7
+    },
+    {
+      "id": "f20",
+      "claim": "Messages produced inside a subagent's context carry a parent_tool_use_id field, so they can be attributed to the call that spawned the subagent.",
+      "url": "https://code.claude.com/docs/en/agent-sdk/subagents.md",
+      "checked": "2026-12-05",
+      "point": 7
+    },
+    {
+      "id": "f21",
+      "claim": "When a subagent calls a tool, the same configured hooks fire, and the input carries agent_id and agent_type fields identifying the subagent.",
+      "url": "https://code.claude.com/docs/en/hooks.md",
+      "checked": "2026-12-05",
+      "point": 7
+    },
+    {
+      "id": "f22",
+      "claim": "Anthropic describes its Research feature as an orchestrator-worker architecture in which a lead agent coordinates the process and delegates to parallel subagents.",
+      "url": "https://www.anthropic.com/engineering/multi-agent-research-system",
+      "checked": "2026-12-05",
+      "point": 0
+    },
+    {
+      "id": "f23",
+      "claim": "Anthropic's multi-agent article focuses on the orchestrator-subagent pattern, a hierarchical model in which a lead agent spawns and manages specialized subagents.",
+      "url": "https://claude.com/blog/building-multi-agent-systems-when-and-how-to-use-them",
+      "checked": "2026-12-05",
+      "point": 0
+    },
+    {
+      "id": "f24",
+      "claim": "Subagents give isolation: each operates in its own clean context focused on its specific task.",
+      "url": "https://claude.com/blog/building-multi-agent-systems-when-and-how-to-use-them",
+      "checked": "2026-12-05",
+      "point": 1
+    },
+    {
+      "id": "f25",
+      "claim": "In the research system the lead agent decomposes queries into subtasks and describes them to subagents.",
+      "url": "https://www.anthropic.com/engineering/multi-agent-research-system",
+      "checked": "2026-12-05",
+      "point": 2
+    },
+    {
+      "id": "f26",
+      "claim": "Without detailed task descriptions, subagents in the research system duplicated work, left gaps or failed to find needed information.",
+      "url": "https://www.anthropic.com/engineering/multi-agent-research-system",
+      "checked": "2026-12-05",
+      "point": 3
+    },
+    {
+      "id": "f27",
+      "claim": "Anthropic says each subagent needs an objective, an output format, guidance on tools and sources, and clear task boundaries.",
+      "url": "https://www.anthropic.com/engineering/multi-agent-research-system",
+      "checked": "2026-12-05",
+      "point": 5
+    },
+    {
+      "id": "f28",
+      "claim": "With a vague one-line brief, one research subagent covered the 2021 automotive chip crisis while two others duplicated work on 2025 supply chains, with no effective division of labor.",
+      "url": "https://www.anthropic.com/engineering/multi-agent-research-system",
+      "checked": "2026-12-05",
+      "point": 5
+    },
+    {
+      "id": "f29",
+      "claim": "Anthropic lists independent research paths, such as separate regional market trends, as an effective boundary for dividing work between agents.",
+      "url": "https://claude.com/blog/building-multi-agent-systems-when-and-how-to-use-them",
+      "checked": "2026-12-05",
+      "point": 5
+    },
+    {
+      "id": "f30",
+      "claim": "Anthropic embedded scaling rules in the lead agent's prompt: simple fact-finding uses one agent with 3-10 tool calls, comparisons 2-4 subagents, and complex research more than 10 subagents with clearly divided responsibilities.",
+      "url": "https://www.anthropic.com/engineering/multi-agent-research-system",
+      "checked": "2026-12-05",
+      "point": 4
+    },
+    {
+      "id": "f31",
+      "claim": "Early versions of the research system made errors such as spawning 50 subagents for simple queries.",
+      "url": "https://www.anthropic.com/engineering/multi-agent-research-system",
+      "checked": "2026-12-05",
+      "point": 4
+    },
+    {
+      "id": "f32",
+      "claim": "Anthropic reports that agents use about 4x more tokens than chat interactions and multi-agent systems about 15x more.",
+      "url": "https://www.anthropic.com/engineering/multi-agent-research-system",
+      "checked": "2026-12-05",
+      "point": 4
+    },
+    {
+      "id": "f33",
+      "claim": "In Anthropic's testing, multi-agent implementations typically used 3-10x more tokens than single-agent approaches for equivalent tasks.",
+      "url": "https://claude.com/blog/building-multi-agent-systems-when-and-how-to-use-them",
+      "checked": "2026-12-05",
+      "point": 4
+    },
+    {
+      "id": "f34",
+      "claim": "In the research system the lead agent synthesizes subagent results and decides whether more research is needed, and if so can create additional subagents or refine its strategy.",
+      "url": "https://www.anthropic.com/engineering/multi-agent-research-system",
+      "checked": "2026-12-05",
+      "point": 6
+    },
+    {
+      "id": "f35",
+      "claim": "After the research loop, the research system passes all findings to a CitationAgent that processes the documents and report to identify specific locations for citations.",
+      "url": "https://www.anthropic.com/engineering/multi-agent-research-system",
+      "checked": "2026-12-05",
+      "point": 0
+    },
+    {
+      "id": "f36",
+      "claim": "Subagents operate in parallel with their own context windows and condense the most important tokens for the lead agent.",
+      "url": "https://www.anthropic.com/engineering/multi-agent-research-system",
+      "checked": "2026-12-05",
+      "point": 1
+    },
+    {
+      "id": "f37",
+      "claim": "Anthropic's lead agent executes subagents synchronously, which simplifies coordination but creates bottlenecks in information flow between agents.",
+      "url": "https://www.anthropic.com/engineering/multi-agent-research-system",
+      "checked": "2026-12-05",
+      "point": 7
+    },
+    {
+      "id": "f38",
+      "claim": "Anthropic added full production tracing to diagnose why agents failed.",
+      "url": "https://www.anthropic.com/engineering/multi-agent-research-system",
+      "checked": "2026-12-05",
+      "point": 7
+    },
+    {
+      "id": "f39",
+      "claim": "Anthropic pairs the adaptability of Claude-based agents with deterministic safeguards such as retry logic and regular checkpoints.",
+      "url": "https://www.anthropic.com/engineering/multi-agent-research-system",
+      "checked": "2026-12-05",
+      "point": 7
+    },
+    {
+      "id": "f40",
+      "claim": "Anthropic notes subagents can write outputs to external storage and pass lightweight references to the coordinator, so that not all results travel through the lead agent, to avoid a game of telephone.",
+      "url": "https://www.anthropic.com/engineering/multi-agent-research-system",
+      "checked": "2026-12-05",
+      "point": 7
+    },
+    {
+      "id": "f41",
+      "claim": "The exam guide states that hub-and-spoke architecture means a coordinator agent manages all inter-subagent communication, error handling and information routing.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 0
+    },
+    {
+      "id": "f42",
+      "claim": "The exam guide states that overly narrow task decomposition by the coordinator is a risk because it leads to incomplete coverage of broad research topics.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 3
+    },
+    {
+      "id": "f43",
+      "claim": "The exam guide states that the coordinator should run iterative refinement loops: evaluate the synthesis output for gaps, re-delegate to search and analysis subagents with targeted queries, and re-invoke synthesis until coverage is sufficient.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 6
+    },
+    {
+      "id": "f44",
+      "claim": "The exam guide states that all subagent communication should be routed through the coordinator for observability, consistent error handling and controlled information flow.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 7
+    },
+    {
+      "id": "f45",
+      "claim": "The exam guide states: design coordinators that analyze query requirements and dynamically select which subagents to invoke rather than always routing through the full pipeline.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 4
+    }
+  ],
+  "reading": [
+    {
+      "url": "https://code.claude.com/docs/en/agent-sdk/subagents.md",
+      "title": "Subagents in the SDK",
+      "why": "Isolation, what a subagent inherits, parallelism and AgentDefinition."
+    },
+    {
+      "url": "https://www.anthropic.com/engineering/building-effective-agents",
+      "title": "Building effective agents",
+      "why": "Orchestrator-workers and evaluator-optimizer patterns behind coordinator design."
+    },
+    {
+      "url": "https://platform.claude.com/docs/en/managed-agents/multiagent-orchestration.md",
+      "title": "Multiagent orchestration",
+      "why": "Coordinator pattern, context-isolated threads and when to delegate."
+    },
+    {
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5.md",
+      "title": "Prompting Claude Opus 5",
+      "why": "Why and how to cap delegation so coordinators do not over-spawn."
+    },
+    {
+      "url": "https://code.claude.com/docs/en/agent-teams.md",
+      "title": "Orchestrate teams of Claude Code sessions",
+      "why": "Contrast: subagents report to a caller, teammates message each other."
+    },
+    {
+      "url": "https://www.anthropic.com/engineering/multi-agent-research-system",
+      "title": "How we built our multi-agent research system",
+      "why": "Delegation briefs, scaling rules, lead-agent loop and CitationAgent; the source behind several bank questions."
+    },
+    {
+      "url": "https://claude.com/blog/building-multi-agent-systems-when-and-how-to-use-them",
+      "title": "Building multi-agent systems: When and how to use them",
+      "why": "When multiple agents pay off, token cost, and context-centric decomposition."
+    }
+  ]
+}

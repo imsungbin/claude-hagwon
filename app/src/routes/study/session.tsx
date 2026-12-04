@@ -1,6 +1,6 @@
 import { useEffect, useEffectEvent, useId, useRef, useState, type ReactNode } from 'react'
-import { createFileRoute, Link, useNavigate } from '@tanstack/react-router'
-import { getExam, getScenario } from '../../bank/exams'
+import { createFileRoute, Link, useNavigate, useRouterState } from '@tanstack/react-router'
+import { examDir, getExam, getScenario } from '../../bank/exams'
 import { useBank } from '../../bank/load'
 import { BankStatus } from '../../components/BankStatus'
 import { domainName } from '../../components/labels'
@@ -21,9 +21,11 @@ import { feel } from '../../lib/feel'
 import { useToday } from '../../lib/day'
 import { useHydrated } from '../../lib/hydrated'
 import { Tori, ToriSays, toriLine } from '../../mascot'
+import { notedTasks } from '../../notes/load'
+import { taskSlug } from '../../notes/parse'
 import { useActiveExamCode } from '../../settings/exam'
 import { useSettings } from '../../settings/store'
-import { useStudySummary } from '../../study/hooks'
+import { useStudySummary, useTaskBackfill } from '../../study/hooks'
 import { acornOutcome, crossedGoal, type AcornOutcome } from '../../study/next'
 import { PRACTICE_MODES, practiceStartExam, practiceTally, type PracticeMode, type PracticeSession } from '../../study/practice'
 import { XP_EXPLANATION } from '../../study/progress'
@@ -42,8 +44,9 @@ import {
 } from '../../study/store'
 
 /**
- * `?start=review|random|domain|missed` (with `domain=` or `attempt=`) starts a practice on
- * arrival, so home and the result page can begin one without loading the bank themselves.
+ * `?start=review|random|domain|missed|task` (with `domain=`, `attempt=` or `task=`) starts a
+ * practice on arrival, so home, the result page and a concept note can begin one without
+ * loading the bank themselves.
  * `exam=` names the exam it belongs to (default: the exam being prepared for; `missed` follows
  * its attempt), since domain ids repeat across exams.
  */
@@ -51,6 +54,8 @@ interface PracticeSearch {
   start?: PracticeMode
   domain?: string
   attempt?: string
+  /** For `task`: the exam-guide task id ("1.1"). */
+  task?: string
   exam?: string
   /** Dev only: a fixed seed, so captures and QA get the same questions and option order. */
   seed?: number
@@ -61,6 +66,8 @@ export const Route = createFileRoute('/study/session')({
     start: PRACTICE_MODES.find((mode) => mode === s.start),
     domain: typeof s.domain === 'string' ? s.domain : undefined,
     attempt: typeof s.attempt === 'string' ? s.attempt : undefined,
+    // A hand-typed `task=1.1` arrives as a number (search values are parsed as JSON).
+    task: (typeof s.task === 'string' || typeof s.task === 'number') && /^\d+\.\d+$/.test(String(s.task)) ? String(s.task) : undefined,
     exam: typeof s.exam === 'string' ? getExam(s.exam)?.code : undefined,
     seed: import.meta.env.DEV && typeof s.seed === 'number' && Number.isFinite(s.seed) ? s.seed : undefined,
   }),
@@ -80,6 +87,7 @@ function PracticePage() {
   // hydration, when the chosen exam and the stored practice are still the defaults.
   const examCode = search.start ? practiceStartExam({ mode: search.start, exam: search.exam, attempt: search.attempt }, attempts, activeExamCode) : session?.examCode
   const bankState = useBank(hydrated ? examCode : undefined)
+  useTaskBackfill(bankState.bank)
   const navigate = useNavigate()
   const [emptyStart, setEmptyStart] = useState(false)
   const started = useRef(false)
@@ -98,6 +106,7 @@ function PracticePage() {
       mode: search.start,
       today,
       domainId: search.domain,
+      taskId: search.task,
       questionIds,
       shuffleOptions: settings.shuffleOptions,
       seed: search.seed,
@@ -186,7 +195,7 @@ function PracticeBar({ session }: { session: PracticeSession }) {
         </Link>
         <h1 className="practice-title">
           {practiceModeLabel(session.mode)}
-          {session.domainId ? <span className="practice-title-domain"> · {session.domainId}</span> : null}
+          {session.domainId || session.taskId ? <span className="practice-title-domain"> · {session.domainId ?? session.taskId}</span> : null}
         </h1>
         <p className="practice-count">{m.practice_progress({ current: session.index + 1, total })}</p>
         <p className="practice-xp-live" aria-live="polite">
@@ -228,7 +237,9 @@ function PracticeQuestion({ q, session }: { q: Question; session: PracticeSessio
   const expRef = useRef<HTMLDivElement>(null)
   const [outcome, setOutcome] = useState<AcornOutcome | null>(null)
   const [verdictKind, setVerdictKind] = useState<VerdictCase | null>(null)
-  const [showExplanation, setShowExplanation] = useState(false)
+  // Back from the concept note opened under this explanation: show it again, as it was left.
+  const reopen = useRouterState({ select: (s) => s.location.state.reopenExplanation === true })
+  const [showExplanation, setShowExplanation] = useState(() => reopen && session.answers[q.id]?.checked === true)
   const [toast, setToast] = useState<{ key: number; xp: number } | null>(null)
   // A new key remounts the toast, which restarts its animation.
   const showToast = (xp: number) => setToast((t) => ({ key: (t?.key ?? 0) + 1, xp }))
@@ -252,7 +263,14 @@ function PracticeQuestion({ q, session }: { q: Question; session: PracticeSessio
 
   // A new question: put focus on its sheet (screen readers start reading it, keys work at
   // once) and bring the top of the page back into view after a long explanation.
+  // Back from a note, focus and scroll go to the note link the learner left from instead.
   const showQuestion = useEffectEvent(() => {
+    const link = showExplanation ? expRef.current?.querySelector<HTMLElement>('.note-link') : null
+    if (link) {
+      link.focus({ preventScroll: true })
+      link.scrollIntoView({ block: 'center' })
+      return
+    }
     sheetRef.current?.focus({ preventScroll: true })
     if (session.index > 0) window.scrollTo({ top: 0, behavior: 'instant' })
   })
@@ -375,7 +393,7 @@ function PracticeQuestion({ q, session }: { q: Question; session: PracticeSessio
             }
           />
           <div id={expId} ref={expRef} className="practice-explanation" hidden={!showExplanation}>
-            <ExplanationView question={q} options={options} locale={settings.explanation} headingLevel={2} />
+            <ExplanationView question={q} options={options} locale={settings.explanation} headingLevel={2} noteFrom={{ kind: 'practice' }} />
           </div>
           <SourceAttribution source={q.source} />
         </div>
@@ -476,7 +494,9 @@ function PracticeDone({ session }: { session: PracticeSession }) {
     endPractice()
     void navigate({ to: '/study' })
   }
-  const canRepeat = session.mode === 'random' || session.mode === 'domain'
+  const canRepeat = session.mode === 'random' || session.mode === 'domain' || session.mode === 'task'
+  // Task practice ends with a way back to that task's note, for re-reading what was missed.
+  const noteTask = session.mode === 'task' && session.taskId && notedTasks(session.examCode).has(session.taskId) ? session.taskId : undefined
   const facts: { label: string; value: number }[] = review
     ? [
         { label: m.practice_done_deeper_label(), value: t.correct - graduated },
@@ -530,9 +550,26 @@ function PracticeDone({ session }: { session: PracticeSession }) {
           {m.practice_done_back()}
         </button>
         {canRepeat && (
-          <Link to="/study/session" search={{ start: session.mode, domain: session.domainId, exam: session.examCode }} className="cta" data-variant="secondary">
+          <Link
+            to="/study/session"
+            search={{ start: session.mode, domain: session.domainId, task: session.taskId, exam: session.examCode }}
+            className="cta"
+            data-variant="secondary"
+          >
             <Icon name="shuffle" />
             {m.practice_done_again()}
+          </Link>
+        )}
+        {noteTask && (
+          <Link
+            to="/study/notes/$exam/$task"
+            params={{ exam: examDir(session.examCode), task: taskSlug(noteTask) }}
+            state={{ noteFrom: { kind: 'practice' } }}
+            className="cta"
+            data-variant="secondary"
+          >
+            <Icon name="study" />
+            {m.practice_done_note()}
           </Link>
         )}
       </div>

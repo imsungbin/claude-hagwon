@@ -3,16 +3,21 @@
  *
  * Usage (from repo root, Node 26):
  *   node app/scripts/import-ccar-f/main.ts --src <dir with cloned repos> [--out app/src/content/ccar-f] [--report <file.json>]
+ *     [--review <file.json>]  hand edits to English text, default scripts/import-ccar-f/data/review.json
+ *     [--only utk,avi,...]    import only these sources (used by the test fixture)
+ *     [--compare]             write nothing; list every question whose English text, answer key or refs differ from the
+ *                             bank in --out (proves sources + review.json reproduce the committed bank)
  *
  * The cloned repos are untrusted data: nothing in them is executed; files are parsed as text.
  */
 import { execFileSync } from 'node:child_process'
-import { mkdirSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { parseArgs } from 'node:util'
 import type { Question } from '../../src/data/types.ts'
 import { toQuestion, type Draft, type SourceInfo, type SourceResult } from './lib/model.ts'
 import { jaccard, normForDedupe, tokens } from './lib/text.ts'
+import { applyReviewPatch, type PatchEntry } from '../lib/review-patch.ts'
 import { parseAid } from './sources/aid.ts'
 import { parseAvi } from './sources/avi.ts'
 import { parseHam } from './sources/ham.ts'
@@ -23,6 +28,9 @@ const { values } = parseArgs({
     src: { type: 'string' },
     out: { type: 'string', default: resolve(import.meta.dirname, '../../src/content/ccar-f') },
     report: { type: 'string' },
+    review: { type: 'string', default: resolve(import.meta.dirname, 'data/review.json') },
+    only: { type: 'string' },
+    compare: { type: 'boolean', default: false },
   },
 })
 if (!values.src) {
@@ -61,7 +69,11 @@ const SOURCES: { dir: string; info: Omit<SourceInfo, 'sha'>; parse: (root: strin
 
 interface Item { id: string; draft: Draft; info: SourceInfo; order: number; tok: Set<string>; optTok: Set<string>; expTok: Set<string>; norm: string }
 
-const results = SOURCES.map((s) => {
+const ONLY = values.only ? new Set(values.only.split(',')) : undefined
+const REVIEW_FILE = resolve(values.review!)
+const REVIEW: Record<string, PatchEntry> = existsSync(REVIEW_FILE) ? JSON.parse(readFileSync(REVIEW_FILE, 'utf8')) : {}
+
+const results = SOURCES.filter((s) => !ONLY || ONLY.has(s.info.slug)).map((s) => {
   const root = join(SRC, s.dir)
   const info: SourceInfo = { ...s.info, sha: sha(root) }
   return s.parse(root, info)
@@ -177,7 +189,55 @@ for (const it of items) {
   }
 }
 
-// 4) Write.
+// 4) Hand edits (data/review.json, keyed "<slug>:<originalId>"; see scripts/lib/review-patch.ts). Any patch that does
+// not apply fails the import before anything is written.
+const problems: string[] = []
+const usedReview = new Set<string>()
+for (const it of items) {
+  if (!kept.has(it.id)) continue
+  const key = `${it.info.slug}:${it.draft.originalId}`
+  const r = REVIEW[key]
+  if (!r) continue
+  usedReview.add(key)
+  applyReviewPatch(key, r, it.draft, problems)
+}
+const activeSlugs = new Set(results.map((r) => r.info.slug))
+for (const k of Object.keys(REVIEW)) if (activeSlugs.has(k.split(':')[0] as never) && !usedReview.has(k)) problems.push(`review.json entry ${k} matches no surviving item`)
+if (problems.length) {
+  for (const p of problems) console.error(`✗ ${p}`)
+  console.error('nothing written')
+  process.exit(1)
+}
+
+// 5) Write (or, with --compare, only report differences from the bank already in --out).
+if (values.compare) {
+  const diffs: string[] = []
+  for (const r of results) {
+    const file = join(OUT, `questions.${r.info.slug}.json`)
+    const have = new Map((existsSync(file) ? (JSON.parse(readFileSync(file, 'utf8')) as Question[]) : []).map((q) => [q.id, q]))
+    const fresh = items.filter((it) => it.info.slug === r.info.slug && kept.has(it.id)).map((it) => toQuestion(it.draft, it.id, r.info))
+    const view = (q: Question) =>
+      JSON.stringify({
+        stem: q.stem.en,
+        options: q.options.map((o) => [o.id, o.text.en]),
+        key: q.correctOptionIds,
+        explanation: q.explanation.en,
+        rationales: Object.fromEntries(Object.entries(q.optionRationales ?? {}).map(([k, v]) => [k, v.en])),
+        refs: q.refs ?? [],
+      })
+    for (const q of fresh) {
+      const h = have.get(q.id)
+      if (!h) diffs.push(`${q.id}: not in the bank`)
+      else if (view(h) !== view(q)) diffs.push(`${q.id}: English text, key or refs differ from the bank`)
+      have.delete(q.id)
+    }
+    for (const id of have.keys()) diffs.push(`${id}: in the bank but not produced by the import`)
+  }
+  for (const d of diffs) console.log(d)
+  console.log(`${diffs.length} difference(s)`)
+  process.exit(diffs.length ? 1 : 0)
+}
+
 mkdirSync(OUT, { recursive: true })
 const summary: Record<string, unknown> = {}
 for (const r of results) {

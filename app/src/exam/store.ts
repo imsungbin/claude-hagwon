@@ -156,7 +156,7 @@ export function submitActiveExam(bank: Bank, opts: { now?: number; autoSubmitted
     autoSubmitted: opts.autoSubmitted ?? false,
   })
   attemptsStore.set((list) => [attempt, ...list.filter((a) => a.id !== attempt.id)].slice(0, MAX_ATTEMPTS))
-  recordExamAttempt(attempt)
+  recordExamAttempt(attempt, (id) => bank.byId.get(id)?.taskId)
   activeExamStore.set(null)
   return attempt
 }

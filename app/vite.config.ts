@@ -1,7 +1,29 @@
+import { readdirSync } from 'node:fs'
 import { defineConfig } from 'vite'
 import { tanstackStart } from '@tanstack/react-start/plugin/vite'
 import viteReact from '@vitejs/plugin-react'
 import { paraglideVitePlugin } from '@inlang/paraglide-js'
+import { notesPlugin } from './src/notes/plugin.ts'
+
+/**
+ * Every concept note's address (`/study/notes/ccar-f/1-1`), so each one is prerendered even when
+ * no prerendered page links to it (the index lists the default exam's notes only).
+ */
+function notePages(): { path: string }[] {
+  const content = new URL('./src/content/', import.meta.url)
+  return readdirSync(content, { withFileTypes: true })
+    .filter((d) => d.isDirectory())
+    .flatMap((d) => {
+      let files: string[]
+      try {
+        files = readdirSync(new URL(`${d.name}/notes/`, content))
+      } catch {
+        return [] // an exam without notes yet
+      }
+      const tasks = new Set(files.map((f) => /^(\d+)\.(\d+)\.[a-z]{2}\.md$/.exec(f)).flatMap((m) => (m ? [`${m[1]}-${m[2]}`] : [])))
+      return [...tasks].map((t) => ({ path: `/study/notes/${d.name}/${t}` }))
+    })
+}
 
 export default defineConfig({
   // Path the site is served under. "/" for a domain root (Cloudflare Pages, local serve, e2e);
@@ -38,6 +60,9 @@ export default defineConfig({
     },
   },
   plugins: [
+    // Concept notes: each note's frontmatter (`?note-meta`) and the exam guides' task lists
+    // (`virtual:exam-tasks`) at build time. See src/notes/plugin.ts.
+    notesPlugin(),
     // Compiles messages/{ko,en}.json into typed message functions in src/paraglide/
     // (generated, gitignored). Locale is resolved by src/i18n/runtime.ts, which overrides
     // getLocale(); the strategy below only matters if that override is removed.
@@ -61,6 +86,9 @@ export default defineConfig({
         maskPath: '/?spa-shell',
         prerender: { outputPath: '/_shell' },
       },
+      // Pages to prerender besides the static routes (found on their own) and the pages their
+      // links reach: every concept note. Listing pages replaces the default ["/"], so it is here.
+      pages: [{ path: '/' }, ...notePages()],
       // Also prerender pages reachable by links (/, /exam, /study → <path>/index.html).
       prerender: {
         enabled: true,

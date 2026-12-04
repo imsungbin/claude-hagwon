@@ -1,0 +1,183 @@
+{
+  "examCode": "CCAO-F",
+  "taskId": "3.2",
+  "facts": [
+    {
+      "id": "f1",
+      "claim": "The exam guide defines this task as evaluating model tiers and effort levels against quality, speed and cost, including defending the choice against alternatives.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f2",
+      "claim": "The model menu next to the send button controls the model, the effort level and thinking.",
+      "url": "https://support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f3",
+      "claim": "Model, effort and thinking can be changed at any point in a chat and apply from the next response.",
+      "url": "https://support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f4",
+      "claim": "Higher effort gives more thorough responses but takes longer and uses more tokens, so usage limits are reached faster.",
+      "url": "https://support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f5",
+      "claim": "Low and Medium effort suit routine tasks and stretch usage further.",
+      "url": "https://support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f6",
+      "claim": "High effort is described as the best overall balance of quality and speed.",
+      "url": "https://support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f7",
+      "claim": "Max effort is the most thorough option, meant for the deepest reasoning.",
+      "url": "https://support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f8",
+      "claim": "Thinking and effort are separate settings that can be combined freely.",
+      "url": "https://support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f9",
+      "claim": "On models where thinking is always on there is no thinking toggle; lowering the effort level is how to make Claude think less.",
+      "url": "https://support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f10",
+      "claim": "For everyday tasks the defaults are enough; simple questions and general writing do not need extra effort or thinking.",
+      "url": "https://support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f11",
+      "claim": "For complex tasks the guidance is to raise effort, turn on thinking, or both.",
+      "url": "https://support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f12",
+      "claim": "An administrator may configure the default model and effort level for new chats, but the user can still change both within a chat.",
+      "url": "https://support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f13",
+      "claim": "Model choice and effort level are among the factors that affect how fast usage limits are consumed.",
+      "url": "https://support.claude.com/en/articles/9797557-usage-limit-best-practices",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f14",
+      "claim": "Haiku 5.5 is described as the fastest, cheapest model for quick lookups and high-volume work such as summaries and sorting data.",
+      "url": "https://claude.com/resources/articles/using-claude-opus-5-5-as-your-daily-driver-for-knowledge-work",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f15",
+      "claim": "Haiku 5.5 is best for short, narrowly scoped tasks; longer analysis should move to Opus 5.5.",
+      "url": "https://claude.com/resources/articles/using-claude-opus-5-5-as-your-daily-driver-for-knowledge-work",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f16",
+      "claim": "Sonnet 5.5 is faster and cheaper than Opus 5.5 for well-scoped tasks with a clear brief.",
+      "url": "https://claude.com/resources/articles/using-claude-opus-5-5-as-your-daily-driver-for-knowledge-work",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f17",
+      "claim": "At high effort Sonnet's cost per task approaches Opus's, so pushing Sonnet to Extra high or Max suggests switching to Opus.",
+      "url": "https://claude.com/resources/articles/using-claude-opus-5-5-as-your-daily-driver-for-knowledge-work",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f18",
+      "claim": "Opus 5.5 is positioned for complex work needing careful judgment such as research, financial analysis and finished documents.",
+      "url": "https://claude.com/resources/articles/using-claude-opus-5-5-as-your-daily-driver-for-knowledge-work",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f19",
+      "claim": "For most knowledge work the article recommends starting with Opus 5.5 and moving to Fable 5.2 only when scope and complexity call for it.",
+      "url": "https://claude.com/resources/articles/using-claude-opus-5-5-as-your-daily-driver-for-knowledge-work",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f20",
+      "claim": "Higher-priced models use plan limits faster on Pro, Max, Ultra and Team plans.",
+      "url": "https://claude.com/resources/articles/using-claude-opus-5-5-as-your-daily-driver-for-knowledge-work",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f21",
+      "claim": "If Claude underperforms, try higher effort first; move up a model only if it had the context, clearly tried and still got it wrong.",
+      "url": "https://claude.com/resources/articles/using-claude-opus-5-5-as-your-daily-driver-for-knowledge-work",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f22",
+      "claim": "Higher effort settings think longer and cost more without always producing better work, so move up from Medium only when Medium stalls.",
+      "url": "https://claude.com/resources/articles/using-claude-opus-5-5-as-your-daily-driver-for-knowledge-work",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f23",
+      "claim": "When a model falls short, read its failures and fix the prompt before paying for a bigger model, then rerun the same cases.",
+      "url": "https://academy.claude.com/courses/introduction-to-evals/iterate-the-prompt-before-you-upgrade-the-model",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f24",
+      "claim": "A bigger model raises the price of every request sent after the switch, so check the prompt first.",
+      "url": "https://academy.claude.com/courses/introduction-to-evals/iterate-the-prompt-before-you-upgrade-the-model",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f25",
+      "claim": "To judge Claude on a recurring task, collect five to ten real examples and compare its outputs with them.",
+      "url": "https://academy.claude.com/courses/claude-101/getting-better-results",
+      "checked": "2026-12-05"
+    }
+  ],
+  "reading": [
+    {
+      "url": "https://support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings",
+      "title": "Change the model, effort, and thinking settings",
+      "why": "The settings that exist, what each does and the guidance on defaults versus complex tasks."
+    },
+    {
+      "url": "https://claude.com/resources/articles/using-claude-opus-5-5-as-your-daily-driver-for-knowledge-work",
+      "title": "Which Claude model is best to use for knowledge work",
+      "why": "Tier-by-tier use cases, relative speed, price and the \"effort before model\" rule."
+    },
+    {
+      "url": "https://academy.claude.com/courses/introduction-to-evals/iterate-the-prompt-before-you-upgrade-the-model",
+      "title": "Iterate the prompt before you upgrade the model",
+      "why": "The prompt-versus-model diagnosis the bank repeatedly tests."
+    },
+    {
+      "url": "https://academy.claude.com/courses/claude-101/getting-better-results",
+      "title": "Getting better results",
+      "why": "How to test Claude on your own tasks with a small set of examples."
+    },
+    {
+      "url": "https://support.claude.com/en/articles/9797557-usage-limit-best-practices",
+      "title": "Usage limit best practices",
+      "why": "What drives usage consumption (model, effort, tools)."
+    }
+  ]
+}

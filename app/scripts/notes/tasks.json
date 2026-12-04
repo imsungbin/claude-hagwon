@@ -1,0 +1,313 @@
+{
+  "_note": "CCAR-F: ids, titles and points are the guide's own (Task Statement n.m, Knowledge of / Skills in bullets; the guide gives no separate short title, so title and statement are the same text). CCAO-F: the guide names skills but does not number them; the n.m ids are ours (unofficial, order of the guide, same as app/scripts/import-ccao-f/lib/blueprint.ts TASKS_1207); title is the skill name, statement is the guide's skill description. Sources: CCAR-F Exam Guide v1.1 (Nov 2026) and CCAO-F Exam Guide effective 2026-12-07.",
+  "CCAR-F": [
+    {
+      "id": "1.1",
+      "domainId": "D1",
+      "title": "Design and implement agentic loops for autonomous task execution",
+      "statement": "Design and implement agentic loops for autonomous task execution"
+    },
+    {
+      "id": "1.2",
+      "domainId": "D1",
+      "title": "Orchestrate multi-agent systems with coordinator-subagent patterns",
+      "statement": "Orchestrate multi-agent systems with coordinator-subagent patterns"
+    },
+    {
+      "id": "1.3",
+      "domainId": "D1",
+      "title": "Configure subagent invocation, context passing, and spawning",
+      "statement": "Configure subagent invocation, context passing, and spawning"
+    },
+    {
+      "id": "1.4",
+      "domainId": "D1",
+      "title": "Implement multi-step workflows with enforcement and handoff patterns",
+      "statement": "Implement multi-step workflows with enforcement and handoff patterns"
+    },
+    {
+      "id": "1.5",
+      "domainId": "D1",
+      "title": "Apply Agent SDK hooks for tool call interception and data normalization",
+      "statement": "Apply Agent SDK hooks for tool call interception and data normalization"
+    },
+    {
+      "id": "1.6",
+      "domainId": "D1",
+      "title": "Design task decomposition strategies for complex workflows",
+      "statement": "Design task decomposition strategies for complex workflows"
+    },
+    {
+      "id": "1.7",
+      "domainId": "D1",
+      "title": "Manage session state, resumption, and forking",
+      "statement": "Manage session state, resumption, and forking"
+    },
+    {
+      "id": "2.1",
+      "domainId": "D2",
+      "title": "Design effective tool interfaces with clear descriptions and boundaries",
+      "statement": "Design effective tool interfaces with clear descriptions and boundaries"
+    },
+    {
+      "id": "2.2",
+      "domainId": "D2",
+      "title": "Implement structured error responses for MCP tools",
+      "statement": "Implement structured error responses for MCP tools"
+    },
+    {
+      "id": "2.3",
+      "domainId": "D2",
+      "title": "Distribute tools appropriately across agents and configure tool choice",
+      "statement": "Distribute tools appropriately across agents and configure tool choice"
+    },
+    {
+      "id": "2.4",
+      "domainId": "D2",
+      "title": "Integrate MCP servers into Claude Code and agent workflows",
+      "statement": "Integrate MCP servers into Claude Code and agent workflows"
+    },
+    {
+      "id": "2.5",
+      "domainId": "D2",
+      "title": "Select and apply built-in tools (Read, Write, Edit, Bash, Grep, Glob) effectively",
+      "statement": "Select and apply built-in tools (Read, Write, Edit, Bash, Grep, Glob) effectively"
+    },
+    {
+      "id": "3.1",
+      "domainId": "D3",
+      "title": "Configure CLAUDE.md files with appropriate hierarchy, scoping, and modular organization",
+      "statement": "Configure CLAUDE.md files with appropriate hierarchy, scoping, and modular organization"
+    },
+    {
+      "id": "3.2",
+      "domainId": "D3",
+      "title": "Create and configure custom slash commands and skills",
+      "statement": "Create and configure custom slash commands and skills"
+    },
+    {
+      "id": "3.3",
+      "domainId": "D3",
+      "title": "Apply path-specific rules for conditional convention loading",
+      "statement": "Apply path-specific rules for conditional convention loading"
+    },
+    {
+      "id": "3.4",
+      "domainId": "D3",
+      "title": "Determine when to use plan mode vs direct execution",
+      "statement": "Determine when to use plan mode vs direct execution"
+    },
+    {
+      "id": "3.5",
+      "domainId": "D3",
+      "title": "Apply iterative refinement techniques for progressive improvement",
+      "statement": "Apply iterative refinement techniques for progressive improvement"
+    },
+    {
+      "id": "3.6",
+      "domainId": "D3",
+      "title": "Integrate Claude Code into CI/CD pipelines",
+      "statement": "Integrate Claude Code into CI/CD pipelines"
+    },
+    {
+      "id": "4.1",
+      "domainId": "D4",
+      "title": "Design prompts with explicit criteria to improve precision and reduce false positives",
+      "statement": "Design prompts with explicit criteria to improve precision and reduce false positives"
+    },
+    {
+      "id": "4.2",
+      "domainId": "D4",
+      "title": "Apply few-shot prompting to improve output consistency and quality",
+      "statement": "Apply few-shot prompting to improve output consistency and quality"
+    },
+    {
+      "id": "4.3",
+      "domainId": "D4",
+      "title": "Enforce structured output using tool use and JSON schemas",
+      "statement": "Enforce structured output using tool use and JSON schemas"
+    },
+    {
+      "id": "4.4",
+      "domainId": "D4",
+      "title": "Implement validation, retry, and feedback loops for extraction quality",
+      "statement": "Implement validation, retry, and feedback loops for extraction quality"
+    },
+    {
+      "id": "4.5",
+      "domainId": "D4",
+      "title": "Design efficient batch processing strategies",
+      "statement": "Design efficient batch processing strategies"
+    },
+    {
+      "id": "4.6",
+      "domainId": "D4",
+      "title": "Design multi-instance and multi-pass review architectures",
+      "statement": "Design multi-instance and multi-pass review architectures"
+    },
+    {
+      "id": "5.1",
+      "domainId": "D5",
+      "title": "Manage conversation context to preserve critical information across long interactions",
+      "statement": "Manage conversation context to preserve critical information across long interactions"
+    },
+    {
+      "id": "5.2",
+      "domainId": "D5",
+      "title": "Design effective escalation and ambiguity resolution patterns",
+      "statement": "Design effective escalation and ambiguity resolution patterns"
+    },
+    {
+      "id": "5.3",
+      "domainId": "D5",
+      "title": "Implement error propagation strategies across multi-agent systems",
+      "statement": "Implement error propagation strategies across multi-agent systems"
+    },
+    {
+      "id": "5.4",
+      "domainId": "D5",
+      "title": "Manage context effectively in large codebase exploration",
+      "statement": "Manage context effectively in large codebase exploration"
+    },
+    {
+      "id": "5.5",
+      "domainId": "D5",
+      "title": "Design human review workflows and confidence calibration",
+      "statement": "Design human review workflows and confidence calibration"
+    },
+    {
+      "id": "5.6",
+      "domainId": "D5",
+      "title": "Preserve information provenance and handle uncertainty in multi-source synthesis",
+      "statement": "Preserve information provenance and handle uncertainty in multi-source synthesis"
+    }
+  ],
+  "CCAO-F": [
+    {
+      "id": "1.1",
+      "domainId": "D1",
+      "title": "Prompt Construction",
+      "statement": "Applying prompt structure to a business objective, its audience, constraints, and source material, including role, context, task, output format, and the context Claude does not have by default, to produce a first response that is fit for purpose."
+    },
+    {
+      "id": "1.2",
+      "domainId": "D1",
+      "title": "Task Decomposition and Sequencing",
+      "statement": "Applying task decomposition to deliverables too large or multifaceted for a single request, including staged prompts, follow-ups, Project workflows, prompting-strategy differences by task type, and validation checkpoints between steps."
+    },
+    {
+      "id": "1.3",
+      "domainId": "D1",
+      "title": "Prompt Diagnosis and Iteration",
+      "statement": "Analyzing an underperforming prompt and its output to attribute the deficiency to a specification gap, including missing context, ambiguous instruction, absent constraint, or wrong strategy for the task type, and judging when to iterate, restart, or change approach."
+    },
+    {
+      "id": "2.1",
+      "domainId": "D2",
+      "title": "Output Evaluation and Fitness for Purpose",
+      "statement": "Evaluating a Claude output against its requirements, source material, or professional standards, including accuracy, completeness, relevance, fitness for purpose, and classification as ready to use, requiring revision, or requiring human correction."
+    },
+    {
+      "id": "2.2",
+      "domainId": "D2",
+      "title": "Hallucination Detection and Verification",
+      "statement": "Analyzing outputs for unsupported content, including fabricated citations, confident invented specifics, inconsistencies, and bias, and applying verification techniques such as source checking, citation review, and independent confirmation before the output is used."
+    },
+    {
+      "id": "2.3",
+      "domainId": "D2",
+      "title": "Review Depth and Escalation",
+      "statement": "Evaluating the risk and accountability profile of an AI-assisted work product and its intended use, including consequence of error, internal-draft versus external-delivery standards, and what must be independently verified, corrected, or escalated for human review."
+    },
+    {
+      "id": "2.4",
+      "domainId": "D2",
+      "title": "Output Adaptation and Format Selection",
+      "statement": "Applying editing, adaptation, and output-format selection to a raw Claude output for its audience or delivery channel, including inline responses, artifacts, structured data, code-executed results for computation that must be exact, and Skill-produced documents."
+    },
+    {
+      "id": "3.1",
+      "domainId": "D3",
+      "title": "Capability Selection",
+      "statement": "Analyzing a work task against the available Claude capabilities, including chat, Projects, Artifacts, research, code-executed analysis, Skills, connectors, and memory, and selecting the combination that best accomplishes the task."
+    },
+    {
+      "id": "3.2",
+      "domainId": "D3",
+      "title": "Model and Effort Selection",
+      "statement": "Evaluating Claude model tiers and effort levels against a taskʼs quality, speed, and cost requirements, including matching tier to task complexity and stakes, recognizing when the faster, lower-cost option is the right choice, and defending the selection against the alternatives."
+    },
+    {
+      "id": "3.3",
+      "domainId": "D3",
+      "title": "Context and Memory Management",
+      "statement": "Applying context and memory management to long or multi-session work, including when to restart, summarize, persist to a Project, or rely on memory, and maintaining memory quality through review, edits, deletions, and incognito chats."
+    },
+    {
+      "id": "4.1",
+      "domainId": "D4",
+      "title": "End-to-End Deliverable Workflows",
+      "statement": "Applying Claude across the lifecycle of a research, analysis, or planning deliverable, including requirements analysis, research with cited sources, data analysis through code execution, and synthesis into an actionable plan."
+    },
+    {
+      "id": "4.2",
+      "domainId": "D4",
+      "title": "Delegation and Workflow Redesign",
+      "statement": "Evaluating an existing business workflow using Delegation criteria, including task reversibility, stakes, need for human judgment or empathy, and accountability, to assign each step as AI-executed, human-retained, or human-reviewed, and recognizing over-delegation."
+    },
+    {
+      "id": "4.3",
+      "domainId": "D4",
+      "title": "Repeatable Workflow Design",
+      "statement": "Applying repeatable-workflow design to a recurring task currently done manually or with unstructured prompting, including Projects, Skills, connectors, code-executed steps, consistency across runs and users, and workflows handed off to a colleague who owns them afterward."
+    },
+    {
+      "id": "4.4",
+      "domainId": "D4",
+      "title": "Capability Communication",
+      "statement": "Applying capability communication for stakeholders with limited AI familiarity, including what Claude can and cannot reliably do for a proposed use case, the human oversight retained, and realistic expected outcomes, without overstating or understating capability."
+    },
+    {
+      "id": "5.1",
+      "domainId": "D5",
+      "title": "Project Configuration",
+      "statement": "Applying Project configuration to a defined recurring use case, including instructions, knowledge sources, Skills, and scoped memory, and choosing among instruction, knowledge source, and Skill for each requirement while keeping unrelated work streams isolated."
+    },
+    {
+      "id": "5.2",
+      "domainId": "D5",
+      "title": "Connector and Knowledge Management",
+      "statement": "Applying connector and knowledge management to the sources a workflow needs, including connecting sources such as Google Drive and Gmail, upload-versus-connector trade-offs, curating uploads, and keeping connected knowledge current, relevant, and free of noise."
+    },
+    {
+      "id": "5.3",
+      "domainId": "D5",
+      "title": "Persistent-Instruction Design",
+      "statement": "Applying persistent-instruction design to repeated interactions that require consistent behavior, including Project instructions and other persistent instructions, the division of labor between persistent instructions and per-request prompts, and anticipating the use cases and constraints that keep outputs uniform."
+    },
+    {
+      "id": "5.4",
+      "domainId": "D5",
+      "title": "Configuration Lifecycle and Degradation",
+      "statement": "Evaluating an established Claude configuration whose output quality has shifted, including instructions, knowledge freshness, Skill versions, and accumulated memory, to attribute the degradation to the responsible layer and restore performance."
+    },
+    {
+      "id": "6.1",
+      "domainId": "D6",
+      "title": "Use-Case Appropriateness",
+      "statement": "Evaluating a proposed Claude use case for appropriateness, including task suitability, delegation limits, trust in third-party Skills and connectors, and the Anthropic Usage Policy, and classifying it as appropriate, appropriate with safeguards, or inappropriate with documented rationale."
+    },
+    {
+      "id": "6.2",
+      "domainId": "D6",
+      "title": "Data Protection in Practice",
+      "statement": "Applying data-protection practice to work involving sensitive, confidential, or regulated information, including classification, redaction and anonymization, upload judgment for code-executed analysis, and memory and incognito controls, consistent with organizational policy."
+    },
+    {
+      "id": "6.3",
+      "domainId": "D6",
+      "title": "Policy, Ethics, and Diligence",
+      "statement": "Analyzing observed usage patterns against organizational AI policies, including compliance gaps, ethical risks such as bias and transparency failures, Diligence lapses, and the distinction between a policy gap and a training gap, and determining the corrective action that closes the gap."
+    }
+  ]
+}

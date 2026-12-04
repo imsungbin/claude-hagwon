@@ -762,7 +762,7 @@
       "C": "범위와 인용 요구를 분명히 하고, Sonnet 같은 균형 잡힌 모델 tier로 Research 사용",
       "D": "최신 출처 없이 Project memory"
     },
-    "explanation": "최신 정보를 여러 출처에서 조사하고 감사 가능한 인용을 달아야 하므로 Research가 맞아요. 대부분의 업무용 종합에는 균형 잡힌 tier인 Sonnet이 타당하지만, 실제 제공 여부와 평가 결과에 따라 달라질 수 있어요.",
+    "explanation": "최신 정보를 여러 출처에서 조사하고 감사 가능한 인용을 달아야 하므로 Research가 맞아요. Research는 대화에서 어떤 모델을 골랐든 Claude Opus 5.5로 실행되고, 필요하면 Opus 4.8로 넘어가요. 그래서 보기에 적힌 모델 tier는 Research의 동작을 바꾸지 않아요.",
     "review": {
       "status": "verified"
     }

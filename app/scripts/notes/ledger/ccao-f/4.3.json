@@ -1,0 +1,206 @@
+{
+  "examCode": "CCAO-F",
+  "taskId": "4.3",
+  "facts": [
+    {
+      "id": "f1",
+      "claim": "The exam guide defines this task as designing a repeatable workflow for a recurring task, using Projects, Skills, connectors and code-executed steps, with consistency across runs and users and handoff to a colleague who owns it.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f2",
+      "claim": "Skills are folders of instructions, scripts and resources that teach Claude to do specific tasks in a repeatable way.",
+      "url": "https://support.claude.com/en/articles/12512176-what-are-skills",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f3",
+      "claim": "Custom Skills can codify whole repeatable workflows so Claude follows the same steps every time.",
+      "url": "https://academy.claude.com/courses/claude-101/working-with-skills",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f4",
+      "claim": "Skills load by progressive disclosure, which prevents context overload.",
+      "url": "https://support.claude.com/en/articles/12512176-what-are-skills",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f5",
+      "claim": "Skills capture organisational knowledge so a team uses it consistently.",
+      "url": "https://support.claude.com/en/articles/12512176-what-are-skills",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f6",
+      "claim": "Projects hold static background knowledge always loaded in the project; Skills are procedures that activate when needed and work everywhere.",
+      "url": "https://support.claude.com/en/articles/12512176-what-are-skills",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f7",
+      "claim": "Skills are task-specific, custom instructions are broad.",
+      "url": "https://support.claude.com/en/articles/12512176-what-are-skills",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f8",
+      "claim": "On Team and Enterprise plans owners can provision skills to all users, enabled or disabled by default.",
+      "url": "https://support.claude.com/en/articles/12512176-what-are-skills",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f9",
+      "claim": "A custom skill you upload is not visible to colleagues until you share it.",
+      "url": "https://support.claude.com/en/articles/12512180-use-skills-in-claude",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f10",
+      "claim": "A skill shared with specific people appears in their list grayed out until they enable it, and shows the sharer as owner.",
+      "url": "https://support.claude.com/en/articles/12512180-use-skills-in-claude",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f11",
+      "claim": "Good skills solve one specific repeatable task, give clear instructions and examples, define when to use them, and stay focused on one workflow.",
+      "url": "https://support.claude.com/en/articles/12512198-how-to-create-custom-skills",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f12",
+      "claim": "A skill's description tells Claude when to invoke it.",
+      "url": "https://support.claude.com/en/articles/12512198-how-to-create-custom-skills",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f13",
+      "claim": "Skills require code execution to be enabled.",
+      "url": "https://support.claude.com/en/articles/12512176-what-are-skills",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f14",
+      "claim": "Project instructions apply to all chats in the project.",
+      "url": "https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f15",
+      "claim": "Project knowledge is available in all chats of that project.",
+      "url": "https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f16",
+      "claim": "Context is not shared across chats in a project unless it is added to project knowledge.",
+      "url": "https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f17",
+      "claim": "Content in projects is cached and counts less against usage limits when reused.",
+      "url": "https://support.claude.com/en/articles/9797557-usage-limit-best-practices",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f18",
+      "claim": "Team and Enterprise members can contribute documents and chats in a shared project, which fits team collaboration.",
+      "url": "https://support.claude.com/en/articles/9517075-what-are-projects",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f19",
+      "claim": "On shared classic projects, \"Can view\" members can see contents and chat but cannot edit.",
+      "url": "https://support.claude.com/en/articles/9517075-what-are-projects",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f20",
+      "claim": "Projects on the new beta version cannot be shared with other members.",
+      "url": "https://support.claude.com/en/articles/9517075-what-are-projects",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f21",
+      "claim": "Connecting Claude to work files and systems lets it fetch what a task needs instead of relying on pasted input.",
+      "url": "https://claude.com/resources/articles/using-claude-opus-5-5-as-your-daily-driver-for-knowledge-work",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f22",
+      "claim": "On Team and Enterprise plans an owner must turn a connector on before members can use it.",
+      "url": "https://claude.com/resources/articles/using-claude-opus-5-5-as-your-daily-driver-for-knowledge-work",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f23",
+      "claim": "The guide names code-executed results as the route for computation that must be exact.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f24",
+      "claim": "Claude does not learn from corrections; it only responds to what is currently in context.",
+      "url": "https://academy.claude.com/courses/ai-capabilities-and-limitations/working-memory",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f25",
+      "claim": "To improve a recurring workflow, compare outputs with real past examples and then adjust prompts, add examples of what good looks like, or mark where human review is essential.",
+      "url": "https://academy.claude.com/courses/claude-101/getting-better-results",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f26",
+      "claim": "When Claude misses the format, the suggested fix is to provide an example or describe the structure explicitly.",
+      "url": "https://academy.claude.com/courses/claude-101/getting-better-results",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f27",
+      "claim": "Document a validated approach so it can be replicated.",
+      "url": "https://academy.claude.com/courses/ai-fluency-for-nonprofits/data-analysis-with-ai",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f28",
+      "claim": "A written AI policy records decisions about platforms, task delegation, oversight, transparency and values.",
+      "url": "https://academy.claude.com/courses/ai-fluency-for-small-businesses/human-in-the-loop",
+      "checked": "2026-12-05"
+    }
+  ],
+  "reading": [
+    {
+      "url": "https://support.claude.com/en/articles/12512176-what-are-skills",
+      "title": "What are skills?",
+      "why": "Skills versus Projects, MCP and custom instructions, and organisation provisioning."
+    },
+    {
+      "url": "https://support.claude.com/en/articles/12512198-how-to-create-custom-skills",
+      "title": "How to create custom skills",
+      "why": "What makes a skill reliable: one task, clear instructions, a good description."
+    },
+    {
+      "url": "https://support.claude.com/en/articles/12512180-use-skills-in-claude",
+      "title": "Use skills in Claude",
+      "why": "Sharing a skill with colleagues and who sees it."
+    },
+    {
+      "url": "https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects",
+      "title": "How can I create and manage projects?",
+      "why": "Project instructions, knowledge and sharing."
+    },
+    {
+      "url": "https://academy.claude.com/courses/claude-101/getting-better-results",
+      "title": "Getting better results",
+      "why": "Comparing outputs with real examples to improve a recurring prompt."
+    },
+    {
+      "url": "https://academy.claude.com/courses/claude-101/working-with-skills",
+      "title": "Working with skills",
+      "why": "Skills for repeatable workflows in plain terms."
+    }
+  ]
+}

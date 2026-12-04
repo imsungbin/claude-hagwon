@@ -1,0 +1,182 @@
+{
+  "examCode": "CCAO-F",
+  "taskId": "1.2",
+  "facts": [
+    {
+      "id": "f1",
+      "claim": "The help centre lists breaking complex requests into substeps as a core prompt principle.",
+      "url": "https://support.claude.com/en/articles/7996857-my-prompt-isn-t-giving-me-a-helpful-answer",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f2",
+      "claim": "Breaking complex tasks into steps is one of six foundational techniques.",
+      "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations/effective-prompting-techniques",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f3",
+      "claim": "Conversations with Claude are meant to be iterative, with small prompts chained so the user steers from each reply.",
+      "url": "https://academy.claude.com/courses/claude-101/your-first-conversation-with-claude",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f4",
+      "claim": "Explicit prompt chaining is still useful when intermediate outputs must be inspected or a specific pipeline enforced.",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f5",
+      "claim": "The most common chaining pattern is self-correction: draft, review against criteria, refine.",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f6",
+      "claim": "Reasoning drift, where small early errors compound, is a characteristic failure of long dependent chains of reasoning.",
+      "url": "https://academy.claude.com/courses/ai-capabilities-and-limitations/steerability",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f7",
+      "claim": "Claude's instruction following is weakest on long chains of reasoning, ambiguous instructions and numerical or logical precision.",
+      "url": "https://academy.claude.com/courses/ai-capabilities-and-limitations/steerability",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f8",
+      "claim": "For multi-step tasks, the lesson says to decide in advance where to insert a checkpoint.",
+      "url": "https://academy.claude.com/courses/ai-capabilities-and-limitations/steerability",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f9",
+      "claim": "Some experienced users add approval gates at each step of a multi-step task instead of reviewing only at the end.",
+      "url": "https://academy.claude.com/tutorials/discernment-toolkit",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f10",
+      "claim": "Another adopted practice is requiring Claude to quote its source text before it gives a recommendation or analysis.",
+      "url": "https://academy.claude.com/tutorials/discernment-toolkit",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f11",
+      "claim": "Projects suit ongoing work rather than one-off questions.",
+      "url": "https://academy.claude.com/courses/claude-101/introduction-to-projects",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f12",
+      "claim": "A project's knowledge base holds reference documents that Claude draws on across all chats in the project, so they need not be re-uploaded.",
+      "url": "https://academy.claude.com/courses/claude-101/introduction-to-projects",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f13",
+      "claim": "A project is a self-contained workspace with its own chat history and knowledge base.",
+      "url": "https://support.claude.com/en/articles/9517075-what-are-projects",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f14",
+      "claim": "Projects store knowledge Claude references, whereas Skills define procedures Claude executes.",
+      "url": "https://academy.claude.com/courses/claude-101/working-with-skills",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f15",
+      "claim": "Outdated documents in project knowledge lead to outdated responses, so the knowledge base needs maintenance.",
+      "url": "https://academy.claude.com/courses/claude-101/introduction-to-projects",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f16",
+      "claim": "Naming specific documents in a question helps Claude focus its search within a project.",
+      "url": "https://academy.claude.com/courses/claude-101/introduction-to-projects",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f17",
+      "claim": "Web search fits straightforward factual queries answerable with one or two tool calls.",
+      "url": "https://support.claude.com/en/articles/11095361-when-should-i-use-web-search-extended-thinking-and-research",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f18",
+      "claim": "Research fits comprehensive information gathering that needs many tool calls and produces a report from multiple sources.",
+      "url": "https://support.claude.com/en/articles/11095361-when-should-i-use-web-search-extended-thinking-and-research",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f19",
+      "claim": "Extended thinking fits complex reasoning that does not need recent information from the web.",
+      "url": "https://support.claude.com/en/articles/11095361-when-should-i-use-web-search-extended-thinking-and-research",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f20",
+      "claim": "Research prompts benefit from stated goals and a requested structure for the report.",
+      "url": "https://academy.claude.com/courses/claude-101/research-mode-for-deep-dives",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f21",
+      "claim": "Because a Research run takes minutes, time spent on a specific, well-framed prompt pays off.",
+      "url": "https://academy.claude.com/courses/claude-101/research-mode-for-deep-dives",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f22",
+      "claim": "Brainstorming is described as turn-by-turn work, where each response opens the next question and the whole request cannot be written up front.",
+      "url": "https://academy.claude.com/courses/claude-101/claude-desktop-app-chat-cowork-code",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f23",
+      "claim": "Handing work off means describing an outcome and reviewing the plan and the output rather than stitching steps together yourself.",
+      "url": "https://academy.claude.com/courses/claude-101/claude-desktop-app-chat-cowork-code",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f24",
+      "claim": "The Description-Discernment loop is repeated for each task in a multi-task project until it is complete.",
+      "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations/the-description-discernment-loop",
+      "checked": "2026-12-05"
+    }
+  ],
+  "reading": [
+    {
+      "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations/effective-prompting-techniques",
+      "title": "Effective prompting techniques",
+      "why": "Breaking tasks into steps and the other five techniques."
+    },
+    {
+      "url": "https://academy.claude.com/courses/claude-101/introduction-to-projects",
+      "title": "Introduction to projects",
+      "why": "When to use a Project, instructions and knowledge."
+    },
+    {
+      "url": "https://academy.claude.com/courses/ai-capabilities-and-limitations/steerability",
+      "title": "Steerability",
+      "why": "Why long chains drift and where to insert checkpoints."
+    },
+    {
+      "url": "https://support.claude.com/en/articles/11095361-when-should-i-use-web-search-extended-thinking-and-research",
+      "title": "When should I use web search, extended thinking, and research?",
+      "why": "Matching the capability to the type of task."
+    },
+    {
+      "url": "https://academy.claude.com/tutorials/discernment-toolkit",
+      "title": "How people check Claude's work",
+      "why": "Approval gates at each step of multi-step work."
+    },
+    {
+      "url": "https://academy.claude.com/courses/claude-101/working-with-skills",
+      "title": "Working with skills",
+      "why": "Projects store knowledge, Skills perform tasks."
+    }
+  ]
+}

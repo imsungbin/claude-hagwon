@@ -89,6 +89,15 @@ export function validateQuestion(x: unknown, exam?: ExamDefinition): string[] {
       }
   }
 
+  if (x.refs !== undefined) {
+    if (!Array.isArray(x.refs)) p.push('refs: must be a list')
+    else
+      x.refs.forEach((r, i) => {
+        if (!isObj(r) || !isStr(r.url) || !/^https:\/\/\S+$/.test(r.url)) p.push(`refs[${i}].url: https URL required`)
+        if (!isObj(r) || !nonEmpty(r.title)) p.push(`refs[${i}].title: required`)
+      })
+  }
+
   const s = x.source
   if (!isObj(s)) p.push('source: required (attribution is mandatory)')
   else {

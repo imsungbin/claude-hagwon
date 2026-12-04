@@ -1,0 +1,236 @@
+{
+  "examCode": "CCAR-F",
+  "taskId": "5.1",
+  "facts": [
+    {
+      "id": "f1",
+      "claim": "The exam guide lists progressive-summarization risk as covered: numbers, percentages, dates and customer-stated expectations can be condensed into vague summaries.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 0
+    },
+    {
+      "id": "f2",
+      "claim": "When Claude Code compacts a conversation, the summary keeps requests and key code snippets but can lose detailed instructions from early in the conversation, so persistent rules belong in CLAUDE.md.",
+      "url": "https://code.claude.com/docs/en/how-claude-code-works.md",
+      "checked": "2026-12-05",
+      "point": 0
+    },
+    {
+      "id": "f3",
+      "claim": "The exam guide lists the 'lost in the middle' effect: models reliably process the beginning and end of long inputs but may omit findings from the middle.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 1
+    },
+    {
+      "id": "f4",
+      "claim": "Anthropic's academy course names burying critical information in the middle of a long input as a limitation zone of the model's working memory.",
+      "url": "https://academy.claude.com/courses/ai-capabilities-and-limitations/working-memory",
+      "checked": "2026-12-05",
+      "point": 1
+    },
+    {
+      "id": "f5",
+      "claim": "As the number of tokens in the context grows, accuracy and recall degrade (called context rot), so what is put in context matters as much as how much space is left.",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows.md",
+      "checked": "2026-12-05",
+      "point": 1
+    },
+    {
+      "id": "f6",
+      "claim": "Accumulated tool_result blocks, like tool definitions, consume the context window, and long agent loops can exhaust it before the task is done.",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/manage-tool-context.md",
+      "checked": "2026-12-05",
+      "point": 2
+    },
+    {
+      "id": "f7",
+      "claim": "Tool responses should return only the fields Claude needs for its next step; bloated responses waste context and make it harder to extract what matters.",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools.md",
+      "checked": "2026-12-05",
+      "point": 6
+    },
+    {
+      "id": "f8",
+      "claim": "The same page says a tool response should include only the fields Claude needs to reason about its next step.",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools.md",
+      "checked": "2026-12-05",
+      "point": 6
+    },
+    {
+      "id": "f9",
+      "claim": "Context editing clears the oldest tool results first, replacing each with placeholder text so Claude knows it was removed.",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/context-editing.md",
+      "checked": "2026-12-05",
+      "point": 6
+    },
+    {
+      "id": "f10",
+      "claim": "The Messages API is stateless by default, so the caller sends the full conversation history with each request.",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/working-with-messages.md",
+      "checked": "2026-12-05",
+      "point": 3
+    },
+    {
+      "id": "f11",
+      "claim": "Assistant turns sent back in the history must be passed unchanged; thinking and tool_use blocks must go back as they came.",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/working-with-messages.md",
+      "checked": "2026-12-05",
+      "point": 3
+    },
+    {
+      "id": "f12",
+      "claim": "The exam guide describes a persistent 'case facts' block of transactional facts (amounts, dates, order numbers, statuses) included in each prompt, outside the summarized history.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 4
+    },
+    {
+      "id": "f13",
+      "claim": "The exam guide describes keeping structured issue data (order IDs, amounts, statuses) in a separate context layer for sessions that involve several issues.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 5
+    },
+    {
+      "id": "f14",
+      "claim": "Anthropic's guidance for tracked state is to use JSON or another structured format for structured information such as task status, and freeform text for general progress notes.",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md",
+      "checked": "2026-12-05",
+      "point": 4
+    },
+    {
+      "id": "f15",
+      "claim": "For long documents, place the long-form data near the top of the prompt, above the query; queries at the end can improve response quality by up to 30 percent in tests.",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/long-context-tips.md",
+      "checked": "2026-12-05",
+      "point": 7
+    },
+    {
+      "id": "f16",
+      "claim": "Queries placed at the end of a prompt can improve quality by up to 30 percent in tests, especially with complex multidocument inputs.",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/long-context-tips.md",
+      "checked": "2026-12-05",
+      "point": 7
+    },
+    {
+      "id": "f17",
+      "claim": "With multiple documents, each should be wrapped in document tags with source (and other metadata) subtags to keep the input clear.",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/long-context-tips.md",
+      "checked": "2026-12-05",
+      "point": 8
+    },
+    {
+      "id": "f18",
+      "claim": "For long-document tasks, asking Claude to quote the relevant parts first helps it focus on the relevant content and ignore the rest.",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/long-context-tips.md",
+      "checked": "2026-12-05",
+      "point": 7
+    },
+    {
+      "id": "f19",
+      "claim": "The exam guide lists requiring subagents to return metadata (dates, source locations, methodological context) in structured outputs to support downstream synthesis.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 8
+    },
+    {
+      "id": "f20",
+      "claim": "The exam guide lists changing upstream agents to return structured data (key facts, citations, relevance scores) instead of verbose content and reasoning chains when downstream agents have limited context budgets.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 9
+    },
+    {
+      "id": "f21",
+      "claim": "A subagent's intermediate tool calls and results stay inside it; only its final message returns to the parent.",
+      "url": "https://code.claude.com/docs/en/agent-sdk/subagents.md",
+      "checked": "2026-12-05",
+      "point": 9
+    },
+    {
+      "id": "f22",
+      "claim": "Project-root CLAUDE.md is re-read from disk and re-injected into the session after /compact.",
+      "url": "https://code.claude.com/docs/en/memory.md",
+      "checked": "2026-12-05",
+      "point": 0
+    },
+    {
+      "id": "f23",
+      "claim": "Running /compact with a focus tells the summary what to keep, instead of leaving it to what the automatic pass guesses is important.",
+      "url": "https://code.claude.com/docs/en/context-window.md",
+      "checked": "2026-12-05",
+      "point": 0
+    },
+    {
+      "id": "f24",
+      "claim": "For unrelated work, /clear between tasks keeps old conversation from crowding out needed files and from costing tokens on every message.",
+      "url": "https://code.claude.com/docs/en/context-window.md",
+      "checked": "2026-12-05",
+      "point": 2
+    },
+    {
+      "id": "f25",
+      "claim": "The API's compaction feature can keep the last few turns word for word, with the summary covering only the older turns.",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/compaction.md",
+      "checked": "2026-12-05",
+      "point": 0
+    },
+    {
+      "id": "f26",
+      "claim": "The exam guide says tool results accumulate in context and consume tokens out of proportion to their relevance, e.g. 40+ fields per order lookup when only 5 matter.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 2
+    },
+    {
+      "id": "f27",
+      "claim": "The exam guide lists trimming verbose tool outputs to only the relevant fields before they accumulate in context.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 6
+    },
+    {
+      "id": "f28",
+      "claim": "The exam guide lists placing a key-findings summary at the beginning of aggregated inputs and organizing detailed results under explicit section headers to mitigate position effects.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 7
+    },
+    {
+      "id": "f29",
+      "claim": "The exam guide stresses passing the complete conversation history in later API requests to keep the conversation coherent.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 3
+    }
+  ],
+  "reading": [
+    {
+      "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows.md",
+      "title": "Context windows",
+      "why": "Why long contexts degrade (context rot) and that tool results count toward the window."
+    },
+    {
+      "url": "https://platform.claude.com/docs/en/build-with-claude/working-with-messages.md",
+      "title": "Working with Messages",
+      "why": "The API is stateless, so the caller must resend full history including tool blocks."
+    },
+    {
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/manage-tool-context.md",
+      "title": "Manage tool context",
+      "why": "How tool results pile up and the four ways to reduce that."
+    },
+    {
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/long-context-tips.md",
+      "title": "Long context prompting tips",
+      "why": "Where to place long documents, queries and metadata in a long input."
+    },
+    {
+      "url": "https://code.claude.com/docs/en/context-window.md",
+      "title": "Explore the context window",
+      "why": "What survives /compact and what gets summarized in Claude Code."
+    }
+  ]
+}

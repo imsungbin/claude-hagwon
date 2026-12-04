@@ -26,6 +26,18 @@ import {
   type PracticeSession,
 } from './practice'
 import { clampInt, filterRecord, isFiniteNumber, isObj, isStringArray } from '../lib/guards'
+import {
+  TASK_RECORD_KEY,
+  TASK_RECORD_VERSION,
+  addTaskAnswer,
+  backfillTaskRecord,
+  countAttempt,
+  emptyTaskRecord,
+  migrateTaskRecord,
+  type CountableAttempt,
+  type TaskOf,
+  type TaskRecord,
+} from './taskRecord'
 
 export const studyStore = createPersistentStore<StudyState>({
   key: STUDY_KEY,
@@ -57,6 +69,7 @@ export function sanitizePractice(d: unknown): PracticeSession | null {
   return {
     ...d,
     domainId: typeof d.domainId === 'string' ? d.domainId : undefined,
+    taskId: typeof d.taskId === 'string' ? d.taskId : undefined,
     optionOrder: isObj(d.optionOrder) ? filterRecord(d.optionOrder, isStringArray) : null,
     index: clampInt(d.index, 0, d.questionIds.length - 1),
     answers: filterRecord(d.answers, isPracticeAnswer),
@@ -77,10 +90,36 @@ export const practiceStore = createPersistentStore<PracticeSession | null>({
 export const useStudyState = () => useStore(studyStore)
 export const usePracticeSession = () => useStore(practiceStore)
 
-/** Feed every scored exam answer into the study engine; wrong answers enter the review queue. */
-export function recordExamAttempt(attempt: Attempt): void {
+/**
+ * The per-task record, under its own key so that writing it never touches the study state.
+ * Every write goes through `update`, which re-reads storage first (see study/taskRecord.ts).
+ */
+export const taskRecordStore = createPersistentStore<TaskRecord>({
+  key: TASK_RECORD_KEY,
+  version: TASK_RECORD_VERSION,
+  validate: (d) => isObj(d),
+  migrate: migrateTaskRecord,
+  fallback: emptyTaskRecord,
+})
+
+export const useTaskRecordState = () => useStore(taskRecordStore)
+
+/**
+ * Feed every answered exam item into the study engine; wrong answers enter the review queue.
+ * With `taskOf` (the bank's task ids) the attempt is also counted per task, once.
+ */
+export function recordExamAttempt(attempt: Attempt, taskOf?: TaskOf): void {
   const events = examAnswerEvents({ examCode: attempt.examCode, submittedDay: dayKey(new Date(attempt.submittedAt)), items: attempt.items })
   studyStore.set((s) => events.reduce((acc, e) => recordAnswer(acc, e).state, s))
+  if (taskOf) taskRecordStore.update((r) => countAttempt(r, attempt, taskOf))
+}
+
+/**
+ * Count the stored attempts of the bank's exam that the task record does not hold yet. Both the
+ * record and `readAttempts()` are read from storage at this moment, never from a stale copy.
+ */
+export function backfillTasks(bank: Bank, readAttempts: () => readonly CountableAttempt[]): void {
+  taskRecordStore.update((r) => backfillTaskRecord(r, readAttempts(), bank.exam.code, (id) => bank.byId.get(id)?.taskId))
 }
 
 // --- practice ------------------------------------------------------------------
@@ -90,6 +129,8 @@ export interface StartPracticeOptions {
   mode: PracticeMode
   today: DayKey
   domainId?: string
+  /** For `task`: the exam-guide task id. */
+  taskId?: string
   size?: number
   /** For `missed`: the question ids to practise (see buildPracticeQueue). */
   questionIds?: readonly string[]
@@ -99,7 +140,7 @@ export interface StartPracticeOptions {
 }
 
 /** Start (and replace any) practice session. Returns null when there is nothing to practice. */
-export function startPractice({ bank, mode, today, domainId, size, questionIds: wanted, shuffleOptions, seed: fixedSeed }: StartPracticeOptions): PracticeSession | null {
+export function startPractice({ bank, mode, today, domainId, taskId, size, questionIds: wanted, shuffleOptions, seed: fixedSeed }: StartPracticeOptions): PracticeSession | null {
   const seed = fixedSeed ?? newSeed()
   const questionIds = buildPracticeQueue({
     mode,
@@ -108,6 +149,7 @@ export function startPractice({ bank, mode, today, domainId, size, questionIds: 
     today,
     seed,
     domainId,
+    taskId,
     size,
     questionIds: wanted,
   })
@@ -118,6 +160,7 @@ export function startPractice({ bank, mode, today, domainId, size, questionIds: 
     examCode: bank.exam.code,
     mode,
     domainId: mode === 'domain' ? domainId : undefined,
+    taskId: mode === 'task' ? taskId : undefined,
     questionIds,
     optionOrder: shuffleOptions ? shuffleOptionOrder(questions, mulberry32(seed ^ 0x9e3779b9)) : null,
     index: 0,
@@ -150,6 +193,8 @@ export function practiceCheck(q: Question, today: DayKey): number {
     source: 'practice',
   })
   studyStore.set(res.state)
+  const taskId = q.taskId
+  if (taskId) taskRecordStore.update((r) => addTaskAnswer(r, q.examCode, taskId, correct))
   practiceStore.set({ ...nextS, xpEarned: nextS.xpEarned + res.xpGained })
   return res.xpGained
 }

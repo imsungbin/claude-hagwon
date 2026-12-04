@@ -1,0 +1,323 @@
+{
+  "examCode": "CCAR-F",
+  "taskId": "2.1",
+  "facts": [
+    {
+      "id": "f1",
+      "claim": "The Claude developer docs call detailed tool descriptions the most important factor in tool performance.",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools.md",
+      "checked": "2026-12-05",
+      "point": 0
+    },
+    {
+      "id": "f2",
+      "claim": "In the Agent SDK, Claude reads the tool description to decide when to call the tool.",
+      "url": "https://code.claude.com/docs/en/agent-sdk/custom-tools.md",
+      "checked": "2026-12-05",
+      "point": 0
+    },
+    {
+      "id": "f3",
+      "claim": "Claude selects among many tools based on their names and descriptions, and clearer descriptions improve selection accuracy.",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/mcp-connector.md",
+      "checked": "2026-12-05",
+      "point": 0
+    },
+    {
+      "id": "f4",
+      "claim": "A too-brief tool description leaves Claude with open questions about the tool’s behavior and usage.",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools.md",
+      "checked": "2026-12-05",
+      "point": 0
+    },
+    {
+      "id": "f5",
+      "claim": "A description should say when the tool should be used and when it should not.",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools.md",
+      "checked": "2026-12-05",
+      "point": 1
+    },
+    {
+      "id": "f6",
+      "claim": "A good tool definition often includes example usage, edge cases, input format requirements and clear boundaries from other tools.",
+      "url": "https://www.anthropic.com/engineering/building-effective-agents",
+      "checked": "2026-12-05",
+      "point": 1
+    },
+    {
+      "id": "f7",
+      "claim": "Descriptions should state caveats and limitations, such as what information the tool does not return.",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools.md",
+      "checked": "2026-12-05",
+      "point": 1
+    },
+    {
+      "id": "f8",
+      "claim": "For tools with complex or format-sensitive inputs, the docs suggest adding schema-validated input_examples on top of a clear description.",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools.md",
+      "checked": "2026-12-05",
+      "point": 1
+    },
+    {
+      "id": "f9",
+      "claim": "Ambiguous descriptions are listed as the cause when Claude calls tool A when you wanted tool B.",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/troubleshooting-tool-use.md",
+      "checked": "2026-12-05",
+      "point": 2
+    },
+    {
+      "id": "f10",
+      "claim": "The documented fix for wrong-tool selection is to differentiate tools by when to use them, not only by what they do.",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/troubleshooting-tool-use.md",
+      "checked": "2026-12-05",
+      "point": 4
+    },
+    {
+      "id": "f11",
+      "claim": "Newer Claude models respond more strongly to the system prompt, so prompts written to push tool use can make them overtrigger; the fix is softer language.",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md",
+      "checked": "2026-12-05",
+      "point": 3
+    },
+    {
+      "id": "f12",
+      "claim": "Aggressive phrasing such as \"CRITICAL: You MUST use this tool when...\" can be replaced with plain \"Use this tool when...\".",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md",
+      "checked": "2026-12-05",
+      "point": 7
+    },
+    {
+      "id": "f13",
+      "claim": "The docs recommend prefixing tool names with the service or resource when tools span several services, so selection stays unambiguous.",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools.md",
+      "checked": "2026-12-05",
+      "point": 5
+    },
+    {
+      "id": "f14",
+      "claim": "Prompt guidance that pushes the model to use tools more aggressively should be reduced for newer models, which are more proactive.",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md",
+      "checked": "2026-12-05",
+      "point": 7
+    },
+    {
+      "id": "f15",
+      "claim": "An overly generic schema, or a name collision, is listed as a cause of Claude never calling a tool.",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/troubleshooting-tool-use.md",
+      "checked": "2026-12-05",
+      "point": 6
+    },
+    {
+      "id": "f16",
+      "claim": "Anthropic advises testing how the model uses your tools with many example inputs and iterating on the mistakes it makes.",
+      "url": "https://www.anthropic.com/engineering/building-effective-agents",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f17",
+      "claim": "The docs recommend consolidating related operations into fewer, more capable tools to reduce selection ambiguity.",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools.md",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f18",
+      "claim": "Anthropic fixed a recurring tool mistake by changing the tool contract itself so that it always requires absolute file paths.",
+      "url": "https://www.anthropic.com/engineering/building-effective-agents",
+      "checked": "2026-12-05",
+      "point": 6
+    },
+    {
+      "id": "f19",
+      "claim": "Claude Code truncates over-long MCP tool descriptions, so critical details should come first.",
+      "url": "https://code.claude.com/docs/en/mcp.md",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f20",
+      "claim": "MCP tools are model-controlled: the model discovers and invokes them from its understanding of context.",
+      "url": "https://modelcontextprotocol.io/specification/2026-07-28/server/tools.md",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f21",
+      "claim": "Anthropic advises that each tool have a clear, distinct purpose, and says too many or overlapping tools can distract agents from efficient strategies.",
+      "url": "https://www.anthropic.com/engineering/writing-tools-for-agents",
+      "checked": "2026-12-05",
+      "point": 4
+    },
+    {
+      "id": "f22",
+      "claim": "Anthropic says that when tools overlap in function or have a vague purpose, agents can get confused about which ones to use.",
+      "url": "https://www.anthropic.com/engineering/writing-tools-for-agents",
+      "checked": "2026-12-05",
+      "point": 2
+    },
+    {
+      "id": "f23",
+      "claim": "Anthropic says too many tools or overlapping tools can distract agents from pursuing efficient strategies.",
+      "url": "https://www.anthropic.com/engineering/writing-tools-for-agents",
+      "checked": "2026-12-05",
+      "point": 2
+    },
+    {
+      "id": "f24",
+      "claim": "Anthropic suggests namespacing tools by service and by resource (for example asana_search, jira_search) to help agents select the right tool.",
+      "url": "https://www.anthropic.com/engineering/writing-tools-for-agents",
+      "checked": "2026-12-05",
+      "point": 5
+    },
+    {
+      "id": "f25",
+      "claim": "Anthropic advises describing a tool as to a new hire and making implicit context explicit, such as specialized query formats and niche terminology.",
+      "url": "https://www.anthropic.com/engineering/writing-tools-for-agents",
+      "checked": "2026-12-05",
+      "point": 1
+    },
+    {
+      "id": "f26",
+      "claim": "Anthropic advises unambiguously named input parameters, for example user_id instead of user.",
+      "url": "https://www.anthropic.com/engineering/writing-tools-for-agents",
+      "checked": "2026-12-05",
+      "point": 4
+    },
+    {
+      "id": "f27",
+      "claim": "Anthropic says even small refinements to tool descriptions can yield dramatic improvements.",
+      "url": "https://www.anthropic.com/engineering/writing-tools-for-agents",
+      "checked": "2026-12-05",
+      "point": 0
+    },
+    {
+      "id": "f28",
+      "claim": "Anthropic observed that Claude was appending 2025 to web search queries and fixed it by improving the tool description.",
+      "url": "https://www.anthropic.com/engineering/writing-tools-for-agents",
+      "checked": "2026-12-05",
+      "point": 0
+    },
+    {
+      "id": "f29",
+      "claim": "Anthropic says bad tool descriptions can send agents down completely wrong paths, so each tool needs a distinct purpose and a clear description.",
+      "url": "https://www.anthropic.com/engineering/multi-agent-research-system",
+      "checked": "2026-12-05",
+      "point": 0
+    },
+    {
+      "id": "f30",
+      "claim": "Anthropic gave its research agents heuristics including preferring specialized tools over generic ones.",
+      "url": "https://www.anthropic.com/engineering/multi-agent-research-system",
+      "checked": "2026-12-05",
+      "point": 6
+    },
+    {
+      "id": "f31",
+      "claim": "Anthropic built a tool-testing agent that rewrites flawed MCP tool descriptions, which cut task completion time for future agents by 40%.",
+      "url": "https://www.anthropic.com/engineering/multi-agent-research-system",
+      "checked": "2026-12-05",
+      "point": 5
+    },
+    {
+      "id": "f32",
+      "claim": "The exam guide states that ambiguous or overlapping tool descriptions cause misrouting, for example analyze_content versus analyze_document with near-identical descriptions.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 2
+    },
+    {
+      "id": "f33",
+      "claim": "The exam guide states that system prompt wording affects tool selection: keyword-sensitive instructions can create unintended tool associations.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 3
+    },
+    {
+      "id": "f34",
+      "claim": "The exam guide states that tools should be renamed and descriptions updated to eliminate functional overlap, for example renaming analyze_content to extract_web_results with a web-specific description.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 5
+    },
+    {
+      "id": "f35",
+      "claim": "The exam guide states that generic tools should be split into purpose-specific tools with defined input/output contracts, for example splitting a generic analyze_document into extract_data_points, summarize_content and verify_claim_against_source.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 6
+    },
+    {
+      "id": "f36",
+      "claim": "The exam guide states that system prompts should be reviewed for keyword-sensitive instructions that might override well-written tool descriptions.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 7
+    },
+    {
+      "id": "f37",
+      "claim": "The exam guide states that tool descriptions are the primary mechanism LLMs use for tool selection and that minimal descriptions lead to unreliable selection among similar tools.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 0
+    },
+    {
+      "id": "f38",
+      "claim": "The exam guide lists input formats, example queries, edge cases and boundary explanations as content of tool descriptions.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 1
+    },
+    {
+      "id": "f39",
+      "claim": "In its sample question on two minimally described tools, the guide calls expanding descriptions the low-effort, high-leverage fix to the root cause.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f40",
+      "claim": "In the same sample question, the guide says few-shot examples add token overhead without fixing the issue and a routing layer is over-engineered.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f41",
+      "claim": "In the same sample question, the guide calls consolidating tools a valid architectural choice that takes more effort than a first step warrants.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05"
+    }
+  ],
+  "reading": [
+    {
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools.md",
+      "title": "How to implement tool use / Define tools",
+      "why": "Best practices for tool descriptions, naming, input examples and tool_choice."
+    },
+    {
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/troubleshooting-tool-use.md",
+      "title": "Troubleshooting tool use",
+      "why": "Symptom-to-fix table for wrong-tool selection and tools that are never called."
+    },
+    {
+      "url": "https://www.anthropic.com/engineering/building-effective-agents",
+      "title": "Building effective agents",
+      "why": "Appendix 2 on agent-computer interface design: clear boundaries between similar tools, testing, poka-yoke."
+    },
+    {
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md",
+      "title": "Prompting best practices",
+      "why": "How aggressive system-prompt wording makes tools overtrigger."
+    },
+    {
+      "url": "https://code.claude.com/docs/en/mcp.md",
+      "title": "Connect Claude Code to tools via MCP",
+      "why": "Length limits on MCP tool descriptions and where to put critical detail."
+    },
+    {
+      "url": "https://www.anthropic.com/engineering/writing-tools-for-agents",
+      "title": "Writing effective tools for agents",
+      "why": "Anthropic engineering post: distinct purpose, namespacing, description writing and evaluation-driven iteration."
+    },
+    {
+      "url": "https://www.anthropic.com/engineering/multi-agent-research-system",
+      "title": "How we built our multi-agent research system",
+      "why": "Tool design and selection are critical; tool-testing agent that rewrites descriptions."
+    }
+  ]
+}

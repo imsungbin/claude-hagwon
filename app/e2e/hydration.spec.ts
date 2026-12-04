@@ -47,6 +47,12 @@ function urlClasses(attemptId: string): [url: string, current: string | null | '
     ['/study/session?start=review', '/study', 200],
     ['/study/session?start=domain&domain=D1', '/study', 200],
     [`/study/session?start=missed&attempt=${attemptId}`, '/study', 200],
+    ['/study/session?start=task&task=1.1&exam=CCAR-F', '/study', 200],
+    ['/study/notes', '/study', 200],
+    ['/study/notes/', '/study', 200],
+    ['/study/notes/ccar-f/1-1', '/study', 200],
+    // No such task: not prerendered, so the host serves the 404 page (still under 학습).
+    ['/study/notes/ccar-f/9-9', '/study', 404],
     [`/exam/result/${attemptId}`, '/exam', 200],
     ['/exam/result/not-a-real-id', '/exam', 200],
     ['/no-such-page', null, 404],

@@ -1,0 +1,303 @@
+{
+  "examCode": "CCAR-F",
+  "taskId": "2.4",
+  "facts": [
+    {
+      "id": "f1",
+      "claim": "Project-scoped servers live in a .mcp.json at the project root and are meant to be checked into version control for the team.",
+      "url": "https://code.claude.com/docs/en/mcp.md",
+      "checked": "2026-12-05",
+      "point": 0
+    },
+    {
+      "id": "f2",
+      "claim": "The .mcp.json file should be checked into version control so everyone gets the same MCP tools.",
+      "url": "https://code.claude.com/docs/en/mcp.md",
+      "checked": "2026-12-05",
+      "point": 4
+    },
+    {
+      "id": "f3",
+      "claim": "Claude Code expands environment variables in .mcp.json so teams can share configs without committing sensitive values like API keys.",
+      "url": "https://code.claude.com/docs/en/mcp.md",
+      "checked": "2026-12-05",
+      "point": 1
+    },
+    {
+      "id": "f4",
+      "claim": "In .mcp.json, ${VAR} expands to the value of environment variable VAR.",
+      "url": "https://code.claude.com/docs/en/mcp.md",
+      "checked": "2026-12-05",
+      "point": 1
+    },
+    {
+      "id": "f5",
+      "claim": "An unset variable with no default does not stop the config loading; Claude Code warns and uses the literal ${VAR} text.",
+      "url": "https://code.claude.com/docs/en/mcp.md",
+      "checked": "2026-12-05",
+      "point": 4
+    },
+    {
+      "id": "f6",
+      "claim": "Claude Code asks for approval before using project-scoped servers from .mcp.json in interactive sessions.",
+      "url": "https://code.claude.com/docs/en/mcp.md",
+      "checked": "2026-12-05",
+      "point": 0
+    },
+    {
+      "id": "f7",
+      "claim": "Local scope suits personal development servers, experimental configurations, or servers with credentials you do not want in version control.",
+      "url": "https://code.claude.com/docs/en/mcp.md",
+      "checked": "2026-12-05",
+      "point": 5
+    },
+    {
+      "id": "f8",
+      "claim": "User-scoped servers are stored in ~/.claude.json, available across all projects on the machine and private to the user.",
+      "url": "https://code.claude.com/docs/en/mcp.md",
+      "checked": "2026-12-05",
+      "point": 0
+    },
+    {
+      "id": "f9",
+      "claim": "After a server connects, Claude Code sends discovery requests such as tools/list, prompts/list and resources/list.",
+      "url": "https://code.claude.com/docs/en/mcp.md",
+      "checked": "2026-12-05",
+      "point": 2
+    },
+    {
+      "id": "f10",
+      "claim": "With tool search (the default) only tool names and server instructions load at session start; definitions load when Claude needs them.",
+      "url": "https://code.claude.com/docs/en/mcp.md",
+      "checked": "2026-12-05",
+      "point": 2
+    },
+    {
+      "id": "f11",
+      "claim": "Claude Code sets no fixed per-server tool cap; the practical limit is the context window budget.",
+      "url": "https://code.claude.com/docs/en/mcp.md",
+      "checked": "2026-12-05",
+      "point": 2
+    },
+    {
+      "id": "f12",
+      "claim": "The same server name in several scopes is connected once, from the highest-precedence source, without merging fields.",
+      "url": "https://code.claude.com/docs/en/mcp.md",
+      "checked": "2026-12-05",
+      "point": 0
+    },
+    {
+      "id": "f13",
+      "claim": "MCP resources expose data such as files, database schemas or application information as context for language models.",
+      "url": "https://modelcontextprotocol.io/specification/2026-07-28/server/resources.md",
+      "checked": "2026-12-05",
+      "point": 3
+    },
+    {
+      "id": "f14",
+      "claim": "Resources are application-driven: the host decides how to incorporate them, unlike model-controlled tools.",
+      "url": "https://modelcontextprotocol.io/specification/2026-07-28/server/resources.md",
+      "checked": "2026-12-05",
+      "point": 3
+    },
+    {
+      "id": "f15",
+      "claim": "Typing @ in Claude Code lists resources from all connected MCP servers alongside files.",
+      "url": "https://code.claude.com/docs/en/mcp.md",
+      "checked": "2026-12-05",
+      "point": 8
+    },
+    {
+      "id": "f16",
+      "claim": "Claude Code provides tools for listing and reading MCP resources when servers support them.",
+      "url": "https://code.claude.com/docs/en/mcp.md",
+      "checked": "2026-12-05",
+      "point": 8
+    },
+    {
+      "id": "f17",
+      "claim": "Claude picks among many tools using their names and descriptions, so detailed MCP descriptions improve selection.",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/mcp-connector.md",
+      "checked": "2026-12-05",
+      "point": 6
+    },
+    {
+      "id": "f18",
+      "claim": "Claude Code cuts MCP tool descriptions and server instructions past default length limits, so key details go first.",
+      "url": "https://code.claude.com/docs/en/mcp.md",
+      "checked": "2026-12-05",
+      "point": 6
+    },
+    {
+      "id": "f19",
+      "claim": "Server instructions help Claude know when to search for an MCP server’s tools.",
+      "url": "https://code.claude.com/docs/en/mcp.md",
+      "checked": "2026-12-05",
+      "point": 6
+    },
+    {
+      "id": "f20",
+      "claim": "The mcpServers field gives a subagent MCP servers not available in the main conversation.",
+      "url": "https://code.claude.com/docs/en/sub-agents.md",
+      "checked": "2026-12-05",
+      "point": 5
+    },
+    {
+      "id": "f21",
+      "claim": "Tools/list is how an MCP client discovers a server’s tools.",
+      "url": "https://modelcontextprotocol.io/specification/2026-07-28/server/tools.md",
+      "checked": "2026-12-05",
+      "point": 2
+    },
+    {
+      "id": "f22",
+      "claim": "MCP server JSON configuration can be placed in .mcp.json or ~/.claude.json, or added with claude mcp add-json.",
+      "url": "https://code.claude.com/docs/en/mcp.md",
+      "checked": "2026-12-05",
+      "point": 5
+    },
+    {
+      "id": "f23",
+      "claim": "Anthropic notes that with MCP servers agents encounter unseen tools whose descriptions vary wildly in quality.",
+      "url": "https://www.anthropic.com/engineering/multi-agent-research-system",
+      "checked": "2026-12-05",
+      "point": 6
+    },
+    {
+      "id": "f24",
+      "claim": "Anthropic says tool descriptions and specs are loaded into the agent's context and collectively steer it toward effective tool calling, making prompt-engineering them one of the most effective improvements.",
+      "url": "https://www.anthropic.com/engineering/writing-tools-for-agents",
+      "checked": "2026-12-05",
+      "point": 6
+    },
+    {
+      "id": "f25",
+      "claim": "Anthropic says that for MCP server tools, tool annotations disclose which tools require open-world access or make destructive changes.",
+      "url": "https://www.anthropic.com/engineering/writing-tools-for-agents",
+      "checked": "2026-12-05",
+      "point": 6
+    },
+    {
+      "id": "f26",
+      "claim": "Anthropic says agents may gain access to dozens of MCP servers and hundreds of tools, including those by other developers.",
+      "url": "https://www.anthropic.com/engineering/writing-tools-for-agents",
+      "checked": "2026-12-05",
+      "point": 2
+    },
+    {
+      "id": "f27",
+      "claim": "The exam guide states that tools from all configured MCP servers are discovered at connection time and available simultaneously to the agent.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 2
+    },
+    {
+      "id": "f28",
+      "claim": "The exam guide states that MCP tool descriptions should be enhanced to explain capabilities and outputs in detail, preventing the agent from preferring built-in tools such as Grep over more capable MCP tools.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 6
+    },
+    {
+      "id": "f29",
+      "claim": "The exam guide states that existing community MCP servers should be chosen over custom implementations for standard integrations (for example Jira), reserving custom servers for team-specific workflows.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 7
+    },
+    {
+      "id": "f30",
+      "claim": "The exam guide scopes MCP servers: project-level .mcp.json for shared team tooling, user-level ~/.claude.json for personal or experimental servers.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 0
+    },
+    {
+      "id": "f31",
+      "claim": "The exam guide writes environment variable expansion in .mcp.json as $(GITHUB_TOKEN), for credentials without committing secrets.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 1
+    },
+    {
+      "id": "f32",
+      "claim": "The exam guide describes MCP resources as a way to expose content catalogs such as issue summaries, documentation hierarchies and database schemas, reducing exploratory tool calls.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 3
+    },
+    {
+      "id": "f33",
+      "claim": "The exam guide summarizes MCP design as resources for content catalogs and tools for actions.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f34",
+      "claim": "Local scope is the default for MCP servers: a local-scoped server loads only in the project where you added it, stays private to you, and is stored in ~/.claude.json under that project's path.",
+      "url": "https://code.claude.com/docs/en/mcp.md",
+      "checked": "2026-12-05",
+      "point": 0
+    },
+    {
+      "id": "f35",
+      "claim": "MCP local-scoped servers are stored in ~/.claude.json, whereas general local settings use .claude/settings.local.json in the project directory.",
+      "url": "https://code.claude.com/docs/en/mcp.md",
+      "checked": "2026-12-05",
+      "point": 0
+    },
+    {
+      "id": "f36",
+      "claim": "When the same MCP server is defined in several places, Claude Code connects once using the highest-precedence definition and uses that whole entry without merging fields across scopes.",
+      "url": "https://code.claude.com/docs/en/mcp.md",
+      "checked": "2026-12-05",
+      "point": 0
+    },
+    {
+      "id": "f37",
+      "claim": "The scope precedence order is local, then project, then user, then plugin-provided servers, then claude.ai connectors.",
+      "url": "https://code.claude.com/docs/en/mcp.md",
+      "checked": "2026-12-05",
+      "point": 0
+    },
+    {
+      "id": "f38",
+      "claim": ".mcp.json supports ${VAR} expansion and ${VAR:-default}, which expands to the default if VAR is unset.",
+      "url": "https://code.claude.com/docs/en/mcp.md",
+      "checked": "2026-12-05",
+      "point": 1
+    }
+  ],
+  "reading": [
+    {
+      "url": "https://code.claude.com/docs/en/mcp.md",
+      "title": "Connect Claude Code to tools via MCP",
+      "why": "Scopes, .mcp.json, environment variable expansion, resources, tool search."
+    },
+    {
+      "url": "https://modelcontextprotocol.io/specification/2026-07-28/server/resources.md",
+      "title": "Resources (MCP specification 2026-07-28)",
+      "why": "What resources are for and how they differ from model-controlled tools."
+    },
+    {
+      "url": "https://modelcontextprotocol.io/specification/2026-07-28/server/tools.md",
+      "title": "Tools (MCP specification 2026-07-28)",
+      "why": "Tool discovery with tools/list and the model-controlled interaction model."
+    },
+    {
+      "url": "https://code.claude.com/docs/en/sub-agents.md",
+      "title": "Create custom subagents",
+      "why": "Scoping MCP servers to a single subagent."
+    },
+    {
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/mcp-connector.md",
+      "title": "MCP connector",
+      "why": "How tool names and descriptions drive selection among many MCP tools."
+    },
+    {
+      "url": "https://www.anthropic.com/engineering/writing-tools-for-agents",
+      "title": "Writing effective tools for agents",
+      "why": "Why tool descriptions steer agents and how to write them for MCP servers."
+    }
+  ]
+}

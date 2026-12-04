@@ -7,6 +7,8 @@
 # The CSP's 'inline-script-hashes' is a placeholder: `pnpm build` runs scripts/csp.ts, which
 # writes dist/client/_headers with the sha256 of each inline <script> in the prerendered pages
 # (theme boot script, TanStack Start's hydration scripts). Edit the policy here, not in dist.
+# When the hashes outgrow one line (each concept note's page adds one), pages left over get a
+# rule of their own that detaches this policy and sets it again with only their hashes.
 # style-src keeps 'unsafe-inline' because prerendered markup carries React style attributes
 # (progress bar widths, mascot size) and React 19 hoists the mascot's <style>; scripts never
 # get 'unsafe-inline'. frame-ancestors 'none' matches X-Frame-Options: DENY.

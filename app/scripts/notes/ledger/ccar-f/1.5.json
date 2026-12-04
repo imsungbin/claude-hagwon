@@ -1,0 +1,228 @@
+{
+  "examCode": "CCAR-F",
+  "taskId": "1.5",
+  "facts": [
+    {
+      "id": "f1",
+      "claim": "PreToolUse fires when a tool is about to be called and PostToolUse when a tool has returned a result.",
+      "url": "https://code.claude.com/docs/en/agent-sdk/hooks.md",
+      "checked": "2026-12-05",
+      "point": 0
+    },
+    {
+      "id": "f2",
+      "claim": "PreToolUse can block or modify a tool call request.",
+      "url": "https://code.claude.com/docs/en/agent-sdk/hooks.md",
+      "checked": "2026-12-05",
+      "point": 1
+    },
+    {
+      "id": "f3",
+      "claim": "PreToolUse hooks return permissionDecision (allow, deny, ask, defer), permissionDecisionReason and updatedInput.",
+      "url": "https://code.claude.com/docs/en/agent-sdk/hooks.md",
+      "checked": "2026-12-05",
+      "point": 1
+    },
+    {
+      "id": "f4",
+      "claim": "A PostToolUse hook can append information to the tool result with additionalContext, or replace the output Claude sees with updatedToolOutput.",
+      "url": "https://code.claude.com/docs/en/agent-sdk/hooks.md",
+      "checked": "2026-12-05",
+      "point": 0
+    },
+    {
+      "id": "f5",
+      "claim": "updatedToolOutput works for built-in and MCP tools, so a PostToolUse hook can transform MCP tool results before the model reads them.",
+      "url": "https://code.claude.com/docs/en/agent-sdk/hooks.md",
+      "checked": "2026-12-05",
+      "point": 3
+    },
+    {
+      "id": "f6",
+      "claim": "MCP server tools appear as regular tools in tool events, so hooks can match them like any other tool name.",
+      "url": "https://code.claude.com/docs/en/hooks.md",
+      "checked": "2026-12-05",
+      "point": 3
+    },
+    {
+      "id": "f7",
+      "claim": "A matcher filters which tools a hook runs for; hooks without a matcher run for every event of that type.",
+      "url": "https://code.claude.com/docs/en/agent-sdk/hooks.md",
+      "checked": "2026-12-05",
+      "point": 3
+    },
+    {
+      "id": "f8",
+      "claim": "updatedToolOutput only changes what Claude sees; the tool has already run and its side effects have taken effect.",
+      "url": "https://code.claude.com/docs/en/hooks.md",
+      "checked": "2026-12-05",
+      "point": 0
+    },
+    {
+      "id": "f9",
+      "claim": "To prevent or modify a tool call before it runs, a PreToolUse hook is needed, not PostToolUse.",
+      "url": "https://code.claude.com/docs/en/hooks.md",
+      "checked": "2026-12-05",
+      "point": 4
+    },
+    {
+      "id": "f10",
+      "claim": "A replacement value that does not match a built-in tool's output shape may be ignored, so Claude can get the original result.",
+      "url": "https://code.claude.com/docs/en/hooks.md",
+      "checked": "2026-12-05",
+      "point": 3
+    },
+    {
+      "id": "f11",
+      "claim": "Hooks give deterministic control so certain actions always happen instead of depending on the LLM choosing to run them.",
+      "url": "https://code.claude.com/docs/en/hooks-guide.md",
+      "checked": "2026-12-05",
+      "point": 2
+    },
+    {
+      "id": "f12",
+      "claim": "For judgment calls rather than deterministic rules, prompt-based hooks use a Claude model to decide.",
+      "url": "https://code.claude.com/docs/en/hooks-guide.md",
+      "checked": "2026-12-05",
+      "point": 2
+    },
+    {
+      "id": "f13",
+      "claim": "A hook deny stops the tool call and the permissionDecisionReason tells the model why.",
+      "url": "https://code.claude.com/docs/en/agent-sdk/hooks.md",
+      "checked": "2026-12-05",
+      "point": 4
+    },
+    {
+      "id": "f14",
+      "claim": "A PreToolUse hook can rewrite tool input before the call runs, for example prepending a sandbox path to a file path.",
+      "url": "https://code.claude.com/docs/en/agent-sdk/hooks.md",
+      "checked": "2026-12-05",
+      "point": 1
+    },
+    {
+      "id": "f15",
+      "claim": "A hook's allow does not bypass deny rules: deny rules still deny the call even when a hook returned allow.",
+      "url": "https://code.claude.com/docs/en/agent-sdk/permissions.md",
+      "checked": "2026-12-05",
+      "point": 4
+    },
+    {
+      "id": "f16",
+      "claim": "A hook allow also does not skip ask rules; both deny-rule and ask-rule steps are evaluated regardless of the hook result.",
+      "url": "https://code.claude.com/docs/en/agent-sdk/permissions.md",
+      "checked": "2026-12-05",
+      "point": 4
+    },
+    {
+      "id": "f17",
+      "claim": "Only deny is final among PreToolUse decisions: deny takes priority over defer, ask and allow.",
+      "url": "https://code.claude.com/docs/en/agent-sdk/hooks.md",
+      "checked": "2026-12-05",
+      "point": 4
+    },
+    {
+      "id": "f18",
+      "claim": "If a PreToolUse callback throws, the call goes on to the normal permission flow unless on_failure is set to block.",
+      "url": "https://code.claude.com/docs/en/agent-sdk/hooks.md",
+      "checked": "2026-12-05",
+      "point": 5
+    },
+    {
+      "id": "f19",
+      "claim": "With onFailure block, a callback that returns nothing blocks the action; a guard should let errors propagate rather than catch them and return an empty object.",
+      "url": "https://code.claude.com/docs/en/agent-sdk/hooks.md",
+      "checked": "2026-12-05",
+      "point": 5
+    },
+    {
+      "id": "f20",
+      "claim": "When PreToolUse returns an empty object it makes no decision, and the normal permission flow applies.",
+      "url": "https://code.claude.com/docs/en/agent-sdk/hooks.md",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f21",
+      "claim": "A PostToolUse timeout leaves Claude reading the original output with no failure feedback.",
+      "url": "https://code.claude.com/docs/en/agent-sdk/hooks.md",
+      "checked": "2026-12-05",
+      "point": 0
+    },
+    {
+      "id": "f22",
+      "claim": "When a subagent calls a tool, the same configured PreToolUse and PostToolUse hooks fire as in the main conversation.",
+      "url": "https://code.claude.com/docs/en/hooks.md",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f23",
+      "claim": "Rewrites of a tool input returned by several PreToolUse hooks are not merged, and which rewrite the tool runs with is not guaranteed.",
+      "url": "https://code.claude.com/docs/en/hooks-guide.md",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f24",
+      "claim": "The exam guide states that PostToolUse hooks should be implemented to normalize heterogeneous data formats (Unix timestamps, ISO 8601, numeric status codes) from different MCP tools before the agent processes them.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 3
+    },
+    {
+      "id": "f25",
+      "claim": "The exam guide states that tool call interception hooks should block policy-violating actions (for example refunds exceeding $500) and redirect to alternative workflows such as human escalation.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 4
+    },
+    {
+      "id": "f26",
+      "claim": "The exam guide states hook patterns such as PostToolUse that intercept tool results for transformation before the model processes them.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 0
+    },
+    {
+      "id": "f27",
+      "claim": "The exam guide states hook patterns that intercept outgoing tool calls to enforce compliance rules, such as blocking refunds above a threshold.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 1
+    },
+    {
+      "id": "f28",
+      "claim": "The exam guide contrasts hooks for deterministic guarantees with prompt instructions for probabilistic compliance.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 2
+    },
+    {
+      "id": "f29",
+      "claim": "The exam guide states choosing hooks over prompt-based enforcement when business rules require guaranteed compliance.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 5
+    }
+  ],
+  "reading": [
+    {
+      "url": "https://code.claude.com/docs/en/agent-sdk/hooks.md",
+      "title": "Intercept and control agent behavior with hooks (SDK)",
+      "why": "Events, matchers, decisions and failure behaviour for Agent SDK hooks."
+    },
+    {
+      "url": "https://code.claude.com/docs/en/hooks.md",
+      "title": "Hooks reference",
+      "why": "Exact decision-control fields and what PostToolUse output replacement does and does not do."
+    },
+    {
+      "url": "https://code.claude.com/docs/en/agent-sdk/permissions.md",
+      "title": "Configure permissions (SDK)",
+      "why": "Where a hook decision sits among deny, ask, mode and allow rules."
+    },
+    {
+      "url": "https://code.claude.com/docs/en/hooks-guide.md",
+      "title": "Automate workflows with hooks",
+      "why": "Why hooks are the deterministic option compared with instructions."
+    }
+  ]
+}

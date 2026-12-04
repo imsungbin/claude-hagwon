@@ -1,0 +1,219 @@
+{
+  "examCode": "CCAO-F",
+  "taskId": "2.4",
+  "facts": [
+    {
+      "id": "f1",
+      "claim": "An artifact is something Claude makes that the user would put in front of someone, such as a design, deck, document, dashboard or small interactive tool, and it opens beside the conversation.",
+      "url": "https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f2",
+      "claim": "Claude creates an artifact when the content is significant and self-contained, typically over 15 lines.",
+      "url": "https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f3",
+      "claim": "Another criterion is that the content is something the user is likely to edit, iterate on or reuse outside the conversation.",
+      "url": "https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f4",
+      "claim": "A further criterion is that the content is likely to be referred back to or used later.",
+      "url": "https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f5",
+      "claim": "An artifact is meant for something that stands alone and will be edited, reused or shared, rather than read once.",
+      "url": "https://academy.claude.com/courses/claude-101/creating-with-artifacts",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f6",
+      "claim": "Asking for the deliverable rather than just the content determines whether the result is a chat reply or an artifact.",
+      "url": "https://academy.claude.com/courses/claude-101/creating-with-artifacts",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f7",
+      "claim": "An artifact differs from file creation: an artifact opens and updates in Claude and is shared by link, while file creation gives a downloadable file for other apps.",
+      "url": "https://academy.claude.com/courses/claude-101/creating-with-artifacts",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f8",
+      "claim": "Claude can execute code to create files in a conversation.",
+      "url": "https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f9",
+      "claim": "File creation produces Excel, PowerPoint, Word and PDF files.",
+      "url": "https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f10",
+      "claim": "Claude can build Excel models with working formulas and run analyses on uploaded data.",
+      "url": "https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f11",
+      "claim": "Claude can write Python scripts for data analysis.",
+      "url": "https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f12",
+      "claim": "Users may need to review and refine file outputs to meet exact requirements.",
+      "url": "https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f13",
+      "claim": "Claude can take in and output many file types, including PDF and CSV.",
+      "url": "https://academy.claude.com/courses/claude-101/your-first-conversation-with-claude",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f14",
+      "claim": "Brittle arithmetic is a characteristic steerability failure.",
+      "url": "https://academy.claude.com/courses/ai-capabilities-and-limitations/steerability",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f15",
+      "claim": "Code execution is among the product features that exist to keep intent from diluting where numerical precision is needed.",
+      "url": "https://academy.claude.com/courses/ai-capabilities-and-limitations/steerability",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f16",
+      "claim": "One fix named for diagnosed failures is to offload to code execution.",
+      "url": "https://academy.claude.com/courses/ai-capabilities-and-limitations/when-properties-collide",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f17",
+      "claim": "Claude's file creation for Excel, Word, PowerPoint and PDF is powered by Skills.",
+      "url": "https://academy.claude.com/courses/claude-101/working-with-skills",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f18",
+      "claim": "Anthropic's document Skills are invoked automatically when relevant.",
+      "url": "https://academy.claude.com/courses/claude-101/working-with-skills",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f19",
+      "claim": "Skills are folders of instructions, scripts and resources that Claude loads dynamically for specialized tasks.",
+      "url": "https://support.claude.com/en/articles/12512176-what-are-skills",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f20",
+      "claim": "Custom Skills can apply brand style guidelines to documents and presentations.",
+      "url": "https://support.claude.com/en/articles/12512176-what-are-skills",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f21",
+      "claim": "Skills require code execution to be enabled.",
+      "url": "https://support.claude.com/en/articles/12512176-what-are-skills",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f22",
+      "claim": "Custom visuals are inline and ephemeral by default, not saved separately.",
+      "url": "https://support.claude.com/en/articles/13979539-custom-visuals-in-chat-and-cowork",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f23",
+      "claim": "Artifacts are persistent and shareable from the start, unlike custom visuals.",
+      "url": "https://support.claude.com/en/articles/13979539-custom-visuals-in-chat-and-cowork",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f24",
+      "claim": "Documents made as artifacts export to Word, PDF, Markdown and Google Docs; decks export to PowerPoint and PDF.",
+      "url": "https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f25",
+      "claim": "Artifacts need code execution and file creation turned on in settings.",
+      "url": "https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f26",
+      "claim": "Charts embedded in a doc do not refresh on their own and must be re-pulled on request.",
+      "url": "https://academy.claude.com/courses/claude-101/creating-with-artifacts",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f27",
+      "claim": "Claude can adapt one piece of content to the format and tone of different channels.",
+      "url": "https://academy.claude.com/use-cases/adapt-content-across-platforms",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f28",
+      "claim": "Output format and constraints should be stated explicitly.",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f29",
+      "claim": "Tone is changed by describing it in plain language or giving a sample of the style wanted.",
+      "url": "https://academy.claude.com/courses/claude-101/getting-better-results",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f30",
+      "claim": "The user integrates their own judgment, deciding what to keep, modify or discard, and takes responsibility for the final output.",
+      "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations/the-description-discernment-loop",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f31",
+      "claim": "The exam guide lists the output choices for this task: inline responses, artifacts, structured data, code-executed results for computation that must be exact, and Skill-produced documents.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+      "checked": "2026-12-05"
+    }
+  ],
+  "reading": [
+    {
+      "url": "https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them",
+      "title": "What are artifacts and how do I use them?",
+      "why": "What an artifact is, when Claude makes one, templates and export."
+    },
+    {
+      "url": "https://academy.claude.com/courses/claude-101/creating-with-artifacts",
+      "title": "Creating with artifacts",
+      "why": "Artifact versus file creation, and how to ask for the deliverable."
+    },
+    {
+      "url": "https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude",
+      "title": "Create and edit files with Claude",
+      "why": "Excel, Word, PowerPoint, PDF via code execution."
+    },
+    {
+      "url": "https://academy.claude.com/courses/claude-101/working-with-skills",
+      "title": "Working with skills",
+      "why": "Skills power document creation; Projects store knowledge."
+    },
+    {
+      "url": "https://support.claude.com/en/articles/13979539-custom-visuals-in-chat-and-cowork",
+      "title": "Custom visuals in chat and Cowork",
+      "why": "Inline visuals versus persistent artifacts."
+    }
+  ]
+}

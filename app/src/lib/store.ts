@@ -1,5 +1,5 @@
 import { useSyncExternalStore } from 'react'
-import { fullKey, readVersionedOrReset, writeVersioned, type VersionedSpec } from './storage'
+import { fullKey, readVersioned, readVersionedOrReset, writeVersioned, type VersionedSpec } from './storage'
 
 /**
  * Minimal external store. React reads it through `useStore`, which uses
@@ -44,6 +44,14 @@ export interface PersistentStoreSpec<T> extends VersionedSpec<T> {
 export interface PersistentStore<T> extends Store<T> {
   /** The storage contract (key, version, validate, migrate), e.g. for checking an import. */
   readonly spec: PersistentStoreSpec<T>
+  /**
+   * Read-modify-write against storage: re-read the key (another tab may have written it since
+   * this tab's last storage event), apply `fn`, write the result. For values more than one tab
+   * may add to, so an update never starts from this tab's stale copy.
+   */
+  update(fn: (fresh: T) => T): void
+  /** The value in storage right now, without changing this store or notifying anyone. */
+  read(): T
 }
 
 /**
@@ -107,6 +115,23 @@ export function createPersistentStore<T>(spec: PersistentStoreSpec<T>): Persiste
     reload() {
       load()
       emit()
+    },
+    update(fn) {
+      if (typeof window === 'undefined') {
+        this.set(fn)
+        return
+      }
+      const before = JSON.stringify(value)
+      load()
+      const v = fn(value)
+      if (!Object.is(v, value)) {
+        value = v
+        writeVersioned(spec.key, spec.version, v)
+      }
+      if (JSON.stringify(value) !== before) emit()
+    },
+    read() {
+      return typeof window === 'undefined' ? value : readVersioned(spec.key, spec)
     },
   }
 }

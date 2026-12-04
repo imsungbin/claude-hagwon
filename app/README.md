@@ -38,6 +38,8 @@ pnpm serve               # serve dist/client exactly like Cloudflare Pages (_red
 | `pnpm typecheck` | Compiles the i18n messages, then runs `tsc --noEmit` (app, unit tests, e2e) |
 | `pnpm test` | Vitest unit tests (`src/**/*.test.ts`, Node environment) |
 | `node app/scripts/validate-content.ts` (from the repo root) | Every question bank file against the content contract |
+| `node app/scripts/notes/validate-notes.ts` (from the repo root) | Every concept note against the note format and its fact ledger (see `scripts/notes/README.md`) |
+| `node app/scripts/notes/publish-ledger.ts --check` (from the repo root) | The committed ledgers and `tasks.json` carry no source quotes or exam-guide bullets; with the local `research/` folder present, also that they match it |
 | `pnpm audit` | Known vulnerabilities in dependencies |
 | `pnpm test:e2e` | Playwright smoke tests against the production build (run `pnpm build` first) |
 
@@ -81,10 +83,11 @@ The live site is https://imsungbin.github.io/claude-hagwon/. `.github/workflows/
 The question bank is JSON under `src/content/<exam>/questions.*.json`. Its contract is `src/data/types.ts`. Exam definitions are in `src/data/exams/`. All commands run from the repo root.
 
 1. **Import**: one importer per exam parses openly licensed community repos (as text, never executed) into `questions.<slug>.json`.
-   - CCAR-F: `node app/scripts/import-ccar-f/main.ts --src <dir with cloned source repos>`.
+   - CCAR-F: `node app/scripts/import-ccar-f/main.ts --src <dir with cloned source repos>`. Hand edits to English text live in `scripts/import-ccar-f/data/review.json`. `--compare` writes nothing and lists every question whose English text, key or `refs` differ from the committed bank, so run it after refreshing a source.
    - CCAO-F: `node app/scripts/import-ccao-f/fetch.ts --dest <dir>` downloads the pinned source files, then `node app/scripts/import-ccao-f/main.ts --src <dir>` builds the bank. Per-item domain and task mapping, status and fact-check edits live in `scripts/import-ccao-f/data/review.json`. Re-importing drops the `ko` fields, so run the merge (step 3) again afterwards.
+   - **Hand edits** (both exams): `data/review.json` is keyed `<slug>:<originalId>` and applied by `scripts/lib/review-patch.ts`. Fields: `edits` (`[{field, from, to}]`, exact text that must occur once in the source), `rationales` (`{optionId: text}`, only where the source has none), `refs` (up to 3 `{url, title}` official links), and whole-text `stem`, `options`, `explanation`, `optionRationales`, `correctOptionIds`. A patch that no longer applies, or names an item the import does not produce, fails the import and nothing is written. Never edit English text only in the bank files, and list each edited question in `SOURCES.md` (the licences require a modification notice).
 2. **Translate**: `node app/scripts/i18n-chunks.ts --exam <ccar-f|ccao-f> --chunks N --emit all` writes English work chunks to `src/content/<exam>/i18n/work/`. `--exam` defaults to `ccar-f`. Translators write Korean overlays to `i18n/ko/chunk-<k>.json`, following `i18n/glossary.md`.
-3. **Merge**: `node app/scripts/merge-translations.ts --exam <ccar-f|ccao-f>` validates the overlays and folds them in as `ko` fields. `--check` reports coverage and writes nothing. Overlays may also correct `domainId` and `taskId`.
+3. **Merge**: `node app/scripts/merge-translations.ts --exam <ccar-f|ccao-f>` validates the overlays and folds them in as `ko` fields. `--check` reports coverage and writes nothing. Overlays may also correct `domainId` and `taskId`, and set `review.status` (they carry Korean text, status and domain/task, never English). A question with `optionRationales` needs a Korean rationale for every option in its overlay, so add the Korean next to any English rationale you add.
 4. **Validate**: `node app/scripts/validate-content.ts` (also run by CI).
 5. **Refresh counts**: the home page uses precounted bank stats. After changing the bank, run `UPDATE_BANK_STATS=1 pnpm test src/bank/stats.test.ts` to rewrite `src/bank/stats.generated.ts`. A plain `pnpm test` fails while they are stale.
 

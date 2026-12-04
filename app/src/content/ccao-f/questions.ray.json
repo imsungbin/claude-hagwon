@@ -1911,8 +1911,8 @@
       "C"
     ],
     "explanation": {
-      "en": "The task requires current, multi-source investigation with auditable citations, which points to Research. Sonnet is a defensible balanced tier for most professional synthesis, subject to actual product availability and evaluation results.",
-      "ko": "최신 정보를 여러 출처에서 조사하고 감사 가능한 인용을 달아야 하므로 Research가 맞아요. 대부분의 업무용 종합에는 균형 잡힌 tier인 Sonnet이 타당하지만, 실제 제공 여부와 평가 결과에 따라 달라질 수 있어요."
+      "en": "The task requires current, multi-source investigation with auditable citations, which points to Research. Research runs on Claude Opus 5.5 (falling back to Opus 4.8) no matter which model is selected for the chat, so the model tier named in the option does not change how Research runs.",
+      "ko": "최신 정보를 여러 출처에서 조사하고 감사 가능한 인용을 달아야 하므로 Research가 맞아요. Research는 대화에서 어떤 모델을 골랐든 Claude Opus 5.5로 실행되고, 필요하면 Opus 4.8로 넘어가요. 그래서 보기에 적힌 모델 tier는 Research의 동작을 바꾸지 않아요."
     },
     "source": {
       "name": "raybeecham/claude-certified-associate-foundations",

@@ -6,6 +6,10 @@ None of these repositories is affiliated with Anthropic, and neither is this app
 
 Imported 2026-12-02 with `app/scripts/import-ccar-f/main.ts`. Validate with `node app/scripts/validate-content.ts`.
 
+## Edits after import
+
+Explanations, option rationales and, in a few listed cases, stems, options or answer keys were edited after import so that they match current Claude documentation. We also add up to three official documentation links (`refs`) and option rationales the source did not have. Every such edit is kept in `app/scripts/import-ccar-f/data/review.json` and re-applied by the importer, so the bank can be rebuilt from the sources plus that file; an edit that no longer applies makes the import fail. The edits are changes to the sources' text for the purposes of their licences, and the affected question ids are listed in each source's section below. Korean text, review status and domain or task corrections are kept in `i18n/ko/chunk-1…4.json`.
+
 ## utk: utkarsh1agarwal/claude-architect-exam-guide
 
 - Repository: https://github.com/utkarsh1agarwal/claude-architect-exam-guide
@@ -20,6 +24,9 @@ Imported 2026-12-02 with `app/scripts/import-ccar-f/main.ts`. Validate with `nod
     - `ccar-f-utk-0255`: the source keyed B ("hooks run in a defined order; reorder them"). Claude Code runs all hooks matching an event in parallel (https://code.claude.com/docs/en/hooks), so we changed the key to A (combine both steps into one hook script) and rewrote the explanation.
     - `ccar-f-utk-0179`: option B referred to other options by letter ("Both B and C are acceptable…"), which breaks when options are shuffled; it now names their content. The explanation's reference to "B" was reworded the same way.
     - `ccar-f-utk-0229`: the explanation referred to "Q41" of the source exam; it now describes the point instead.
+    - `ccar-f-utk-0256`: the explanation named the skill's blocking field `disallowedTools`; it is `disallowed-tools` (https://code.claude.com/docs/en/skills.md). The key is unchanged.
+    - `ccar-f-utk-0028` and `ccar-f-utk-0076`: added a sentence that the current docs call the subagent tool Agent (Task is an alias) and treat `allowedTools` as an auto-approve list. The key is unchanged (it follows the exam guide).
+    - `ccar-f-utk-0044` and `ccar-f-utk-0112`: the explanation said vague "be conservative" instructions do not work; the current docs say a recent model may follow them and report less (precision tends to rise, recall can fall) (https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5). The key is unchanged.
     - `ccar-f-utk-0346`: the stem put the token in an `auth_token` field, which `.mcp.json` does not define and where `${VAR}` is not expanded; it now uses `headers` (expansion works in command, args, env, url and headers, https://code.claude.com/docs/en/mcp). The key is unchanged.
 
 ## avi: avidevelops/claude-architect-exam-prep
@@ -38,6 +45,7 @@ Imported 2026-12-02 with `app/scripts/import-ccar-f/main.ts`. Validate with `nod
   - Any Korean translation added later goes in a `ko` field and counts as a further change.
   - The question wording is unchanged.
   - Q3 is marked `needs-fix` because the README keys A and the contrib JSON keys D.
+  - Explanations and rationales may be edited later for accuracy, and documentation links added, as described under "Edits after import". We list each affected question here when we do; none so far.
 
 ## ham: hamzafarooq/claude-certified-architect
 
@@ -53,7 +61,9 @@ Imported 2026-12-02 with `app/scripts/import-ccar-f/main.ts`. Validate with `nod
 - Changes made: we reformatted the questions into JSON. We converted the inline HTML to the Markdown subset used across the bank (`<code>` → backticks, `<strong>` → `**`) and decoded HTML entities. The wording is unchanged except for the fact-check edits listed below. We marked 3 quick-quiz items `needs-fix` because their answer keys look wrong; `review.notes` explains each one.
   - Fact-check edits (2026-12-02):
     - `ccar-f-ham-0055`: the keyed option and the explanation configured a skill with `fork_session`, which is an Agent SDK session option. Skills isolate with `context: fork` in their frontmatter (https://code.claude.com/docs/en/skills#run-skills-in-a-subagent), so we reworded option B and the explanation to use it. The key is unchanged.
-    - `ccar-f-ham-0056`: the explanation gave the import syntax as `@import path/to/file.md`; it is `@path/to/file.md` (https://code.claude.com/docs/en/memory#import-additional-files).
+    - `ccar-f-ham-0056`: the explanation gave the import syntax as `@import path/to/file.md`; it is `@path/to/file.md` (https://code.claude.com/docs/en/memory#import-additional-files). Also corrected the claim that imports load only when relevant: imported files load with the importing CLAUDE.md and do not reduce context cost.
+    - `ccar-f-ham-0005`: added the same Agent / `allowedTools` sentence as utk-0028. The key is unchanged.
+    - `ccar-f-ham-0026`: the explanation said "high-confidence" instructions do not change what is flagged; it now says a recent model may report less (precision up, recall down) and that criteria still decide what to report. The key is unchanged.
 
 ## aid: AidenHiew/ccar-f-claude-architect-mock-exams
 
@@ -71,6 +81,12 @@ Imported 2026-12-02 with `app/scripts/import-ccar-f/main.ts`. Validate with `nod
   - `ccar-f-aid-0361`: the explanation now lists every model on which forced `tool_choice` returns 400 (https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools#forcing-tool-use).
   - `ccar-f-aid-0362`: the explanation's list of fields with `${VAR}` expansion now includes `command` (https://code.claude.com/docs/en/mcp).
   - `ccar-f-aid-0375`: the explanation said plan mode sends every file-edit and shell-write tool to approval regardless of allow rules; only file edits do, so it now says that (https://code.claude.com/docs/en/agent-sdk/permissions).
+  - `ccar-f-aid-0106` and `ccar-f-aid-0370`: the explanations said Claude Code does not read AGENTS.md; it reads it by default only when there is no CLAUDE.md on the path (https://code.claude.com/docs/en/memory.md). The keys are unchanged.
+  - `ccar-f-aid-0369`: the explanation now says imports organise a file but do not reduce its context cost. The key is unchanged.
+  - `ccar-f-aid-0076`: added that the current docs describe `argument-hint` as an autocomplete hint, and corrected the rationale that said `allowed-tools` restricts tools (it pre-approves them). The key is unchanged (it follows the exam guide).
+  - `ccar-f-aid-0220` and `ccar-f-aid-0469`: added the same Agent / `allowedTools` sentence as utk-0028. The keys are unchanged.
+  - `ccar-f-aid-0355`: the explanation said PostToolUse can only inject context; it can also replace the output Claude sees (https://code.claude.com/docs/en/agent-sdk/hooks.md). The key is unchanged.
+  - `ccar-f-aid-0378`: added that `--bare` also skips CLAUDE.md and auto memory (https://code.claude.com/docs/en/headless.md). The key is unchanged.
   - `ccar-f-aid-0390`: option B and the explanation said batch results stay downloadable for 29 days after the batch ends; it is 29 days after the batch is created (https://platform.claude.com/docs/en/build-with-claude/batch-processing). The key is unchanged.
 
 ## How duplicates were found

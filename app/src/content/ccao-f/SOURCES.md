@@ -32,6 +32,13 @@ Fact-check edits made during that pass (recorded in `app/scripts/import-ccao-f/d
 - evg Question 6: dropped the "(>20k token)" figure from the stem. The 12/7 guide does not test recall of published figures.
 - evg Question 9: "Artifacts display content but don't compute" overstated the limitation, because artifacts can draw charts with code. We reworded it and now cite the Help Center article on file creation (https://support.claude.com/en/articles/12111783) instead of the API tool doc.
 
+Accuracy edits made later (2026-12-05, also in `data/review.json`, applied by the importer; keys unchanged). Explanations and option rationales may be edited for accuracy and documentation links (`refs`) added in this way, and each affected item is listed here:
+
+- chi sequencing #4: removed "the documented troubleshooting order", for which we found no documentation; the explanation now calls it the order that fits the failure.
+- ray practice-exam-03 #32: removed the claim that Sonnet is a defensible tier for Research; Research runs on Claude Opus 5.5 whichever model the chat uses (https://support.claude.com/en/articles/11088861-use-research-on-claude).
+- fou ao7-08: added that models where thinking is always on have no thinking toggle and a lower effort level is the control (https://support.claude.com/en/articles/8664678).
+- fou ao5-04: added that the account-wide setting is called Instructions, and that the old Use style menu is deprecated in the AI Fluency course (https://academy.claude.com/courses/claude-101/introduction-to-projects).
+
 The import pass gave these reasons for `needs-fix`:
 
 - **Out of scope for the 12/7 guide.** The guide says items "do not require recall of published figures such as pricing, context-window sizes, or rate limits". It also no longer names models in its tasks and targets business users rather than developers. Items whose answer turns on such recall, on model or version trivia, or on API and developer internals are marked `needs-fix`.
@@ -108,6 +115,7 @@ The import pass gave these reasons for `needs-fix`:
     - mock-exam-60 #7 (fact-check edit): the freeze option's rationale said "no such edit-lock exists in the product — so it fails twice over". Shared Projects do have view-only and can-edit permissions, so we removed that clause. The key is unchanged.
     - mock-exam-60 #43: one distractor's rationale gave a figure ("works for 85% of cases") from a different item. It now says "works for the simple cases".
     - mock-exam-60 #44: the source said two options "offer anonymisation as the fix", but only one does. The rationale is now attached to that option only.
+    - sequencing #4: see "Accuracy edits made later" above: one explanation phrase removed as unsupported.
     - frameworks #1 and #27: in the source, a letter-relabelling slip turned "one of the 4Ds" into "a *different* B" and "A statement" into "B statement". We restored the intended words.
   - Any Korean translation added later goes in a `ko` field and counts as a further change.
 

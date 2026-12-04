@@ -1327,10 +1327,10 @@
       "C": "프런트매터에 allowed-tools를 추가해, 번호가 주어질 때까지 스킬이 Read만 쓰게 제한한다",
       "D": "스킬 프런트매터에 context: fork를 설정해 격리된 별도 서브에이전트에서 실행되게 한다"
     },
-    "explanation": "SKILL.md 프런트매터의 argument-hint는 필수 매개변수 없이 스킬을 호출했을 때 개발자에게 그 값을 입력하라고 안내해요. 바로 이런 필요를 위한 내장 설정이에요.",
+    "explanation": "SKILL.md 프런트매터의 argument-hint는 필수 매개변수 없이 스킬을 호출했을 때 개발자에게 그 값을 입력하라고 안내해요. 바로 이런 필요를 위한 내장 설정이에요. 현재 Claude Code 문서는 argument-hint를 자동 완성 중에 기대하는 인자를 보여 주는 힌트로 설명해요. 스킬 이름 뒤에 입력한 내용은 $ARGUMENTS로 전달돼요.",
     "optionRationales": {
       "B": "같은 지시를 더 크게 말하는 것뿐이에요. 이미 비율을 바꾸지 못했어요.",
-      "C": "allowed-tools는 스킬이 쓸 수 있는 도구를 제한해요. 인자에 대한 조건은 없고, 빠진 인자를 요청할 수도 없어요.",
+      "C": "allowed-tools는 나열한 도구를 미리 승인해 둬요. 인자에 대한 조건은 없고, 빠진 인자를 요청할 수도 없어요.",
       "D": "context: fork는 스킬의 출력을 메인 대화와 격리해요. 빠진 인자와는 관계없어요."
     },
     "review": {
@@ -1871,7 +1871,7 @@
       "C": "Claude Code가 실행 시 읽는 CLAUDE.md로 AGENTS.md의 이름을 바꾼다",
       "D": "paths를 **/*로 설정한 .claude/rules/agents.md 파일에 복사한다"
     },
-    "explanation": "Claude Code는 AGENTS.md를 읽지 않아요. CLAUDE.md의 @ import는 파일을 있는 그대로 가져와요. 원본은 하나이고 복사할 것도 없으며, CLAUDE.md의 나머지처럼 세션마다 로드돼요.",
+    "explanation": "Claude Code는 CLAUDE.md가 없을 때만 AGENTS.md를 읽는데, 이 저장소에는 루트 CLAUDE.md가 이미 있어요. CLAUDE.md의 @ import는 파일을 있는 그대로 가져와요. 원본은 하나이고 복사할 것도 없으며, CLAUDE.md의 나머지처럼 세션마다 로드돼요.",
     "optionRationales": {
       "B": "오늘은 통하지만, 플랫폼팀이 AGENTS.md를 수정할 때마다 사본이 어긋나요.",
       "C": "Claude Code는 고쳐지지만 AGENTS.md를 읽는 도구 2개가 깨져요.",
@@ -3881,7 +3881,7 @@
       "C": "allowedTools에 \"Task\"를 추가하고, 한 응답에서 Task 호출 4개를 내보낸다",
       "D": "allowedTools는 그대로 두고, 코디네이터에게 검색 도구 4개를 더 준다"
     },
-    "explanation": "두 가지 사실이 답을 정해요. 코디네이터는 allowedTools에 \"Task\"가 있어야만 서브에이전트를 띄울 수 있어요. 서브에이전트는 코디네이터가 턴마다 하나씩이 아니라 한 응답에서 여러 Task 호출을 내보낼 때 병렬로 실행돼요.",
+    "explanation": "두 가지 사실이 답을 정해요. 코디네이터는 allowedTools에 \"Task\"가 있어야만 서브에이전트를 띄울 수 있어요. 서브에이전트는 코디네이터가 턴마다 하나씩이 아니라 한 응답에서 여러 Task 호출을 내보낼 때 병렬로 실행돼요. 현재 문서는 이 도구를 Agent라고 부르고(Task는 별칭으로 계속 동작해요) allowedTools를 자동 승인 목록으로 설명해요. 그래서 목록에 없는 도구도 계속 쓸 수 있어요. 에이전트가 서브에이전트를 띄우지 못하게 하는 건 그 에이전트의 tools 목록에서 Agent를 빼는 쪽이에요.",
     "optionRationales": {
       "A": "이제 코디네이터가 서브에이전트를 띄울 수 있지만, 턴마다 하나씩이면 검색 4개가 차례로 실행돼요.",
       "B": "병렬로 내보내는 건 맞지만, allowedTools에 \"Task\"가 없으면 코디네이터는 아예 호출할 수 없어요.",

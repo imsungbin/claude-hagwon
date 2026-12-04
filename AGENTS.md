@@ -16,6 +16,7 @@ Anthropic Claude 인증(CCAR-F Architect, CCAO-F Associate) 준비용 비공식 
 | 주제 | 기준 문서 |
 | --- | --- |
 | 제품 방향, 사용자, 문체 | [`PRODUCT.md`](PRODUCT.md) |
+| 한국어 문장 (해설, 보기 설명, 개념 노트) | [`app/docs/writing-ko.md`](app/docs/writing-ko.md) |
 | 비주얼 시스템, 컴포넌트, 마스코트 | [`DESIGN.md`](DESIGN.md) |
 | 앱 실행, 테스트, 빌드, 배포, 문제은행 파이프라인 | [`app/README.md`](app/README.md) |
 | 엔진, 라우트, 저장소, i18n | [`app/docs/engine.md`](app/docs/engine.md) |

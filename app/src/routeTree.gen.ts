@@ -19,6 +19,8 @@ import { Route as ExamSessionRouteImport } from './routes/exam/session'
 import { Route as StudyIndexRouteImport } from './routes/study/index'
 import { Route as StudySessionRouteImport } from './routes/study/session'
 import { Route as ExamResultAttemptIdRouteImport } from './routes/exam/result.$attemptId'
+import { Route as StudyNotesIndexRouteImport } from './routes/study/notes/index'
+import { Route as StudyNotesExamTaskRouteImport } from './routes/study/notes/$exam.$task'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -70,6 +72,16 @@ const ExamResultAttemptIdRoute = ExamResultAttemptIdRouteImport.update({
   path: '/exam/result/$attemptId',
   getParentRoute: () => rootRouteImport,
 } as any)
+const StudyNotesIndexRoute = StudyNotesIndexRouteImport.update({
+  id: '/study/notes/',
+  path: '/study/notes/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StudyNotesExamTaskRoute = StudyNotesExamTaskRouteImport.update({
+  id: '/study/notes/$exam/$task',
+  path: '/study/notes/$exam/$task',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -82,6 +94,8 @@ export interface FileRoutesByFullPath {
   '/exam/': typeof ExamIndexRoute
   '/study/': typeof StudyIndexRoute
   '/exam/result/$attemptId': typeof ExamResultAttemptIdRoute
+  '/study/notes/': typeof StudyNotesIndexRoute
+  '/study/notes/$exam/$task': typeof StudyNotesExamTaskRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -94,6 +108,8 @@ export interface FileRoutesByTo {
   '/exam': typeof ExamIndexRoute
   '/study': typeof StudyIndexRoute
   '/exam/result/$attemptId': typeof ExamResultAttemptIdRoute
+  '/study/notes': typeof StudyNotesIndexRoute
+  '/study/notes/$exam/$task': typeof StudyNotesExamTaskRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -107,6 +123,8 @@ export interface FileRoutesById {
   '/exam/': typeof ExamIndexRoute
   '/study/': typeof StudyIndexRoute
   '/exam/result/$attemptId': typeof ExamResultAttemptIdRoute
+  '/study/notes/': typeof StudyNotesIndexRoute
+  '/study/notes/$exam/$task': typeof StudyNotesExamTaskRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -121,6 +139,8 @@ export interface FileRouteTypes {
     | '/exam/'
     | '/study/'
     | '/exam/result/$attemptId'
+    | '/study/notes/'
+    | '/study/notes/$exam/$task'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -133,6 +153,8 @@ export interface FileRouteTypes {
     | '/exam'
     | '/study'
     | '/exam/result/$attemptId'
+    | '/study/notes'
+    | '/study/notes/$exam/$task'
   id:
     | '__root__'
     | '/'
@@ -145,6 +167,8 @@ export interface FileRouteTypes {
     | '/exam/'
     | '/study/'
     | '/exam/result/$attemptId'
+    | '/study/notes/'
+    | '/study/notes/$exam/$task'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -158,6 +182,8 @@ export interface RootRouteChildren {
   ExamIndexRoute: typeof ExamIndexRoute
   StudyIndexRoute: typeof StudyIndexRoute
   ExamResultAttemptIdRoute: typeof ExamResultAttemptIdRoute
+  StudyNotesIndexRoute: typeof StudyNotesIndexRoute
+  StudyNotesExamTaskRoute: typeof StudyNotesExamTaskRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -232,6 +258,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ExamResultAttemptIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/study/notes/': {
+      id: '/study/notes/'
+      path: '/study/notes'
+      fullPath: '/study/notes/'
+      preLoaderRoute: typeof StudyNotesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/study/notes/$exam/$task': {
+      id: '/study/notes/$exam/$task'
+      path: '/study/notes/$exam/$task'
+      fullPath: '/study/notes/$exam/$task'
+      preLoaderRoute: typeof StudyNotesExamTaskRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -246,6 +286,8 @@ const rootRouteChildren: RootRouteChildren = {
   ExamIndexRoute: ExamIndexRoute,
   StudyIndexRoute: StudyIndexRoute,
   ExamResultAttemptIdRoute: ExamResultAttemptIdRoute,
+  StudyNotesIndexRoute: StudyNotesIndexRoute,
+  StudyNotesExamTaskRoute: StudyNotesExamTaskRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

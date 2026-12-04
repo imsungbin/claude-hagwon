@@ -1,0 +1,213 @@
+{
+  "examCode": "CCAO-F",
+  "taskId": "5.3",
+  "facts": [
+    {
+      "id": "f1",
+      "claim": "Account-level Instructions apply to all of a person's conversations.",
+      "url": "https://support.claude.com/en/articles/10185728-understanding-claude-s-personalization-features",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f2",
+      "claim": "Account Instructions apply to all conversations.",
+      "url": "https://support.claude.com/en/articles/10185728-understanding-claude-s-personalization-features",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f3",
+      "claim": "Project instructions are limited to chats within that project.",
+      "url": "https://support.claude.com/en/articles/10185728-understanding-claude-s-personalization-features",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f4",
+      "claim": "The personalization guide says profile instructions are for account-wide settings that affect all interactions.",
+      "url": "https://support.claude.com/en/articles/10185728-understanding-claude-s-personalization-features",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f5",
+      "claim": "Project instructions are described as useful for keeping consistent context across multiple conversations in the same project.",
+      "url": "https://support.claude.com/en/articles/10185728-understanding-claude-s-personalization-features",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f6",
+      "claim": "Skills are for customizing how Claude formats and delivers responses.",
+      "url": "https://support.claude.com/en/articles/10185728-understanding-claude-s-personalization-features",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f7",
+      "claim": "Project instructions are applied to every chat in the project.",
+      "url": "https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f8",
+      "claim": "A project's name and description are not seen by Claude.",
+      "url": "https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f9",
+      "claim": "Context from one chat is not shared with other chats in the project unless saved to project knowledge.",
+      "url": "https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f10",
+      "claim": "Good project instructions typically include context, process instructions, tone and style, and specific requirements.",
+      "url": "https://academy.claude.com/courses/claude-101/introduction-to-projects",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f11",
+      "claim": "Project instructions can state specific requirements and standing workflow steps, such as a template for a meeting transcript summary.",
+      "url": "https://academy.claude.com/courses/claude-101/introduction-to-projects",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f12",
+      "claim": "Instructions in a project work alongside the user's own preferences.",
+      "url": "https://academy.claude.com/courses/claude-101/introduction-to-projects",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f13",
+      "claim": "Academy: vague instructions lead to inconsistent results.",
+      "url": "https://academy.claude.com/courses/claude-101/introduction-to-projects",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f14",
+      "claim": "Content needed for a single conversation can be uploaded in that chat instead of project knowledge.",
+      "url": "https://academy.claude.com/courses/claude-101/introduction-to-projects",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f15",
+      "claim": "Organization instructions are set by owners and apply to every conversation across the organization.",
+      "url": "https://support.claude.com/en/articles/14546867-set-organization-instructions",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f16",
+      "claim": "When an individual instruction directly contradicts an organization instruction, Claude favors the organization instruction.",
+      "url": "https://support.claude.com/en/articles/14546867-set-organization-instructions",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f17",
+      "claim": "Individual instructions still apply to anything the organization instructions do not address.",
+      "url": "https://support.claude.com/en/articles/14546867-set-organization-instructions",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f18",
+      "claim": "Instruction prioritization is prompt-level and behavior can vary in rare edge cases, so instructions should be tested.",
+      "url": "https://support.claude.com/en/articles/14546867-set-organization-instructions",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f19",
+      "claim": "Contradicting instructions can leave Claude following neither reliably.",
+      "url": "https://support.claude.com/en/articles/14546867-set-organization-instructions",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f20",
+      "claim": "Instructions should be concrete rather than vague, for example specific tone rules instead of \"be professional\".",
+      "url": "https://support.claude.com/en/articles/14546867-set-organization-instructions",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f21",
+      "claim": "Organization instructions are sent with every message, so short instructions keep conversations efficient.",
+      "url": "https://support.claude.com/en/articles/14546867-set-organization-instructions",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f22",
+      "claim": "Instructions work best for behaviors that should apply uniformly in every conversation.",
+      "url": "https://support.claude.com/en/articles/14546867-set-organization-instructions",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f23",
+      "claim": "Instructions cannot override Claude's built-in safety guidelines or content policies.",
+      "url": "https://support.claude.com/en/articles/14546867-set-organization-instructions",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f24",
+      "claim": "Instructions should be reviewed regularly and outdated ones removed.",
+      "url": "https://support.claude.com/en/articles/14546867-set-organization-instructions",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f25",
+      "claim": "Skills are task-specific and load only when relevant, whereas custom instructions apply broadly.",
+      "url": "https://support.claude.com/en/articles/12512176-what-are-skills",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f26",
+      "claim": "Academy: Claude follows instructions through pattern-matching rather than understanding, which limits how tightly instructions control output.",
+      "url": "https://academy.claude.com/courses/ai-capabilities-and-limitations/steerability",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f27",
+      "claim": "Academy: control is tightest for short, concrete, verifiable instructions and loosest for long reasoning chains or abstract asks.",
+      "url": "https://academy.claude.com/courses/ai-capabilities-and-limitations/steerability",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f28",
+      "claim": "Academy notes the old \"Use style\" menu is deprecated and Skills now do that job.",
+      "url": "https://academy.claude.com/courses/claude-101/introduction-to-projects",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f29",
+      "claim": "Memory is saved automatically from chats, and a person can also say \"remember this\" to save something directly.",
+      "url": "https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f30",
+      "claim": "The guide's skill statement covers the division of labor between persistent instructions and per-request prompts.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+      "checked": "2026-12-05"
+    }
+  ],
+  "reading": [
+    {
+      "url": "https://support.claude.com/en/articles/10185728-understanding-claude-s-personalization-features",
+      "title": "Understanding Claude's personalization features",
+      "why": "Which persistent layer (account instructions, project instructions, Skills) fits which scope."
+    },
+    {
+      "url": "https://academy.claude.com/courses/claude-101/introduction-to-projects",
+      "title": "Introduction to projects (Claude 101)",
+      "why": "What good project instructions contain and how they apply to every chat."
+    },
+    {
+      "url": "https://support.claude.com/en/articles/14546867-set-organization-instructions",
+      "title": "Set organization instructions",
+      "why": "Best practices and precedence rules for always-on instructions."
+    },
+    {
+      "url": "https://support.claude.com/en/articles/12512176-what-are-skills",
+      "title": "What are skills?",
+      "why": "Skills versus custom instructions versus projects."
+    },
+    {
+      "url": "https://academy.claude.com/courses/ai-capabilities-and-limitations/steerability",
+      "title": "Steerability (AI capabilities and limitations)",
+      "why": "Why instructions steer but do not guarantee behavior."
+    }
+  ]
+}

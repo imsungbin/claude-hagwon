@@ -6272,8 +6272,8 @@
       "B"
     ],
     "explanation": {
-      "en": "Notice, reproduce, hypothesise, change one variable, confirm at scale — the documented troubleshooting order.\n\nThe framework tells you what to suspect. A requirement given and then silently dropped is a **Steerability** failure, and specifically the pattern where an instruction is followed to the letter but not in spirit, or lost among competing instructions. Step 4 tests that most likely cause first.\n\nNote that reproduction precedes hypothesis. You cannot reason reliably about a failure you cannot yet trigger on demand, and the change-one-variable discipline in step 1 only means anything once you have a stable case to change it against.",
-      "ko": "알아채고, 재현하고, 가설을 세우고, 변수 하나를 바꾸고, 규모를 키워 확인해요. 문서로 정리된 문제 해결 순서예요.\n\n프레임워크가 무엇을 의심할지 알려 줘요. 요건이 주어졌는데 말없이 빠지는 건 **조종 가능성(Steerability)** 실패이고, 그중에서도 지시를 글자 그대로는 따랐지만 의도는 놓쳤거나 경쟁하는 지시들 사이에 묻힌 패턴이에요. 4번은 가장 가능성이 높은 원인부터 확인해요.\n\n재현이 가설보다 먼저 온다는 점에 주목하세요. 마음대로 일으킬 수 없는 실패에 대해서는 제대로 추론할 수 없고, 1번의 '변수 하나만 바꾸기'도 바꿔 볼 안정적인 사례가 있어야 의미가 있어요."
+      "en": "Notice, reproduce, hypothesise, change one variable, confirm at scale — the order that fits this failure.\n\nThe framework tells you what to suspect. A requirement given and then silently dropped is a **Steerability** failure, and specifically the pattern where an instruction is followed to the letter but not in spirit, or lost among competing instructions. Step 4 tests that most likely cause first.\n\nNote that reproduction precedes hypothesis. You cannot reason reliably about a failure you cannot yet trigger on demand, and the change-one-variable discipline in step 1 only means anything once you have a stable case to change it against.",
+      "ko": "알아채고, 재현하고, 가설을 세우고, 변수 하나를 바꾸고, 규모를 키워 확인해요. 이 문제에 맞는 순서예요.\n\n프레임워크가 무엇을 의심할지 알려 줘요. 요건이 주어졌는데 말없이 빠지는 건 **조종 가능성(Steerability)** 실패이고, 그중에서도 지시를 글자 그대로는 따랐지만 의도는 놓쳤거나 경쟁하는 지시들 사이에 묻힌 패턴이에요. 4번은 가장 가능성이 높은 원인부터 확인해요.\n\n재현이 가설보다 먼저 온다는 점에 주목하세요. 마음대로 일으킬 수 없는 실패에 대해서는 제대로 추론할 수 없고, 1번의 '변수 하나만 바꾸기'도 바꿔 볼 안정적인 사례가 있어야 의미가 있어요."
     },
     "optionRationales": {
       "A": {
@@ -6302,7 +6302,7 @@
     },
     "review": {
       "status": "verified",
-      "notes": "no domain in source [untagged (sequencing set, source label [acting])]; assigned D5 task 5.4 Configuration Lifecycle and Degradation (troubleshooting a Project whose output drifted with unchanged prompt) | ko-review: Steerability의 'letter-over-spirit' 실패 설명은 AI Capabilities and Limitations 'Steerability'와 일치. '문서로 정리된 문제 해결 순서'라는 표현의 출처는 확인 못 했지만 정답은 일반적인 디버깅 원칙으로 분명함."
+      "notes": "no domain in source [untagged (sequencing set, source label [acting])]; assigned D5 task 5.4 Configuration Lifecycle and Degradation (troubleshooting a Project whose output drifted with unchanged prompt) | ko-review: '문서로 정리된 문제 해결 순서'라는 표현은 출처를 확인하지 못해서 '이 문제에 맞는 순서'로 고쳤어요. Steerability의 'letter-over-spirit' 설명은 AI Capabilities and Limitations 'Steerability'와 일치해요."
     }
   },
   {

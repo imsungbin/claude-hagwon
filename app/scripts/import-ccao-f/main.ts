@@ -14,15 +14,17 @@
  *   domainId / taskId   12/7 domain and our unofficial task id (1.1–6.3); required for every imported item
  *   why                 short reason for the mapping (recorded in review.notes for v1.0 items)
  *   status / note       "needs-fix" with the reason (out-of-scope recall, doubtful key, …)
- *   stem / options / explanation / optionRationales
- *                       importer edits: option-letter references reworded to option content, cross-item and
- *                       author-personal remarks removed. Listed per source in SOURCES.md.
+ *   stem / options / explanation / optionRationales / rationales / edits / refs
+ *                       importer edits (see scripts/lib/review-patch.ts): option-letter references reworded to option
+ *                       content, cross-item and author-personal remarks removed, accuracy corrections, added
+ *                       rationales and doc links. Listed per source in SOURCES.md.
  */
 import { mkdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { parseArgs } from 'node:util'
 import type { Question } from '../../src/data/types.ts'
 import { jaccard, normForDedupe, tokens } from '../import-ccar-f/lib/text.ts'
+import { applyReviewPatch, type PatchEntry } from '../lib/review-patch.ts'
 import { SOURCES, type Slug, type SourceConfig } from './config.ts'
 import { DOMAINS_1207, TASKS_1207, v10Label } from './lib/blueprint.ts'
 import { toQuestion, type Draft, type SourceResult } from './lib/model.ts'
@@ -81,16 +83,12 @@ const EXCLUDE: Record<string, string> = {
     'close paraphrase of official 12/7 sample 2 (Project with unchanged instructions starts leaking another client\'s details → delete the cross-client memories; the explanation restates the official rationale "signature of memory accumulated across" work streams)',
 }
 
-interface ReviewEntry {
+interface ReviewEntry extends PatchEntry {
   domainId?: string
   taskId?: string
   why?: string
   status?: 'imported' | 'needs-fix'
   note?: string
-  stem?: string
-  options?: Record<string, string>
-  explanation?: string
-  optionRationales?: Record<string, string>
 }
 const REVIEW_FILE = join(import.meta.dirname, 'data/review.json')
 const REVIEW: Record<string, ReviewEntry> = existsSync(REVIEW_FILE) ? JSON.parse(readFileSync(REVIEW_FILE, 'utf8')) : {}
@@ -215,19 +213,7 @@ for (const it of survivors) {
   const d = it.draft
   const r = REVIEW[it.key]
   if (r) usedReview.add(it.key)
-  if (r?.stem !== undefined) d.stem = r.stem
-  if (r?.options) {
-    for (const [id, text] of Object.entries(r.options)) {
-      const o = d.options.find((x) => x.id === id)
-      if (!o) problems.push(`${it.key}: review edits unknown option ${id}`)
-      else o.text = text
-    }
-  }
-  if (r?.explanation !== undefined) d.explanation = r.explanation
-  if (r?.optionRationales) {
-    for (const k of Object.keys(r.optionRationales)) if (!d.options.some((o) => o.id === k)) problems.push(`${it.key}: rationale for unknown option ${k}`)
-    d.optionRationales = r.optionRationales
-  }
+  if (r) applyReviewPatch(it.key, r, d, problems)
   const sourceDomain = d.domainId
   if (r?.domainId) d.domainId = r.domainId
   if (r?.taskId) d.taskId = r.taskId

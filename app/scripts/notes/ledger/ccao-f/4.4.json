@@ -1,0 +1,164 @@
+{
+  "examCode": "CCAO-F",
+  "taskId": "4.4",
+  "facts": [
+    {
+      "id": "f1",
+      "claim": "The exam guide defines this task as communicating capability to stakeholders with limited AI familiarity: what Claude can and cannot reliably do, the human oversight retained, and realistic outcomes, without over- or understating.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f2",
+      "claim": "Claude can occasionally produce incorrect or misleading responses.",
+      "url": "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f3",
+      "claim": "Claude can display quotes that sound authoritative but are not grounded in fact.",
+      "url": "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f4",
+      "claim": "Users should not treat Claude as the single source of truth and should scrutinise high-stakes advice.",
+      "url": "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f5",
+      "claim": "For web search results users should review the cited sources.",
+      "url": "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f6",
+      "claim": "Stated limitations: knowledge cutoffs, hallucinations, context window limits and difficulty with complex reasoning.",
+      "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations/capabilities-limitations",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f7",
+      "claim": "Stated capabilities: versatility across tasks, conversational awareness and connecting to external tools.",
+      "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations/capabilities-limitations",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f8",
+      "claim": "The most effective applications combine AI strengths with human judgment, creativity and oversight.",
+      "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations/capabilities-limitations",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f9",
+      "claim": "Claude can build Excel models with working formulas, analyse uploaded data, make charts and generate presentations in the chat, without specialised software skills.",
+      "url": "https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f10",
+      "claim": "Outputs may need review and refinement to meet exact requirements.",
+      "url": "https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f11",
+      "claim": "Claude can create Excel, PowerPoint, Word and PDF files.",
+      "url": "https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f12",
+      "claim": "Trust in AI is a dial, not a switch, and answers go wrong through hallucination and sycophancy.",
+      "url": "https://academy.claude.com/tutorials/can-you-trust-what-ai-tells-you",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f13",
+      "claim": "Claude might excel at one kind of task and need more guidance on another, so test it on your own work.",
+      "url": "https://academy.claude.com/courses/claude-101/getting-better-results",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f14",
+      "claim": "A simple test: gather 5 to 10 examples of a recurring task and compare Claude's outputs with them.",
+      "url": "https://academy.claude.com/courses/claude-101/getting-better-results",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f15",
+      "claim": "Validate on past data where the correct results are known before trusting new analysis.",
+      "url": "https://academy.claude.com/courses/ai-fluency-for-nonprofits/data-analysis-with-ai",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f16",
+      "claim": "Validation builds confidence but accountability stays with the person.",
+      "url": "https://academy.claude.com/courses/ai-fluency-for-nonprofits/data-analysis-with-ai",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f17",
+      "claim": "Transparency Diligence means being honest about AI's role with everyone who needs to know.",
+      "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-diligence",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f18",
+      "claim": "An AI diligence statement is a transparent acknowledgment of AI's role in work, paired with taking responsibility for the final output.",
+      "url": "https://academy.claude.com/tutorials/writing-an-ai-diligence-statement",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f19",
+      "claim": "A one-page AI policy covers what AI is used for, what stays human and how accountability works.",
+      "url": "https://academy.claude.com/courses/ai-fluency-for-small-businesses/human-in-the-loop",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f20",
+      "claim": "Being the human in the loop includes deciding what problems AI should solve.",
+      "url": "https://academy.claude.com/courses/ai-fluency-for-small-businesses/human-in-the-loop",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f21",
+      "claim": "Web search expands Claude's knowledge with real-time data for decisions needing current information.",
+      "url": "https://support.claude.com/en/articles/10684626-enable-and-use-web-search",
+      "checked": "2026-12-05"
+    }
+  ],
+  "reading": [
+    {
+      "url": "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on",
+      "title": "Claude is providing incorrect or misleading responses. What's going on?",
+      "why": "The honest-limits statement a stakeholder needs."
+    },
+    {
+      "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations/capabilities-limitations",
+      "title": "Capabilities & limitations (AI Fluency)",
+      "why": "A balanced list of what generative AI does well and badly."
+    },
+    {
+      "url": "https://academy.claude.com/tutorials/can-you-trust-what-ai-tells-you",
+      "title": "Can you trust what AI tells you?",
+      "why": "Trust as a dial: how to set scrutiny to the stakes."
+    },
+    {
+      "url": "https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude",
+      "title": "Create and edit files with Claude",
+      "why": "Concrete capability: what Claude can produce in the chat (the \"understating\" side)."
+    },
+    {
+      "url": "https://academy.claude.com/tutorials/writing-an-ai-diligence-statement",
+      "title": "Writing an AI diligence statement",
+      "why": "How to state AI's role, the human review and accountability."
+    },
+    {
+      "url": "https://academy.claude.com/courses/claude-101/getting-better-results",
+      "title": "Getting better results",
+      "why": "A small test to show a stakeholder how Claude performs on their own work."
+    }
+  ]
+}

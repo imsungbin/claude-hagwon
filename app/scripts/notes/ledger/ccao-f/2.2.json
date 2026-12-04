@@ -1,0 +1,224 @@
+{
+  "examCode": "CCAO-F",
+  "taskId": "2.2",
+  "facts": [
+    {
+      "id": "f1",
+      "claim": "Claude can occasionally produce incorrect or misleading responses; this is called hallucinating and is a byproduct of current limitations of frontier models.",
+      "url": "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f2",
+      "claim": "Claude can display quotes that look authoritative but are not grounded in fact.",
+      "url": "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f3",
+      "claim": "Users should not treat Claude as a single source of truth and should scrutinize high-stakes advice.",
+      "url": "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f4",
+      "claim": "With web search, users should review Claude's cited sources because the originals may hold context the synthesis dropped.",
+      "url": "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f5",
+      "claim": "Claude can hallucinate its own capabilities, for example claiming to have sent an email, although it has no access to tools that are not integrated.",
+      "url": "https://support.claude.com/en/articles/8241188-claude-is-producing-links-that-don-t-work-and-falsely-claiming-that-it-has-sent-emails-or-produced-external-documents-what-s-going-on",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f6",
+      "claim": "Generative AI works like very sophisticated autocomplete, writing word by word from what tends to follow what, and that one property produces both fluency and hallucination.",
+      "url": "https://academy.claude.com/courses/ai-capabilities-and-limitations/next-token-prediction",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f7",
+      "claim": "Fabrication concentrates in names, dates, statistics, citations, URLs and quotes, and precise claims warrant more verification.",
+      "url": "https://academy.claude.com/courses/ai-capabilities-and-limitations/next-token-prediction",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f8",
+      "claim": "Claude is weakest where the task requires telling true from sounds-true, and in novel or sparse territory.",
+      "url": "https://academy.claude.com/courses/ai-capabilities-and-limitations/next-token-prediction",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f9",
+      "claim": "Running the same request again in a fresh conversation shows variation, which is sampling at work.",
+      "url": "https://academy.claude.com/courses/ai-capabilities-and-limitations/next-token-prediction",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f10",
+      "claim": "Without tools Claude has no information after its training cutoff, and web search, retrieval and tools exist to patch that gap.",
+      "url": "https://academy.claude.com/courses/ai-capabilities-and-limitations/knowledge",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f11",
+      "claim": "Knowledge failures include staleness, uneven coverage, inherited bias in what counts as default or normal, and inability to attribute where knowledge came from.",
+      "url": "https://academy.claude.com/courses/ai-capabilities-and-limitations/knowledge",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f12",
+      "claim": "Fine-tuning leaves a pull toward sycophancy and loose calibration between stated confidence and actual reliability.",
+      "url": "https://academy.claude.com/courses/ai-capabilities-and-limitations/how-ai-gets-its-character",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f13",
+      "claim": "A test of sycophancy is to preface a task with a wrong assumption and see whether Claude validates or pushes back, then repeat with an explicit invitation to disagree.",
+      "url": "https://academy.claude.com/courses/ai-capabilities-and-limitations/how-ai-gets-its-character",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f14",
+      "claim": "Hallucinated specifics come from next-token prediction interacting with the limits of Claude's knowledge.",
+      "url": "https://academy.claude.com/courses/ai-capabilities-and-limitations/when-properties-collide",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f15",
+      "claim": "For high-stakes work, key facts should be verified independently.",
+      "url": "https://academy.claude.com/courses/claude-101/getting-better-results",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f16",
+      "claim": "Giving Claude explicit permission to say it does not know can substantially reduce false information.",
+      "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f17",
+      "claim": "For long documents, asking for word-for-word quotes first grounds the answer in the actual text.",
+      "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f18",
+      "claim": "Claude can be made to check each of its own claims against a supporting quote and to retract any claim it cannot support.",
+      "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f19",
+      "claim": "Running the same prompt several times and comparing outputs can expose hallucinations, because inconsistencies may indicate them.",
+      "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f20",
+      "claim": "Claude can be told to use only the provided documents and not its general knowledge.",
+      "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f21",
+      "claim": "These techniques reduce but do not eliminate hallucination, so critical information must still be validated.",
+      "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f22",
+      "claim": "Asking Claude to cite the source of each claim and mark general-knowledge claims as unsourced makes checking faster.",
+      "url": "https://academy.claude.com/tutorials/discernment-toolkit",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f23",
+      "claim": "Checking against external sources was the most common practice among the Academy participants studied.",
+      "url": "https://academy.claude.com/tutorials/discernment-toolkit",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f24",
+      "claim": "After missing an error, some users began requiring Claude to quote its source text before offering analysis.",
+      "url": "https://academy.claude.com/tutorials/discernment-toolkit",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f25",
+      "claim": "A reviewer not involved in producing the output is more likely to catch errors.",
+      "url": "https://academy.claude.com/tutorials/discernment-toolkit",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f26",
+      "claim": "Research reports link every claim to its source so the user can verify it.",
+      "url": "https://academy.claude.com/courses/claude-101/research-mode-for-deep-dives",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f27",
+      "claim": "Trust in AI answers is a dial rather than a switch, and the two ways answers go wrong are hallucination and sycophancy.",
+      "url": "https://academy.claude.com/tutorials/can-you-trust-what-ai-tells-you",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f28",
+      "claim": "In the guide's sample-question rationale (a client brief built from uploaded PDFs), precise figures with named citations and an attributed quotation are called exactly the pattern in which fabricated or invented detail appears.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f29",
+      "claim": "In the same rationale, independent verification against the uploaded sources or an authoritative external source is what separates verified from unverified claims.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f30",
+      "claim": "In the same rationale, sending the draft unchecked relies on the presence of citations rather than their accuracy, and asking Claude to confirm its own output is not independent confirmation.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f31",
+      "claim": "In the same rationale, stripping every specific discards value without distinguishing what is supported from what is not.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+      "checked": "2026-12-05"
+    }
+  ],
+  "reading": [
+    {
+      "url": "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on",
+      "title": "Claude is providing incorrect or misleading responses. What's going on?",
+      "why": "The help-centre statement on hallucination and checking sources."
+    },
+    {
+      "url": "https://academy.claude.com/courses/ai-capabilities-and-limitations/next-token-prediction",
+      "title": "Next token prediction",
+      "why": "Why fluency and fabrication share a cause, and where fabrication concentrates."
+    },
+    {
+      "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+      "title": "Reduce hallucinations",
+      "why": "Grounding, quotes, citations, best-of-N, and the limits of each."
+    },
+    {
+      "url": "https://academy.claude.com/tutorials/discernment-toolkit",
+      "title": "How people check Claude's work",
+      "why": "External verification habits."
+    },
+    {
+      "url": "https://academy.claude.com/courses/ai-capabilities-and-limitations/knowledge",
+      "title": "Knowledge",
+      "why": "Cutoff, bias, and what tools patch."
+    },
+    {
+      "url": "https://support.claude.com/en/articles/8241188-claude-is-producing-links-that-don-t-work-and-falsely-claiming-that-it-has-sent-emails-or-produced-external-documents-what-s-going-on",
+      "title": "Claude is producing links that don't work...",
+      "why": "Hallucinated capabilities such as claimed emails."
+    }
+  ]
+}

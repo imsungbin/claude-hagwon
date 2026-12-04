@@ -231,6 +231,12 @@ components:
     rounded: "{rounded.book-lg}"
     padding: "32px 40px 40px"
     width: "760px"
+  note-sheet:
+    backgroundColor: "{colors.book-paper}"
+    textColor: "{colors.book-ink}"
+    rounded: "{rounded.book-lg}"
+    padding: "40px"
+    width: "760px"
   answer-tile:
     backgroundColor: "{colors.book-desk}"
     textColor: "{colors.book-ink}"
@@ -487,7 +493,17 @@ A paper panel: the score at display size against the 720 pass mark on the 100–
 `MascotSlot` renders `.mascot-slot` with `data-mascot-slot="result"`, `data-passed` and `data-mode="study"` inside the result report's grid: beside the score on wide screens, under it on phones. It is the one warm corner of the sober report: Tori (96px, celebrate or cheer) with his line in Jua, the acorn notes and one persimmon way back into the book; that study handoff is said once, in the slot, and `.result-next` below the report keeps only the way back to the exam. Book tokens apply inside the slot, and the report around it stays monochrome.
 
 ### Domain Meters (book)
-The result report's scale and target (one dashed line at the pass-mark accuracy through every track) on a sheet: an 8px pill track, ink-2 fill on raised tan, the figures beside it, and the whole row is the link that starts domain practice (연습 in persimmon ink). Rows below target carry a 합격선 아래 tag with an icon.
+The result report's scale and target (one dashed line at the pass-mark accuracy through every track) on a sheet: an 8px pill track, ink-2 fill on raised tan, the figures beside it, and the whole row is the link that starts domain practice (연습 in persimmon ink). Rows below target carry a 합격선 아래 tag with an icon. On phones the figures share the track's line at one fixed width, so the dashed target stays one straight line down the list.
+
+### Concept Notes (book)
+One note per exam-guide task, read in the book, never in the hall.
+- **Under an explanation** (practice feedback and the result review, never the running exam), in this order: the 이 개념 보기 row, 공식 문서, then the source line. The row is a study way between hairlines: the book icon in a peach disc, the note's title with 개념 노트 · 과제 n.m under it, and 이 개념 보기 with an arrow in persimmon ink (on phones only the arrow, the words stay for screen readers). In the exam register it keeps its shape through tokens: ink, square corners, no persimmon. 공식 문서 is a short list (at most three) of the question's own official pages: an underlined English title with a new-tab icon and the host under it at caption size. A question without a task or a task without a note shows nothing.
+- **The note page:** a 760px paper sheet (40px, book-lg corners). Its head: a meta line (domain tag, domain name, 과제 n.m), the Korean title at headline size, the guide's English task statement as a quiet ink-2 line, and the one-sentence summary at lead size. Sections share one heading style; each carries its own quiet surface: 시험이 묻는 것 is a desk well of questions, 핵심 개념 is plain prose with `###` subheads, 자주 나오는 함정 is a ruled list, and the optional 시험 가이드와 지금 문서 (where the guide and today's docs differ) sits on the sky tint with an info icon beside its heading, information and never a warning. 공식 문서 closes the sheet. Code spans use the desk; fenced code runs to the sheet's edges on phones.
+- **The rail:** from 64rem a 16rem column beside the sheet, sticky under the header: 이 노트에서 (the contents, links in ink 2) and a paper card with 내 기록, the task's accuracy on the domain meters' scale (figure, count, 합격선 아래 tag, an 8px track with the dashed target), and the plate's one persimmon pill, 과제 n.m 연습하기, with how many questions it draws. Until the record is read the card holds its height. Below 64rem it is one column: the sheet, then the record card (no contents), then the pager.
+- **The pager:** the previous and next notes (tasks without a note skipped) as two paper links, direction at caption size over n.m · title.
+- **The index** (`/study/notes`, the study room's 개념 노트 way): one sheet per domain with its weight, a row per guide task on the domain meters' scale (title and summary of the note, the figure, 읽기 in persimmon ink). A task without a note shows the guide's English title in ink 2 with a 준비 중 tag and is not a link; its 읽기 cell is kept unseen so every track ends at the same place. A segmented pair (가이드 순 / 약한 과제 먼저) re-sorts every task into one list, weakest first; it appears with the figures after hydration.
+- **The way back:** the note's back link names where it returns: 연습으로 돌아가기 (the same question, explanation open, focus on the row), 결과로 돌아가기 · 문항 n (the question, scrolled to and focused), or 개념 노트.
+- Nothing on the note page moves; reduced motion changes nothing.
 
 ### Notices, Confirm Panel, Facts, Tag
 - **Notice:** desk fill, small corner; danger and info tones swap to their tints. Loading is dashed.

@@ -36,3 +36,13 @@ describe('question validator', () => {
     expect(bank.eligible.some((q) => q.review.status === 'needs-fix')).toBe(false)
   })
 })
+
+describe('question refs (official pages)', () => {
+  const base = ccarFFixture[0]!
+  it('are optional, and need an https url and a title each', () => {
+    expect(validateQuestion({ ...base, refs: undefined }, ccarF)).toEqual([])
+    expect(validateQuestion({ ...base, refs: [{ url: 'https://platform.claude.com/docs/en/x', title: 'X' }] }, ccarF)).toEqual([])
+    expect(validateQuestion({ ...base, refs: 'x' }, ccarF)).toEqual(['refs: must be a list'])
+    expect(validateQuestion({ ...base, refs: [{ url: 'http://x.y', title: '' }] }, ccarF)).toEqual(['refs[0].url: https URL required', 'refs[0].title: required'])
+  })
+})

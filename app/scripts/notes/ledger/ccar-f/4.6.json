@@ -1,0 +1,201 @@
+{
+  "examCode": "CCAR-F",
+  "taskId": "4.6",
+  "facts": [
+    {
+      "id": "f1",
+      "claim": "Claude Code's best practices say a code review run in a fresh subagent that never saw the conversation is not swayed by the reasoning that produced the code.",
+      "url": "https://code.claude.com/docs/en/best-practices",
+      "checked": "2026-12-05",
+      "point": 0
+    },
+    {
+      "id": "f2",
+      "claim": "Subagents are useful for getting a reviewer that has not seen how the code was written.",
+      "url": "https://code.claude.com/docs/en/best-practices",
+      "checked": "2026-12-05",
+      "point": 3
+    },
+    {
+      "id": "f3",
+      "claim": "A subagent by default runs the same model (or a smaller one) on the same task, giving parallelism or a fresh pair of eyes but not a smarter answer.",
+      "url": "https://code.claude.com/docs/en/best-practices",
+      "checked": "2026-12-05",
+      "point": 3
+    },
+    {
+      "id": "f4",
+      "claim": "A fresh subagent has to gather context the conversation already had, so it can be slower than doing the task in place.",
+      "url": "https://code.claude.com/docs/en/best-practices",
+      "checked": "2026-12-05",
+      "point": 3
+    },
+    {
+      "id": "f5",
+      "claim": "A custom reviewer subagent restricted to Read, Grep and Glob cannot edit anything, and Claude Code enforces that limit rather than a prompt requesting it.",
+      "url": "https://code.claude.com/docs/en/best-practices",
+      "checked": "2026-12-05",
+      "point": 3
+    },
+    {
+      "id": "f6",
+      "claim": "In a terminal session the local /code-review runs as a background subagent with its own context window.",
+      "url": "https://code.claude.com/docs/en/code-review-local",
+      "checked": "2026-12-05",
+      "point": 3
+    },
+    {
+      "id": "f7",
+      "claim": "Claude Code Review (GitHub) has several agents examine the diff and the surrounding code in parallel.",
+      "url": "https://code.claude.com/docs/en/code-review",
+      "checked": "2026-12-05",
+      "point": 2
+    },
+    {
+      "id": "f8",
+      "claim": "After the find stage, a separate verification step checks candidate findings against the code and filters out false positives.",
+      "url": "https://code.claude.com/docs/en/code-review",
+      "checked": "2026-12-05",
+      "point": 5
+    },
+    {
+      "id": "f9",
+      "claim": "The remaining findings are then deduplicated and ranked by severity before they are posted.",
+      "url": "https://code.claude.com/docs/en/code-review",
+      "checked": "2026-12-05",
+      "point": 5
+    },
+    {
+      "id": "f10",
+      "claim": "In Code Review, the agents that find issues and the agents that verify them are distinct and each receives the repository's review instructions.",
+      "url": "https://code.claude.com/docs/en/code-review-customize",
+      "checked": "2026-12-05",
+      "point": 1
+    },
+    {
+      "id": "f11",
+      "claim": "The docs' recommended finding-stage prompt asks the model to include its confidence level and an estimated severity with each finding so a downstream filter can rank them.",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5",
+      "checked": "2026-12-05",
+      "point": 5
+    },
+    {
+      "id": "f12",
+      "claim": "The docs say that moving confidence filtering out of the finding step into a separate verification, deduplication or ranking stage often helps.",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5",
+      "checked": "2026-12-05",
+      "point": 5
+    },
+    {
+      "id": "f13",
+      "claim": "For Claude Opus 5 the docs note that accuracy holds at lower effort, which supports a fast review pass first and a more thorough pass later.",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5",
+      "checked": "2026-12-05",
+      "point": 2
+    },
+    {
+      "id": "f14",
+      "claim": "The docs' self-correction chain is draft, then review against criteria, then refine, as separate API calls.",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+      "checked": "2026-12-05",
+      "point": 0
+    },
+    {
+      "id": "f15",
+      "claim": "The guide says appending a verify-before-you-finish instruction to a prompt catches errors reliably, especially for coding and math, so self-check instructions are documented as useful.",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+      "checked": "2026-12-05",
+      "point": 1
+    },
+    {
+      "id": "f16",
+      "claim": "Running the same prompt several times and comparing outputs can expose hallucinations, since inconsistencies across outputs may indicate them.",
+      "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+      "checked": "2026-12-05",
+      "point": 1
+    },
+    {
+      "id": "f17",
+      "claim": "Using Claude's output as input to a follow-up prompt that asks it to verify its earlier statements can catch and correct inconsistencies.",
+      "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+      "checked": "2026-12-05",
+      "point": 0
+    },
+    {
+      "id": "f18",
+      "claim": "Claude Code's best practices say a reviewer asked to find problems will always find something, so the review prompt should bound what counts as a finding.",
+      "url": "https://code.claude.com/docs/en/best-practices",
+      "checked": "2026-12-05",
+      "point": 5
+    },
+    {
+      "id": "f19",
+      "claim": "On Sonnet 5.5 at max effort, telling the model not to start extra review rounds or launch reviewer subagents unless asked cut session cost by about a third with no change in quality.",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-5",
+      "checked": "2026-12-05",
+      "point": 3
+    },
+    {
+      "id": "f20",
+      "claim": "The exam guide says a model retains reasoning context from generation and is less likely to question its own decisions in the same session.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 0
+    },
+    {
+      "id": "f21",
+      "claim": "The exam guide says independent review instances without prior reasoning context catch subtle issues better than self-review instructions or extended thinking.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 1
+    },
+    {
+      "id": "f22",
+      "claim": "The exam guide describes multi-pass review: per-file local passes plus cross-file integration passes, to avoid attention dilution and contradictory findings.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 2
+    },
+    {
+      "id": "f23",
+      "claim": "The exam guide describes verification passes where the model self-reports confidence with each finding to enable calibrated review routing.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 5
+    },
+    {
+      "id": "f24",
+      "claim": "The exam guide says to split large multi-file reviews into focused per-file passes for local issues plus separate integration passes for cross-file data flow analysis.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 4
+    }
+  ],
+  "reading": [
+    {
+      "url": "https://code.claude.com/docs/en/best-practices",
+      "title": "Best practices for Claude Code",
+      "why": "'Give Claude a check to run' (review by someone who did not write the code) and when subagents pay off."
+    },
+    {
+      "url": "https://code.claude.com/docs/en/code-review",
+      "title": "Code Review",
+      "why": "Find, verify, rank: the official multi-agent, multi-pass review pipeline."
+    },
+    {
+      "url": "https://code.claude.com/docs/en/code-review-local",
+      "title": "Review locally with /code-review",
+      "why": "The local review runs in a subagent with its own context window."
+    },
+    {
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5",
+      "title": "Prompting Claude Sonnet 5",
+      "why": "Coverage-first finding prompt with confidence and severity for downstream filtering."
+    },
+    {
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+      "title": "Prompting best practices",
+      "why": "Self-correction chaining."
+    }
+  ]
+}
