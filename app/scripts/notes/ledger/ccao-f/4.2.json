@@ -1,0 +1,177 @@
+{
+  "examCode": "CCAO-F",
+  "taskId": "4.2",
+  "facts": [
+    {
+      "id": "f1",
+      "claim": "The exam guide defines this task as evaluating a workflow with Delegation criteria (reversibility, stakes, human judgment or empathy, accountability) to assign each step as AI-executed, human-retained or human-reviewed, and recognising over-delegation.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f2",
+      "claim": "Delegation is deciding what work humans do, what AI does and how tasks are distributed between them.",
+      "url": "https://academy.claude.com/courses/claude-101/getting-better-results",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f3",
+      "claim": "Delegation has three components: Problem Awareness, Platform Awareness and Task Delegation.",
+      "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-delegation",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f4",
+      "claim": "Problem Awareness comes first, Platform Awareness second, then Task Delegation assigns the work.",
+      "url": "https://academy.claude.com/courses/ai-fluency-for-creative-work/delegation-and-diligence",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f5",
+      "claim": "The aim is the most effective human-AI partnership, not automating everything.",
+      "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-delegation",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f6",
+      "claim": "Effective delegation needs both domain expertise and an understanding of AI capabilities.",
+      "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-delegation",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f7",
+      "claim": "The three ways of engaging with AI are Automation, Augmentation and Agency.",
+      "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations/the-4d-framework",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f8",
+      "claim": "Task Delegation asks \"should AI do this?\", not only \"can it?\"; documented questions suit AI, complaints and high-stakes requests stay human.",
+      "url": "https://academy.claude.com/courses/ai-fluency-for-nonprofits/workflow-augmentation",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f9",
+      "claim": "A three-way sort of tasks: AI can handle, AI assists and a human decides, and human should handle.",
+      "url": "https://academy.claude.com/courses/ai-fluency-for-nonprofits/workflow-augmentation",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f10",
+      "claim": "Being the human in the loop includes deciding which problems AI should solve, not only overseeing output.",
+      "url": "https://academy.claude.com/courses/ai-fluency-for-small-businesses/human-in-the-loop",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f11",
+      "claim": "A useful prompt for the retained set: which work keeps judgment, relationships or accountability non-negotiable.",
+      "url": "https://academy.claude.com/courses/ai-fluency-for-small-businesses/human-in-the-loop",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f12",
+      "claim": "Diligence in a workflow means being intentional about what is automated, reviewing outputs before they go out, and being honest about AI's role.",
+      "url": "https://academy.claude.com/courses/ai-fluency-for-nonprofits/workflow-augmentation",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f13",
+      "claim": "Deployment Diligence is taking responsibility for verifying and vouching for outputs that are used or shared.",
+      "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-diligence",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f14",
+      "claim": "In a customer-facing workflow Diligence means reviewing outputs before they reach customers and giving a clear path to a human.",
+      "url": "https://academy.claude.com/courses/ai-fluency-for-small-businesses/tying-it-all-together",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f15",
+      "claim": "The delegation-diligence loop: if AI matches your known results you can use it for similar tasks; if not, the task is not one to delegate.",
+      "url": "https://academy.claude.com/courses/claude-101/getting-better-results",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f16",
+      "claim": "Test a workflow iteratively with real examples to find gaps.",
+      "url": "https://academy.claude.com/courses/ai-fluency-for-small-businesses/tying-it-all-together",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f17",
+      "claim": "Claude can produce plausible but wrong content and users should scrutinise high-stakes advice rather than treat it as the single source of truth.",
+      "url": "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f18",
+      "claim": "Claude can write things that look correct but are very mistaken.",
+      "url": "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f19",
+      "claim": "Connectors grant Claude permission to access and potentially modify data in the connected service, within the user's permissions.",
+      "url": "https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f20",
+      "claim": "During research Claude can use connector tools automatically without asking for approval each time.",
+      "url": "https://support.claude.com/en/articles/11088861-use-research-on-claude",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f21",
+      "claim": "Cowork safety guidance lists tasks where mistakes would be hard to undo, like sending messages or making purchases, as a reason to switch to manual approval.",
+      "url": "https://support.claude.com/en/articles/13364135-use-claude-cowork-safely",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f22",
+      "claim": "Cowork safety guidance says to stay close to tasks with real-world consequences, whatever the approval mode.",
+      "url": "https://support.claude.com/en/articles/13364135-use-claude-cowork-safely",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f23",
+      "claim": "Claude can be tricked into sending information from its context to malicious third parties, so Claude should be monitored while using the feature.",
+      "url": "https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f24",
+      "claim": "Project knowledge lets users upload relevant documents to enhance Claude's understanding in that project.",
+      "url": "https://academy.claude.com/courses/claude-101/introduction-to-projects",
+      "checked": "2026-12-05"
+    }
+  ],
+  "reading": [
+    {
+      "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-delegation",
+      "title": "A closer look at Delegation",
+      "why": "Definition and three components of Delegation."
+    },
+    {
+      "url": "https://academy.claude.com/courses/ai-fluency-for-nonprofits/workflow-augmentation",
+      "title": "Workflow augmentation (AI Fluency for nonprofits)",
+      "why": "Sorting tasks into AI-handled, AI-assisted and human-handled, with the three kinds of Diligence."
+    },
+    {
+      "url": "https://academy.claude.com/courses/claude-101/getting-better-results",
+      "title": "Getting better results",
+      "why": "The delegation-diligence loop: test against known results before delegating."
+    },
+    {
+      "url": "https://academy.claude.com/courses/ai-fluency-for-small-businesses/human-in-the-loop",
+      "title": "Human in the loop (AI Fluency for small businesses)",
+      "why": "What to keep human and how to write it down."
+    },
+    {
+      "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations/the-4d-framework",
+      "title": "The 4D Framework",
+      "why": "Automation, Augmentation and Agency, and the four competencies."
+    }
+  ]
+}

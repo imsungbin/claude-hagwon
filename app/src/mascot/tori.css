@@ -1,0 +1,515 @@
+/*
+ * Tori the squirrel, drawn in the picture-book world of the bookworm reference: flat
+ * persimmon volumes, tonal creases instead of outlines, peach belly and muzzle, warm-cream
+ * eyes, brown ink only on accents (glasses, pupils, mouth, tick marks), tan and brown books,
+ * riso grain (a static stipple pattern set up by Tori.tsx). Persimmon from the reference
+ * (#e6733f: HSL hue ≈ 19°, saturation .77), never Claude's clay #d97757 (hue 15°, saturation
+ * .63); keep hue ≥ 17° and saturation ≥ .70 when retuning. Everything is scoped to .tori.
+ *
+ * Values follow the inherited `color-scheme` (light-dark()). On a deep-brown dark ground
+ * the fur, eyes and glasses stay as they are (the glasses sit on the face, never on the
+ * ground); only what lands on the ground (tick marks, Zzz, dots, book covers, acorn caps,
+ * the ground shadow) lifts.
+ * Public hooks: set any --tori-* property (e.g. --tori-fur) on .tori, any ancestor or
+ * inline, from any cascade layer. This file never declares them; it only reads them into
+ * private --_tori-* values with the defaults below as fallbacks, so it cannot win against
+ * an override even though it is unlayered.
+ */
+
+.tori {
+  --_tori-fur: var(--tori-fur, #e6733f);
+  --_tori-fur-shade: var(--tori-fur-shade, #d8663a);
+  --_tori-fur-crease: var(--tori-fur-crease, #bf552b);
+  --_tori-grain-light: var(--tori-grain-light, #f6a46e);
+  --_tori-grain-dark: var(--tori-grain-dark, #b9522a);
+  --_tori-peach: var(--tori-peach, #ecb891);
+  --_tori-peach-shade: var(--tori-peach-shade, #e0a37c);
+  --_tori-light: var(--tori-light, #f2caa7);
+  --_tori-eye: var(--tori-eye, #f4e3cf);
+  --_tori-ink: var(--tori-ink, #4d3d32);
+  --_tori-mouth: var(--tori-mouth, #623428);
+  --_tori-tongue: var(--tori-tongue, #da827b);
+  --_tori-tooth: var(--tori-tooth, #fbf3ea);
+  --_tori-acorn: var(--tori-acorn, #d1b292);
+  --_tori-acorn-shade: var(--tori-acorn-shade, #ba9778);
+  --_tori-acorn-light: var(--tori-acorn-light, #ecdcc6);
+  --_tori-cap: var(--tori-cap, #61493a);
+  --_tori-cap-shade: var(--tori-cap-shade, #4d3d32);
+  --_tori-cap-light: var(--tori-cap-light, #7d5d48);
+  --_tori-cover: var(--tori-cover, #61493a);
+  --_tori-cover-shade: var(--tori-cover-shade, #4d3d32);
+  --_tori-tan: var(--tori-tan, #d1b292);
+  --_tori-tan-shade: var(--tori-tan-shade, #ba9778);
+  --_tori-spine: var(--tori-spine, #7d5d48);
+  --_tori-page: var(--tori-page, #f4e3cf);
+  --_tori-page-shade: var(--tori-page-shade, #ead4bb);
+  --_tori-page-line: var(--tori-page-line, #d1b292);
+  --_tori-dirt: var(--tori-dirt, #9c785d);
+  --_tori-dirt-shade: var(--tori-dirt-shade, #846047);
+  --_tori-ground: var(--tori-ground, rgb(188 126 63 / 0.3));
+  --_tori-fx-line: var(--tori-fx-line, #61493a);
+  --_tori-badge-bg: var(--tori-badge-bg, #fffaf3);
+  --_tori-badge-ink: var(--tori-badge-ink, #4d3d32);
+  --_tori-badge-line: var(--tori-badge-line, #dcc5ab);
+
+  /* Contract with hosts: .tori is a positioned box exactly --tori-size square, and its
+     ::before / ::after are left free for them (the study plates hang Tori's book seat and
+     its blurred ground shadow there). Keep both true when changing this rule. */
+  position: relative;
+  display: inline-block;
+  flex: none;
+  inline-size: var(--tori-size, 96px);
+  block-size: var(--tori-size, 96px);
+  line-height: 0;
+  vertical-align: middle;
+}
+
+@supports (color: light-dark(#000, #fff)) {
+  .tori {
+    --_tori-cap: var(--tori-cap, light-dark(#61493a, #785c4c));
+    --_tori-cap-shade: var(--tori-cap-shade, light-dark(#4d3d32, #624a3c));
+    --_tori-cap-light: var(--tori-cap-light, light-dark(#7d5d48, #907461));
+    --_tori-cover: var(--tori-cover, light-dark(#61493a, #785c4c));
+    --_tori-cover-shade: var(--tori-cover-shade, light-dark(#4d3d32, #624a3c));
+    --_tori-dirt: var(--tori-dirt, light-dark(#9c785d, #a88368));
+    --_tori-dirt-shade: var(--tori-dirt-shade, light-dark(#846047, #906b52));
+    --_tori-ground: var(--tori-ground, light-dark(rgb(188 126 63 / 0.3), rgb(0 0 0 / 0.36)));
+    --_tori-fx-line: var(--tori-fx-line, light-dark(#61493a, #d8c0a5));
+    --_tori-badge-bg: var(--tori-badge-bg, light-dark(#fffaf3, #382a22));
+    --_tori-badge-ink: var(--tori-badge-ink, light-dark(#4d3d32, #f4e3cf));
+    --_tori-badge-line: var(--tori-badge-line, light-dark(#dcc5ab, #5b493e));
+  }
+}
+
+.tori > svg {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  overflow: visible;
+}
+
+/* --- materials ------------------------------------------------------------------- */
+
+.tori .t-fur { fill: var(--_tori-fur); }
+.tori .t-fur-sh { fill: var(--_tori-fur-shade); }
+.tori .t-fur-cr { fill: var(--_tori-fur-crease); }
+.tori .t-peach { fill: var(--_tori-peach); }
+.tori .t-peach-sh { fill: var(--_tori-peach-shade); }
+.tori .t-eye { fill: var(--_tori-eye); }
+.tori .t-pupil,
+.tori .t-ink { fill: var(--_tori-ink); }
+.tori .t-mouth { fill: var(--_tori-mouth); }
+.tori .t-tongue { fill: var(--_tori-tongue); }
+.tori .t-tooth { fill: var(--_tori-tooth); }
+.tori .t-nut { fill: var(--_tori-acorn); }
+.tori .t-nut-sh { fill: var(--_tori-acorn-shade); }
+.tori .t-cap { fill: var(--_tori-cap); }
+.tori .t-cap-sh { fill: var(--_tori-cap-shade); }
+.tori .t-cap-hi { fill: var(--_tori-cap-light); }
+.tori .t-cover { fill: var(--_tori-cover); }
+.tori .t-cover-sh { fill: var(--_tori-cover-shade); }
+.tori .t-tan { fill: var(--_tori-tan); }
+.tori .t-tan-sh { fill: var(--_tori-tan-shade); }
+.tori .t-spine { fill: var(--_tori-spine); }
+.tori .t-page { fill: var(--_tori-page); }
+.tori .t-page-far { fill: var(--_tori-page-shade); }
+.tori .t-dirt { fill: var(--_tori-dirt); }
+.tori .t-dirt-sh { fill: var(--_tori-dirt-shade); }
+.tori .t-shadow { fill: var(--_tori-ground); }
+.tori .t-crease-f,
+.tori .t-brow-f { fill: var(--_tori-fur-crease); }
+.tori .t-light-f { fill: var(--_tori-light); }
+
+.tori .t-crease,
+.tori .t-light,
+.tori .t-line,
+.tori .t-glass,
+.tori .t-stem,
+.tori .t-nut-hi,
+.tori .t-page-line,
+.tori .t-fx-line {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.tori .t-crease { stroke: var(--_tori-fur-crease); stroke-width: 3; }
+.tori .t-light { stroke: var(--_tori-light); stroke-width: 4; }
+.tori .t-line { stroke: var(--_tori-ink); stroke-width: 2.4; }
+.tori .t-line.t-bold { stroke-width: 3.4; }
+.tori .t-glass { stroke: var(--_tori-ink); stroke-width: 3; }
+.tori .t-stem { stroke: var(--_tori-cap); stroke-width: 3.2; }
+.tori .t-nut-hi { stroke: var(--_tori-acorn-light); stroke-width: 2; }
+.tori .t-page-line { stroke: var(--_tori-page-line); stroke-width: 1.4; }
+.tori .t-fx-line { stroke: var(--_tori-fx-line); stroke-width: 3; }
+.tori .t-fx-dot { fill: var(--_tori-fx-line); }
+.tori .t-tone-fur { fill: var(--_tori-fur); }
+.tori .t-tone-tan { fill: var(--_tori-tan); }
+.tori .t-tone-peach { fill: var(--_tori-peach); }
+.tori .t-tone-ink { fill: var(--_tori-fx-line); }
+
+/* Grain: a static stipple inside each form. Light specks lean to the fur's highlight, dark
+   specks to its crease. Full from 96px, soft from 64px, faint dark specks only from 40px,
+   none below (Tori.tsx leaves the pattern out). */
+.tori .t-grain-l { fill: var(--_tori-grain-light); opacity: 0.35; }
+.tori .t-grain-d { fill: var(--_tori-grain-dark); opacity: 0.35; }
+.tori[data-grain='soft'] .t-grain-l,
+.tori[data-grain='soft'] .t-grain-d { opacity: 0.25; }
+.tori[data-grain='faint'] .t-grain-l { display: none; }
+.tori[data-grain='faint'] .t-grain-d { opacity: 0.15; }
+
+/* Below 96px: drop sub-pixel detail (glints, cap texture, page lines, toe creases).
+   Below 56px: also thicken the lines that carry the face, so glasses and expression read. */
+.tori[data-detail='low'] .t-d,
+.tori[data-detail='mid'] .t-d,
+.tori[data-detail='low'] .t-tuft { display: none; }
+.tori[data-detail='mid'] .t-glass { stroke-width: 3.6; }
+.tori[data-detail='low'] .t-line { stroke-width: 4; }
+.tori[data-detail='low'] .t-line.t-bold { stroke-width: 5; }
+.tori[data-detail='low'] .t-glass { stroke-width: 4.8; }
+.tori[data-detail='low'] .t-crease { stroke-width: 4; }
+.tori[data-detail='low'] .t-crease-f,
+.tori[data-detail='low'] .t-brow-f {
+  stroke: var(--_tori-fur-crease);
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+.tori[data-detail='low'] .t-light { stroke-width: 5; }
+.tori[data-detail='low'] .t-fx-line { stroke-width: 5; }
+
+/* --- acorn count badge ----------------------------------------------------------- */
+
+.tori-badge {
+  position: absolute;
+  inset-block-end: 2%;
+  inset-inline-end: -6%;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2em;
+  padding: 0.2em 0.55em 0.2em 0.4em;
+  border: 1.5px solid var(--_tori-badge-line);
+  border-radius: 999px;
+  background: var(--_tori-badge-bg);
+  color: var(--_tori-badge-ink);
+  box-shadow: 0 1px 2px rgb(77 61 50 / 0.14);
+  font-size: clamp(11px, calc(var(--tori-size, 96px) * 0.12), 16px);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.tori-badge > svg {
+  inline-size: 0.95em;
+  block-size: 1.4em;
+}
+
+/* --- motion ---------------------------------------------------------------------- */
+/*
+ * Transform and opacity only. Everything sits behind prefers-reduced-motion:
+ * no-preference, so reduced-motion users (and data-motion="off") get the complete
+ * still pose: every animated element's resting state is its final pose.
+ */
+
+.tori .t-jump,
+.tori .t-breath,
+.tori .t-tail,
+.tori .t-head,
+.tori .t-ear,
+.tori .t-arm-raise,
+.tori .t-dig-l,
+.tori .t-dig-r,
+.tori .t-acorn,
+.tori .t-dug,
+.tori .t-mound,
+.tori .t-piece,
+.tori .t-clod-x,
+.tori .t-clod-y,
+.tori .t-z,
+.tori .t-shadow {
+  transform-box: view-box;
+}
+.tori .t-jump,
+.tori .t-breath { transform-origin: 86px 190px; }
+.tori .t-shadow { transform-origin: 92px 192px; }
+.tori .t-tail { transform-origin: 114px 180px; }
+.tori .t-head { transform-origin: 86px 137px; }
+.tori .t-ear { transform-origin: 0 0; }
+.tori .t-arm-raise-l { transform-origin: 54px 138px; }
+.tori .t-arm-raise-r { transform-origin: 120px 136px; }
+.tori .t-dig-l { transform-origin: 58px 140px; }
+.tori .t-dig-r { transform-origin: 114px 140px; }
+.tori .t-acorn { transform-origin: 0 16px; }
+.tori .t-dug { transform-origin: 0 0; }
+.tori .t-mound { transform-origin: 86px 199px; }
+.tori .t-blinks,
+.tori .t-fx-dot,
+.tori .t-pop,
+.tori .t-motion {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* --- entrances: play once when the figure mounts (mood or replayKey change) --- */
+
+  /* Every mood re-poses with a small squash and the eyes open, so swapping expressions
+     reads as a reaction instead of a cut. */
+  .tori[data-motion='on'] .t-jump {
+    animation: tori-repose 340ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .tori[data-motion='on'] .t-blinks {
+    animation: tori-eyes-in 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  /* happy: one hop. */
+  .tori[data-motion='on'][data-mood='happy'] .t-jump {
+    animation: tori-hop 560ms cubic-bezier(0.33, 0, 0.2, 1) both;
+  }
+  .tori[data-motion='on'][data-mood='happy'] .t-shadow {
+    animation: tori-shadow-hop 560ms cubic-bezier(0.33, 0, 0.2, 1) both;
+  }
+  .tori[data-motion='on'][data-mood='happy'] .t-pop {
+    animation: tori-pop 360ms 200ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  /* cheer: the fist pops out from behind the head and pumps twice. */
+  .tori[data-motion='on'][data-mood='cheer'] .t-arm-raise-l {
+    animation:
+      tori-raise 420ms cubic-bezier(0.16, 1, 0.3, 1) both,
+      tori-pump 300ms 460ms ease-in-out 2;
+  }
+  .tori[data-motion='on'][data-mood='cheer'] .t-motion {
+    animation: tori-pop 300ms 380ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  /* think: head tilts in, thought dots appear one by one. */
+  .tori[data-motion='on'][data-mood='think'] .t-head {
+    animation: tori-tilt-in 480ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .tori[data-motion='on'][data-mood='think'] .t-fx-dot {
+    animation: tori-pop 280ms calc(240ms + var(--n, 0) * 140ms) cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .tori .t-fx-dot:nth-child(2) { --n: 1; }
+  .tori .t-fx-dot:nth-child(3) { --n: 2; }
+
+  /* sad-soft: ears ease down and the body settles. Slow and quiet on purpose. */
+  .tori[data-motion='on'][data-mood='sad-soft'] .t-jump {
+    animation: tori-settle 640ms cubic-bezier(0.33, 0, 0.2, 1) both;
+  }
+
+  /* dig: the mound rises, four quick scratches, dirt flies, then the buried acorn pops
+     back up (the focal moment: a missed question coming back for review). */
+  .tori[data-motion='on'][data-mood='dig'] .t-mound {
+    animation: tori-mound-in 360ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .tori[data-motion='on'][data-mood='dig'] .t-dig-l {
+    animation: tori-scratch-l 240ms ease-in-out 4;
+  }
+  .tori[data-motion='on'][data-mood='dig'] .t-dig-r {
+    animation: tori-scratch-r 240ms 120ms ease-in-out 4;
+  }
+  .tori[data-motion='on'][data-mood='dig'] .t-head {
+    animation: tori-bob 240ms ease-in-out 4;
+  }
+  .tori[data-motion='on'][data-mood='dig'] .t-clod-x {
+    animation: tori-fly-x 560ms calc(var(--i) * 150ms) linear both;
+  }
+  .tori[data-motion='on'][data-mood='dig'] .t-clod-y {
+    animation: tori-fly-y 560ms calc(var(--i) * 150ms) cubic-bezier(0.2, 0.9, 0.3, 1) both;
+  }
+  .tori[data-motion='on'][data-mood='dig'] .t-dug {
+    animation: tori-dug 680ms 760ms cubic-bezier(0.2, 0.8, 0.3, 1) both;
+  }
+  .tori[data-motion='on'][data-mood='dig'] .t-trail {
+    animation: tori-appear 240ms 1250ms ease-out both;
+  }
+
+  /* celebrate: both arms swing up from behind the head during the crouch (the acorn rises
+     with the left paw instead of appearing overhead), then jump and land; confetti bursts
+     out from behind Tori and stays. */
+  .tori[data-motion='on'][data-mood='celebrate'] .t-arm-raise-l {
+    animation: tori-hooray-l 340ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .tori[data-motion='on'][data-mood='celebrate'] .t-arm-raise-r {
+    animation: tori-hooray-r 340ms 40ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  /* At the start angle the acorn's stem tip would peek past the head: fade the acorn in as
+     it clears the head (opacity only, so the sweep itself is unchanged). */
+  .tori[data-motion='on'][data-mood='celebrate'] .t-arm-raise-l .t-acorn {
+    animation: tori-appear 120ms 50ms ease-out both;
+  }
+  .tori[data-motion='on'][data-mood='celebrate'] .t-jump {
+    animation: tori-jump 1100ms cubic-bezier(0.33, 0, 0.2, 1) both;
+  }
+  .tori[data-motion='on'][data-mood='celebrate'] .t-shadow {
+    animation: tori-shadow-jump 1100ms cubic-bezier(0.33, 0, 0.2, 1) both;
+  }
+  .tori[data-motion='on'][data-mood='celebrate'] .t-piece {
+    animation: tori-burst 760ms calc(280ms + var(--i) * 26ms) cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  /* --- idle loops (data-loop="on"): breathing, tail sway, blinks, small flourishes --- */
+
+  .tori[data-motion='on'][data-loop='on'] .t-breath {
+    animation: tori-breath 3.6s ease-in-out infinite alternate;
+  }
+  .tori[data-motion='on'][data-loop='on'] .t-tail {
+    animation: tori-sway 3.1s ease-in-out infinite alternate;
+  }
+  .tori[data-motion='on'][data-loop='on'] .t-blinks {
+    animation:
+      tori-eyes-in 220ms cubic-bezier(0.16, 1, 0.3, 1) both,
+      tori-blink 5.4s 1.4s ease-in-out infinite;
+  }
+  .tori[data-motion='on'][data-loop='on'] .t-ear-r {
+    animation: tori-flick 7.3s 2.2s ease-out infinite;
+  }
+  .tori[data-motion='on'][data-loop='on'][data-mood='idle'] .t-reading {
+    animation: tori-read 4.4s 1.2s ease-in-out infinite;
+  }
+  .tori[data-motion='on'][data-loop='on'][data-mood='think'] .t-fx-dot {
+    animation:
+      tori-pop 280ms calc(240ms + var(--n, 0) * 140ms) cubic-bezier(0.16, 1, 0.3, 1) both,
+      tori-dot 1.8s calc(900ms + var(--n, 0) * 220ms) ease-in-out infinite;
+  }
+  .tori[data-motion='on'][data-loop='on'][data-mood='sleep'] .t-breath {
+    animation: tori-breath-deep 4.6s ease-in-out infinite alternate;
+  }
+  .tori[data-motion='on'][data-loop='on'][data-mood='sleep'] .t-tail {
+    animation-duration: 5.2s;
+  }
+  .tori[data-motion='on'][data-loop='on'][data-mood='sleep'] .t-ear-r {
+    animation: none;
+  }
+  .tori[data-motion='on'][data-loop='on'][data-mood='sleep'] .t-z {
+    animation: tori-z 3.6s calc(var(--n, 0) * 1.2s) ease-in-out infinite both;
+  }
+  .tori .t-zzz > g:nth-child(2) .t-z { --n: 1; }
+  .tori .t-zzz > g:nth-child(3) .t-z { --n: 2; }
+  .tori[data-motion='on'][data-loop='on'][data-mood='celebrate'] .t-arm-raise-l {
+    animation:
+      tori-hooray-l 340ms cubic-bezier(0.16, 1, 0.3, 1) both,
+      tori-wave-l 1.5s 1.1s ease-in-out infinite alternate;
+  }
+  .tori[data-motion='on'][data-loop='on'][data-mood='celebrate'] .t-arm-raise-r {
+    animation:
+      tori-hooray-r 340ms 40ms cubic-bezier(0.16, 1, 0.3, 1) both,
+      tori-wave-r 1.5s 1.1s ease-in-out infinite alternate;
+  }
+
+  /* Ear droop is an entrance, but it shares .t-ear-r with the flick loop: declared after
+     the loops so it wins at equal specificity. */
+  .tori[data-motion='on'][data-mood='sad-soft'] .t-ear-l {
+    animation: tori-droop-l 620ms cubic-bezier(0.33, 0, 0.2, 1) both;
+  }
+  .tori[data-motion='on'][data-mood='sad-soft'] .t-ear-r {
+    animation: tori-droop-r 620ms cubic-bezier(0.33, 0, 0.2, 1) both;
+  }
+
+  /* Offscreen instances stop (set by Tori's IntersectionObserver). */
+  .tori[data-offscreen] *,
+  .tori[data-offscreen] {
+    animation-play-state: paused !important;
+  }
+}
+
+@keyframes tori-breath { to { transform: scale(1.008, 1.018); } }
+@keyframes tori-breath-deep { to { transform: scale(1.014, 1.03); } }
+@keyframes tori-sway { from { transform: rotate(-1.6deg); } to { transform: rotate(2.2deg); } }
+@keyframes tori-blink {
+  0%, 93%, 100% { transform: none; }
+  95.5% { transform: scaleY(0.1); }
+}
+@keyframes tori-eyes-in { from { transform: scaleY(0.12); } }
+/* Reading: the pupils follow a line of text, then sweep back to the next one. */
+@keyframes tori-read {
+  0%, 6% { transform: translateX(-1.8px); }
+  74% { transform: translateX(1.8px); }
+  84%, 100% { transform: translateX(-1.8px); }
+}
+@keyframes tori-flick {
+  0%, 88%, 100% { transform: none; }
+  90.5% { transform: rotate(10deg); }
+  94% { transform: rotate(-3deg); }
+}
+@keyframes tori-repose {
+  from { transform: translateY(1.5px) scale(1.035, 0.955); }
+}
+@keyframes tori-hop {
+  0% { transform: none; }
+  18% { transform: translateY(1px) scale(1.05, 0.94); }
+  46% { transform: translateY(-11px) scale(0.98, 1.025); }
+  72% { transform: translateY(0) scale(1.035, 0.965); }
+  100% { transform: none; }
+}
+@keyframes tori-shadow-hop { 46% { transform: scale(0.8); opacity: 0.55; } }
+@keyframes tori-pop { from { transform: scale(0.3); opacity: 0; } }
+@keyframes tori-raise {
+  from { transform: rotate(28deg); }
+}
+@keyframes tori-pump {
+  0%, 100% { transform: none; }
+  50% { transform: rotate(-9deg); }
+}
+@keyframes tori-tilt-in { from { transform: rotate(-5deg); } }
+@keyframes tori-dot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+@keyframes tori-settle {
+  0% { transform: none; }
+  38% { transform: translateY(2.5px) scale(1.025, 0.965); }
+  100% { transform: none; }
+}
+@keyframes tori-droop-l { from { transform: rotate(10deg); } }
+@keyframes tori-droop-r { from { transform: rotate(-10deg); } }
+@keyframes tori-z {
+  0% { transform: translate(5px, 8px) scale(0.5); opacity: 0; }
+  25%, 70% { opacity: 1; }
+  100% { transform: translate(-4px, -7px) scale(1.06); opacity: 0; }
+}
+@keyframes tori-scratch-l {
+  0%, 100% { transform: none; }
+  50% { transform: rotate(9deg) translateY(2px); }
+}
+@keyframes tori-scratch-r {
+  0%, 100% { transform: none; }
+  50% { transform: rotate(-9deg) translateY(2px); }
+}
+@keyframes tori-bob {
+  0%, 100% { transform: none; }
+  50% { transform: translateY(1.6px); }
+}
+@keyframes tori-fly-x { from { transform: translateX(var(--fx)); } }
+/* A real throw: up past the paw, then down onto the mound. */
+@keyframes tori-fly-y {
+  0% { transform: translateY(var(--fy)) scale(0.3); opacity: 0; }
+  25% { opacity: 1; }
+  40% { transform: translateY(calc(var(--fy) - 12px)) scale(0.9); }
+  100% { transform: none; }
+}
+@keyframes tori-dug {
+  0% { transform: translate(var(--fx), var(--fy)) rotate(50deg) scale(0.55); opacity: 0; }
+  12% { opacity: 1; }
+  62% { transform: translate(calc(var(--fx) * 0.2), -9px) rotate(-10deg) scale(1.04); }
+  100% { transform: none; }
+}
+@keyframes tori-appear { from { opacity: 0; } }
+@keyframes tori-mound-in { from { transform: scale(0.82, 0.35); } }
+@keyframes tori-jump {
+  0% { transform: none; }
+  14% { transform: translateY(3px) scale(1.07, 0.9); }
+  40% { transform: translateY(-12px) scale(0.97, 1.035); }
+  58% { transform: translateY(0) scale(1.06, 0.94); }
+  74% { transform: scale(0.985, 1.02); }
+  100% { transform: none; }
+}
+@keyframes tori-shadow-jump { 40% { transform: scale(0.7); opacity: 0.45; } }
+@keyframes tori-burst {
+  from { transform: translate(var(--bx), var(--by)) scale(0.2) rotate(-120deg); opacity: 0; }
+  25% { opacity: 1; }
+}
+/* Arms start swung down behind the head (hidden by it) and sweep out overhead. */
+@keyframes tori-hooray-l { from { transform: rotate(70deg); } }
+@keyframes tori-hooray-r { from { transform: rotate(-70deg); } }
+@keyframes tori-wave-l { from { transform: rotate(-3deg); } to { transform: rotate(4deg); } }
+@keyframes tori-wave-r { from { transform: rotate(4deg); } to { transform: rotate(-3deg); } }

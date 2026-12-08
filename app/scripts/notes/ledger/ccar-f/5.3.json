@@ -1,0 +1,208 @@
+{
+  "examCode": "CCAR-F",
+  "taskId": "5.3",
+  "facts": [
+    {
+      "id": "f1",
+      "claim": "The exam guide lists structured error context (failure type, attempted query, partial results, alternative approaches) as what enables intelligent coordinator recovery.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 0
+    },
+    {
+      "id": "f2",
+      "claim": "The exam guide separates access failures (timeouts that need a retry decision) from valid empty results (successful queries with no matches).",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 1
+    },
+    {
+      "id": "f3",
+      "claim": "The exam guide says generic error statuses such as 'search unavailable' hide valuable context from the coordinator.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 2
+    },
+    {
+      "id": "f4",
+      "claim": "The exam guide calls both silently suppressing errors (empty results returned as success) and ending the whole workflow on a single failure anti-patterns.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 3
+    },
+    {
+      "id": "f5",
+      "claim": "The exam guide says subagents should recover locally from transient failures and propagate only errors they cannot resolve, with what was attempted and partial results.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 6
+    },
+    {
+      "id": "f6",
+      "claim": "The exam guide says synthesis output should carry coverage annotations showing which findings are well supported and which topic areas have gaps because sources were unavailable.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 7
+    },
+    {
+      "id": "f7",
+      "claim": "MCP says tool execution errors contain actionable feedback that a model can use to self-correct and retry with adjusted parameters.",
+      "url": "https://modelcontextprotocol.io/specification/2026-07-28/server/tools",
+      "checked": "2026-12-05",
+      "point": 1
+    },
+    {
+      "id": "f8",
+      "claim": "MCP lists API failures, input validation errors and business logic errors as tool execution errors, reported in the tool result with isError true.",
+      "url": "https://modelcontextprotocol.io/specification/2026-07-28/server/tools",
+      "checked": "2026-12-05",
+      "point": 1
+    },
+    {
+      "id": "f9",
+      "claim": "MCP says clients should provide tool execution errors to the model to enable self-correction.",
+      "url": "https://modelcontextprotocol.io/specification/2026-07-28/server/tools",
+      "checked": "2026-12-05",
+      "point": 2
+    },
+    {
+      "id": "f10",
+      "claim": "For client tools, a failed or invalid call is reported with a tool_result with is_error set to true, and Claude may then call the tool again.",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls.md",
+      "checked": "2026-12-05",
+      "point": 0
+    },
+    {
+      "id": "f11",
+      "claim": "For server tools, errors come back inside the tool's result block and Claude then usually continues with another approach or an explanation.",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls.md",
+      "checked": "2026-12-05",
+      "point": 1
+    },
+    {
+      "id": "f12",
+      "claim": "The web search tool reports a failure as an error code in its result, for example max_uses_exceeded when the allowed number of uses is exceeded.",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-search-tool.md",
+      "checked": "2026-12-05",
+      "point": 0
+    },
+    {
+      "id": "f13",
+      "claim": "In the Agent SDK, a handler that catches an error and returns isError lets Claude see a message you compose, with context such as which request failed or what to try instead.",
+      "url": "https://code.claude.com/docs/en/agent-sdk/custom-tools.md",
+      "checked": "2026-12-05",
+      "point": 0
+    },
+    {
+      "id": "f14",
+      "claim": "In the Agent SDK, an uncaught exception in a handler reaches Claude as a raw exception message and the agent loop continues.",
+      "url": "https://code.claude.com/docs/en/agent-sdk/custom-tools.md",
+      "checked": "2026-12-05",
+      "point": 2
+    },
+    {
+      "id": "f15",
+      "claim": "After a tool error in the Agent SDK, Claude can retry, try a different tool, or explain the failure.",
+      "url": "https://code.claude.com/docs/en/agent-sdk/custom-tools.md",
+      "checked": "2026-12-05",
+      "point": 0
+    },
+    {
+      "id": "f16",
+      "claim": "A subagent's intermediate tool calls and results stay inside it and only its final message returns to the parent, so any failure context must be in that final message.",
+      "url": "https://code.claude.com/docs/en/agent-sdk/subagents.md",
+      "checked": "2026-12-05",
+      "point": 0
+    },
+    {
+      "id": "f17",
+      "claim": "A subagent starts without the parent conversation; the only thing passed from parent to subagent is the Agent tool's prompt string.",
+      "url": "https://code.claude.com/docs/en/agent-sdk/subagents.md",
+      "checked": "2026-12-05",
+      "point": 0
+    },
+    {
+      "id": "f18",
+      "claim": "The parent receives the subagent's final report but may summarize it in its own response.",
+      "url": "https://code.claude.com/docs/en/agent-sdk/subagents.md",
+      "checked": "2026-12-05",
+      "point": 7
+    },
+    {
+      "id": "f19",
+      "claim": "Anthropic lists recovering from errors among the capabilities that make agents viable, and says agents need ground truth from the environment at each step.",
+      "url": "https://www.anthropic.com/engineering/building-effective-agents",
+      "checked": "2026-12-05",
+      "point": 0
+    },
+    {
+      "id": "f20",
+      "claim": "Agent loops can include stopping conditions such as a maximum number of iterations, which bounds retries.",
+      "url": "https://www.anthropic.com/engineering/building-effective-agents",
+      "checked": "2026-12-05",
+      "point": 6
+    },
+    {
+      "id": "f21",
+      "claim": "In structured outputs, all non-nullable schema properties become required fields.",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs.md",
+      "checked": "2026-12-05",
+      "point": 4
+    },
+    {
+      "id": "f22",
+      "claim": "The exam guide calls both silently suppressing errors (empty results returned as success) and terminating the whole workflow on a single failure anti-patterns (full sentence).",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 3
+    },
+    {
+      "id": "f23",
+      "claim": "Continuation of the coverage-annotation bullet: annotations show which topic areas have gaps because sources were unavailable.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 7
+    },
+    {
+      "id": "f24",
+      "claim": "The exam guide lists returning structured error context (failure type, what was attempted, partial results, potential alternatives) to enable coordinator recovery.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 4
+    },
+    {
+      "id": "f25",
+      "claim": "The exam guide lists distinguishing access failures from valid empty results in error reporting so the coordinator can decide appropriately.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 5
+    }
+  ],
+  "reading": [
+    {
+      "url": "https://modelcontextprotocol.io/specification/2026-07-28/server/tools",
+      "title": "Tools (MCP specification 2026-07-28)",
+      "why": "Protocol errors versus tool execution errors and isError."
+    },
+    {
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls.md",
+      "title": "Handle tool calls",
+      "why": "is_error results, retry limits and how server tool errors surface."
+    },
+    {
+      "url": "https://code.claude.com/docs/en/agent-sdk/custom-tools.md",
+      "title": "Custom tools",
+      "why": "How a handler's error reaches Claude and how to compose a useful message."
+    },
+    {
+      "url": "https://code.claude.com/docs/en/agent-sdk/subagents.md",
+      "title": "Subagents in the SDK",
+      "why": "What crosses from subagent to parent: only the final message."
+    },
+    {
+      "url": "https://www.anthropic.com/engineering/building-effective-agents",
+      "title": "Building effective agents",
+      "why": "Agent loops, ground truth from tools and stopping conditions."
+    }
+  ]
+}

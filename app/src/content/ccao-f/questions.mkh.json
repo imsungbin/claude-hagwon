@@ -1,0 +1,2032 @@
+[
+  {
+    "id": "ccao-f-mkh-0001",
+    "examCode": "CCAO-F",
+    "domainId": "D1",
+    "taskId": "1.1",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "An operations lead at a logistics company asks Claude to \"write a welcome email for new warehouse staff.\" The draft is friendly but generic: it mentions \"our values\" and \"your manager\" without naming anything real. The new hires start Monday at one specific site that has its own parking rules, shift start times and safety briefing. Which change to the prompt would most improve the next draft?",
+      "ko": "물류 회사의 운영 리드가 Claude에게 \"신규 창고 직원을 위한 환영 이메일을 써 줘\"라고 요청해요. 초안은 친근하지만 일반적이에요. '우리의 가치', '여러분의 매니저'라고만 하고 실제 이름은 하나도 없어요. 신규 직원들은 월요일에 특정 사업장 한 곳에서 일을 시작하고, 그곳에는 자체 주차 규칙, 근무 시작 시간, 안전 교육이 있어요. 프롬프트를 어떻게 바꿔야 다음 초안이 가장 좋아질까요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Ask Claude to make the email more detailed and more professional in tone.",
+          "ko": "이메일을 더 자세하고 더 전문적인 톤으로 써 달라고 한다."
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "State the audience and purpose, and give the site's parking rules, shift times, safety briefing details and the format required.",
+          "ko": "독자와 목적을 밝히고, 그 사업장의 주차 규칙, 근무 시간, 안전 교육 정보와 필요한 형식을 제공한다."
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Switch to a more capable model and regenerate the same request.",
+          "ko": "더 성능이 높은 모델로 바꿔 같은 요청을 다시 생성한다."
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Regenerate the draft three times and combine the best sentences from each version.",
+          "ko": "초안을 세 번 다시 생성해 각 버전에서 가장 좋은 문장을 모은다."
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "en": "The draft is generic because Claude has no way to know the site's details. Supplying the audience, the purpose and the specific facts closes the missing-context gap that caused the problem.",
+      "ko": "초안이 일반적인 건 Claude가 그 사업장의 주차 규칙, 근무 시간, 안전 교육을 알 방법이 없어서예요. 독자와 목적, 구체적인 사실을 주면 문제를 일으킨 맥락 공백이 메워져요."
+    },
+    "optionRationales": {
+      "A": {
+        "en": "Wrong because adjectives add no information; Claude still does not know the parking rules or shift times.",
+        "ko": "'더 자세하고 전문적으로' 같은 형용사는 정보를 더하지 않아서 Claude는 주차 규칙도 근무 시간도 몰라요."
+      },
+      "C": {
+        "en": "Wrong because a more capable model cannot know site facts it was never given.",
+        "ko": "사업장 정보는 한 번도 받지 않았으니, 더 성능이 높은 모델로 바꿔도 알 수 없어요."
+      },
+      "D": {
+        "en": "Wrong because every regeneration lacks the same facts, so combining them still gives a generic email.",
+        "ko": "세 번 다시 생성해도 모두 같은 사실이 빠져 있어서, 좋은 문장을 모아도 일반적인 이메일이 나와요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://academy.claude.com/courses/claude-101/getting-better-results",
+        "title": "Getting better results"
+      },
+      {
+        "url": "https://support.claude.com/en/articles/7996853-introduction-to-prompt-design",
+        "title": "Introduction to prompt design"
+      }
+    ],
+    "source": {
+      "name": "mkhalid1/claude-certification-study-notes",
+      "url": "https://github.com/mkhalid1/claude-certification-study-notes/blob/3315355a31d4828cada14a28390ba62b0ee4cac3/docs/associate/01-task-definition-and-prompting.md",
+      "license": "MIT",
+      "author": "Claude Certification Study Notes contributors",
+      "originalId": "domain 1 item 1"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "12/7 domain from source [12/7 domain page 1]; task 1.1 assigned by importer (supplying site facts, audience and purpose Claude cannot know)"
+    }
+  },
+  {
+    "id": "ccao-f-mkh-0002",
+    "examCode": "CCAO-F",
+    "domainId": "D1",
+    "taskId": "1.2",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "A communications manager wants a name for a new internal recognition program. She asks Claude, \"What is the best name for our employee recognition program?\" Claude returns one safe, forgettable name with a short justification. She wants options her committee can debate next week. What change would best fit this task?",
+      "ko": "커뮤니케이션 매니저가 새 사내 포상 프로그램의 이름을 지으려 해요. Claude에게 \"우리 직원 포상 프로그램에 가장 좋은 이름은 무엇인가요?\"라고 묻자 Claude는 무난하고 기억에 남지 않는 이름 하나와 짧은 근거를 돌려줬어요. 매니저는 다음 주 위원회가 토론할 여러 선택지가 필요해요. 이 작업에 가장 잘 맞는 변경은 무엇인가요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Add the company's brand guidelines and ask again for the single best name.",
+          "ko": "회사 브랜드 가이드라인을 넣고 가장 좋은 이름 하나를 다시 묻는다."
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Tell Claude to be much more creative and repeat the same request.",
+          "ko": "Claude에게 훨씬 더 창의적으로 하라고 하고 같은 요청을 반복한다."
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Start a new chat and ask the same question so earlier context does not interfere.",
+          "ko": "이전 맥락이 간섭하지 않도록 새 채팅을 열어 같은 질문을 한다."
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Ask for a broad set of varied candidates with a one-line rationale each, then narrow them in a follow-up.",
+          "ko": "후보마다 한 줄 근거를 붙여 다양한 후보를 폭넓게 요청한 뒤, 후속 요청에서 좁힌다."
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "D"
+    ],
+    "explanation": {
+      "en": "This is a brainstorming task, and asking for \"the best\" single answer is the wrong strategy for it. Asking for many varied options and narrowing later matches the task type and gives the committee real choices.",
+      "ko": "다음 주 위원회가 토론할 선택지가 필요하니 이름 짓기는 브레인스토밍이에요. 이런 작업에 '가장 좋은' 이름 하나를 물으면 전략이 맞지 않아요. 다양한 후보를 많이 받은 뒤 나중에 좁히는 방식이 작업 유형에 맞고, 위원회에 실제 선택지를 줘요."
+    },
+    "optionRationales": {
+      "A": {
+        "en": "Wrong because brand guidelines help, but the request still produces one name.",
+        "ko": "브랜드 가이드라인은 도움이 되지만 요청은 그대로 이름 하나를 내놓아서, 위원회가 토론할 선택지가 없어요."
+      },
+      "B": {
+        "en": "Wrong because \"be creative\" does not change the request for a single answer.",
+        "ko": "'훨씬 더 창의적으로'를 붙여도 이름 하나만 달라는 요청은 그대로예요."
+      },
+      "C": {
+        "en": "Wrong because there was no context problem; the same question produces the same kind of answer.",
+        "ko": "애초에 맥락이 문제가 아니라서, 새 채팅에서 같은 질문을 해도 같은 종류의 답이 나와요."
+      }
+    },
+    "source": {
+      "name": "mkhalid1/claude-certification-study-notes",
+      "url": "https://github.com/mkhalid1/claude-certification-study-notes/blob/3315355a31d4828cada14a28390ba62b0ee4cac3/docs/associate/01-task-definition-and-prompting.md",
+      "license": "MIT",
+      "author": "Claude Certification Study Notes contributors",
+      "originalId": "domain 1 item 2"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "12/7 domain from source [12/7 domain page 1]; task 1.2 assigned by importer (brainstorming strategy: many varied options, then narrow)"
+    }
+  },
+  {
+    "id": "ccao-f-mkh-0003",
+    "examCode": "CCAO-F",
+    "domainId": "D1",
+    "taskId": "1.2",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "A business analyst uses Claude in three stages to build a market-sizing estimate. Stage one gathers population and adoption figures from sources, stage two calculates the market size, and stage three drafts a recommendation for the leadership team. Every later stage uses the figures from stage one. Where is a validation checkpoint most important?",
+      "ko": "비즈니스 분석가가 Claude를 세 단계로 써서 시장 규모를 추정해요. 1단계는 출처에서 인구와 도입률 수치를 모으고, 2단계는 시장 규모를 계산하고, 3단계는 경영진에게 올릴 권고안을 작성해요. 이후 모든 단계가 1단계의 수치를 써요. 검증 체크포인트는 어디에 두는 것이 가장 중요할까요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Only after stage three, because the recommendation is what leadership will read.",
+          "ko": "경영진이 읽는 것은 권고안이므로 3단계 뒤에만 둔다."
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Only on the formatting of the final document, because the figures came from Claude.",
+          "ko": "수치는 Claude가 가져왔으므로 최종 문서의 서식에만 둔다."
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Nowhere in particular, because staging the work already prevents errors.",
+          "ko": "단계를 나눈 것만으로 오류가 막히므로 특별히 둘 곳은 없다."
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "After stage one, by checking the gathered figures against their sources before calculating.",
+          "ko": "1단계 뒤에 두어, 계산하기 전에 모은 수치를 출처와 대조한다."
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "D"
+    ],
+    "explanation": {
+      "en": "Every later stage builds on the stage-one figures, so an error there spreads into the calculation and the recommendation. Checking the inputs before calculating stops the error at its source.",
+      "ko": "2단계 계산과 3단계 권고안이 모두 1단계 수치 위에 쌓여서, 1단계에서 생긴 오류는 계산과 권고안으로 퍼져요. 계산하기 전에 수치를 출처와 대조하면 오류를 생긴 자리에서 막아요."
+    },
+    "optionRationales": {
+      "A": {
+        "en": "Wrong because by stage three a bad input is buried inside a calculation and harder to spot.",
+        "ko": "3단계까지 가면 잘못된 수치가 계산 속에 묻혀서 찾기 어려워요."
+      },
+      "B": {
+        "en": "Wrong because formatting checks do not catch wrong figures.",
+        "ko": "서식만 확인해서는 1단계에서 들어온 틀린 수치를 잡지 못해요."
+      },
+      "C": {
+        "en": "Wrong because staging creates places to check; it does not check anything by itself.",
+        "ko": "단계를 나누면 확인할 자리가 생길 뿐, 나눈다고 무엇이 확인되지는 않아요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://academy.claude.com/courses/ai-capabilities-and-limitations/steerability",
+        "title": "Steerability"
+      }
+    ],
+    "source": {
+      "name": "mkhalid1/claude-certification-study-notes",
+      "url": "https://github.com/mkhalid1/claude-certification-study-notes/blob/3315355a31d4828cada14a28390ba62b0ee4cac3/docs/associate/01-task-definition-and-prompting.md",
+      "license": "MIT",
+      "author": "Claude Certification Study Notes contributors",
+      "originalId": "domain 1 item 3"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "12/7 domain from source [12/7 domain page 1]; task 1.2 assigned by importer (placing a validation checkpoint between staged prompts)"
+    }
+  },
+  {
+    "id": "ccao-f-mkh-0004",
+    "examCode": "CCAO-F",
+    "domainId": "D1",
+    "taskId": "1.3",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "A department head asks Claude to produce next year's internal headcount plan by team. Claude returns specific numbers for each team. She rewords the request four times, adding \"be accurate\" and \"use real figures,\" and each time gets different numbers. The real figures are in the finance team's approved budget file, which she has not shared. What should she do?",
+      "ko": "한 부서장이 Claude에게 팀별 내년 내부 인력 계획을 만들어 달라고 했어요. Claude는 팀마다 구체적인 숫자를 내놓았어요. 부서장은 '정확하게', '실제 수치를 써'를 넣어 요청을 네 번 바꿔 썼고, 그때마다 다른 숫자가 나왔어요. 실제 수치는 재무 팀의 승인된 예산 파일에 있는데, 이 파일은 공유하지 않았어요. 어떻게 해야 할까요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Stop rewording and give Claude the approved budget file to work from.",
+          "ko": "요청을 바꿔 쓰는 것을 멈추고, Claude가 작업할 수 있도록 승인된 예산 파일을 준다."
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Add a stronger instruction that the numbers must be accurate.",
+          "ko": "숫자가 정확해야 한다는 더 강한 지시를 추가한다."
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Switch to the most capable model and the highest effort level.",
+          "ko": "가장 성능이 높은 모델과 가장 높은 effort 수준으로 바꾼다."
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Ask Claude to cite where each number came from.",
+          "ko": "Claude에게 각 숫자의 출처를 인용해 달라고 한다."
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "A"
+    ],
+    "explanation": {
+      "en": "Claude has no access to the company's internal budget, so any numbers it produces are invented. No wording can produce real internal figures; the fix is to supply the source.",
+      "ko": "Claude는 회사 내부 예산에 접근할 수 없어서, Claude가 낸 숫자는 모두 지어낸 숫자예요. 표현을 어떻게 바꿔도 실제 내부 수치는 나오지 않아요. 원자료인 승인된 예산 파일을 줘야 해결돼요."
+    },
+    "optionRationales": {
+      "B": {
+        "en": "Wrong because she has already tried that, and accuracy instructions cannot create data Claude does not have.",
+        "ko": "이미 해 본 방법이고, 정확하라고 지시해도 Claude에게 없는 예산 데이터는 생기지 않아요."
+      },
+      "C": {
+        "en": "Wrong because no model can know an internal budget it was never given.",
+        "ko": "어떤 모델이나 effort 수준이라도 받은 적 없는 내부 예산은 알 수 없어요."
+      },
+      "D": {
+        "en": "Wrong because there is no real source for Claude to cite, so the request invites fabricated citations.",
+        "ko": "Claude가 인용할 실제 출처가 없어서, 출처를 달라고 하면 지어낸 인용을 부를 수 있어요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://academy.claude.com/courses/claude-101/your-first-conversation-with-claude",
+        "title": "Your first conversation with Claude"
+      },
+      {
+        "url": "https://support.claude.com/en/articles/7996853-introduction-to-prompt-design",
+        "title": "Introduction to prompt design"
+      }
+    ],
+    "source": {
+      "name": "mkhalid1/claude-certification-study-notes",
+      "url": "https://github.com/mkhalid1/claude-certification-study-notes/blob/3315355a31d4828cada14a28390ba62b0ee4cac3/docs/associate/01-task-definition-and-prompting.md",
+      "license": "MIT",
+      "author": "Claude Certification Study Notes contributors",
+      "originalId": "domain 1 item 4"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "12/7 domain from source [12/7 domain page 1]; task 1.3 assigned by importer (recognizing rewording cannot fix missing source data; change approach)"
+    }
+  },
+  {
+    "id": "ccao-f-mkh-0005",
+    "examCode": "CCAO-F",
+    "domainId": "D2",
+    "taskId": "2.1",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "A procurement lead asked Claude to compare three shortlisted software vendors on cost, implementation timeline and delivery risk, using the vendors' proposals she uploaded. The output compares cost and timeline clearly and accurately against the proposals. It does not discuss delivery risk at all. The comparison goes to the steering group on Friday. How should she classify this output?",
+      "ko": "구매 리드가 업로드한 공급사 제안서를 바탕으로, 최종 후보 소프트웨어 공급사 세 곳을 비용, 구축 일정, 납품 위험 기준으로 비교해 달라고 Claude에게 요청했어요. 출력은 비용과 일정을 제안서와 맞게 명확하고 정확하게 비교했지만, 납품 위험은 전혀 다루지 않았어요. 비교 자료는 금요일에 운영위원회로 가요. 이 출력을 어떻게 분류해야 할까요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Ready to use, because everything it says matches the proposals.",
+          "ko": "적힌 내용이 모두 제안서와 일치하므로 바로 사용 가능"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Requires human correction by a subject matter expert, because it contains errors.",
+          "ko": "오류가 있으므로 해당 분야 전문가가 바로잡아야 함"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Requires revision: ask for the missing risk comparison, then check the new section against the proposals.",
+          "ko": "수정 필요: 빠진 위험 비교를 요청하고, 새로 생긴 부분을 제안서와 대조한다."
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Unusable, so she should discard it and write the comparison herself.",
+          "ko": "쓸 수 없으므로 버리고 비교를 직접 작성한다."
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "C"
+    ],
+    "explanation": {
+      "en": "The output is accurate but incomplete against its requirements, which makes it a revision case. Another pass can add the missing dimension, and the new section still needs checking against the proposals.",
+      "ko": "비용과 일정은 제안서와 맞지만, 요청한 세 기준 중 납품 위험이 빠졌어요. 정확하지만 요구 사항에 비해 불완전하니 수정이 필요한 경우예요. 한 번 더 요청하면 빠진 항목을 채울 수 있고, 새로 생긴 부분도 제안서와 대조해야 해요."
+    },
+    "optionRationales": {
+      "A": {
+        "en": "Wrong because accuracy is not enough; the output misses one of three required dimensions.",
+        "ko": "적힌 내용이 정확해도 요청한 세 기준 중 납품 위험이 빠져서 바로 쓸 수는 없어요."
+      },
+      "B": {
+        "en": "Wrong because nothing is incorrect, so there is nothing for an expert to correct.",
+        "ko": "틀린 내용이 없으니 전문가가 바로잡을 것도 없고, 필요한 건 빠진 위험 비교를 채우는 일이에요."
+      },
+      "D": {
+        "en": "Wrong because two thirds of the work is accurate and usable.",
+        "ko": "비교의 3분의 2는 정확하고 쓸 만해서, 버리면 이미 맞게 된 작업까지 잃어요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://academy.claude.com/courses/claude-101/getting-better-results",
+        "title": "Getting better results"
+      }
+    ],
+    "source": {
+      "name": "mkhalid1/claude-certification-study-notes",
+      "url": "https://github.com/mkhalid1/claude-certification-study-notes/blob/3315355a31d4828cada14a28390ba62b0ee4cac3/docs/associate/02-output-evaluation-and-quality-control.md",
+      "license": "MIT",
+      "author": "Claude Certification Study Notes contributors",
+      "originalId": "domain 2 item 1"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "12/7 domain from source [12/7 domain page 2]; task 2.1 assigned by importer (classifying accurate but incomplete output as requiring revision)"
+    }
+  },
+  {
+    "id": "ccao-f-mkh-0006",
+    "examCode": "CCAO-F",
+    "domainId": "D2",
+    "taskId": "2.2",
+    "type": "multiple",
+    "selectCount": 2,
+    "stem": {
+      "en": "A strategy analyst uses Claude's research capability to prepare background for a board paper on supply-chain resilience. The output summarizes findings from eight cited web sources, including several specific statistics. The board will rely on the figures when it decides on investment. Which two steps are the best verification before the figures go into the paper?",
+      "ko": "전략 분석가가 Claude의 Research 기능으로 공급망 회복력에 관한 이사회 보고서의 배경 자료를 준비해요. 출력은 인용된 웹 출처 여덟 곳의 내용을 요약했고, 구체적인 통계도 몇 개 들어 있어요. 이사회는 투자를 결정할 때 이 수치에 의존할 거예요. 수치를 보고서에 넣기 전에 할 검증으로 가장 좋은 것은 무엇인가요? (2개 선택)"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Count the citations, since eight sources show the summary is well supported.",
+          "ko": "출처가 여덟 곳이면 요약이 충분히 뒷받침된다는 뜻이므로 인용 수를 센다."
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Open each cited source and confirm it actually says what the summary attributes to it.",
+          "ko": "인용된 출처를 하나씩 열어, 요약이 그 출처에 돌린 내용이 실제로 거기 있는지 확인한다."
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Ask Claude to rate its confidence in each statistic from one to ten.",
+          "ko": "Claude에게 각 통계에 대한 신뢰도를 1부터 10까지 매겨 달라고 한다."
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Confirm the key statistics in a second authoritative source that was not in the original list.",
+          "ko": "핵심 통계를 원래 목록에 없던 또 다른 권위 있는 출처에서 확인한다."
+        }
+      },
+      {
+        "id": "E",
+        "text": {
+          "en": "Check that each citation URL looks like a real, reputable domain.",
+          "ko": "각 인용 URL이 실제로 있는 평판 좋은 도메인처럼 보이는지 확인한다."
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "B",
+      "D"
+    ],
+    "explanation": {
+      "en": "Citation review means checking that each source supports the specific claim, and independent confirmation means finding the key figures in a separate authoritative source. Together they separate verified claims from unverified ones for a high-stakes decision.",
+      "ko": "이사회가 투자 결정에 이 수치를 쓰니 두 가지가 필요해요. 인용 검토는 각 출처가 그 주장을 실제로 뒷받침하는지 확인하는 일이에요. 독립 확인은 핵심 수치를 별도의 권위 있는 출처에서 찾는 일이에요. 둘을 함께 하면 중대한 결정 앞에서 검증된 주장과 아닌 주장이 갈려요."
+    },
+    "optionRationales": {
+      "A": {
+        "en": "Wrong because the number of citations says nothing about whether they support the claims.",
+        "ko": "출처가 여덟 곳이어도 인용 수로는 각 출처가 통계를 뒷받침하는지 알 수 없어요."
+      },
+      "C": {
+        "en": "Wrong because self-rated confidence is not verification.",
+        "ko": "Claude가 통계마다 매긴 신뢰도는 스스로 한 평가라서 검증이 되지 못해요."
+      },
+      "E": {
+        "en": "Wrong because a real domain can still not contain the claimed statistic.",
+        "ko": "실제 있는 평판 좋은 도메인이라도 그 페이지에 주장된 통계가 없을 수 있어요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on",
+        "title": "Claude is providing incorrect or misleading responses. What's going on?"
+      },
+      {
+        "url": "https://academy.claude.com/courses/claude-101/getting-better-results",
+        "title": "Getting better results · Claude 101"
+      }
+    ],
+    "source": {
+      "name": "mkhalid1/claude-certification-study-notes",
+      "url": "https://github.com/mkhalid1/claude-certification-study-notes/blob/3315355a31d4828cada14a28390ba62b0ee4cac3/docs/associate/02-output-evaluation-and-quality-control.md",
+      "license": "MIT",
+      "author": "Claude Certification Study Notes contributors",
+      "originalId": "domain 2 item 2"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "12/7 domain from source [12/7 domain page 2]; task 2.2 assigned by importer (citation review and independent confirmation of research statistics); importer review: Stem ends with a stray ' )' artifact from the source; strip it at import."
+    }
+  },
+  {
+    "id": "ccao-f-mkh-0007",
+    "examCode": "CCAO-F",
+    "domainId": "D2",
+    "taskId": "2.2",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "A product marketer asks Claude to create buyer personas from a set of customer interview notes. Every persona for the \"decision maker\" role is described as a man over 45, although the interview notes record a mix of genders and ages in that role. The personas will guide the next campaign's targeting. What should the marketer do?",
+      "ko": "제품 마케터가 고객 인터뷰 메모로 Claude에게 구매자 페르소나를 만들게 했어요. '의사 결정자' 역할의 페르소나는 모두 45세 이상 남성으로 묘사됐지만, 인터뷰 메모에는 그 역할에 다양한 성별과 연령이 기록돼 있어요. 이 페르소나는 다음 캠페인의 타기팅 기준이 될 거예요. 마케터는 어떻게 해야 할까요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Use them as they are, because personas are fictional and do not describe real people.",
+          "ko": "페르소나는 허구이고 실제 사람을 묘사하지 않으므로 그대로 쓴다."
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Delete the personas and stop using Claude for persona work.",
+          "ko": "페르소나를 지우고 페르소나 작업에 Claude를 더는 쓰지 않는다."
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Flag the demographic assumptions as unsupported and revise them against the interview data.",
+          "ko": "인구통계적 가정이 근거 없다고 표시하고 인터뷰 데이터에 맞춰 고친다."
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Ask Claude to add a disclaimer that the personas may contain assumptions.",
+          "ko": "페르소나에 가정이 들어 있을 수 있다는 고지 문구를 넣어 달라고 Claude에게 한다."
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "C"
+    ],
+    "explanation": {
+      "en": "The personas contain an assumption that the source material does not support, which is a form of bias that would skew real targeting decisions. Revising against the actual interview data corrects it.",
+      "ko": "인터뷰 메모에는 의사 결정자의 성별과 연령이 다양한데, 페르소나는 모두 45세 이상 남성이에요. 원자료가 뒷받침하지 않는 이 가정은 편향이고, 그대로 두면 실제 타기팅 결정을 왜곡해요. 실제 인터뷰 데이터에 맞춰 고치면 바로잡혀요."
+    },
+    "optionRationales": {
+      "A": {
+        "en": "Wrong because fictional personas still drive real decisions, and these contradict the data.",
+        "ko": "허구의 페르소나라도 캠페인 타기팅 같은 실제 결정을 이끌고, 이 페르소나는 인터뷰 데이터와 어긋나요."
+      },
+      "B": {
+        "en": "Wrong because the rest of the work may be useful; the fix is to correct the unsupported part.",
+        "ko": "나머지 작업은 쓸모 있을 수 있는데, 근거 없는 부분만 고치면 될 일을 통째로 버려요."
+      },
+      "D": {
+        "en": "Wrong because a disclaimer leaves the biased content in place.",
+        "ko": "고지 문구를 넣어도 45세 이상 남성으로 치우친 내용은 페르소나에 그대로 남아요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://academy.claude.com/courses/ai-capabilities-and-limitations/knowledge",
+        "title": "Knowledge"
+      }
+    ],
+    "source": {
+      "name": "mkhalid1/claude-certification-study-notes",
+      "url": "https://github.com/mkhalid1/claude-certification-study-notes/blob/3315355a31d4828cada14a28390ba62b0ee4cac3/docs/associate/02-output-evaluation-and-quality-control.md",
+      "license": "MIT",
+      "author": "Claude Certification Study Notes contributors",
+      "originalId": "domain 2 item 3"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "12/7 domain from source [12/7 domain page 2]; task 2.2 assigned by importer (detecting unsupported demographic bias in generated personas)"
+    }
+  },
+  {
+    "id": "ccao-f-mkh-0008",
+    "examCode": "CCAO-F",
+    "domainId": "D2",
+    "taskId": "2.4",
+    "type": "multiple",
+    "selectCount": 2,
+    "stem": {
+      "en": "An IT service manager has a detailed Claude-drafted incident analysis. It includes internal system names, the names of engineers on call, a confirmed customer impact window, and some unconfirmed theories about root cause. She needs a version for the public customer status page, and the incident owner signs off public updates. Which two actions are most appropriate?",
+      "ko": "IT 서비스 매니저에게 Claude가 작성한 상세한 장애 분석이 있어요. 여기에는 내부 시스템 이름, 당번 엔지니어 이름, 확인된 고객 영향 시간대, 그리고 확인되지 않은 근본 원인 가설 몇 가지가 들어 있어요. 매니저는 공개 고객 상태 페이지에 올릴 버전이 필요하고, 공개 업데이트는 장애 담당자가 승인해요. 가장 적절한 행동은 무엇인가요? (2개 선택)"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Remove internal system names, staff names and unconfirmed theories, keeping only confirmed facts and customer impact.",
+          "ko": "내부 시스템 이름, 직원 이름, 확인되지 않은 가설을 빼고, 확인된 사실과 고객 영향만 남긴다."
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Publish the full analysis on the status page to show full transparency.",
+          "ko": "완전한 투명성을 보여 주기 위해 분석 전체를 상태 페이지에 게시한다."
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Keep the root-cause theories in the update to show the team is investigating thoroughly.",
+          "ko": "팀이 철저히 조사하고 있음을 보여 주려고 근본 원인 가설을 업데이트에 남긴다."
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Convert the analysis into a structured data file so the status page can display it.",
+          "ko": "상태 페이지가 표시할 수 있도록 분석을 구조화 데이터 파일로 바꾼다."
+        }
+      },
+      {
+        "id": "E",
+        "text": {
+          "en": "Rewrite it in plain language at the length the status page expects, and get the incident owner's approval.",
+          "ko": "상태 페이지에 맞는 길이로 쉬운 말로 다시 쓰고, 장애 담당자의 승인을 받는다."
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "A",
+      "E"
+    ],
+    "explanation": {
+      "en": "Adapting for a public channel means removing internal and unconfirmed content and keeping verified facts. It also means matching the audience's language and the channel's length, with the accountable owner approving.",
+      "ko": "공개 상태 페이지용으로 고치려면 내부 정보와 확인되지 않은 가설을 빼고 확인된 사실을 남겨야 해요. 독자가 쓰는 말과 채널에 맞는 길이로 다시 쓰고, 책임지는 장애 담당자의 승인도 받아요."
+    },
+    "optionRationales": {
+      "B": {
+        "en": "Wrong because the full analysis exposes internal details and unconfirmed claims.",
+        "ko": "분석 전체를 올리면 내부 세부 정보와 확인되지 않은 주장까지 상태 페이지에 드러나요."
+      },
+      "C": {
+        "en": "Wrong because unconfirmed theories should not be published as part of an official update.",
+        "ko": "철저해 보여도, 확인되지 않은 가설은 공개 업데이트에 실으면 안 돼요."
+      },
+      "D": {
+        "en": "Wrong because the status page needs readable text, and a format change does not remove the internal content.",
+        "ko": "상태 페이지에는 읽을 수 있는 글이 필요하고, 형식을 바꿔도 내부 정보는 빠지지 않아요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://academy.claude.com/use-cases/adapt-content-across-platforms",
+        "title": "Adapt content across platforms"
+      },
+      {
+        "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations/the-description-discernment-loop",
+        "title": "The Description-Discernment loop · AI Fluency: Framework and foundations"
+      }
+    ],
+    "source": {
+      "name": "mkhalid1/claude-certification-study-notes",
+      "url": "https://github.com/mkhalid1/claude-certification-study-notes/blob/3315355a31d4828cada14a28390ba62b0ee4cac3/docs/associate/02-output-evaluation-and-quality-control.md",
+      "license": "MIT",
+      "author": "Claude Certification Study Notes contributors",
+      "originalId": "domain 2 item 4"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "12/7 domain from source [12/7 domain page 2]; task 2.4 assigned by importer (adapting an internal incident analysis for a public status page); importer review: Stem ends with a stray ' )' artifact from the source; strip it at import."
+    }
+  },
+  {
+    "id": "ccao-f-mkh-0009",
+    "examCode": "CCAO-F",
+    "domainId": "D2",
+    "taskId": "2.3",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "A team lead asks Claude for 30 theme ideas for the department's annual offsite. The list will be read aloud at a planning meeting tomorrow, where the team will vote on a few to explore. Nothing will be shared outside the team or committed to without further discussion. How much review does the list need before the meeting?",
+      "ko": "팀 리드가 Claude에게 부서 연례 워크숍 테마 아이디어 30개를 요청했어요. 목록은 내일 기획 회의에서 소리 내어 읽고, 팀은 더 살펴볼 몇 개를 투표로 골라요. 팀 밖으로 공유되는 것은 없고, 추가 논의 없이 확정되는 것도 없어요. 회의 전에 목록을 얼마나 검토해야 할까요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "A full fact-check of every idea by a second reviewer before it is shared.",
+          "ko": "공유하기 전에 두 번째 검토자가 모든 아이디어를 꼼꼼히 사실 확인한다."
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Review by the legal team, since it is AI-generated content.",
+          "ko": "AI가 생성한 콘텐츠이므로 법무 팀이 검토한다."
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "A quick read for anything inappropriate or off-topic, then share it labelled as raw ideas.",
+          "ko": "부적절하거나 주제와 어긋난 것이 있는지 빠르게 훑어본 뒤, 다듬지 않은 아이디어라고 표시해 공유한다."
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "None, because the team should not use AI-generated ideas at all.",
+          "ko": "팀은 AI가 생성한 아이디어를 아예 쓰면 안 되므로 검토할 필요가 없다."
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "C"
+    ],
+    "explanation": {
+      "en": "The stakes are low, the use is internal and nothing is committed without discussion. A quick screen for anything inappropriate is proportionate, and labelling the list as raw ideas sets the right expectation.",
+      "ko": "목록은 팀 안에서 읽고 투표로 몇 개를 고를 뿐이라 위험이 낮아요. 추가 논의 없이 확정되지도 않아요. 그래서 부적절한 것이 있는지 빠르게 거르는 정도가 상황에 맞아요. 다듬지 않은 아이디어라고 표시하면 기대 수준도 맞출 수 있어요."
+    },
+    "optionRationales": {
+      "A": {
+        "en": "Wrong because a full fact-check is far more review than a list of brainstorm ideas needs.",
+        "ko": "투표로 몇 개만 고를 아이디어 목록이라, 두 번째 검토자의 꼼꼼한 사실 확인은 필요보다 훨씬 많은 검토예요."
+      },
+      "B": {
+        "en": "Wrong because AI involvement alone does not require legal review; the risk here is minimal.",
+        "ko": "AI가 관여했다는 것만으로 법무 검토가 필요해지지는 않고, 팀 안에서 투표할 테마 목록은 위험이 아주 작아요."
+      },
+      "D": {
+        "en": "Wrong because brainstorming is a reasonable, low-risk use.",
+        "ko": "테마 브레인스토밍은 합리적이고 위험도 낮은 활용이라, AI가 낸 아이디어라는 이유만으로 쓰지 않을 일이 아니에요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://academy.claude.com/tutorials/can-you-trust-what-ai-tells-you",
+        "title": "Can you trust what AI tells you?"
+      }
+    ],
+    "source": {
+      "name": "mkhalid1/claude-certification-study-notes",
+      "url": "https://github.com/mkhalid1/claude-certification-study-notes/blob/3315355a31d4828cada14a28390ba62b0ee4cac3/docs/associate/02-output-evaluation-and-quality-control.md",
+      "license": "MIT",
+      "author": "Claude Certification Study Notes contributors",
+      "originalId": "domain 2 item 5"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "12/7 domain from source [12/7 domain page 2]; task 2.3 assigned by importer (proportionate light review for low-stakes internal brainstorm output)"
+    }
+  },
+  {
+    "id": "ccao-f-mkh-0010",
+    "examCode": "CCAO-F",
+    "domainId": "D3",
+    "taskId": "3.1",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "A business development manager needs a briefing on how competitors in her sector have responded to a new data-privacy law announced last month. She wants each point backed by a source she can check before the briefing goes to her director. She has no internal documents on the topic. Which capability fits best?",
+      "ko": "사업 개발 매니저는 지난달 발표된 새 개인정보 보호법에 업계 경쟁사들이 어떻게 대응했는지 브리핑이 필요해요. 브리핑을 상사에게 올리기 전에 직접 확인할 수 있도록 모든 내용에 출처가 있기를 원해요. 이 주제에 관한 내부 문서는 없어요. 어떤 기능이 가장 잘 맞을까요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Research, so Claude gathers current information from sources and cites them for her to check.",
+          "ko": "Research. Claude가 출처에서 최신 정보를 모으고 확인할 수 있게 인용해 준다."
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "A standard chat, relying on what Claude already knows about the sector.",
+          "ko": "일반 채팅. Claude가 업계에 대해 이미 아는 지식에 기댄다."
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "A Project loaded with last year's competitor analysis documents.",
+          "ko": "작년 경쟁사 분석 문서를 넣은 Project"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Memory, so Claude recalls what she has told it about competitors in earlier chats.",
+          "ko": "memory. Claude가 이전 채팅에서 들은 경쟁사 이야기를 떠올린다."
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "A"
+    ],
+    "explanation": {
+      "en": "The task needs recent information with sources she can verify, which is what research provides. The citations give her something concrete to check before the briefing goes up.",
+      "ko": "지난달 발표된 법에 경쟁사가 어떻게 대응했는지는 최신 정보이고, 매니저가 직접 확인할 출처도 있어야 해요. Research가 이 둘을 함께 줘요. 인용이 달려 있으니 브리핑을 상사에게 올리기 전에 하나씩 짚어 확인할 수 있어요."
+    },
+    "optionRationales": {
+      "B": {
+        "en": "Wrong because a plain chat answer from model knowledge may not cover a law announced last month and gives no sources to check.",
+        "ko": "일반 채팅은 모델 지식으로 답해서 지난달 발표된 법을 다루지 못할 수 있고, 확인할 출처도 주지 않아요."
+      },
+      "C": {
+        "en": "Wrong because last year's documents predate the law.",
+        "ko": "작년 문서는 지난달 발표된 법보다 먼저 쓰여서, 그 법에 경쟁사가 어떻게 대응했는지 담겨 있지 않아요."
+      },
+      "D": {
+        "en": "Memory recalls only what came up in her earlier chats, so it brings neither current information nor sources she can check.",
+        "ko": "memory는 이전에 말해 준 내용만 떠올려서, 최신 정보도 확인할 출처도 주지 않아요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://support.claude.com/en/articles/11095361-when-should-i-use-web-search-extended-thinking-and-research",
+        "title": "When should I use web search, extended thinking, and research?"
+      }
+    ],
+    "source": {
+      "name": "mkhalid1/claude-certification-study-notes",
+      "url": "https://github.com/mkhalid1/claude-certification-study-notes/blob/3315355a31d4828cada14a28390ba62b0ee4cac3/docs/associate/03-capability-model-and-context-selection.md",
+      "license": "MIT",
+      "author": "Claude Certification Study Notes contributors",
+      "originalId": "domain 3 item 1"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "12/7 domain from source [12/7 domain page 3]; task 3.1 assigned by importer (recent, sourced competitor briefing calls for research capability)"
+    }
+  },
+  {
+    "id": "ccao-f-mkh-0011",
+    "examCode": "CCAO-F",
+    "domainId": "D3",
+    "taskId": "3.2",
+    "type": "multiple",
+    "selectCount": 2,
+    "stem": {
+      "en": "A support operations lead is choosing models for several tasks. He wants to use a faster, lower-cost model tier wherever quality would still be adequate. For which two tasks is the faster, lower-cost tier the best choice?",
+      "ko": "고객 지원 운영 리드가 여러 작업에 쓸 모델을 고르고 있어요. 품질이 충분한 곳이라면 어디든 더 빠르고 저렴한 모델 등급을 쓰고 싶어요. 더 빠르고 저렴한 등급이 가장 좋은 선택인 작업은 무엇인가요? (2개 선택)"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Drafting a recommendation to the executive team that weighs several conflicting strategic trade-offs.",
+          "ko": "서로 충돌하는 여러 전략적 트레이드오프를 따져 경영진에게 올릴 권고안을 작성하는 일"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Working through a multi-step analysis of how a contract change affects three linked agreements.",
+          "ko": "계약 변경이 연결된 계약 세 건에 어떤 영향을 미치는지 여러 단계로 분석하는 일"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Sorting 500 short support tickets into five categories with clear, written rules.",
+          "ko": "명확한 서면 규칙에 따라 짧은 지원 티켓 500건을 다섯 범주로 분류하는 일"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Synthesizing conflicting research findings into a single position for a board paper.",
+          "ko": "서로 충돌하는 연구 결과를 종합해 이사회 보고서용 단일 입장을 만드는 일"
+        }
+      },
+      {
+        "id": "E",
+        "text": {
+          "en": "Reformatting a list of meeting dates and attendees into a clean table.",
+          "ko": "회의 날짜와 참석자 목록을 깔끔한 표로 다시 정리하는 일"
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "C",
+      "E"
+    ],
+    "explanation": {
+      "en": "Both are simple, well defined and low stakes, and the ticket sorting is high volume. A faster, lower-cost tier handles that kind of work well, so a more capable tier would add cost and time without a matching gain.",
+      "ko": "티켓 500건 분류와 회의 목록 표 정리는 둘 다 단순하고, 잘 정의돼 있고, 위험이 낮아요. 티켓 분류는 양도 많아요. 더 빠르고 저렴한 등급이 이런 일을 잘 처리하니, 더 성능이 높은 등급을 쓰면 그만한 이득 없이 비용과 시간만 늘어요."
+    },
+    "optionRationales": {
+      "A": {
+        "en": "Wrong because weighing conflicting strategic trade-offs for executives is complex and high stakes.",
+        "ko": "경영진에게 올릴 전략적 트레이드오프 판단은 복잡하고 위험이 커서 저렴한 등급에 맡길 일이 아니에요."
+      },
+      "B": {
+        "en": "Wrong because multi-step reasoning across linked agreements benefits from a more capable tier.",
+        "ko": "연결된 계약 세 건을 여러 단계로 따지는 추론은 더 성능이 높은 등급이 유리해요."
+      },
+      "D": {
+        "en": "Wrong because synthesizing conflicting findings for a board is complex, high-stakes work.",
+        "ko": "충돌하는 연구 결과를 종합해 이사회에 올리는 일은 복잡하고 위험이 커서, 빠른 등급에 맡길 일이 아니에요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://claude.com/resources/articles/using-claude-opus-5-5-as-your-daily-driver-for-knowledge-work",
+        "title": "Which Claude model is best to use for knowledge work"
+      }
+    ],
+    "source": {
+      "name": "mkhalid1/claude-certification-study-notes",
+      "url": "https://github.com/mkhalid1/claude-certification-study-notes/blob/3315355a31d4828cada14a28390ba62b0ee4cac3/docs/associate/03-capability-model-and-context-selection.md",
+      "license": "MIT",
+      "author": "Claude Certification Study Notes contributors",
+      "originalId": "domain 3 item 2"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "12/7 domain from source [12/7 domain page 3]; task 3.2 assigned by importer (faster, lower-cost tier for simple, well-defined tasks); importer review: Stem ends with a stray ' )' artifact from the source; strip it at import."
+    }
+  },
+  {
+    "id": "ccao-f-mkh-0012",
+    "examCode": "CCAO-F",
+    "domainId": "D3",
+    "taskId": "3.3",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "An employee moved from the marketing team to HR two months ago. Claude still often assumes she works in marketing, suggests campaign ideas she did not ask for, and refers to her old manager. Everything else about her experience with memory has been helpful. What should she do?",
+      "ko": "한 직원이 두 달 전 마케팅 팀에서 HR로 옮겼어요. 그런데 Claude는 여전히 자주 마케팅 팀 소속이라고 가정하고, 요청하지 않은 캠페인 아이디어를 제안하며, 예전 매니저를 언급해요. 그 밖의 memory 경험은 모두 도움이 됐어요. 어떻게 해야 할까요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Remind Claude at the start of every chat that she now works in HR.",
+          "ko": "채팅을 시작할 때마다 이제 HR에서 일한다고 Claude에게 상기시킨다."
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Turn off memory entirely so nothing old can affect future chats.",
+          "ko": "예전 정보가 앞으로의 채팅에 영향을 주지 않도록 memory를 완전히 끈다."
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Create a new Project and do all her work there from now on.",
+          "ko": "새 Project를 만들고 앞으로 모든 업무를 그곳에서 한다."
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Review her memories and edit or delete the ones about her old role and manager.",
+          "ko": "memory를 검토해 예전 역할과 매니저에 관한 항목을 수정하거나 삭제한다."
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "D"
+    ],
+    "explanation": {
+      "en": "The problem is specific out-of-date memories. Reviewing and correcting or deleting them fixes the cause and keeps the parts of memory that work well.",
+      "ko": "문제는 예전 역할과 매니저에 관한 memory 몇 개가 오래됐다는 데 있어요. 그 항목만 검토해 고치거나 지우면 원인이 해결되고, 잘 작동하던 나머지 memory는 그대로 남아요."
+    },
+    "optionRationales": {
+      "A": {
+        "en": "Wrong because it treats the symptom every time instead of fixing the stored memory.",
+        "ko": "채팅마다 HR에서 일한다고 알려 줘도 저장된 memory는 그대로라서, 매번 증상만 다뤄요."
+      },
+      "B": {
+        "en": "Wrong because it throws away memory she finds helpful to fix a few stale entries.",
+        "ko": "오래된 항목 몇 개를 고치려고 도움이 되던 memory까지 모두 버려요."
+      },
+      "C": {
+        "en": "Wrong because the outdated memories would still be there and still be wrong.",
+        "ko": "새 Project로 옮겨도 예전 역할과 매니저에 관한 memory는 그대로 남아 계속 틀린 내용을 담고 있어요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context",
+        "title": "Use Claude's chat search and memory to build on previous context"
+      }
+    ],
+    "source": {
+      "name": "mkhalid1/claude-certification-study-notes",
+      "url": "https://github.com/mkhalid1/claude-certification-study-notes/blob/3315355a31d4828cada14a28390ba62b0ee4cac3/docs/associate/03-capability-model-and-context-selection.md",
+      "license": "MIT",
+      "author": "Claude Certification Study Notes contributors",
+      "originalId": "domain 3 item 3"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "12/7 domain from source [12/7 domain page 3]; task 3.3 assigned by importer (editing or deleting stale memories instead of disabling memory) | ko-review: Help Center(https://support.claude.com/en/articles/11817273)에 memory는 Settings에서 언제든 검토·편집할 수 있고, Project 안에서도 기본적으로 계정 memory를 함께 쓴다고 나와 있어 정답과 '새 Project' 보기의 오답 근거 모두 맞아요."
+    }
+  },
+  {
+    "id": "ccao-f-mkh-0013",
+    "examCode": "CCAO-F",
+    "domainId": "D3",
+    "taskId": "3.2",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "A team lead uses a faster, lower-cost model tier to summarize each day's short standup notes into three bullets for the team channel. A colleague says he should always use the most capable tier. The summaries are read by the team the same morning, and the team corrects anything that is off. Which justification for his choice is strongest?",
+      "ko": "팀 리드는 매일 짧은 스탠드업 메모를 글머리 기호 세 개로 요약해 팀 채널에 올릴 때 더 빠르고 저렴한 모델 등급을 써요. 동료는 항상 가장 성능이 높은 등급을 써야 한다고 말해요. 요약은 팀이 같은 날 아침에 읽고, 틀린 부분은 팀이 바로잡아요. 팀 리드의 선택을 가장 잘 뒷받침하는 근거는 무엇인가요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "The lowest-cost option is always the right one when using Claude at work.",
+          "ko": "업무에서 Claude를 쓸 때는 가장 저렴한 선택이 항상 옳다."
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "The task is simple, low stakes and repeated daily, and the faster tier gives adequate quality at lower cost and time.",
+          "ko": "작업이 단순하고, 위험이 낮고, 매일 반복되며, 더 빠른 등급이 더 적은 비용과 시간으로 충분한 품질을 낸다."
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Faster tiers are more accurate than capable tiers on short pieces of text.",
+          "ko": "짧은 텍스트에서는 더 빠른 등급이 성능 높은 등급보다 더 정확하다."
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "The most capable tier is not able to work with short notes.",
+          "ko": "가장 성능이 높은 등급은 짧은 메모를 다루지 못한다."
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "en": "The defense rests on matching the tier to the task: simple, low stakes, frequent and quickly corrected. That is when the faster, lower-cost option is the right call.",
+      "ko": "짧은 스탠드업 메모를 매일 글머리 기호 세 개로 요약하는 일은 단순하고, 위험이 낮고, 자주 반복돼요. 틀린 부분은 팀이 같은 날 아침에 바로잡아요. 이럴 때 더 빠르고 저렴한 등급이 맞아요. 근거는 등급을 작업에 맞춘다는 데 있어요."
+    },
+    "optionRationales": {
+      "A": {
+        "en": "Wrong because \"always cheapest\" ignores complexity and stakes, and would be wrong for hard tasks.",
+        "ko": "'항상 가장 저렴하게'는 복잡도와 위험을 따지지 않아서, 어려운 작업에서는 틀린 선택이 돼요."
+      },
+      "C": {
+        "en": "Wrong because there is no basis for claiming faster tiers are more accurate.",
+        "ko": "더 빠른 등급이 짧은 글에서 더 정확하다고 볼 근거는 없어요."
+      },
+      "D": {
+        "en": "Wrong because more capable tiers can handle short text; they are simply not needed here.",
+        "ko": "성능 높은 등급도 짧은 메모를 다룰 수 있어요. 스탠드업 요약에는 그만한 성능이 필요하지 않을 뿐이에요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://claude.com/resources/articles/using-claude-opus-5-5-as-your-daily-driver-for-knowledge-work",
+        "title": "Which Claude model is best to use for knowledge work"
+      }
+    ],
+    "source": {
+      "name": "mkhalid1/claude-certification-study-notes",
+      "url": "https://github.com/mkhalid1/claude-certification-study-notes/blob/3315355a31d4828cada14a28390ba62b0ee4cac3/docs/associate/03-capability-model-and-context-selection.md",
+      "license": "MIT",
+      "author": "Claude Certification Study Notes contributors",
+      "originalId": "domain 3 item 4"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "12/7 domain from source [12/7 domain page 3]; task 3.2 assigned by importer (justifying a faster tier for simple, low-stakes daily summaries)"
+    }
+  },
+  {
+    "id": "ccao-f-mkh-0014",
+    "examCode": "CCAO-F",
+    "domainId": "D4",
+    "taskId": "4.1",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "An operations analyst has been asked to recommend whether the company should consolidate its four office-supply vendors into one. She has a spending export, access to Claude's research and code-executed analysis, and two weeks. Nobody has yet agreed what \"better\" means for the decision: lowest cost, fewest suppliers, or best delivery reliability. What should she do first?",
+      "ko": "운영 분석가가 회사의 사무용품 공급사 네 곳을 한 곳으로 통합할지 권고해 달라는 요청을 받았어요. 지출 내보내기 파일, Claude의 Research와 코드 실행 분석, 그리고 2주가 있어요. 이 결정에서 '더 낫다'가 무엇인지, 즉 최저 비용인지, 공급사 수 최소화인지, 최고의 배송 신뢰성인지 아직 아무도 합의하지 않았어요. 먼저 무엇을 해야 할까요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Start research on the leading national office-supply vendors and their terms.",
+          "ko": "전국 주요 사무용품 공급사와 그 조건을 조사하기 시작한다."
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Ask Claude for a final recommendation now, then refine it as data comes in.",
+          "ko": "지금 Claude에게 최종 권고안을 받고, 데이터가 들어오는 대로 다듬는다."
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Upload the spending export and have Claude compute totals by vendor.",
+          "ko": "지출 내보내기 파일을 올리고 Claude에게 공급사별 합계를 계산하게 한다."
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Agree the decision and its criteria with stakeholders, using Claude to help structure the requirements.",
+          "ko": "Claude의 도움으로 요구 사항을 정리하면서, 이해관계자와 결정 사항과 그 기준을 합의한다."
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "D"
+    ],
+    "explanation": {
+      "en": "The lifecycle starts with requirements, and here the criteria for a good outcome are not yet agreed. Without them, research and analysis cannot be aimed at the right question.",
+      "ko": "공급사 통합에서 무엇이 '더 나은지' 아직 아무도 합의하지 않았어요. 그래서 요구 사항, 곧 무엇이 좋은 결과인지부터 이해관계자와 정해야 해요. 기준이 없으면 조사와 분석을 올바른 질문에 맞출 수 없어요."
+    },
+    "optionRationales": {
+      "A": {
+        "en": "Wrong because research without criteria may gather the wrong information.",
+        "ko": "기준 없이 공급사 조사부터 하면 엉뚱한 정보를 모을 수 있어요."
+      },
+      "B": {
+        "en": "Wrong because a recommendation before requirements, research and analysis has nothing reliable behind it.",
+        "ko": "요구 사항도 조사도 분석도 없이 나온 권고안이라 믿을 만한 근거가 없어요."
+      },
+      "C": {
+        "en": "Wrong because the analysis cannot be designed until it is clear which measures matter.",
+        "ko": "어떤 지표가 중요한지 아직 분명하지 않아서 분석을 설계할 수 없어요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-delegation",
+        "title": "A closer look at Delegation"
+      }
+    ],
+    "source": {
+      "name": "mkhalid1/claude-certification-study-notes",
+      "url": "https://github.com/mkhalid1/claude-certification-study-notes/blob/3315355a31d4828cada14a28390ba62b0ee4cac3/docs/associate/04-workflow-design-and-integration.md",
+      "license": "MIT",
+      "author": "Claude Certification Study Notes contributors",
+      "originalId": "domain 4 item 1"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "12/7 domain from source [12/7 domain page 4]; task 4.1 assigned by importer (requirements and decision criteria must be agreed before research)"
+    }
+  },
+  {
+    "id": "ccao-f-mkh-0015",
+    "examCode": "CCAO-F",
+    "domainId": "D4",
+    "taskId": "4.3",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "Five event coordinators each produce a weekly event report with Claude, each using their own prompts. Managers complain that the reports use different sections, different metrics and different tone. The coordinators all draw on the same booking data. What change would make the reports consistent?",
+      "ko": "행사 코디네이터 다섯 명이 각자 자기 프롬프트로 Claude를 써서 주간 행사 보고서를 만들어요. 관리자들은 보고서마다 섹션, 지표, 톤이 다르다고 불만이에요. 코디네이터들은 모두 같은 예약 데이터를 써요. 무엇을 바꿔야 보고서가 일관될까요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Share a document of prompting tips that each coordinator can follow.",
+          "ko": "코디네이터마다 따를 수 있는 프롬프트 작성 팁 문서를 공유한다."
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Ask each coordinator to save their best prompt and reuse it every week.",
+          "ko": "코디네이터마다 가장 좋은 프롬프트를 저장해 매주 재사용하게 한다."
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Set up a shared Project with common instructions, the booking data source and an approved report Skill.",
+          "ko": "공통 지시, 예약 데이터 원본, 승인된 보고서 Skill을 갖춘 공유 Project를 만든다."
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Have one coordinator write all five reports so the style matches.",
+          "ko": "스타일이 맞도록 코디네이터 한 명이 보고서 다섯 개를 모두 쓴다."
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "C"
+    ],
+    "explanation": {
+      "en": "Consistency across users needs shared configuration. A shared Project with the same instructions, sources and report Skill means every coordinator starts from the same setup.",
+      "ko": "다섯 명의 보고서가 섹션, 지표, 톤까지 같으려면 설정을 함께 써야 해요. 공통 지시, 예약 데이터 원본, 승인된 보고서 Skill을 갖춘 공유 Project를 쓰면 모두 같은 설정에서 시작해요."
+    },
+    "optionRationales": {
+      "A": {
+        "en": "Wrong because tips leave each person writing different prompts.",
+        "ko": "팁을 따라도 코디네이터마다 결국 다른 프롬프트를 써서 보고서가 계속 달라요."
+      },
+      "B": {
+        "en": "Wrong because five personal prompts still produce five different reports.",
+        "ko": "저장한 개인 프롬프트가 다섯 개라서 매주 서로 다른 보고서 다섯 개가 그대로 나와요."
+      },
+      "D": {
+        "en": "Wrong because it removes the workload sharing instead of fixing the workflow.",
+        "ko": "다섯 명이 나눠 하던 일을 한 명에게 몰 뿐, 워크플로는 고치지 않아요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://support.claude.com/en/articles/12512176-what-are-skills",
+        "title": "What are skills?"
+      },
+      {
+        "url": "https://support.claude.com/en/articles/9517075-what-are-projects",
+        "title": "What are projects?"
+      }
+    ],
+    "source": {
+      "name": "mkhalid1/claude-certification-study-notes",
+      "url": "https://github.com/mkhalid1/claude-certification-study-notes/blob/3315355a31d4828cada14a28390ba62b0ee4cac3/docs/associate/04-workflow-design-and-integration.md",
+      "license": "MIT",
+      "author": "Claude Certification Study Notes contributors",
+      "originalId": "domain 4 item 2"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "12/7 domain from source [12/7 domain page 4]; task 4.3 assigned by importer (shared Project and Skill for consistent reports across users)"
+    }
+  },
+  {
+    "id": "ccao-f-mkh-0016",
+    "examCode": "CCAO-F",
+    "domainId": "D4",
+    "taskId": "4.3",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "A retail operations team runs a weekly inventory variance check. Each week they paste the stock counts into a chat and ask Claude for the variance by store. Running the same data twice has produced slightly different totals, and the team now distrusts the numbers. What should they change?",
+      "ko": "한 소매 운영 팀이 매주 재고 차이를 점검해요. 매주 재고 수량을 채팅에 붙여 넣고 Claude에게 매장별 차이를 물어요. 같은 데이터를 두 번 돌렸더니 합계가 조금씩 달랐고, 팀은 이제 숫자를 믿지 못해요. 무엇을 바꿔야 할까요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Add an instruction asking Claude to be especially careful with the totals.",
+          "ko": "합계를 특히 조심해서 계산하라는 지시를 추가한다."
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Make variance calculation a code-executed analysis step on the uploaded data.",
+          "ko": "차이 계산을 업로드한 데이터에 대한 코드 실행 분석 단계로 만든다."
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Switch to a more capable model for this one task.",
+          "ko": "이 작업 하나만 더 성능이 높은 모델로 바꾼다."
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Run the calculation three times each week and use the average.",
+          "ko": "매주 계산을 세 번 돌려 평균을 쓴다."
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "en": "The figures must be exact and reproducible. A code-executed step computes from the data the same way every run, which removes the variation.",
+      "ko": "매장별 재고 차이는 정확해야 하고, 같은 데이터로 다시 돌려도 같게 나와야 해요. 차이 계산을 코드 실행 단계로 만들면 매번 같은 방식으로 데이터에서 계산해서 합계가 흔들리지 않아요."
+    },
+    "optionRationales": {
+      "A": {
+        "en": "Wrong because an instruction to be careful does not change how the totals are produced.",
+        "ko": "조심하라고 지시해도 합계를 만드는 방식은 그대로라서 돌릴 때마다 달라질 수 있어요."
+      },
+      "C": {
+        "en": "Wrong because exact, repeatable computation comes from running code, not from a different tier.",
+        "ko": "정확하고 매번 같은 계산은 모델 등급이 아니라 코드를 실행해야 나와요."
+      },
+      "D": {
+        "en": "Wrong because averaging inconsistent answers does not produce the correct one.",
+        "ko": "들쭉날쭉한 합계 세 개를 평균 내도 맞는 합계가 되지는 않아요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://academy.claude.com/courses/ai-capabilities-and-limitations/when-properties-collide",
+        "title": "When properties collide"
+      }
+    ],
+    "source": {
+      "name": "mkhalid1/claude-certification-study-notes",
+      "url": "https://github.com/mkhalid1/claude-certification-study-notes/blob/3315355a31d4828cada14a28390ba62b0ee4cac3/docs/associate/04-workflow-design-and-integration.md",
+      "license": "MIT",
+      "author": "Claude Certification Study Notes contributors",
+      "originalId": "domain 4 item 3"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "12/7 domain from source [12/7 domain page 4]; task 4.3 assigned by importer (code-executed step makes recurring calculations exact and reproducible)"
+    }
+  },
+  {
+    "id": "ccao-f-mkh-0017",
+    "examCode": "CCAO-F",
+    "domainId": "D4",
+    "taskId": "4.1",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "A project manager has finished the research and analysis phases of a plan to reduce new-hire attrition. She has verified findings and a few assumptions that could not be confirmed. Leadership has asked for something they can act on at next week's meeting. What should the final deliverable look like?",
+      "ko": "프로젝트 매니저가 신규 입사자 이탈을 줄이는 계획의 조사와 분석 단계를 마쳤어요. 검증된 결과와, 확인하지 못한 가정 몇 가지가 있어요. 경영진은 다음 주 회의에서 실행할 수 있는 것을 달라고 했어요. 최종 결과물은 어떤 모습이어야 할까요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "A long narrative summary of all the research so leadership can see everything that was found.",
+          "ko": "경영진이 찾은 것을 모두 볼 수 있도록 모든 조사를 담은 긴 서술형 요약"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "A list of every source Claude cited during the research phase.",
+          "ko": "조사 단계에서 Claude가 인용한 모든 출처 목록"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "The answer to a fresh prompt asking Claude for \"recommendations on attrition,\" with no other context.",
+          "ko": "다른 맥락 없이 '이탈에 대한 권고'를 요청한 새 프롬프트의 답"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Actions with owners and dates, each tied to a verified finding, with open assumptions flagged.",
+          "ko": "담당자와 일정이 정해진 조치들. 각 조치는 검증된 결과와 연결되고, 확인되지 않은 가정은 표시한다."
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "D"
+    ],
+    "explanation": {
+      "en": "Synthesis into an actionable plan means turning findings into decisions people can carry out. Linking actions to verified findings and flagging the unconfirmed assumptions keeps the plan honest.",
+      "ko": "경영진이 다음 주 회의에서 실행하려면 조사 결과가 사람들이 실행할 수 있는 결정으로 바뀌어 있어야 해요. 실행 가능한 계획으로 종합한다는 게 그 뜻이에요. 조치마다 검증된 결과를 연결하고 확인하지 못한 가정을 표시해 두면 계획이 정직해요."
+    },
+    "optionRationales": {
+      "A": {
+        "en": "Wrong because a narrative of everything found is not a plan anyone can act on.",
+        "ko": "조사한 내용을 전부 늘어놓은 서술이라 누구도 그대로 실행할 수 없어요."
+      },
+      "B": {
+        "en": "Wrong because a source list supports a plan but is not one.",
+        "ko": "출처 목록은 계획을 뒷받침할 뿐 계획이 아니에요."
+      },
+      "C": {
+        "en": "Wrong because it throws away the verified work and invites generic advice.",
+        "ko": "맥락 없이 새로 물어서 검증해 둔 작업을 버리고, 어디에나 할 법한 권고를 불러와요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://academy.claude.com/courses/ai-fluency-for-nonprofits/researching-with-ai",
+        "title": "Researching with AI (AI Fluency for nonprofits)"
+      }
+    ],
+    "source": {
+      "name": "mkhalid1/claude-certification-study-notes",
+      "url": "https://github.com/mkhalid1/claude-certification-study-notes/blob/3315355a31d4828cada14a28390ba62b0ee4cac3/docs/associate/04-workflow-design-and-integration.md",
+      "license": "MIT",
+      "author": "Claude Certification Study Notes contributors",
+      "originalId": "domain 4 item 4"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "12/7 domain from source [12/7 domain page 4]; task 4.1 assigned by importer (synthesizing verified findings into an actionable plan)"
+    }
+  },
+  {
+    "id": "ccao-f-mkh-0018",
+    "examCode": "CCAO-F",
+    "domainId": "D5",
+    "taskId": "5.3",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "A communications team uses a Project to draft replies to press enquiries. Every reply must be in British English, must stay under 150 words and must never speculate about unreleased products. These rules apply to every chat in the Project, and team members keep forgetting to include them in their requests. Where should these requirements go?",
+      "ko": "커뮤니케이션 팀이 Project로 언론 문의에 대한 답변 초안을 써요. 모든 답변은 영국식 영어로, 150단어 미만으로 써야 하고, 출시되지 않은 제품에 대해 절대 추측하면 안 돼요. 이 규칙은 Project의 모든 채팅에 적용되는데, 팀원들이 요청에 넣는 것을 자꾸 잊어요. 이 요구 사항은 어디에 두어야 할까요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "In a style guide document uploaded as a knowledge source.",
+          "ko": "지식 원본으로 올린 스타일 가이드 문서"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "In the Project instructions.",
+          "ko": "Project 지시"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "In a Skill that formats press replies.",
+          "ko": "언론 답변 서식을 만드는 Skill"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "In each team member's request, using a shared reminder note.",
+          "ko": "공용 알림 메모를 써서 팀원 각자의 요청"
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "en": "These are stable behavior rules that must apply to every chat, which is what Project instructions are for. Putting them there means no one has to remember them per request.",
+      "ko": "영국식 영어, 150단어 미만, 미출시 제품 추측 금지는 Project의 모든 채팅에 늘 적용돼야 하는 행동 규칙이에요. Project 지시가 그런 용도라서, 거기 두면 팀원 누구도 요청마다 기억하지 않아도 돼요."
+    },
+    "optionRationales": {
+      "A": {
+        "en": "Wrong because reference material in knowledge is drawn on as needed; must-follow rules are clearer and more reliable as instructions.",
+        "ko": "지식은 필요할 때 끌어 쓰는 참고 자료라서, 꼭 지켜야 할 규칙은 지시로 둬야 더 분명하고 믿을 만해요."
+      },
+      "C": {
+        "en": "Wrong because a Skill suits a repeatable procedure or format, not a set of standing behavior rules.",
+        "ko": "Skill은 반복되는 절차나 서식에 맞고, 모든 채팅에 걸 상시 행동 규칙 묶음에는 맞지 않아요."
+      },
+      "D": {
+        "en": "Wrong because relying on each request is the problem the team already has.",
+        "ko": "요청마다 넣는 방식에 기대면 팀원들이 규칙을 자꾸 잊는 지금 문제가 그대로 남아요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects",
+        "title": "How can I create and manage projects?"
+      },
+      {
+        "url": "https://support.claude.com/en/articles/10185728-understanding-claude-s-personalization-features",
+        "title": "Understanding Claude's personalization features"
+      }
+    ],
+    "source": {
+      "name": "mkhalid1/claude-certification-study-notes",
+      "url": "https://github.com/mkhalid1/claude-certification-study-notes/blob/3315355a31d4828cada14a28390ba62b0ee4cac3/docs/associate/05-configuration-and-knowledge-management.md",
+      "license": "MIT",
+      "author": "Claude Certification Study Notes contributors",
+      "originalId": "domain 5 item 1"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "12/7 domain from source [12/7 domain page 5]; task 5.3 assigned by importer (standing rules belong in Project instructions, not per-request prompts)"
+    }
+  },
+  {
+    "id": "ccao-f-mkh-0019",
+    "examCode": "CCAO-F",
+    "domainId": "D5",
+    "taskId": "5.2",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "A Project for answering staff questions about expense rules has 60 knowledge files. They include three drafts of the expense policy, two copies of the final policy and an older version from two years ago. Answers sometimes mix rules from different versions. What should the Project owner do?",
+      "ko": "직원들의 경비 규정 질문에 답하는 Project에 지식 파일이 60개 있어요. 그중에는 경비 정책 초안 세 개, 최종 정책 사본 두 개, 2년 전 구버전이 있어요. 답이 가끔 여러 버전의 규정을 섞어요. Project 담당자는 어떻게 해야 할까요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Add an instruction telling Claude to always use the most recent version.",
+          "ko": "항상 가장 최신 버전을 쓰라는 지시를 추가한다."
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Upload more examples of correct answers so Claude learns the right rules.",
+          "ko": "Claude가 올바른 규정을 익히도록 정답 예시를 더 올린다."
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Switch to a more capable model so it can tell the versions apart.",
+          "ko": "버전을 구별할 수 있도록 더 성능이 높은 모델로 바꾼다."
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Remove the drafts, duplicates and old version, and keep only the authoritative final policy.",
+          "ko": "초안, 중복본, 구버전을 지우고 권위 있는 최종 정책 하나만 남긴다."
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "D"
+    ],
+    "explanation": {
+      "en": "The knowledge is noisy, with several conflicting versions of the same document. Curating it so only the authoritative version remains removes the source of mixed answers.",
+      "ko": "경비 정책이 초안 세 개, 최종 정책 사본 두 개, 2년 전 구버전으로 나뉘어 서로 충돌해서 지식에 잡음이 많아요. 권위 있는 최종 정책만 남도록 정리하면 답이 섞이는 원인이 사라져요."
+    },
+    "optionRationales": {
+      "A": {
+        "en": "Wrong because the conflicting files remain, and it may not be clear which is \"most recent\".",
+        "ko": "지시를 더해도 충돌하는 파일은 그대로 남고, 어느 것이 '가장 최신'인지도 분명하지 않을 수 있어요."
+      },
+      "B": {
+        "en": "Wrong because more files add more noise to a knowledge base that is already confused.",
+        "ko": "이미 버전이 뒤섞인 지식 베이스에 파일을 더 올리면 잡음만 늘어요."
+      },
+      "C": {
+        "en": "Wrong because the problem is conflicting sources, not reasoning ability.",
+        "ko": "답이 섞이는 원인은 추론 능력이 아니라 서로 충돌하는 자료예요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://academy.claude.com/courses/claude-101/introduction-to-projects",
+        "title": "Introduction to projects"
+      }
+    ],
+    "source": {
+      "name": "mkhalid1/claude-certification-study-notes",
+      "url": "https://github.com/mkhalid1/claude-certification-study-notes/blob/3315355a31d4828cada14a28390ba62b0ee4cac3/docs/associate/05-configuration-and-knowledge-management.md",
+      "license": "MIT",
+      "author": "Claude Certification Study Notes contributors",
+      "originalId": "domain 5 item 2"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "12/7 domain from source [12/7 domain page 5]; task 5.2 assigned by importer (curating duplicate and outdated knowledge files to one authoritative version)"
+    }
+  },
+  {
+    "id": "ccao-f-mkh-0020",
+    "examCode": "CCAO-F",
+    "domainId": "D5",
+    "taskId": "5.3",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "A recruiting team uses a Project to draft job advertisements. The instructions set the structure and tone, and knowledge holds the benefits summary. When a hiring manager leaves out details such as the work location, Claude writes plausible but invented details to complete the ad. What change to the configuration would best prevent this?",
+      "ko": "채용 팀이 Project로 채용 공고 초안을 써요. 지시는 구조와 톤을 정하고, 지식에는 복리후생 요약이 들어 있어요. 채용 관리자가 근무지 같은 세부 사항을 빠뜨리면, Claude는 공고를 완성하려고 그럴듯하지만 지어낸 내용을 써 넣어요. 설정을 어떻게 바꿔야 이를 가장 잘 막을 수 있을까요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Ask every hiring manager to remember to include all details.",
+          "ko": "모든 채용 관리자에게 세부 사항을 빠짐없이 넣으라고 당부한다."
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Add an instruction to mark missing details with a clear placeholder and never invent them.",
+          "ko": "빠진 세부 사항은 분명한 자리표시자로 표시하고 절대 지어내지 말라는 지시를 추가한다."
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Switch to a more capable model so it guesses details more accurately.",
+          "ko": "세부 사항을 더 정확히 추측하도록 더 성능이 높은 모델로 바꾼다."
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Upload more past job ads so Claude has more examples to draw on.",
+          "ko": "Claude가 참고할 예시가 많아지도록 과거 채용 공고를 더 올린다."
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "en": "The instructions did not anticipate the case where information is missing, so Claude filled the gap. Telling it how to handle missing details makes outputs uniform and stops invented content.",
+      "ko": "지시가 근무지처럼 정보가 빠진 경우를 미리 다루지 않아서, Claude가 빈칸을 지어낸 내용으로 채웠어요. 빠진 세부 사항을 어떻게 처리할지 지시에 적으면 출력이 고르게 나오고 지어낸 내용도 멈춰요."
+    },
+    "optionRationales": {
+      "A": {
+        "en": "Wrong because it depends on every person remembering, which is the failure already happening.",
+        "ko": "채용 관리자마다 빠짐없이 기억해 주기를 바라는 방식이라, 지금 일어나는 실패가 되풀이돼요."
+      },
+      "C": {
+        "en": "Wrong because a better guess is still invented content.",
+        "ko": "더 정확하게 추측해도 지어낸 내용이라는 점은 같아요."
+      },
+      "D": {
+        "en": "Wrong because past ads give Claude more material to borrow wrong details from.",
+        "ko": "과거 공고가 늘면 Claude가 엉뚱한 세부 사항을 빌려 올 재료만 많아져요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+        "title": "Claude Certified Associate – Foundations Exam Guide"
+      }
+    ],
+    "source": {
+      "name": "mkhalid1/claude-certification-study-notes",
+      "url": "https://github.com/mkhalid1/claude-certification-study-notes/blob/3315355a31d4828cada14a28390ba62b0ee4cac3/docs/associate/05-configuration-and-knowledge-management.md",
+      "license": "MIT",
+      "author": "Claude Certification Study Notes contributors",
+      "originalId": "domain 5 item 3"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "12/7 domain from source [12/7 domain page 5]; task 5.3 assigned by importer (writing an instruction for how to handle missing information)"
+    }
+  },
+  {
+    "id": "ccao-f-mkh-0021",
+    "examCode": "CCAO-F",
+    "domainId": "D5",
+    "taskId": "5.4",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "A Project produces detailed monthly client reports and short weekly summaries. Last week, a team member added \"Keep every response brief\" to the Project instructions to make the weekly summaries tighter. Since then, the monthly reports have also become too short. Knowledge, Skills and memory have not changed. What should the team do?",
+      "ko": "한 Project가 상세한 월간 고객 보고서와 짧은 주간 요약을 만들어요. 지난주 한 팀원이 주간 요약을 더 간결하게 하려고 Project 지시에 '모든 응답을 간결하게 해'를 넣었어요. 그 뒤로 월간 보고서까지 너무 짧아졌어요. 지식, Skill, memory는 바뀌지 않았어요. 팀은 어떻게 해야 할까요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Revise the new instruction so brevity applies to the weekly summaries and not to the monthly reports.",
+          "ko": "새 지시를 고쳐 간결함이 주간 요약에만 적용되고 월간 보고서에는 적용되지 않게 한다."
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Refresh the knowledge files to restore the report length.",
+          "ko": "보고서 길이를 되돌리도록 지식 파일을 새로 고친다."
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Delete the Project's memories in case they are shortening the reports.",
+          "ko": "Project의 memory가 보고서를 짧게 만들고 있을지 모르니 지운다."
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Update the report Skill to a newer version.",
+          "ko": "보고서 Skill을 새 버전으로 업데이트한다."
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "A"
+    ],
+    "explanation": {
+      "en": "The problem began with an instruction change, and every other layer is unchanged. Scoping the instruction to the case it was meant for restores the reports and keeps the tighter summaries.",
+      "ko": "월간 보고서가 짧아진 건 '모든 응답을 간결하게 해'를 넣은 뒤부터이고, 지식, Skill, memory는 그대로예요. 그 지시를 주간 요약에만 적용되게 좁히면 월간 보고서는 돌아오고 주간 요약은 간결하게 남아요."
+    },
+    "optionRationales": {
+      "B": {
+        "en": "Wrong because knowledge has not changed and does not control response length.",
+        "ko": "지식은 바뀌지 않았고 응답 길이를 정하는 층도 아니에요."
+      },
+      "C": {
+        "en": "Wrong because memory is unchanged and the cause is already clear.",
+        "ko": "memory는 그대로이고, 원인이 지난주에 넣은 지시라는 게 이미 분명해요."
+      },
+      "D": {
+        "en": "Wrong because the Skill has not changed, and a new version adds a new variable.",
+        "ko": "Skill은 바뀌지 않았고, 새 버전으로 올리면 따져 볼 변수만 하나 늘어요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+        "title": "Claude Certified Associate – Foundations Exam Guide"
+      }
+    ],
+    "source": {
+      "name": "mkhalid1/claude-certification-study-notes",
+      "url": "https://github.com/mkhalid1/claude-certification-study-notes/blob/3315355a31d4828cada14a28390ba62b0ee4cac3/docs/associate/05-configuration-and-knowledge-management.md",
+      "license": "MIT",
+      "author": "Claude Certification Study Notes contributors",
+      "originalId": "domain 5 item 4"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "12/7 domain from source [12/7 domain page 5]; task 5.4 assigned by importer (attributing degradation to a recent instruction change and scoping it)"
+    }
+  },
+  {
+    "id": "ccao-f-mkh-0022",
+    "examCode": "CCAO-F",
+    "domainId": "D6",
+    "taskId": "6.1",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "A secondary school teacher wants to use Claude to draft first-pass feedback comments on student essays. She plans to paste essays in with student names removed, then edit each comment herself before returning it. The school's policy allows AI drafting support if no student-identifying information is shared and the teacher stays responsible for the feedback. How should this use case be classified?",
+      "ko": "한 중등학교 교사가 학생 에세이에 대한 1차 피드백 코멘트 초안을 Claude로 쓰려고 해요. 학생 이름을 지운 에세이를 붙여 넣고, 돌려주기 전에 코멘트를 하나하나 직접 고칠 계획이에요. 학교 정책은 학생을 식별할 수 있는 정보를 공유하지 않고 교사가 피드백에 책임을 지는 경우 AI 초안 지원을 허용해요. 이 사용 사례는 어떻게 분류해야 할까요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Inappropriate, because AI should not be involved in giving feedback to students.",
+          "ko": "AI는 학생 피드백에 관여하면 안 되므로 부적절함"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Appropriate with no safeguards needed, because the feedback is only a draft.",
+          "ko": "피드백은 초안일 뿐이므로 안전장치 없이도 적절함"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Appropriate with safeguards: names removed before sharing and the teacher reviewing every comment.",
+          "ko": "안전장치가 있으면 적절함: 공유 전 이름 삭제, 교사의 모든 코멘트 검토"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Inappropriate unless each student's parents approve every individual comment.",
+          "ko": "각 학생의 부모가 코멘트를 하나하나 승인하지 않으면 부적절함"
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "C"
+    ],
+    "explanation": {
+      "en": "The use is suitable and the policy permits it, but it depends on two safeguards: no identifying information shared and the teacher reviewing each comment. Naming those safeguards is what makes the classification complete.",
+      "ko": "에세이 피드백 코멘트 초안은 이 사용에 맞고 학교 정책도 허용해요. 다만 두 안전장치가 있어야 해요. 학생을 식별할 수 있는 정보를 공유하지 않고, 교사가 코멘트를 하나하나 검토해야 해요. 이 두 안전장치까지 적어야 분류가 완성돼요."
+    },
+    "optionRationales": {
+      "A": {
+        "en": "Wrong because the policy allows this support, and the teacher stays responsible.",
+        "ko": "학교 정책이 이런 초안 지원을 허용하고 교사가 피드백에 책임을 지니, 부적절하다고 볼 근거가 없어요."
+      },
+      "B": {
+        "en": "Wrong because the use is only acceptable because of the safeguards; dropping them would breach the policy.",
+        "ko": "안전장치가 있어서 허용되는 사용이라, 안전장치를 빼면 학교 정책을 어겨요."
+      },
+      "D": {
+        "en": "Wrong because the policy does not require parental approval, and it adds a condition with no basis in the stem.",
+        "ko": "학교 정책에 없는 부모 승인을, 상황 어디에도 근거가 없는 조건으로 덧붙여요."
+      }
+    },
+    "source": {
+      "name": "mkhalid1/claude-certification-study-notes",
+      "url": "https://github.com/mkhalid1/claude-certification-study-notes/blob/3315355a31d4828cada14a28390ba62b0ee4cac3/docs/associate/06-responsible-use-data-protection-and-governance.md",
+      "license": "MIT",
+      "author": "Claude Certification Study Notes contributors",
+      "originalId": "domain 6 item 1"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "12/7 domain from source [12/7 domain page 6]; task 6.1 assigned by importer (classifying a use as appropriate with named safeguards)"
+    }
+  },
+  {
+    "id": "ccao-f-mkh-0023",
+    "examCode": "CCAO-F",
+    "domainId": "D6",
+    "taskId": "6.2",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "A customer insights analyst wants to use code-executed analysis on a large export of support chat transcripts to find common complaint themes. The export comes from a system she has never worked with before, and she does not know how the data is classified. The organization has a data classification policy. What should she do first?",
+      "ko": "고객 인사이트 분석가가 대량의 지원 채팅 기록 내보내기 파일에 코드 실행 분석을 돌려 흔한 불만 주제를 찾으려 해요. 이 파일은 처음 다뤄 보는 시스템에서 나왔고, 데이터가 어떻게 분류되는지 몰라요. 조직에는 데이터 분류 정책이 있어요. 먼저 무엇을 해야 할까요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Upload it, because it is internal company data.",
+          "ko": "회사 내부 데이터이므로 올린다."
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Upload a small sample first and ask Claude whether it looks sensitive.",
+          "ko": "작은 표본을 먼저 올리고 민감해 보이는지 Claude에게 묻는다."
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Upload it and ask Claude to ignore any personal information it finds.",
+          "ko": "올린 뒤 Claude에게 개인정보가 보이면 무시하라고 한다."
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Confirm the export's classification under the policy, with the data owner if needed, before uploading anything.",
+          "ko": "아무것도 올리기 전에, 필요하면 데이터 담당자와 함께 정책상 그 파일의 분류를 확인한다."
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "D"
+    ],
+    "explanation": {
+      "en": "She cannot decide what is safe to share until she knows how the data is classified. Classification comes first, and it decides whether she needs to redact, anonymize or not upload at all.",
+      "ko": "처음 다뤄 보는 시스템의 내보내기 파일이라 데이터가 어떻게 분류되는지 몰라요. 분류를 알기 전에는 무엇을 공유해도 안전한지 판단할 수 없어요. 분류가 먼저이고, 분류에 따라 가림 처리를 할지, 익명화할지, 아예 올리지 않을지가 정해져요."
+    },
+    "optionRationales": {
+      "A": {
+        "en": "Wrong because internal data can still be confidential or regulated.",
+        "ko": "회사 내부 데이터도 기밀이거나 규제 대상일 수 있어서, 내부라는 이유로 바로 올릴 수는 없어요."
+      },
+      "B": {
+        "en": "Wrong because uploading a sample still shares data before its classification is known.",
+        "ko": "표본이 작아도 분류를 알기 전에 데이터를 공유해요."
+      },
+      "C": {
+        "en": "Wrong because the data is disclosed by the upload, whatever Claude is asked to do with it afterward.",
+        "ko": "올리는 순간 데이터가 공개되니, 나중에 Claude에게 개인정보를 무시하라고 해도 소용이 없어요."
+      }
+    },
+    "source": {
+      "name": "mkhalid1/claude-certification-study-notes",
+      "url": "https://github.com/mkhalid1/claude-certification-study-notes/blob/3315355a31d4828cada14a28390ba62b0ee4cac3/docs/associate/06-responsible-use-data-protection-and-governance.md",
+      "license": "MIT",
+      "author": "Claude Certification Study Notes contributors",
+      "originalId": "domain 6 item 2"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "12/7 domain from source [12/7 domain page 6]; task 6.2 assigned by importer (confirming data classification before uploading for code-executed analysis)"
+    }
+  },
+  {
+    "id": "ccao-f-mkh-0024",
+    "examCode": "CCAO-F",
+    "domainId": "D6",
+    "taskId": "6.3",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "An IT governance lead notices that several staff have connected their personal Gmail accounts to the Projects they use for work. The organization's AI policy covers approved tools and data classification but says nothing about connectors or personal accounts. Staff say they assumed it was allowed. What should the governance lead do?",
+      "ko": "IT 거버넌스 리드가 여러 직원이 업무용 Project에 개인 Gmail 계정을 연결해 둔 것을 발견했어요. 조직의 AI 정책은 승인된 도구와 데이터 분류를 다루지만 connector나 개인 계정에 대해서는 아무 말도 하지 않아요. 직원들은 허용되는 줄 알았다고 해요. 거버넌스 리드는 어떻게 해야 할까요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Treat it as a policy gap: add a clear rule on connectors and personal accounts, then tell staff about it.",
+          "ko": "정책 공백으로 보고, connector와 개인 계정에 관한 명확한 규칙을 추가한 뒤 직원들에게 알린다."
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Treat it as a training gap and retrain staff on the current policy.",
+          "ko": "교육 공백으로 보고 현행 정책을 다시 교육한다."
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Discipline the staff who connected personal accounts.",
+          "ko": "개인 계정을 연결한 직원들을 징계한다."
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Do nothing, because the policy does not forbid it.",
+          "ko": "정책이 금지하지 않으므로 아무것도 하지 않는다."
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "A"
+    ],
+    "explanation": {
+      "en": "The policy does not cover the situation at all, so this is a policy gap. Adding a clear rule and communicating it closes the gap.",
+      "ko": "조직의 AI 정책이 connector와 개인 계정을 전혀 다루지 않으니 정책 공백이에요. 명확한 규칙을 추가하고 직원들에게 알리면 공백이 메워져요."
+    },
+    "optionRationales": {
+      "B": {
+        "en": "Wrong because there is nothing in the current policy to train staff on for this behavior.",
+        "ko": "현행 정책에는 connector나 개인 계정 이야기가 없어서, 다시 교육해도 가르칠 내용이 없어요."
+      },
+      "C": {
+        "en": "Wrong because staff did not break a rule that existed.",
+        "ko": "직원들이 어긴 규칙이 아직 없어서 징계할 근거가 없어요."
+      },
+      "D": {
+        "en": "Wrong because a real risk is left in place just because the policy has not caught up.",
+        "ko": "정책이 아직 따라잡지 못했을 뿐인데, 아무것도 하지 않으면 실제 위험이 그대로 남아요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+        "title": "Claude Certified Associate – Foundations Exam Guide"
+      }
+    ],
+    "source": {
+      "name": "mkhalid1/claude-certification-study-notes",
+      "url": "https://github.com/mkhalid1/claude-certification-study-notes/blob/3315355a31d4828cada14a28390ba62b0ee4cac3/docs/associate/06-responsible-use-data-protection-and-governance.md",
+      "license": "MIT",
+      "author": "Claude Certification Study Notes contributors",
+      "originalId": "domain 6 item 3"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "12/7 domain from source [12/7 domain page 6]; task 6.3 assigned by importer (policy gap versus training gap for personal connector accounts) | ko-review: 사소한 점: Claude.ai에서 Gmail connector는 Project 단위가 아니라 사용자 계정 단위로 연결돼요. 문제의 핵심(정책 공백 vs 교육 공백)에는 영향이 없어 verified로 둬요."
+    }
+  },
+  {
+    "id": "ccao-f-mkh-0025",
+    "examCode": "CCAO-F",
+    "domainId": "D6",
+    "taskId": "6.3",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "A recruiting team has been using Claude to rank applicants' résumés for a role, and the hiring manager interviews only the top ten. A recruiter notices that candidates with career breaks are consistently ranked low, even when their experience matches the job requirements. The organization's policy requires fair, job-related hiring criteria. What should the team do?",
+      "ko": "채용 팀이 Claude로 지원자 이력서의 순위를 매겨 왔고, 채용 관리자는 상위 10명만 면접을 봐요. 한 채용 담당자가 경력이 직무 요건에 맞는데도 경력 공백이 있는 후보자가 일관되게 낮은 순위를 받는다는 것을 알아챘어요. 조직 정책은 공정하고 직무와 관련된 채용 기준을 요구해요. 팀은 어떻게 해야 할까요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Keep using the ranking, since it saves the team a lot of time.",
+          "ko": "시간을 많이 아껴 주므로 순위를 계속 쓴다."
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Treat it as a bias risk: stop using the ranking to filter candidates and have people assess them against the job criteria.",
+          "ko": "편향 위험으로 보고, 순위로 후보자를 걸러 내는 것을 멈추고 사람이 직무 기준으로 평가하게 한다."
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Add an instruction asking Claude to be fair and keep ranking as before.",
+          "ko": "Claude에게 공정하라는 지시를 추가하고 전처럼 순위를 계속 매긴다."
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Run the ranking in incognito chats so earlier memory does not influence it.",
+          "ko": "이전 memory가 영향을 주지 않도록 incognito chat(시크릿 채팅)에서 순위를 매긴다."
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "en": "The pattern is an ethical risk that conflicts with a fair-hiring policy and affects real people's opportunities. Stopping the automated filtering and returning the assessment to people using job criteria closes the gap.",
+      "ko": "경력이 직무 요건에 맞는데도 경력 공백이 있는 후보자가 일관되게 낮은 순위를 받아요. 공정 채용 정책과 충돌하고 실제 사람들의 기회에 영향을 주는 윤리적 위험이에요. 순위로 걸러 내는 자동 필터링을 멈추고 사람이 직무 기준으로 평가하게 하면 정책과 실제 사이의 차이가 메워져요."
+    },
+    "optionRationales": {
+      "A": {
+        "en": "Wrong because time saved does not justify a biased filter that breaches policy.",
+        "ko": "시간을 아껴도 정책을 어기는 편향된 필터를 계속 쓸 이유는 되지 않아요."
+      },
+      "C": {
+        "en": "Wrong because a general instruction does not show the bias is gone, and the ranking would still filter people out.",
+        "ko": "공정하라는 일반 지시로는 편향이 사라졌는지 알 수 없고, 순위는 계속 후보자를 걸러 내요."
+      },
+      "D": {
+        "en": "Wrong because nothing suggests memory is the cause, and incognito does not address bias in the ranking.",
+        "ko": "memory가 원인이라는 근거가 없고, incognito chat에서 매겨도 순위의 편향은 그대로예요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://academy.claude.com/courses/ai-fluency-for-k-12-educators/ethics-responsible-use",
+        "title": "Ethics & responsible AI use · AI Fluency for pK–12 educators"
+      }
+    ],
+    "source": {
+      "name": "mkhalid1/claude-certification-study-notes",
+      "url": "https://github.com/mkhalid1/claude-certification-study-notes/blob/3315355a31d4828cada14a28390ba62b0ee4cac3/docs/associate/06-responsible-use-data-protection-and-governance.md",
+      "license": "MIT",
+      "author": "Claude Certification Study Notes contributors",
+      "originalId": "domain 6 item 4"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "12/7 domain from source [12/7 domain page 6]; task 6.3 assigned by importer (responding to a bias risk in AI-assisted candidate ranking)"
+    }
+  }
+]

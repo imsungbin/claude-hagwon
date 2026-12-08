@@ -1,0 +1,215 @@
+{
+  "examCode": "CCAR-F",
+  "taskId": "4.4",
+  "facts": [
+    {
+      "id": "f1",
+      "claim": "In the Agent SDK, when the structured-output object does not match the schema the tool result carries is_error: true and the agent calls StructuredOutput again, so one query can contain several calls.",
+      "url": "https://code.claude.com/docs/en/agent-sdk/structured-outputs",
+      "checked": "2026-12-05",
+      "point": 0
+    },
+    {
+      "id": "f2",
+      "claim": "Agent SDK structured output can fail when the schema is too complex, the task is ambiguous, or the agent hits its retry limit trying to fix validation errors.",
+      "url": "https://code.claude.com/docs/en/agent-sdk/structured-outputs",
+      "checked": "2026-12-05",
+      "point": 1
+    },
+    {
+      "id": "f3",
+      "claim": "The error_max_structured_output_retries result means no valid output remained after multiple attempts, so validation retries are bounded.",
+      "url": "https://code.claude.com/docs/en/agent-sdk/structured-outputs",
+      "checked": "2026-12-05",
+      "point": 1
+    },
+    {
+      "id": "f4",
+      "claim": "Agent SDK advice for avoiding structured-output errors includes keeping schemas focused, because deeply nested schemas with many required fields are harder to satisfy.",
+      "url": "https://code.claude.com/docs/en/agent-sdk/structured-outputs",
+      "checked": "2026-12-05",
+      "point": 5
+    },
+    {
+      "id": "f5",
+      "claim": "Structured outputs are described as reliable because no retries are needed for schema violations.",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs",
+      "checked": "2026-12-05",
+      "point": 3
+    },
+    {
+      "id": "f6",
+      "claim": "Strict tool use removes the need to validate and retry tool calls for types and required fields.",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use",
+      "checked": "2026-12-05",
+      "point": 3
+    },
+    {
+      "id": "f7",
+      "claim": "For tasks like totaling figures from a document, a structured JSON answer can be less accurate when the model skips thinking.",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-5",
+      "checked": "2026-12-05",
+      "point": 3
+    },
+    {
+      "id": "f8",
+      "claim": "When output is cut off by max_tokens it may not match the schema, and retrying with a higher max_tokens gets the complete output.",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs",
+      "checked": "2026-12-05",
+      "point": 5
+    },
+    {
+      "id": "f9",
+      "claim": "On a refusal the output may not match the schema, so a schema-shaped retry does not address why the model declined.",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs",
+      "checked": "2026-12-05",
+      "point": 5
+    },
+    {
+      "id": "f10",
+      "claim": "To avoid forced guesses, explicitly allow Claude to say it lacks enough information, as in the docs' example answer 'I don't have enough information to confidently assess this.'",
+      "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+      "checked": "2026-12-05",
+      "point": 1
+    },
+    {
+      "id": "f11",
+      "claim": "Another hallucination technique is to instruct Claude to use only the provided documents and not its general knowledge.",
+      "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+      "checked": "2026-12-05",
+      "point": 1
+    },
+    {
+      "id": "f12",
+      "claim": "The docs' self-correction chain is generate a draft, have Claude review it against criteria, then have Claude refine; each step is a separate API call that can be logged, evaluated or branched.",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+      "checked": "2026-12-05",
+      "point": 4
+    },
+    {
+      "id": "f13",
+      "claim": "The guide suggests asking Claude to verify its answer against stated criteria before finishing, which it says catches errors reliably, especially for coding and math.",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+      "checked": "2026-12-05",
+      "point": 7
+    },
+    {
+      "id": "f14",
+      "claim": "In the Message Batches API, an errored result means a message was not created, with invalid requests and internal server errors as possible causes, and the request is not billed.",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/batch-processing",
+      "checked": "2026-12-05",
+      "point": 5
+    },
+    {
+      "id": "f15",
+      "claim": "In Claude Code Review a developer dismisses a finding by resolving its thread.",
+      "url": "https://code.claude.com/docs/en/code-review-pull-requests",
+      "checked": "2026-12-05",
+      "point": 2
+    },
+    {
+      "id": "f16",
+      "claim": "Claude Code Review's advice when the same kind of finding keeps coming back is to have a maintainer add a rule to REVIEW.md.",
+      "url": "https://code.claude.com/docs/en/code-review-pull-requests",
+      "checked": "2026-12-05",
+      "point": 2
+    },
+    {
+      "id": "f17",
+      "claim": "A Claude Code Stop hook is enforced by the harness, so the turn does not end until the check passes or the block limit is reached, which makes the loop bounded.",
+      "url": "https://code.claude.com/docs/en/best-practices",
+      "checked": "2026-12-05",
+      "point": 3
+    },
+    {
+      "id": "f18",
+      "claim": "For unattended runs, Claude Code's best practices say to give the run a cap on turns or spend and have a person approve the result at the end.",
+      "url": "https://code.claude.com/docs/en/best-practices",
+      "checked": "2026-12-05",
+      "point": 1
+    },
+    {
+      "id": "f19",
+      "claim": "The exam guide describes retry with error feedback: append the specific validation errors to the prompt on retry.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 0
+    },
+    {
+      "id": "f20",
+      "claim": "The exam guide says retries are ineffective when the required information is absent from the source document, as opposed to format or structural errors.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 1
+    },
+    {
+      "id": "f21",
+      "claim": "The exam guide distinguishes semantic validation errors (values do not sum, wrong field placement) from schema syntax errors, which tool use eliminates.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 3
+    },
+    {
+      "id": "f22",
+      "claim": "The exam guide says follow-up requests should include the original document, the failed extraction and the specific validation errors.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 4
+    },
+    {
+      "id": "f23",
+      "claim": "The exam guide contrasts retries that will fail (information only in an external document not provided) with retries that succeed (format mismatches, structural output errors).",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 5
+    },
+    {
+      "id": "f24",
+      "claim": "The exam guide says to add detected_pattern fields to findings so false positive patterns can be analysed when developers dismiss findings.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 6
+    },
+    {
+      "id": "f25",
+      "claim": "The exam guide describes extracting calculated_total alongside stated_total to flag discrepancies, and conflict_detected booleans for inconsistent source data.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 7
+    },
+    {
+      "id": "f26",
+      "claim": "The exam guide describes feedback-loop design that tracks which code constructs trigger findings (a detected_pattern field) so dismissal patterns can be analysed systematically.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 2
+    }
+  ],
+  "reading": [
+    {
+      "url": "https://code.claude.com/docs/en/agent-sdk/structured-outputs",
+      "title": "Get structured output from agents",
+      "why": "Shows validation failure, automatic re-call, retry limit and the error subtype in one loop."
+    },
+    {
+      "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs",
+      "title": "Structured outputs",
+      "why": "What schema guarantees do and do not cover, and the invalid-output cases."
+    },
+    {
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+      "title": "Prompting best practices",
+      "why": "Self-correction chaining and the self-check line."
+    },
+    {
+      "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+      "title": "Reduce hallucinations",
+      "why": "Allowing 'not enough information' instead of forcing an answer."
+    },
+    {
+      "url": "https://code.claude.com/docs/en/best-practices",
+      "title": "Best practices for Claude Code",
+      "why": "Bounded retry loops: Stop hooks and caps on turns or spend."
+    }
+  ]
+}

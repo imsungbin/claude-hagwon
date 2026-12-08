@@ -1,0 +1,347 @@
+{
+  "examCode": "CCAR-F",
+  "taskId": "2.3",
+  "facts": [
+    {
+      "id": "f1",
+      "claim": "Claude’s ability to pick the right tool degrades once more than 30–50 tools are available.",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool.md",
+      "checked": "2026-12-05",
+      "point": 0
+    },
+    {
+      "id": "f2",
+      "claim": "Tool definitions consume context: about 50 tools can use 10-20K tokens.",
+      "url": "https://code.claude.com/docs/en/agent-sdk/tool-search.md",
+      "checked": "2026-12-05",
+      "point": 0
+    },
+    {
+      "id": "f3",
+      "claim": "The docs say fewer, more capable tools reduce selection ambiguity.",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools.md",
+      "checked": "2026-12-05",
+      "point": 0
+    },
+    {
+      "id": "f4",
+      "claim": "Loading only a focused set of tools on demand keeps selection accuracy high even across thousands of tools.",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool.md",
+      "checked": "2026-12-05",
+      "point": 0
+    },
+    {
+      "id": "f5",
+      "claim": "Subagents can be limited to specific tools, which reduces the risk of unintended actions.",
+      "url": "https://code.claude.com/docs/en/agent-sdk/subagents.md",
+      "checked": "2026-12-05",
+      "point": 4
+    },
+    {
+      "id": "f6",
+      "claim": "A doc-reviewer subagent can be given only Read and Grep so it can analyze but never modify files.",
+      "url": "https://code.claude.com/docs/en/agent-sdk/subagents.md",
+      "checked": "2026-12-05",
+      "point": 2
+    },
+    {
+      "id": "f7",
+      "claim": "If tools is omitted the subagent gets every tool available to subagents.",
+      "url": "https://code.claude.com/docs/en/agent-sdk/subagents.md",
+      "checked": "2026-12-05",
+      "point": 2
+    },
+    {
+      "id": "f8",
+      "claim": "Limiting a subagent to Read, Grep and Glob makes a reviewer that cannot edit, enforced by Claude Code rather than by a prompt.",
+      "url": "https://code.claude.com/docs/en/best-practices.md",
+      "checked": "2026-12-05",
+      "point": 1
+    },
+    {
+      "id": "f9",
+      "claim": "tool_choice auto lets Claude decide whether to call any provided tool and is the default when tools are provided.",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools.md",
+      "checked": "2026-12-05",
+      "point": 3
+    },
+    {
+      "id": "f10",
+      "claim": "tool_choice any makes Claude use one of the provided tools without forcing a particular one.",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools.md",
+      "checked": "2026-12-05",
+      "point": 8
+    },
+    {
+      "id": "f11",
+      "claim": "tool_choice tool forces Claude to always use a particular named tool.",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools.md",
+      "checked": "2026-12-05",
+      "point": 3
+    },
+    {
+      "id": "f12",
+      "claim": "Forced tool use is not supported on every model and setting.",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools.md",
+      "checked": "2026-12-05",
+      "point": 3
+    },
+    {
+      "id": "f13",
+      "claim": "With tool_choice any or tool, the response starts with a tool call, so Claude writes no text before it even if asked.",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools.md",
+      "checked": "2026-12-05",
+      "point": 7
+    },
+    {
+      "id": "f14",
+      "claim": "To let the model think before it calls a tool, use auto with a prompt instruction instead of forcing the tool.",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools.md",
+      "checked": "2026-12-05",
+      "point": 7
+    },
+    {
+      "id": "f15",
+      "claim": "Forcing a tool also skips thinking on models that accept forced tool use.",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools.md",
+      "checked": "2026-12-05",
+      "point": 7
+    },
+    {
+      "id": "f16",
+      "claim": "Combining tool_choice any with strict tool use guarantees a tool call whose inputs follow the schema.",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools.md",
+      "checked": "2026-12-05",
+      "point": 8
+    },
+    {
+      "id": "f17",
+      "claim": "Changing tool_choice invalidates cached message blocks, while tool definitions and system prompts stay cached.",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools.md",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f18",
+      "claim": "Anthropic advises changing a tool’s arguments so mistakes are harder to make (poka-yoke), the idea behind constrained replacements for generic tools.",
+      "url": "https://www.anthropic.com/engineering/building-effective-agents",
+      "checked": "2026-12-05",
+      "point": 5
+    },
+    {
+      "id": "f19",
+      "claim": "Claude uses each subagent’s description to decide when to delegate, so a scoped role needs a clear description.",
+      "url": "https://code.claude.com/docs/en/sub-agents.md",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f20",
+      "claim": "A subagent’s mcpServers field adds MCP servers to those the subagent inherits.",
+      "url": "https://code.claude.com/docs/en/sub-agents.md",
+      "checked": "2026-12-05",
+      "point": 4
+    },
+    {
+      "id": "f21",
+      "claim": "Inline MCP servers defined for a subagent are connected when the subagent starts.",
+      "url": "https://code.claude.com/docs/en/sub-agents.md",
+      "checked": "2026-12-05",
+      "point": 4
+    },
+    {
+      "id": "f22",
+      "claim": "Anthropic says an agent with too many tools (often 20+) struggles to select the appropriate one.",
+      "url": "https://claude.com/blog/building-multi-agent-systems-when-and-how-to-use-them",
+      "checked": "2026-12-05",
+      "point": 0
+    },
+    {
+      "id": "f23",
+      "claim": "Anthropic says that with 15-20+ tools the model spends significant context and attention understanding its options.",
+      "url": "https://claude.com/blog/building-multi-agent-systems-when-and-how-to-use-them",
+      "checked": "2026-12-05",
+      "point": 0
+    },
+    {
+      "id": "f24",
+      "claim": "Anthropic says tool-count thresholds are practical guidelines that will shift as models improve, not fundamental constraints.",
+      "url": "https://claude.com/blog/building-multi-agent-systems-when-and-how-to-use-them",
+      "checked": "2026-12-05",
+      "point": 0
+    },
+    {
+      "id": "f25",
+      "claim": "Anthropic lists domain confusion, where tools span multiple unrelated domains, as a signal that tool specialization would help.",
+      "url": "https://claude.com/blog/building-multi-agent-systems-when-and-how-to-use-them",
+      "checked": "2026-12-05",
+      "point": 2
+    },
+    {
+      "id": "f26",
+      "claim": "Anthropic says specialized agents with focused toolsets matched to their responsibilities can improve reliability compared with one agent holding dozens of tools.",
+      "url": "https://claude.com/blog/building-multi-agent-systems-when-and-how-to-use-them",
+      "checked": "2026-12-05",
+      "point": 2
+    },
+    {
+      "id": "f27",
+      "claim": "Anthropic cautions that specialization introduces routing complexity because the orchestrator must classify requests correctly and misrouting leads to poor results.",
+      "url": "https://claude.com/blog/building-multi-agent-systems-when-and-how-to-use-them",
+      "checked": "2026-12-05",
+      "point": 2
+    },
+    {
+      "id": "f28",
+      "claim": "Anthropic suggests considering the Tool Search Tool, which lets Claude discover tools on demand, before adopting a multi-agent architecture just to manage many tools.",
+      "url": "https://claude.com/blog/building-multi-agent-systems-when-and-how-to-use-them",
+      "checked": "2026-12-05",
+      "point": 0
+    },
+    {
+      "id": "f29",
+      "claim": "Anthropic says too many tools or overlapping tools can distract agents from pursuing efficient strategies.",
+      "url": "https://www.anthropic.com/engineering/writing-tools-for-agents",
+      "checked": "2026-12-05",
+      "point": 0
+    },
+    {
+      "id": "f30",
+      "claim": "Anthropic says that using the right tool is often strictly necessary: an agent searching the web for context that exists only in Slack is doomed from the start.",
+      "url": "https://www.anthropic.com/engineering/multi-agent-research-system",
+      "checked": "2026-12-05",
+      "point": 1
+    },
+    {
+      "id": "f31",
+      "claim": "The exam guide states that giving an agent too many tools (for example 18 instead of 4-5) degrades tool selection reliability by increasing decision complexity.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 0
+    },
+    {
+      "id": "f32",
+      "claim": "The exam guide states that agents with tools outside their specialization tend to misuse them, for example a synthesis agent attempting web searches.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 1
+    },
+    {
+      "id": "f33",
+      "claim": "The exam guide states that generic tools can be replaced with constrained alternatives, for example replacing fetch_url with load_document that validates document URLs.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 5
+    },
+    {
+      "id": "f34",
+      "claim": "The exam guide states that scoped cross-role tools (for example a verify_fact tool for the synthesis agent) should be provided for high-frequency needs while complex cases are routed through the coordinator.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 6
+    },
+    {
+      "id": "f35",
+      "claim": "The exam guide states that tool_choice forced selection can ensure a specific tool is called first (for example extract_metadata before enrichment tools), with subsequent steps processed in follow-up turns.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 7
+    },
+    {
+      "id": "f36",
+      "claim": "The exam guide describes scoped tool access: only the tools a role needs, with limited cross-role tools for specific high-frequency needs.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 2
+    },
+    {
+      "id": "f37",
+      "claim": "The exam guide says tool_choice \"any\" guarantees the model calls a tool rather than returning conversational text.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 8
+    },
+    {
+      "id": "f38",
+      "claim": "The exam guide says to restrict each subagent's tool set to its role to prevent cross-specialization misuse.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 4
+    },
+    {
+      "id": "f39",
+      "claim": "In its verify_fact sample question, the guide says a scoped tool for the 85% common case applies least privilege while complex cases keep the coordination pattern.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f40",
+      "claim": "In the same sample question, the guide says giving the synthesis agent all web search tools over-provisions it and violates separation of concerns.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f41",
+      "claim": "Claude Fable 5.2, Mythos 5.2, Opus 5.5, Sonnet 5.5, Fable 5.1 and Mythos 5.1 do not support forced tool use.",
+      "url": "https://platform.claude.com/docs/en/api/errors.md",
+      "checked": "2026-12-05",
+      "point": 7
+    },
+    {
+      "id": "f42",
+      "claim": "On those models only tool_choice auto and none are accepted; the docs point to auto with strict tool use for schema-valid inputs, or structured outputs for a fixed JSON response.",
+      "url": "https://platform.claude.com/docs/en/api/errors.md",
+      "checked": "2026-12-05",
+      "point": 7
+    },
+    {
+      "id": "f43",
+      "claim": "Forced tool use is incompatible with manual extended thinking but works with adaptive thinking, except on Opus 5.5, Sonnet 5.5, Fable 5.2, Mythos 5.2, Fable 5.1 and Mythos 5.1, which reject it on every request with a 400 error.",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/thinking.md",
+      "checked": "2026-12-05",
+      "point": 7
+    },
+    {
+      "id": "f44",
+      "claim": "In the guide verify_fact sample question, option C is giving the synthesis agent access to all web search tools.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f45",
+      "claim": "File permission deny rules can use anchored path patterns to select matching files.",
+      "url": "https://code.claude.com/docs/en/permissions.md",
+      "checked": "2026-12-06"
+    }
+  ],
+  "reading": [
+    {
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools.md",
+      "title": "How to implement tool use / Define tools",
+      "why": "tool_choice options (auto, any, tool, none) and their side effects."
+    },
+    {
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool.md",
+      "title": "Tool search tool",
+      "why": "Why selection accuracy degrades with many tools and how to keep it high."
+    },
+    {
+      "url": "https://code.claude.com/docs/en/agent-sdk/subagents.md",
+      "title": "Subagents in the Agent SDK",
+      "why": "Restricting each subagent’s tools with the tools field."
+    },
+    {
+      "url": "https://code.claude.com/docs/en/sub-agents.md",
+      "title": "Create custom subagents",
+      "why": "tools, disallowedTools and mcpServers fields for scoping what a subagent can use."
+    },
+    {
+      "url": "https://code.claude.com/docs/en/best-practices.md",
+      "title": "Best practices for Claude Code",
+      "why": "A read-only reviewer limited to Read, Grep and Glob, enforced by Claude Code."
+    },
+    {
+      "url": "https://claude.com/blog/building-multi-agent-systems-when-and-how-to-use-them",
+      "title": "Building multi-agent systems: When and how to use them",
+      "why": "Signals that too many tools hurt selection and when specialized agents with focused toolsets help."
+    }
+  ]
+}

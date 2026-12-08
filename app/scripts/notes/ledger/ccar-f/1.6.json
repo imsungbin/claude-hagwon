@@ -1,0 +1,229 @@
+{
+  "examCode": "CCAR-F",
+  "taskId": "1.6",
+  "facts": [
+    {
+      "id": "f1",
+      "claim": "Prompt chaining decomposes a task into a sequence of steps where each LLM call processes the previous call's output.",
+      "url": "https://www.anthropic.com/engineering/building-effective-agents",
+      "checked": "2026-12-05",
+      "point": 0
+    },
+    {
+      "id": "f2",
+      "claim": "Prompt chaining is ideal when the task can be cleanly decomposed into fixed subtasks; it trades latency for accuracy by making each call easier.",
+      "url": "https://www.anthropic.com/engineering/building-effective-agents",
+      "checked": "2026-12-05",
+      "point": 0
+    },
+    {
+      "id": "f3",
+      "claim": "Prompt chaining remains useful when you need to inspect intermediate outputs or enforce a specific pipeline structure.",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md",
+      "checked": "2026-12-05",
+      "point": 3
+    },
+    {
+      "id": "f4",
+      "claim": "In a chain, each step is a separate API call, so you can log, evaluate or branch at any point.",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md",
+      "checked": "2026-12-05",
+      "point": 1
+    },
+    {
+      "id": "f5",
+      "claim": "Programmatic checks can be added on intermediate steps of a chain to confirm the process is still on track.",
+      "url": "https://www.anthropic.com/engineering/building-effective-agents",
+      "checked": "2026-12-05",
+      "point": 1
+    },
+    {
+      "id": "f6",
+      "claim": "The orchestrator-workers workflow suits complex tasks where the subtasks cannot be predicted, such as coding changes across files.",
+      "url": "https://www.anthropic.com/engineering/building-effective-agents",
+      "checked": "2026-12-05",
+      "point": 2
+    },
+    {
+      "id": "f7",
+      "claim": "In orchestrator-workers, subtasks are not pre-defined but determined by the orchestrator from the specific input.",
+      "url": "https://www.anthropic.com/engineering/building-effective-agents",
+      "checked": "2026-12-05",
+      "point": 2
+    },
+    {
+      "id": "f8",
+      "claim": "Agents suit open-ended problems where the number of steps is hard to predict and a fixed path cannot be hardcoded.",
+      "url": "https://www.anthropic.com/engineering/building-effective-agents",
+      "checked": "2026-12-05",
+      "point": 3
+    },
+    {
+      "id": "f9",
+      "claim": "Agents need ground truth from the environment at each step, such as tool results, to assess their progress.",
+      "url": "https://www.anthropic.com/engineering/building-effective-agents",
+      "checked": "2026-12-05",
+      "point": 2
+    },
+    {
+      "id": "f10",
+      "claim": "For tasks with multiple considerations, handling each consideration in a separate LLM call improves focus on each aspect.",
+      "url": "https://www.anthropic.com/engineering/building-effective-agents",
+      "checked": "2026-12-05",
+      "point": 4
+    },
+    {
+      "id": "f11",
+      "claim": "Anthropic recommends the simplest solution that works and adding complexity only when needed.",
+      "url": "https://www.anthropic.com/engineering/building-effective-agents",
+      "checked": "2026-12-05",
+      "point": 3
+    },
+    {
+      "id": "f12",
+      "claim": "Agentic systems often trade latency and cost for better task performance, which should be weighed.",
+      "url": "https://www.anthropic.com/engineering/building-effective-agents",
+      "checked": "2026-12-05",
+      "point": 3
+    },
+    {
+      "id": "f13",
+      "claim": "Autonomous agents bring higher costs and the potential for compounding errors.",
+      "url": "https://www.anthropic.com/engineering/building-effective-agents",
+      "checked": "2026-12-05",
+      "point": 3
+    },
+    {
+      "id": "f14",
+      "claim": "Workflows offer predictability for well-defined tasks; agents are better where flexibility and model-driven decisions are needed.",
+      "url": "https://www.anthropic.com/engineering/building-effective-agents",
+      "checked": "2026-12-05",
+      "point": 0
+    },
+    {
+      "id": "f15",
+      "claim": "Evaluator-optimizer fits tasks needing multiple rounds, where an evaluator decides whether further work is warranted.",
+      "url": "https://www.anthropic.com/engineering/building-effective-agents",
+      "checked": "2026-12-05",
+      "point": 5
+    },
+    {
+      "id": "f16",
+      "claim": "Plan mode lets Claude read files and propose a plan with no edits until the plan is approved.",
+      "url": "https://code.claude.com/docs/en/common-workflows.md",
+      "checked": "2026-12-05",
+      "point": 5
+    },
+    {
+      "id": "f17",
+      "claim": "Sectioning breaks a task into independent subtasks that run in parallel.",
+      "url": "https://www.anthropic.com/engineering/building-effective-agents",
+      "checked": "2026-12-05",
+      "point": 4
+    },
+    {
+      "id": "f18",
+      "claim": "Adding complexity should be justified by demonstrably better outcomes, measured through iteration.",
+      "url": "https://www.anthropic.com/engineering/building-effective-agents",
+      "checked": "2026-12-05",
+      "point": 3
+    },
+    {
+      "id": "f19",
+      "claim": "Anthropic says research is open-ended: the steps are hard to predict in advance, a fixed path cannot be hardcoded, and the process is dynamic and path-dependent.",
+      "url": "https://www.anthropic.com/engineering/multi-agent-research-system",
+      "checked": "2026-12-05",
+      "point": 0
+    },
+    {
+      "id": "f20",
+      "claim": "Anthropic says a linear, one-shot pipeline cannot handle research tasks that require pivoting based on intermediate findings.",
+      "url": "https://www.anthropic.com/engineering/multi-agent-research-system",
+      "checked": "2026-12-05",
+      "point": 2
+    },
+    {
+      "id": "f21",
+      "claim": "In the research system the lead agent decides after each round whether more research is needed and can create additional subagents or refine its strategy.",
+      "url": "https://www.anthropic.com/engineering/multi-agent-research-system",
+      "checked": "2026-12-05",
+      "point": 2
+    },
+    {
+      "id": "f22",
+      "claim": "Anthropic describes irrelevant context in an agent's window as diluting attention and reducing response quality.",
+      "url": "https://claude.com/blog/building-multi-agent-systems-when-and-how-to-use-them",
+      "checked": "2026-12-05",
+      "point": 4
+    },
+    {
+      "id": "f23",
+      "claim": "Anthropic describes problem-type splits of sequential phases of the same work (planning, implementation, testing) as problematic because the phases share too much context.",
+      "url": "https://claude.com/blog/building-multi-agent-systems-when-and-how-to-use-them",
+      "checked": "2026-12-05",
+      "point": 3
+    },
+    {
+      "id": "f24",
+      "claim": "The exam guide states that prompt chaining patterns break reviews into sequential steps, such as analyzing each file individually and then running a cross-file integration pass.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 1
+    },
+    {
+      "id": "f25",
+      "claim": "The exam guide states that large code reviews should be split into per-file local analysis passes plus a separate cross-file integration pass to avoid attention dilution.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 4
+    },
+    {
+      "id": "f26",
+      "claim": "The exam guide states that open-ended tasks such as adding comprehensive tests to a legacy codebase should be decomposed by first mapping structure, identifying high-impact areas, then creating a prioritized plan that adapts as dependencies are discovered.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 5
+    },
+    {
+      "id": "f27",
+      "claim": "The exam guide states the value of adaptive investigation plans that generate subtasks based on what each step discovers.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 2
+    },
+    {
+      "id": "f28",
+      "claim": "The exam guide pairs prompt chaining with predictable multi-aspect reviews and dynamic decomposition with open-ended investigation tasks.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 3
+    }
+  ],
+  "reading": [
+    {
+      "url": "https://www.anthropic.com/engineering/building-effective-agents",
+      "title": "Building effective agents",
+      "why": "The workflow patterns (prompt chaining, orchestrator-workers, parallelization) and when each fits."
+    },
+    {
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md",
+      "title": "Prompting best practices: chain complex prompts",
+      "why": "When explicit chaining is still worth it with current models."
+    },
+    {
+      "url": "https://platform.claude.com/docs/en/managed-agents/multiagent-orchestration.md",
+      "title": "Multiagent orchestration",
+      "why": "Dynamic delegation and fan-out of subtasks."
+    },
+    {
+      "url": "https://code.claude.com/docs/en/common-workflows.md",
+      "title": "Common workflows",
+      "why": "Plan mode for mapping a codebase before editing."
+    },
+    {
+      "url": "https://www.anthropic.com/engineering/multi-agent-research-system",
+      "title": "How we built our multi-agent research system",
+      "why": "Why open-ended research needs adaptive, dynamic decomposition rather than a fixed pipeline."
+    }
+  ]
+}

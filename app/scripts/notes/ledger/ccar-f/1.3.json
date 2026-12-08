@@ -1,0 +1,317 @@
+{
+  "examCode": "CCAR-F",
+  "taskId": "1.3",
+  "facts": [
+    {
+      "id": "f1",
+      "claim": "The Task tool was renamed Agent in Claude Code v2.1.63; existing Task(...) references in settings and agent definitions still work as aliases.",
+      "url": "https://code.claude.com/docs/en/sub-agents.md",
+      "checked": "2026-12-05",
+      "point": 0
+    },
+    {
+      "id": "f2",
+      "claim": "The spawning tool appears as Agent in tool_use blocks but as Task in the system:init tools list, so detection code should match both names.",
+      "url": "https://code.claude.com/docs/en/agent-sdk/subagents.md",
+      "checked": "2026-12-05",
+      "point": 0
+    },
+    {
+      "id": "f3",
+      "claim": "An agent whose tools list omits Agent entirely cannot spawn subagents with the Agent tool.",
+      "url": "https://code.claude.com/docs/en/sub-agents.md",
+      "checked": "2026-12-05",
+      "point": 0
+    },
+    {
+      "id": "f4",
+      "claim": "allowedTools auto-approves the listed tools; tools not listed are still available, with approval-needing calls falling through to the permission mode and canUseTool.",
+      "url": "https://code.claude.com/docs/en/agent-sdk/agent-loop.md",
+      "checked": "2026-12-05",
+      "point": 0
+    },
+    {
+      "id": "f5",
+      "claim": "The SDK documentation examples include Agent in allowedTools for the parent so Claude can invoke subagents.",
+      "url": "https://code.claude.com/docs/en/agent-sdk/subagents.md",
+      "checked": "2026-12-05",
+      "point": 0
+    },
+    {
+      "id": "f6",
+      "claim": "A non-fork subagent's context starts fresh with no parent conversation; only the Agent tool's prompt string passes from parent to subagent.",
+      "url": "https://code.claude.com/docs/en/agent-sdk/subagents.md",
+      "checked": "2026-12-05",
+      "point": 1
+    },
+    {
+      "id": "f7",
+      "claim": "The subagent's context does not include the parent's conversation history or tool results.",
+      "url": "https://code.claude.com/docs/en/agent-sdk/subagents.md",
+      "checked": "2026-12-05",
+      "point": 1
+    },
+    {
+      "id": "f8",
+      "claim": "Each subagent runs in its own conversation and only its final message returns to the parent, so it does not share memory with other invocations.",
+      "url": "https://code.claude.com/docs/en/agent-sdk/subagents.md",
+      "checked": "2026-12-05",
+      "point": 1
+    },
+    {
+      "id": "f9",
+      "claim": "In AgentDefinition, description is a required natural-language statement of when to use the agent.",
+      "url": "https://code.claude.com/docs/en/agent-sdk/subagents.md",
+      "checked": "2026-12-05",
+      "point": 2
+    },
+    {
+      "id": "f10",
+      "claim": "In AgentDefinition, prompt is required and is the agent's system prompt defining its role and behavior.",
+      "url": "https://code.claude.com/docs/en/agent-sdk/subagents.md",
+      "checked": "2026-12-05",
+      "point": 2
+    },
+    {
+      "id": "f11",
+      "claim": "Claude decides when to invoke subagents based on the task and each subagent's description, so descriptions should be clear and specific.",
+      "url": "https://code.claude.com/docs/en/agent-sdk/subagents.md",
+      "checked": "2026-12-05",
+      "point": 2
+    },
+    {
+      "id": "f12",
+      "claim": "Subagents can be limited to specific tools to reduce the risk of unintended actions.",
+      "url": "https://code.claude.com/docs/en/agent-sdk/subagents.md",
+      "checked": "2026-12-05",
+      "point": 2
+    },
+    {
+      "id": "f13",
+      "claim": "If AgentDefinition tools is omitted, the subagent inherits every tool available to subagents.",
+      "url": "https://code.claude.com/docs/en/agent-sdk/subagents.md",
+      "checked": "2026-12-05",
+      "point": 2
+    },
+    {
+      "id": "f14",
+      "claim": "A fork is a subagent that inherits the entire conversation so far; use it when any other subagent would need too much background or to try several approaches from the same starting point.",
+      "url": "https://code.claude.com/docs/en/sub-agents.md",
+      "checked": "2026-12-05",
+      "point": 3
+    },
+    {
+      "id": "f15",
+      "claim": "Session fork in the SDK creates a new session that starts with a copy of the original's history, leaving the original unchanged.",
+      "url": "https://code.claude.com/docs/en/agent-sdk/sessions.md",
+      "checked": "2026-12-05",
+      "point": 3
+    },
+    {
+      "id": "f16",
+      "claim": "In the fork versus non-fork comparison, a fork has full conversation history while a non-fork subagent has fresh context with the prompt passed to it.",
+      "url": "https://code.claude.com/docs/en/sub-agents.md",
+      "checked": "2026-12-05",
+      "point": 3
+    },
+    {
+      "id": "f17",
+      "claim": "Structured search-result blocks let each citation carry the source and title that were provided, which keeps attribution attached to content.",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/search-results.md",
+      "checked": "2026-12-05",
+      "point": 5
+    },
+    {
+      "id": "f18",
+      "claim": "A search_result source can be any stable string, such as a URL or an internal identifier.",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/search-results.md",
+      "checked": "2026-12-05",
+      "point": 5
+    },
+    {
+      "id": "f19",
+      "claim": "By default Claude may call multiple tools in a single response.",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/parallel-tool-use.md",
+      "checked": "2026-12-05",
+      "point": 6
+    },
+    {
+      "id": "f20",
+      "claim": "Independent, read-only operations are usually safe to run in parallel, while tools with side effects, shared state or ordering requirements may be better run sequentially.",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/parallel-tool-use.md",
+      "checked": "2026-12-05",
+      "point": 6
+    },
+    {
+      "id": "f21",
+      "claim": "For independent investigations, the docs show spawning multiple subagents to work simultaneously, with Claude synthesizing the findings.",
+      "url": "https://code.claude.com/docs/en/sub-agents.md",
+      "checked": "2026-12-05",
+      "point": 6
+    },
+    {
+      "id": "f22",
+      "claim": "Subagents run concurrently so independent subtasks finish in the time of the slowest one.",
+      "url": "https://code.claude.com/docs/en/agent-sdk/subagents.md",
+      "checked": "2026-12-05",
+      "point": 6
+    },
+    {
+      "id": "f23",
+      "claim": "Fable 5.2 guidance for the subagent tool description says it should tell the model how to brief a subagent that it starts.",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2.md",
+      "checked": "2026-12-05",
+      "point": 7
+    },
+    {
+      "id": "f24",
+      "claim": "The Agent SDK ships a built-in general-purpose subagent that Claude can spawn even if you define no agents.",
+      "url": "https://code.claude.com/docs/en/agent-sdk/subagents.md",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f25",
+      "claim": "Anthropic says its best multi-agent prompts are frameworks for collaboration defining division of labor, problem-solving approaches and effort budgets, not just strict instructions.",
+      "url": "https://www.anthropic.com/engineering/multi-agent-research-system",
+      "checked": "2026-12-05",
+      "point": 7
+    },
+    {
+      "id": "f26",
+      "claim": "Anthropic's prompting strategy for research agents focuses on instilling good heuristics rather than rigid rules.",
+      "url": "https://www.anthropic.com/engineering/multi-agent-research-system",
+      "checked": "2026-12-05",
+      "point": 7
+    },
+    {
+      "id": "f27",
+      "claim": "Anthropic's lead agent writes each subagent's brief; a subagent needs an objective, an output format, guidance on tools and sources, and clear task boundaries.",
+      "url": "https://www.anthropic.com/engineering/multi-agent-research-system",
+      "checked": "2026-12-05",
+      "point": 4
+    },
+    {
+      "id": "f28",
+      "claim": "In the research system, all findings are passed on to a CitationAgent together with the research report to identify citation locations.",
+      "url": "https://www.anthropic.com/engineering/multi-agent-research-system",
+      "checked": "2026-12-05",
+      "point": 4
+    },
+    {
+      "id": "f29",
+      "claim": "In the verification subagent pattern the main agent spawns the verifier with the artifact to verify, clear success criteria and tools, because the verifier does not need the history of how it was built.",
+      "url": "https://claude.com/blog/building-multi-agent-systems-when-and-how-to-use-them",
+      "checked": "2026-12-05",
+      "point": 4
+    },
+    {
+      "id": "f30",
+      "claim": "In the research system the lead agent spins up 3-5 subagents in parallel rather than serially, and Anthropic reports this cut research time by up to 90% for complex queries.",
+      "url": "https://www.anthropic.com/engineering/multi-agent-research-system",
+      "checked": "2026-12-05",
+      "point": 6
+    },
+    {
+      "id": "f31",
+      "claim": "Anthropic describes subagents storing their work in external systems and passing lightweight references back to the coordinator, which prevents information loss in multi-stage processing.",
+      "url": "https://www.anthropic.com/engineering/multi-agent-research-system",
+      "checked": "2026-12-05",
+      "point": 5
+    },
+    {
+      "id": "f32",
+      "claim": "The exam guide states that complete findings from prior agents (for example web search results and document analysis outputs) should be included directly in the subagent's prompt.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 4
+    },
+    {
+      "id": "f33",
+      "claim": "The exam guide states that structured data formats should separate content from metadata (source URLs, document names, page numbers) when passing context between agents, to preserve attribution.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 5
+    },
+    {
+      "id": "f34",
+      "claim": "The exam guide states that parallel subagents are spawned by emitting multiple Task tool calls in a single coordinator response rather than across separate turns.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 6
+    },
+    {
+      "id": "f35",
+      "claim": "The exam guide states that coordinator prompts should specify research goals and quality criteria rather than step-by-step procedural instructions, to enable subagent adaptability.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 7
+    },
+    {
+      "id": "f36",
+      "claim": "The exam guide states that the Task tool spawns subagents and that a coordinator's allowedTools must include \"Task\" to invoke them.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 0
+    },
+    {
+      "id": "f37",
+      "claim": "The exam guide states that subagent context must be provided explicitly in the prompt; subagents do not inherit parent context or share memory between invocations.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 1
+    },
+    {
+      "id": "f38",
+      "claim": "The exam guide states fork-based session management for exploring divergent approaches from a shared analysis baseline.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 3
+    },
+    {
+      "id": "f39",
+      "claim": "allowedTools and allowed_tools entries are added to the allow rule list, and any other tool not listed is still available to Claude, with calls that need approval falling through to the permission mode.",
+      "url": "https://code.claude.com/docs/en/agent-sdk/permissions.md",
+      "checked": "2026-12-05",
+      "point": 0
+    },
+    {
+      "id": "f40",
+      "claim": "Calls to a tool listed by bare name in allowedTools are approved before the canUseTool callback is consulted.",
+      "url": "https://code.claude.com/docs/en/agent-sdk/permissions.md",
+      "checked": "2026-12-05",
+      "point": 0
+    }
+  ],
+  "reading": [
+    {
+      "url": "https://code.claude.com/docs/en/agent-sdk/subagents.md",
+      "title": "Subagents in the SDK",
+      "why": "AgentDefinition fields, what subagents inherit, and tool restrictions."
+    },
+    {
+      "url": "https://code.claude.com/docs/en/sub-agents.md",
+      "title": "Create custom subagents",
+      "why": "Task-to-Agent rename, forks versus fresh subagents, and restricting spawnable types."
+    },
+    {
+      "url": "https://code.claude.com/docs/en/agent-sdk/sessions.md",
+      "title": "Work with sessions",
+      "why": "Session fork versus resume, relevant to fork-based exploration."
+    },
+    {
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/parallel-tool-use.md",
+      "title": "Parallel tool use",
+      "why": "How multiple tool calls in one response work and when sequencing is safer."
+    },
+    {
+      "url": "https://platform.claude.com/docs/en/build-with-claude/search-results.md",
+      "title": "Search results",
+      "why": "A concrete way to keep source metadata attached to content."
+    },
+    {
+      "url": "https://www.anthropic.com/engineering/multi-agent-research-system",
+      "title": "How we built our multi-agent research system",
+      "why": "How the lead agent briefs subagents (objective, format, tools, boundaries) and passes work on."
+    }
+  ]
+}

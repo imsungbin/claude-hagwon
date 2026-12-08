@@ -1,0 +1,870 @@
+[
+  {
+    "id": "ccao-f-evg-0001",
+    "examCode": "CCAO-F",
+    "domainId": "D1",
+    "taskId": "1.1",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "You want Claude to summarize a long contract for a non-legal audience. Which prompt structure best follows Anthropic's guidance?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "A single paragraph that says \"Summarize this contract simply\" followed by the contract text."
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "XML-tagged sections for `<instructions>`, `<context>` (with the contract in `<document>`), and `<output_format>`, with the contract near the top and the query at the end."
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "The contract text first, then \"be helpful and accurate,\" with no format specified."
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "A role prompt only: \"You are a lawyer,\" followed by the contract."
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "en": "Anthropic recommends XML-tagged structure with the long document near the top and the query at the end (which can improve quality). A vague one-line request, a prompt with no format, and a role alone with no structure are weaker. [Source: Prompting best practices — https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices]"
+    },
+    "source": {
+      "name": "evggzzz/ccao-f-guide",
+      "url": "https://github.com/evggzzz/ccao-f-guide/blob/8f6641dd91a696e501ab4a77ec384f5a30587d70/guide.md",
+      "license": "CC-BY-4.0",
+      "author": "evggzzz",
+      "originalId": "Question 4"
+    },
+    "review": {
+      "status": "needs-fix",
+      "notes": "v1.0 domain: D1 Prompting and Task Execution [source tag: v1.0 D1]; mapped to D1 task 1.1 Prompt Construction (prompt structure for summarising a contract for lay audience); importer review: Out of scope: the key depends on API prompt-engineering mechanics (XML-tagged <instructions>/<document> sections, long-document-first placement) rather than Associate-level judgement; the brief lists XML-tag mechanics as an API technique."
+    }
+  },
+  {
+    "id": "ccao-f-evg-0002",
+    "examCode": "CCAO-F",
+    "domainId": "D1",
+    "taskId": "1.1",
+    "type": "multiple",
+    "selectCount": 2,
+    "stem": {
+      "en": "When using few-shot examples to steer Claude's output, which TWO practices does Anthropic recommend?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Use 3–5 examples that closely mirror the actual use case."
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Wrap each example in `<example>` tags to distinguish them from instructions."
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Use a single example that exactly matches the input."
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Include 10+ examples covering every edge case as a laundry list."
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "A",
+      "B"
+    ],
+    "explanation": {
+      "en": "Anthropic recommends 3–5 relevant, diverse examples that mirror the actual use case, each wrapped in `<example>` tags so Claude can distinguish them from instructions. A single matching example is too narrow; a laundry list of 10+ is discouraged in favor of diverse, canonical examples. [Source: Prompting best practices — https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices]"
+    },
+    "source": {
+      "name": "evggzzz/ccao-f-guide",
+      "url": "https://github.com/evggzzz/ccao-f-guide/blob/8f6641dd91a696e501ab4a77ec384f5a30587d70/guide.md",
+      "license": "CC-BY-4.0",
+      "author": "evggzzz",
+      "originalId": "Question 5"
+    },
+    "review": {
+      "status": "needs-fix",
+      "notes": "v1.0 domain: D1 Prompting and Task Execution [source tag: v1.0 D1]; mapped to D1 task 1.1 Prompt Construction (few-shot example practices for steering output); importer review: Out of scope: answer requires recalling a specific example count (3-5) and the <example> XML-tag convention from the API prompting docs, i.e. developer trivia."
+    }
+  },
+  {
+    "id": "ccao-f-evg-0003",
+    "examCode": "CCAO-F",
+    "domainId": "D2",
+    "taskId": "2.2",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "Which is the most reliable way to reduce hallucinations when Claude summarizes a very long document?",
+      "ko": "Claude가 아주 긴 문서를 요약할 때 환각을 줄이는 가장 확실한 방법은 무엇인가요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Ask Claude to express high confidence in its summary.",
+          "ko": "요약에 높은 신뢰도를 표현하라고 Claude에게 요청한다."
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Instruct Claude to extract word-for-word quotes first, then ground the summary in those quotes.",
+          "ko": "Claude에게 먼저 원문 그대로의 인용문을 뽑게 한 다음, 그 인용문에 근거해 요약하게 한다."
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Increase the model's temperature.",
+          "ko": "모델의 temperature를 높인다."
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Remove the system prompt so Claude is unconstrained.",
+          "ko": "Claude가 제약 없이 답하도록 시스템 프롬프트를 없앤다."
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "en": "For long documents, asking Claude to extract word-for-word quotes first grounds the summary in actual text. Confidence expressions are unreliable; raising temperature increases variability; removing the system prompt removes useful constraints. [Source: Reduce hallucinations — https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations]",
+      "ko": "아주 긴 문서라면 Claude에게 원문 그대로의 인용문부터 뽑게 해요. 그러면 요약이 실제 텍스트에 근거해요. 신뢰도 표현은 믿을 수 없고, temperature를 높이면 결과가 더 들쭉날쭉해져요. 시스템 프롬프트를 없애면 쓸모 있는 제약까지 사라져요. [출처: Reduce hallucinations — https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations]"
+    },
+    "optionRationales": {
+      "A": {
+        "en": "Expressed confidence is unreliable and does nothing to ground the summary in the text.",
+        "ko": "높은 신뢰도를 표현하게 해도 그 표현은 믿을 수 없고, 요약이 원문에 근거하지도 않아요."
+      },
+      "C": {
+        "en": "Raising temperature increases variability instead of grounding the summary.",
+        "ko": "temperature를 높이면 결과가 더 들쭉날쭉해질 뿐, 요약을 원문에 붙잡아 두지 못해요."
+      },
+      "D": {
+        "en": "Removing the system prompt removes useful constraints.",
+        "ko": "시스템 프롬프트를 없애면 긴 문서를 요약할 때 쓸모 있는 제약까지 사라져요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+        "title": "Reduce hallucinations"
+      }
+    ],
+    "source": {
+      "name": "evggzzz/ccao-f-guide",
+      "url": "https://github.com/evggzzz/ccao-f-guide/blob/8f6641dd91a696e501ab4a77ec384f5a30587d70/guide.md",
+      "license": "CC-BY-4.0",
+      "author": "evggzzz",
+      "originalId": "Question 6"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "v1.0 domain: D2 Output Evaluation and Validation [source tag: v1.0 D2/D7]; mapped to D2 task 2.2 Hallucination Detection and Verification (grounding a long-document summary in extracted quotes); importer review: Stem cites a >20k-token threshold and a temperature distractor from API docs, but the key (quote-grounding) is answerable by judgement; consider dropping the token figure. | fact-check edit: dropped the \"(>20k token)\" figure from the stem (12/7 guide: no recall of published figures); key unchanged | ko-review: https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations 에 긴 문서는 먼저 원문 그대로 인용을 뽑게 하라고 나와 있어요. 12/7 가이드는 공개 수치 암기를 묻지 않으므로 stem의 '(>20k token)' 수치를 영어 원문과 함께 뺌 (fact-check edit). temperature 보기는 오답으로 그대로 둠."
+    }
+  },
+  {
+    "id": "ccao-f-evg-0004",
+    "examCode": "CCAO-F",
+    "domainId": "D6",
+    "taskId": "6.1",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "You are building a customer-facing chatbot that gives investment advice. Under Anthropic's Usage Policy, what is required?",
+      "ko": "투자 조언을 제공하는 고객용 챗봇을 만들고 있어요. Anthropic 사용 정책에 따르면 무엇이 필요한가요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Add a general disclaimer to the chatbot interface and proceed without human review.",
+          "ko": "챗봇 화면에 일반적인 면책 문구를 넣고 사람의 검토 없이 진행한다."
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Human-in-the-loop review by a qualified professional and disclosure that AI is used.",
+          "ko": "자격을 갖춘 전문가의 사람 개입(human in the loop) 검토와 AI를 사용한다는 고지."
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Only a disclaimer that the advice \"might be wrong.\"",
+          "ko": "조언이 \"틀릴 수 있다\"는 면책 문구만."
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Switching to the Haiku model to reduce risk.",
+          "ko": "위험을 줄이기 위해 Haiku 모델로 바꾸는 것."
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "en": "Finance/investment advice is a High-Risk Use Case requiring human-in-the-loop review by a qualified professional and AI disclosure. A general disclaimer alone does not satisfy the human-in-the-loop requirement; a disclaimer that the advice \"might be wrong\" is insufficient; switching models does not address the policy requirement. [Source: Usage Policy — https://www.anthropic.com/legal/aup]",
+      "ko": "투자 조언을 제공하는 고객용 챗봇은 금융 분야의 고위험 사용 사례(High-Risk Use Case)예요. 그래서 자격을 갖춘 전문가가 사람 개입(human in the loop)으로 검토하고, AI를 쓴다는 사실을 고지해야 해요. 일반적인 면책 문구만으로는 사람 개입 요건이 충족되지 않아요. 조언이 \"틀릴 수 있다\"는 문구도 부족하고, 모델을 바꾸는 건 정책 요건과 상관이 없어요. [출처: Usage Policy — https://www.anthropic.com/legal/aup]"
+    },
+    "optionRationales": {
+      "A": {
+        "en": "A disclaimer does not provide the qualified human review that high-risk investment advice requires.",
+        "ko": "면책 문구를 넣어도 자격 있는 사람의 검토는 생기지 않는데, 고위험인 투자 조언에는 그 검토가 필요해요."
+      },
+      "C": {
+        "en": "A \"might be wrong\" disclaimer is insufficient; it supplies no review by a qualified professional.",
+        "ko": "\"틀릴 수 있다\"는 문구를 붙여도 자격을 갖춘 전문가의 검토가 빠져 있어서 정책 요건에 못 미쳐요."
+      },
+      "D": {
+        "en": "Changing models does not address the policy's requirements for human review and AI disclosure.",
+        "ko": "Haiku로 바꿔도 정책이 요구하는 사람 개입 검토와 AI 사용 고지는 생기지 않아요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://www.anthropic.com/news/2026-usage-policy-update",
+        "title": "2026 Usage Policy update"
+      },
+      {
+        "url": "https://www.anthropic.com/legal/aup",
+        "title": "Usage Policy"
+      }
+    ],
+    "source": {
+      "name": "evggzzz/ccao-f-guide",
+      "url": "https://github.com/evggzzz/ccao-f-guide/blob/8f6641dd91a696e501ab4a77ec384f5a30587d70/guide.md",
+      "license": "CC-BY-4.0",
+      "author": "evggzzz",
+      "originalId": "Question 7"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "v1.0 domain: D6 Governance, Risk, and Responsible Use [source tag: v1.0 D6]; mapped to D6 task 6.1 Use-Case Appropriateness (Usage Policy safeguards for high-risk investment-advice use case); importer review: Usage Policy content is in scope; the 'customer-facing chatbot' framing is developer-flavoured but the answer is policy judgement. | ko-review: 현행 Usage Policy(https://www.anthropic.com/legal/aup, 2026-11-12 시행)의 고위험 사용 사례 요건에 개인 맞춤 투자 추천이 들어 있고, 요건은 자격 있는 사람이 전달 전에 검토·수정하는 human-in-the-loop와 AI 사용 고지예요. 정답과 일치해요. 일반 정보·교육용 답과 최종 조언으로 전달되지 않는 내부 초안은 예외예요. '챗봇을 만든다'는 설정은 개발자 쪽이지만 묻는 것은 정책 판단이에요."
+    }
+  },
+  {
+    "id": "ccao-f-evg-0005",
+    "examCode": "CCAO-F",
+    "domainId": "D2",
+    "taskId": "2.4",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "For guaranteed JSON output conforming to a specific schema, what does Anthropic recommend?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Add \"output JSON\" to the prompt and parse defensively."
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Use Structured Outputs (constrained decoding)."
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Run the prompt 5 times and pick the best JSON."
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Use the Opus model, which produces valid JSON more reliably than smaller models."
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "en": "Structured Outputs uses constrained decoding to guarantee schema-conformant JSON. Defensive parsing is fragile; best-of-N wastes compute; and a more capable model reduces but does not guarantee schema-conformant JSON the way constrained decoding does. [Source: Structured outputs — https://platform.claude.com/docs/en/build-with-claude/structured-outputs]"
+    },
+    "source": {
+      "name": "evggzzz/ccao-f-guide",
+      "url": "https://github.com/evggzzz/ccao-f-guide/blob/8f6641dd91a696e501ab4a77ec384f5a30587d70/guide.md",
+      "license": "CC-BY-4.0",
+      "author": "evggzzz",
+      "originalId": "Question 8"
+    },
+    "review": {
+      "status": "needs-fix",
+      "notes": "v1.0 domain: D2 Output Evaluation and Validation [source tag: v1.0 D2/D3]; mapped to D2 task 2.4 Output Adaptation and Format Selection (guaranteeing schema-conformant structured JSON output); importer review: Out of scope: answer depends on API internals (Structured Outputs / constrained decoding for schema-guaranteed JSON), not a claude.ai business-user capability."
+    }
+  },
+  {
+    "id": "ccao-f-evg-0006",
+    "examCode": "CCAO-F",
+    "domainId": "D3",
+    "taskId": "3.1",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "A team needs Claude to analyze a large CSV and produce charts. Which product feature is most appropriate?",
+      "ko": "한 팀이 큰 CSV 파일을 Claude로 분석하고 차트를 만들어야 해요. 어떤 제품 기능이 가장 알맞을까요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Artifacts, because charts are visual.",
+          "ko": "차트는 시각적이니까 Artifact."
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Code Execution, because it runs Python in a sandboxed environment with data libraries.",
+          "ko": "데이터 라이브러리가 있는 샌드박스 환경에서 Python을 실행하니까 코드 실행(Code Execution)."
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Memory, because it persists across sessions.",
+          "ko": "세션을 넘어 유지되니까 memory."
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Research, because it searches multiple sources.",
+          "ko": "여러 출처를 검색하니까 Research."
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "en": "Code execution runs Python in a sandboxed environment with data libraries (pandas, matplotlib), ideal for analyzing a large CSV and producing charts. An artifact can display a chart, but the analysis over the data file needs code execution; Memory persists context; Research searches sources. [Source: Create and edit files with Claude — https://support.claude.com/en/articles/12111783]",
+      "ko": "큰 CSV를 분석하고 차트를 만들려면 코드 실행이 맞아요. 데이터 라이브러리(pandas, matplotlib)가 있는 샌드박스 환경에서 Python을 실행해요. Artifact로 차트를 보여 줄 수는 있지만, 데이터 파일 분석에는 코드 실행이 필요해요. memory는 맥락을 이어 주고, Research는 출처를 검색해요. [출처: Create and edit files with Claude — https://support.claude.com/en/articles/12111783]"
+    },
+    "optionRationales": {
+      "A": {
+        "en": "Charts being visual does not make Artifacts the analysis tool; analyzing the CSV needs code execution.",
+        "ko": "차트가 시각 자료라도 큰 CSV를 분석하는 일은 Artifact가 아니라 코드 실행이 맡아요."
+      },
+      "C": {
+        "en": "Memory persists context across sessions but does not analyze the CSV or produce charts.",
+        "ko": "memory는 세션을 넘어 맥락을 이어 줄 뿐, CSV를 분석하거나 차트를 만들지 않아요."
+      },
+      "D": {
+        "en": "Research searches outside sources; it does not analyze the team's CSV.",
+        "ko": "Research는 여러 출처를 검색하는 기능이라, 팀의 CSV를 분석하지 않아요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude",
+        "title": "Create and edit files with Claude"
+      }
+    ],
+    "source": {
+      "name": "evggzzz/ccao-f-guide",
+      "url": "https://github.com/evggzzz/ccao-f-guide/blob/8f6641dd91a696e501ab4a77ec384f5a30587d70/guide.md",
+      "license": "CC-BY-4.0",
+      "author": "evggzzz",
+      "originalId": "Question 9"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "v1.0 domain: D3 Product and Model Selection [source tag: v1.0 D3/D4]; mapped to D3 task 3.1 Capability Selection (code execution for CSV analysis and charts); importer review: Citation points to the API code execution tool doc; the claude.ai feature equivalent makes the item in scope. | fact-check edit: \"Artifacts display content but don't compute\" overstated (artifacts can draw charts with code); reworded, and the source now cites the Help Center article instead of the API tool doc; key unchanged | ko-review: 정답 맞음 (https://support.claude.com/en/articles/12111783). 'Artifacts는 계산하지 않는다'는 과장이라 영어 원문과 함께 고치고, 출처를 API 문서에서 Help Center 글로 바꿈 (fact-check edit)."
+    }
+  },
+  {
+    "id": "ccao-f-evg-0007",
+    "examCode": "CCAO-F",
+    "domainId": "D4",
+    "taskId": "4.2",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "When integrating Claude into an existing business workflow, which approach does Anthropic's guidance favor as the starting point?",
+      "ko": "기존 업무 워크플로에 Claude를 통합할 때, Anthropic의 가이드는 어떤 방식을 출발점으로 권하나요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Replace the entire workflow with an autonomous agent immediately.",
+          "ko": "전체 워크플로를 곧바로 자율 에이전트로 대체한다."
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Start with the simplest solution that works — often augmenting existing tools with Claude — before adding complexity.",
+          "ko": "제대로 작동하는 가장 단순한 방법, 흔히 기존 도구에 Claude를 더해 보강하는 방식부터 시작하고, 그다음에 복잡도를 높인다."
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Build a thick harness of guardrails around Claude before any use.",
+          "ko": "쓰기 전에 Claude 주변에 두꺼운 가드레일 장치부터 만든다."
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Wait for a custom framework before deploying.",
+          "ko": "배포하기 전에 맞춤 프레임워크가 나오기를 기다린다."
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "en": "Anthropic's guidance: find the simplest solution that works before adding complexity; start with direct calls and augmentation. Full replacement is premature; a thick harness constrains the model; waiting for a framework delays value. [Source: Building effective agents — https://www.anthropic.com/engineering/building-effective-agents]",
+      "ko": "기존 워크플로에 Claude를 넣을 때는 작동하는 가장 단순한 방법부터 찾고, 복잡도는 그다음에 더해요. 직접 호출과 증강부터 시작해요. 전면 대체는 너무 이르고, 두꺼운 가드레일 장치는 모델을 옭아매요. 프레임워크를 기다리면 가치가 늦어져요. [출처: Building effective agents — https://www.anthropic.com/engineering/building-effective-agents]"
+    },
+    "optionRationales": {
+      "A": {
+        "en": "Replacing the whole workflow with an autonomous agent at once is premature; start with the simplest solution that works.",
+        "ko": "작동하는 가장 단순한 방법을 찾기도 전에 워크플로 전체를 자율 에이전트로 바꾸면 너무 일러요."
+      },
+      "C": {
+        "en": "A thick harness of guardrails adds complexity before the simplest solution has been tried.",
+        "ko": "쓰기도 전에 두꺼운 가드레일 장치부터 두르면, 가장 단순한 방법을 써 보기도 전에 복잡도를 더해요."
+      },
+      "D": {
+        "en": "Waiting for a custom framework delays the value a simple solution could deliver.",
+        "ko": "맞춤 프레임워크를 기다리는 동안 단순한 방법으로 얻을 수 있는 가치가 늦어져요."
+      }
+    },
+    "source": {
+      "name": "evggzzz/ccao-f-guide",
+      "url": "https://github.com/evggzzz/ccao-f-guide/blob/8f6641dd91a696e501ab4a77ec384f5a30587d70/guide.md",
+      "license": "CC-BY-4.0",
+      "author": "evggzzz",
+      "originalId": "Question 10"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "v1.0 domain: D4 Workflow Integration and Solution Design [source tag: v1.0 D4]; mapped to D4 task 4.2 Delegation and Workflow Redesign (start with simplest augmentation before adding complexity); importer review: Source is the 'Building effective agents' engineering post; the principle is general enough for Associate level. | ko-review: https://www.anthropic.com/engineering/building-effective-agents 의 '가장 단순한 해법을 찾고 필요할 때만 복잡도를 높여라'와 일치해요."
+    }
+  },
+  {
+    "id": "ccao-f-evg-0008",
+    "examCode": "CCAO-F",
+    "domainId": "D5",
+    "taskId": "5.2",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "A Project contains manually uploaded policy files that are now stale. What should you do to maintain its knowledge?",
+      "ko": "Project에 직접 업로드한 정책 파일이 오래됐어요. 지식을 관리하려면 무엇을 해야 할까요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Delete the entire Project and start over.",
+          "ko": "Project 전체를 지우고 새로 시작한다."
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Review the uploaded files, remove or replace obsolete policies, and keep the currently authoritative versions",
+          "ko": "업로드한 파일을 검토해서 오래된 정책을 지우거나 바꾸고 현재 유효한 버전을 남긴다"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Instruct Claude to ignore old content in the prompt.",
+          "ko": "프롬프트에서 오래된 내용을 무시하라고 지시한다."
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Upload the new policies alongside the old ones with no curation.",
+          "ko": "정리 없이 새 정책을 옛 정책 옆에 업로드한다."
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "en": "Review the uploaded policies, remove or replace obsolete versions, and keep the currently authoritative material. Adding conflicting versions without curation leaves stale context available. A Project does not need to be deleted merely to update its uploaded knowledge.",
+      "ko": "업로드한 정책을 검토해서 오래된 버전을 지우거나 바꾸고 현재 유효한 자료를 남겨요. 정리하지 않고 충돌하는 버전을 추가하면 오래된 컨텍스트도 남아요. 업로드한 지식을 갱신하려고 Project 전체를 지울 필요는 없어요."
+    },
+    "optionRationales": {
+      "A": {
+        "en": "Deleting the Project discards its configuration when the uploaded knowledge can be curated directly.",
+        "ko": "업로드한 지식을 직접 정리할 수 있는데 Project를 지우면 설정도 버려요."
+      },
+      "C": {
+        "en": "A prompt asking Claude to ignore old files leaves the obsolete files in the knowledge.",
+        "ko": "오래된 파일을 무시하라고 프롬프트에 적어도 지식 안에는 그 파일이 남아요."
+      },
+      "D": {
+        "en": "Keeping old and new policies together without curation leaves conflicting versions available.",
+        "ko": "정리 없이 새 정책과 옛 정책을 함께 두면 서로 충돌하는 버전이 남아요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://support.claude.com/en/articles/8241126-upload-files-to-claude",
+        "title": "Upload files to Claude"
+      },
+      {
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+        "title": "Claude Certified Associate – Foundations Exam Guide"
+      }
+    ],
+    "source": {
+      "name": "evggzzz/ccao-f-guide",
+      "url": "https://github.com/evggzzz/ccao-f-guide/blob/8f6641dd91a696e501ab4a77ec384f5a30587d70/guide.md",
+      "license": "CC-BY-4.0",
+      "author": "evggzzz",
+      "originalId": "Question 11"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "v1.0 domain: D5 Configuration and Knowledge Management [source tag: v1.0 D5]; mapped to D5 task 5.2 Connector and Knowledge Management (handling stale content in a knowledge source); importer review: Keyed answer ('attach a fresh store, keep the original as read-only') comes from the Managed Agents memory-store docs (SDK/API internals) and does not describe how claude.ai Project knowledge works; stem says Project but the key is a managed-agent mechanism. | ko-review: 근거를 대조해 문구와 양쪽 언어 해설을 고쳤어요. 5.2:f20, 5.2:f30"
+    }
+  },
+  {
+    "id": "ccao-f-evg-0009",
+    "examCode": "CCAO-F",
+    "domainId": "D5",
+    "taskId": "5.2",
+    "type": "multiple",
+    "selectCount": 2,
+    "stem": {
+      "en": "Which TWO of the following are officially supported Claude Project sync sources?",
+      "ko": "다음 중 Claude Project 지식 동기화를 지원하는 출처 두 가지는 무엇인가요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Google Drive",
+          "ko": "Google Drive"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "GitHub",
+          "ko": "GitHub"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Pinterest boards",
+          "ko": "Pinterest 보드"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Public social media feeds (e.g., TikTok)",
+          "ko": "공개 소셜 미디어 피드. 예를 들면 TikTok"
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "A",
+      "B"
+    ],
+    "explanation": {
+      "en": "Google Drive and GitHub can supply Project knowledge. Google Docs added from Drive sync with their source, while the GitHub integration provides a refresh control for selected repository content. A general connector is not automatically a Project knowledge sync source.",
+      "ko": "Google Drive와 GitHub에서 Project 지식을 추가할 수 있어요. Drive에서 추가한 Google Docs는 원본과 동기화돼요. GitHub 연동에서는 선택한 리포지토리 내용을 갱신하는 기능을 제공해요. 일반 connector라고 모두 Project 지식 동기화 출처인 것은 아니에요."
+    },
+    "optionRationales": {
+      "C": {
+        "en": "The cited Project knowledge integrations do not document Pinterest boards as a source.",
+        "ko": "인용한 Project 지식 연동 문서는 Pinterest 보드를 출처로 안내하지 않아요."
+      },
+      "D": {
+        "en": "The cited Project knowledge integrations do not document public social feeds as a source.",
+        "ko": "인용한 Project 지식 연동 문서는 공개 소셜 피드를 출처로 안내하지 않아요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://support.claude.com/en/articles/10166901-use-google-workspace-connectors",
+        "title": "Use Google Workspace connectors"
+      },
+      {
+        "url": "https://support.claude.com/en/articles/10167454-use-the-github-integration",
+        "title": "Use the GitHub integration"
+      }
+    ],
+    "source": {
+      "name": "evggzzz/ccao-f-guide",
+      "url": "https://github.com/evggzzz/ccao-f-guide/blob/8f6641dd91a696e501ab4a77ec384f5a30587d70/guide.md",
+      "license": "CC-BY-4.0",
+      "author": "evggzzz",
+      "originalId": "Question 12"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "v1.0 domain: D5 Configuration and Knowledge Management [source tag: v1.0 D5]; mapped to D5 task 5.2 Connector and Knowledge Management (which sources can sync into Project knowledge); importer review: Sourced from the Compliance API activity list (out of scope), and the key is doubtful: Gmail is a claude.ai connector, not a Project knowledge sync source (Projects sync from Google Drive and GitHub), so the two-answer key is not reliably correct. | ko-review: 근거를 대조해 문구와 양쪽 언어 해설을 고쳤어요. 5.2:f13, 5.2:f31"
+    }
+  },
+  {
+    "id": "ccao-f-evg-0010",
+    "examCode": "CCAO-F",
+    "domainId": "D6",
+    "taskId": "6.2",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "A company uses Claude via the commercial API and is concerned about its data being used for training. What is true?",
+      "ko": "한 회사가 상용 API로 Claude를 쓰고 있는데, 자사 데이터가 학습에 쓰일까 걱정하고 있어요. 다음 중 맞는 것은 무엇인가요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Anthropic may train models on commercial Customer Content unless the company opts out.",
+          "ko": "회사가 거부(opt-out)하지 않으면 Anthropic은 상용 고객 콘텐츠(Customer Content)로 모델을 학습할 수 있다."
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Anthropic may not train models on Customer Content from commercial services.",
+          "ko": "Anthropic은 상용 서비스의 고객 콘텐츠(Customer Content)로 모델을 학습할 수 없다."
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "The company must delete all data every 24 hours to prevent training.",
+          "ko": "학습을 막으려면 회사가 24시간마다 모든 데이터를 삭제해야 한다."
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Training on commercial data occurs after 30 days.",
+          "ko": "상용 데이터 학습은 30일이 지나면 이뤄진다."
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "en": "Commercial Terms state \"Anthropic may not train models on Customer Content from Services.\" The opt-out concern applies to consumer Claude.ai, not commercial API. [Source: Commercial Terms — https://www.anthropic.com/legal/commercial-terms]",
+      "ko": "상용 API로 Claude를 쓰는 회사라면, Anthropic은 그 고객 콘텐츠(Customer Content)로 모델을 학습할 수 없어요. 상용 약관(Commercial Terms)에 \"Anthropic may not train models on Customer Content from Services\"라고 적혀 있어요. 거부(opt-out) 문제는 상용 API가 아니라 소비자용 Claude.ai에 해당해요. [출처: Commercial Terms — https://www.anthropic.com/legal/commercial-terms]"
+    },
+    "optionRationales": {
+      "A": {
+        "en": "The Commercial Terms bar training on Customer Content from Services, so there is nothing to opt out of.",
+        "ko": "상용 약관이 서비스의 고객 콘텐츠로 학습하는 걸 막고 있어서, 회사가 거부(opt-out)할 대상이 없어요."
+      },
+      "C": {
+        "en": "No deletion schedule is needed; the Commercial Terms already bar training on Customer Content.",
+        "ko": "24시간마다 지우지 않아도 상용 약관이 이미 고객 콘텐츠 학습을 막고 있어요."
+      },
+      "D": {
+        "en": "The Commercial Terms bar training on Customer Content, so no training happens after 30 days either.",
+        "ko": "상용 약관이 고객 콘텐츠로 학습하는 걸 막고 있어서, 30일이 지나도 학습에 쓰이지 않아요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://www.anthropic.com/legal/commercial-terms",
+        "title": "Commercial Terms of Service"
+      }
+    ],
+    "source": {
+      "name": "evggzzz/ccao-f-guide",
+      "url": "https://github.com/evggzzz/ccao-f-guide/blob/8f6641dd91a696e501ab4a77ec384f5a30587d70/guide.md",
+      "license": "CC-BY-4.0",
+      "author": "evggzzz",
+      "originalId": "Question 13"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "v1.0 domain: D6 Governance, Risk, and Responsible Use [source tag: v1.0 D6]; mapped to D6 task 6.2 Data Protection in Practice (contractual training limits on commercial customer data); importer review: Commercial terms on training are contractual data limits (6.2); framed around the API, but the fact applies to commercial plans generally. | ko-review: Commercial Terms(https://www.anthropic.com/legal/commercial-terms) B절 'Anthropic may not train models on Customer Content from Services' 확인했어요. 소비자 제품(Claude.ai 개인 플랜)은 Consumer Terms가 적용된다는 해설도 맞아요."
+    }
+  },
+  {
+    "id": "ccao-f-evg-0011",
+    "examCode": "CCAO-F",
+    "domainId": "D6",
+    "taskId": "6.1",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "Under Claude's Constitution, which priority ordering governs behavior when principles conflict?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Helpful > ethical > safe > Anthropic guidelines."
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Broadly safe > broadly ethical > Anthropic guidelines > genuinely helpful."
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Anthropic guidelines > helpful > safe > ethical."
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Helpful > safe > ethical > Anthropic guidelines."
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "en": "The Constitution orders: broadly safe > broadly ethical > Anthropic guidelines > genuinely helpful. [Source: Claude's Constitution — https://www.anthropic.com/constitution]"
+    },
+    "source": {
+      "name": "evggzzz/ccao-f-guide",
+      "url": "https://github.com/evggzzz/ccao-f-guide/blob/8f6641dd91a696e501ab4a77ec384f5a30587d70/guide.md",
+      "license": "CC-BY-4.0",
+      "author": "evggzzz",
+      "originalId": "Question 14"
+    },
+    "review": {
+      "status": "needs-fix",
+      "notes": "v1.0 domain: D6 Governance, Risk, and Responsible Use [source tag: v1.0 D6]; mapped to D6 task 6.1 Use-Case Appropriateness (Constitution priority ordering when principles conflict); importer review: Out-of-scope recall: answer is a memorised ordering from Claude's Constitution (model-behaviour trivia), not a judgement an Associate applies to a business use case."
+    }
+  },
+  {
+    "id": "ccao-f-evg-0012",
+    "examCode": "CCAO-F",
+    "domainId": "D1",
+    "taskId": "1.3",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "In a Claude chat, a report is returned as syntactically valid JSON, but its totals do not add up from the supplied values. What is the best next step?",
+      "ko": "Claude 채팅에서 보고서를 문법에 맞는 JSON으로 받았지만, 주어진 값을 더한 결과와 합계가 달라요. 가장 먼저 무엇을 해야 할까요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Increase the allowed response length to give Claude more space.",
+          "ko": "Claude가 더 길게 답할 수 있도록 응답 길이를 늘린다."
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Use code-executed analysis to recompute totals from the supplied values and compare them with the JSON.",
+          "ko": "코드 실행 분석으로 주어진 값의 합계를 다시 계산하고 JSON과 대조한다."
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Disable JSON output and use prose.",
+          "ko": "JSON 출력을 끄고 산문으로 바꾼다."
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Add more background context without checking the calculation.",
+          "ko": "계산을 확인하지 않고 배경 컨텍스트를 더 넣는다."
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "en": "Recompute the totals from the supplied values using code-executed analysis, then compare them with the JSON. A fluent self-correction alone does not verify arithmetic. More output space, prose formatting, or unrelated background context does not perform that calculation.",
+      "ko": "주어진 값으로 코드 실행 분석을 해서 합계를 다시 계산하고 JSON과 대조해요. 말로 값을 고치는 것만으로는 계산을 검증하지 못해요. 출력 길이를 늘리거나 산문으로 바꾸거나 관련 없는 배경을 더해도 계산이 수행되지는 않아요."
+    },
+    "optionRationales": {
+      "A": {
+        "en": "More response space does not recompute or verify the totals.",
+        "ko": "응답할 공간을 늘려도 합계를 다시 계산하거나 검증하지는 않아요."
+      },
+      "C": {
+        "en": "Changing JSON to prose changes the format, not the arithmetic check.",
+        "ko": "JSON을 산문으로 바꾸면 형식만 달라지고 계산을 검사하지는 않아요."
+      },
+      "D": {
+        "en": "More background context does not check the sum of the values already supplied.",
+        "ko": "배경을 더 넣어도 이미 주어진 값의 합계가 맞는지 검사하지는 않아요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+        "title": "Claude Certified Associate – Foundations Exam Guide"
+      },
+      {
+        "url": "https://academy.claude.com/courses/ai-capabilities-and-limitations/when-properties-collide",
+        "title": "When properties collide"
+      },
+      {
+        "url": "https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude",
+        "title": "Create and edit files with Claude"
+      }
+    ],
+    "source": {
+      "name": "evggzzz/ccao-f-guide",
+      "url": "https://github.com/evggzzz/ccao-f-guide/blob/8f6641dd91a696e501ab4a77ec384f5a30587d70/guide.md",
+      "license": "CC-BY-4.0",
+      "author": "evggzzz",
+      "originalId": "Question 15"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "v1.0 domain: D7 Troubleshooting and Optimization [source tag: v1.0 D7]; mapped to D1 task 1.3 Prompt Diagnosis and Iteration (iterating on inconsistent JSON values with concrete error feedback); importer review: Developer/API framing (max_tokens, JSON output mode, context-window distractors) and for totals that must add up the 12/7 guide favours code-executed computation over a self-correction retry, so the key is at best one of several defensible answers. | ko-review: 근거를 대조해 문구와 양쪽 언어 해설을 고쳤어요. 2.4:f31, 1.3:f16, 3.1:f11"
+    }
+  }
+]

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<!--
+  Source of public/og-image.png, the 1200×630 link preview (og:image) for Slack, KakaoTalk and
+  other link unfurls. Tori is the favicon mark (public/favicon.svg). Colors are the DESIGN.md
+  pigments: paper #f8efe6, persimmon #e6733f / #d06630, cocoa ink #2c221b, umber.
+  The text is set in Pretendard; swap in Jua / IBM Plex Sans KR if they are installed.
+  Regenerate from app/:
+    "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless --disable-gpu \
+      --hide-scrollbars --force-device-scale-factor=1 --window-size=1200,630 \
+      --screenshot=public/og-image.png "file://$PWD/scripts/og-image.html"
+-->
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>og-image</title>
+<style>
+  html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; }
+  body {
+    background: #f8efe6;
+    color: #2c221b;
+    font-family: Jua, "IBM Plex Sans KR", Pretendard, "Apple SD Gothic Neo", sans-serif;
+    display: flex;
+    align-items: center;
+    gap: 64px;
+    padding: 0 104px;
+    box-sizing: border-box;
+    position: relative;
+  }
+  .mark { width: 300px; height: 300px; flex: none; }
+  .title { font-size: 112px; font-weight: 700; letter-spacing: -0.02em; line-height: 1; margin: 0; }
+  .rule { width: 96px; height: 10px; border-radius: 5px; background: #e6733f; margin: 36px 0 30px; }
+  .sub { font-size: 40px; font-weight: 500; color: #5c4636; margin: 0; letter-spacing: -0.01em; }
+  .foot {
+    position: absolute; left: 0; right: 0; bottom: 36px;
+    text-align: center; font-size: 24px; font-weight: 400; color: #8a6f5a;
+  }
+</style>
+</head>
+<body>
+  <svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
+    <path d="M6.2 11.6 7.4 3.8c.1-.7.9-1 1.4-.5l5 4.6z" fill="#d06630"/>
+    <path d="M25.8 11.6 24.6 3.8c-.1-.7-.9-1-1.4-.5l-5 4.6z" fill="#d06630"/>
+    <circle cx="16" cy="18.5" r="12" fill="#e6733f"/>
+    <g fill="none" stroke="#2c221b" stroke-width="1.9" stroke-linecap="round">
+      <circle cx="11.2" cy="18.6" r="4.1"/>
+      <circle cx="20.8" cy="18.6" r="4.1"/>
+      <path d="M15.3 18.1c.45-.5 .9-.7 1.35-.7"/>
+    </g>
+    <circle cx="11.9" cy="19.2" r="1.15" fill="#2c221b"/>
+    <circle cx="21.5" cy="19.2" r="1.15" fill="#2c221b"/>
+  </svg>
+  <div>
+    <h1 class="title">Claude 학원</h1>
+    <div class="rule"></div>
+    <p class="sub">CCAR-F · CCAO-F 모의고사와 학습실</p>
+  </div>
+  <p class="foot">Anthropic과 관계없는 비공식 학습 서비스</p>
+</body>
+</html>

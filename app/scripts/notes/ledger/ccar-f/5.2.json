@@ -1,0 +1,194 @@
+{
+  "examCode": "CCAR-F",
+  "taskId": "5.2",
+  "facts": [
+    {
+      "id": "f1",
+      "claim": "The exam guide lists three escalation triggers: customer requests for a human, policy exceptions or gaps (not just complex cases), and inability to make meaningful progress.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 0
+    },
+    {
+      "id": "f2",
+      "claim": "The exam guide separates escalating immediately when a customer explicitly demands a human from offering to resolve when the issue is straightforward.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 1
+    },
+    {
+      "id": "f3",
+      "claim": "The exam guide states that sentiment-based escalation and self-reported confidence scores are unreliable proxies for actual case complexity.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 2
+    },
+    {
+      "id": "f4",
+      "claim": "In the guide's own worked answer, LLM self-reported confidence is described as poorly calibrated because the agent is already confidently wrong on hard cases.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 2
+    },
+    {
+      "id": "f5",
+      "claim": "In the same worked answer, sentiment does not correlate with case complexity, which the guide calls the actual issue.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 2
+    },
+    {
+      "id": "f6",
+      "claim": "The exam guide says multiple customer matches require clarification through additional identifiers rather than heuristic selection.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 3
+    },
+    {
+      "id": "f7",
+      "claim": "The exam guide describes adding explicit escalation criteria with few-shot examples to the system prompt, showing when to escalate and when to resolve autonomously.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 4
+    },
+    {
+      "id": "f8",
+      "claim": "Anthropic's prompting guide says a few well-crafted examples are among the most reliable ways to steer output, improving accuracy and consistency.",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md",
+      "checked": "2026-12-05",
+      "point": 4
+    },
+    {
+      "id": "f9",
+      "claim": "The exam guide says an explicit customer request for a human agent is honored immediately, without first attempting investigation.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 5
+    },
+    {
+      "id": "f10",
+      "claim": "For mere frustration, the guide says to acknowledge it and offer resolution when the issue is within the agent's capability, escalating only if the customer reiterates their preference.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 6
+    },
+    {
+      "id": "f11",
+      "claim": "The exam guide says to escalate when policy is ambiguous or silent on the request, such as competitor price matching when policy covers only own-site adjustments.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 7
+    },
+    {
+      "id": "f12",
+      "claim": "The exam guide says to instruct the agent to ask for additional identifiers when a tool returns several matches, rather than choosing by heuristic.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 8
+    },
+    {
+      "id": "f13",
+      "claim": "Anthropic's agent guidance says agents can pause for human feedback at checkpoints or when they hit blockers.",
+      "url": "https://www.anthropic.com/engineering/building-effective-agents",
+      "checked": "2026-12-05",
+      "point": 0
+    },
+    {
+      "id": "f14",
+      "claim": "Anthropic describes agents as possibly returning to the human for further information or judgement once the task is clear.",
+      "url": "https://www.anthropic.com/engineering/building-effective-agents",
+      "checked": "2026-12-05",
+      "point": 0
+    },
+    {
+      "id": "f15",
+      "claim": "Agent loops often include stopping conditions such as a maximum number of iterations to maintain control.",
+      "url": "https://www.anthropic.com/engineering/building-effective-agents",
+      "checked": "2026-12-05",
+      "point": 0
+    },
+    {
+      "id": "f16",
+      "claim": "Anthropic's support-chat guide suggests measuring escalation accuracy: the share of conversations correctly escalated versus those that should have been but were not.",
+      "url": "https://platform.claude.com/docs/en/about-claude/use-case-guides/customer-support-chat.md",
+      "checked": "2026-12-05",
+      "point": 0
+    },
+    {
+      "id": "f17",
+      "claim": "In the Agent SDK, when Claude needs more direction on a task with several valid approaches it calls the AskUserQuestion tool, which triggers the canUseTool callback.",
+      "url": "https://code.claude.com/docs/en/agent-sdk/user-input.md",
+      "checked": "2026-12-05",
+      "point": 3
+    },
+    {
+      "id": "f18",
+      "claim": "In the Agent SDK, a canUseTool callback pauses execution until your code returns a response.",
+      "url": "https://code.claude.com/docs/en/agent-sdk/user-input.md",
+      "checked": "2026-12-05",
+      "point": 0
+    },
+    {
+      "id": "f19",
+      "claim": "An earlier step in the permission flow (deny rules, permission mode, allow rules) can allow or deny a call before canUseTool runs.",
+      "url": "https://code.claude.com/docs/en/agent-sdk/user-input.md",
+      "checked": "2026-12-05",
+      "point": 0
+    },
+    {
+      "id": "f20",
+      "claim": "To check calls that run without the callback, the docs point to a PreToolUse hook, which can allow, deny or modify them.",
+      "url": "https://code.claude.com/docs/en/agent-sdk/user-input.md",
+      "checked": "2026-12-05",
+      "point": 0
+    },
+    {
+      "id": "f21",
+      "claim": "The TypeScript SDK emits a CLAUDE_SDK_CAN_USE_TOOL_SHADOWED warning when a tool-name-only allowedTools entry or bypassPermissions will approve calls before canUseTool is consulted.",
+      "url": "https://code.claude.com/docs/en/agent-sdk/permissions.md",
+      "checked": "2026-12-05",
+      "point": 0
+    },
+    {
+      "id": "f22",
+      "claim": "An ask rule sends a matching call to the canUseTool callback for confirmation, even in bypassPermissions mode.",
+      "url": "https://code.claude.com/docs/en/agent-sdk/permissions.md",
+      "checked": "2026-12-05",
+      "point": 0
+    },
+    {
+      "id": "f23",
+      "claim": "When a client tool fails, a retry loop should be bounded: Claude may call the tool again, so limit how many retries the loop allows.",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls.md",
+      "checked": "2026-12-05",
+      "point": 0
+    }
+  ],
+  "reading": [
+    {
+      "url": "https://www.anthropic.com/engineering/building-effective-agents",
+      "title": "Building effective agents",
+      "why": "Human checkpoints, blockers and stopping conditions in agent design."
+    },
+    {
+      "url": "https://code.claude.com/docs/en/agent-sdk/user-input.md",
+      "title": "Handle approvals and user input",
+      "why": "canUseTool, AskUserQuestion and what can bypass the callback."
+    },
+    {
+      "url": "https://code.claude.com/docs/en/agent-sdk/permissions.md",
+      "title": "Configure permissions",
+      "why": "The order in which deny, ask, allow rules and canUseTool are evaluated."
+    },
+    {
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md",
+      "title": "Prompting best practices",
+      "why": "How to use examples to steer behavior, relevant to few-shot escalation criteria."
+    },
+    {
+      "url": "https://platform.claude.com/docs/en/about-claude/use-case-guides/customer-support-chat.md",
+      "title": "Customer support agent",
+      "why": "Escalation accuracy as a metric for a support agent."
+    }
+  ]
+}

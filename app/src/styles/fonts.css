@@ -1,0 +1,12 @@
+/*
+ * Self-hosted fonts (exact-pinned @fontsource packages; no font CDN at runtime).
+ * Each file declares @font-face rules split by unicode-range, so a page downloads only
+ * the subsets its text uses. Two weights of the sans keep the hierarchy honest:
+ * 400 for reading, 600 for structure. Jua is study mode's display face; its files are
+ * fetched only when a study screen renders text in it.
+ */
+@import '@fontsource/ibm-plex-sans-kr/400.css';
+@import '@fontsource/ibm-plex-sans-kr/600.css';
+@import '@fontsource/ibm-plex-mono/latin-400.css';
+@import '@fontsource/ibm-plex-mono/latin-600.css';
+@import '@fontsource/jua/400.css';

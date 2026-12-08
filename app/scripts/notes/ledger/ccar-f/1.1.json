@@ -1,0 +1,229 @@
+{
+  "examCode": "CCAR-F",
+  "taskId": "1.1",
+  "facts": [
+    {
+      "id": "f1",
+      "claim": "Client-executed tools require the application to drive a loop, because the model cannot run the code itself; every tool call is a round trip.",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works.md",
+      "checked": "2026-12-05",
+      "point": 0
+    },
+    {
+      "id": "f2",
+      "claim": "The canonical loop is a while loop keyed on stop_reason: send a request, run each tool_use request, send the results back, and repeat while stop_reason is tool_use.",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works.md",
+      "checked": "2026-12-05",
+      "point": 0
+    },
+    {
+      "id": "f3",
+      "claim": "The loop exits on any stop reason other than tool_use, and end_turn is only one of those; the others (max_tokens, stop_sequence, refusal) mean the app must handle a non-final stop.",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works.md",
+      "checked": "2026-12-05",
+      "point": 3
+    },
+    {
+      "id": "f4",
+      "claim": "max_tokens means the response hit the output limit, so the reply is cut off and is not a finished answer.",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons.md",
+      "checked": "2026-12-05",
+      "point": 3
+    },
+    {
+      "id": "f5",
+      "claim": "pause_turn means a server-tool loop reached its iteration limit; the response is not final and the assistant content is sent back to continue.",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons.md",
+      "checked": "2026-12-05",
+      "point": 3
+    },
+    {
+      "id": "f6",
+      "claim": "A refusal stop reason is returned as a normal HTTP 200 response, not as an error.",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons.md",
+      "checked": "2026-12-05",
+      "point": 3
+    },
+    {
+      "id": "f7",
+      "claim": "A tool_use stop reason means Claude is calling a tool that the application has to run.",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons.md",
+      "checked": "2026-12-05",
+      "point": 0
+    },
+    {
+      "id": "f8",
+      "claim": "To continue after tool_use, the next request keeps the earlier messages and adds the response's content unchanged as an assistant message.",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls.md",
+      "checked": "2026-12-05",
+      "point": 1
+    },
+    {
+      "id": "f9",
+      "claim": "Every tool_use block gets a tool_result in a following user message, even if the tool failed.",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls.md",
+      "checked": "2026-12-05",
+      "point": 1
+    },
+    {
+      "id": "f10",
+      "claim": "Claude uses the tool results from the history to continue; the new request is sent with the same tools array.",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls.md",
+      "checked": "2026-12-05",
+      "point": 4
+    },
+    {
+      "id": "f11",
+      "claim": "A failed or invalid tool call is reported back by setting is_error to true on the tool_result.",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls.md",
+      "checked": "2026-12-05",
+      "point": 4
+    },
+    {
+      "id": "f12",
+      "claim": "Tool result blocks must come immediately after the matching tool_use message, and tool_result blocks must come first in the user message content, with any text after them.",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls.md",
+      "checked": "2026-12-05",
+      "point": 4
+    },
+    {
+      "id": "f13",
+      "claim": "The Messages API is stateless by default, so the full conversation history is sent with each request.",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/working-with-messages.md",
+      "checked": "2026-12-05",
+      "point": 1
+    },
+    {
+      "id": "f14",
+      "claim": "Anthropic distinguishes workflows (predefined code paths) from agents (the LLM directs its own process and tool use).",
+      "url": "https://www.anthropic.com/engineering/building-effective-agents",
+      "checked": "2026-12-05",
+      "point": 2
+    },
+    {
+      "id": "f15",
+      "claim": "In an agent, the LLM dynamically directs its own processes and tool usage and keeps control over how it accomplishes the task.",
+      "url": "https://www.anthropic.com/engineering/building-effective-agents",
+      "checked": "2026-12-05",
+      "point": 2
+    },
+    {
+      "id": "f16",
+      "claim": "Workflows suit well-defined tasks where predictability matters, while agents suit cases that need flexibility and model-driven decisions.",
+      "url": "https://www.anthropic.com/engineering/building-effective-agents",
+      "checked": "2026-12-05",
+      "point": 2
+    },
+    {
+      "id": "f17",
+      "claim": "With tool use, the application specifies the available operations and Claude determines when and how to call them.",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works.md",
+      "checked": "2026-12-05",
+      "point": 2
+    },
+    {
+      "id": "f18",
+      "claim": "Agents are described as LLMs using tools based on environmental feedback in a loop.",
+      "url": "https://www.anthropic.com/engineering/building-effective-agents",
+      "checked": "2026-12-05",
+      "point": 0
+    },
+    {
+      "id": "f19",
+      "claim": "Parsing free-form model output to recover a decision is a sign the decision should have been a tool call in the schema.",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works.md",
+      "checked": "2026-12-05",
+      "point": 5
+    },
+    {
+      "id": "f20",
+      "claim": "A Claude response can contain text, tool calls, or both, so the presence of text does not show that the turn is finished.",
+      "url": "https://code.claude.com/docs/en/agent-sdk/agent-loop.md",
+      "checked": "2026-12-05",
+      "point": 5
+    },
+    {
+      "id": "f21",
+      "claim": "In the Agent SDK loop the cycle repeats until Claude produces a response with no tool calls.",
+      "url": "https://code.claude.com/docs/en/agent-sdk/agent-loop.md",
+      "checked": "2026-12-05",
+      "point": 3
+    },
+    {
+      "id": "f22",
+      "claim": "When a max_turns or budget limit stops the Agent SDK loop, the result carries an error subtype instead of a normal finish.",
+      "url": "https://code.claude.com/docs/en/agent-sdk/agent-loop.md",
+      "checked": "2026-12-05",
+      "point": 5
+    },
+    {
+      "id": "f23",
+      "claim": "Without limits the loop runs until Claude finishes on its own, and the docs recommend setting a budget as a default for production agents.",
+      "url": "https://code.claude.com/docs/en/agent-sdk/agent-loop.md",
+      "checked": "2026-12-05",
+      "point": 5
+    },
+    {
+      "id": "f24",
+      "claim": "If max_turns is reached before the final text-only turn, the run ends with error_max_turns and no final response.",
+      "url": "https://code.claude.com/docs/en/agent-sdk/agent-loop.md",
+      "checked": "2026-12-05",
+      "point": 5
+    },
+    {
+      "id": "f25",
+      "claim": "The exam guide names three loop-termination anti-patterns: parsing natural language signals, arbitrary iteration caps as the primary stopping mechanism, and checking for assistant text as a completion indicator.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 5
+    },
+    {
+      "id": "f26",
+      "claim": "The exam guide states that candidates should avoid anti-patterns such as parsing natural language signals to end the loop, using arbitrary iteration caps as the primary stopping mechanism, or checking assistant text content as a completion indicator.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 5
+    },
+    {
+      "id": "f27",
+      "claim": "The pause_turn stop reason is returned when the server-side sampling loop reaches its iteration limit while running server tools such as web search; the default limit is 10 iterations per request.",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons.md",
+      "checked": "2026-12-05",
+      "point": 5
+    },
+    {
+      "id": "f28",
+      "claim": "When Claude stops to call a tool that you run, the stop reason is tool_use, never pause_turn.",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons.md",
+      "checked": "2026-12-05",
+      "point": 5
+    }
+  ],
+  "reading": [
+    {
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works.md",
+      "title": "How tool use works",
+      "why": "The tool-use contract and the canonical while loop keyed on stop_reason."
+    },
+    {
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls.md",
+      "title": "Handle tool calls",
+      "why": "Exact steps and formatting rules for appending tool_result blocks to the history."
+    },
+    {
+      "url": "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons.md",
+      "title": "Handling stop reasons",
+      "why": "Every stop_reason value and what to do for each, so a two-value loop is not enough."
+    },
+    {
+      "url": "https://code.claude.com/docs/en/agent-sdk/agent-loop.md",
+      "title": "How the agent loop works",
+      "why": "The same loop in the Agent SDK, with turn and budget limits and result subtypes."
+    },
+    {
+      "url": "https://www.anthropic.com/engineering/building-effective-agents",
+      "title": "Building effective agents",
+      "why": "Workflows versus agents, and when model-driven control is worth it."
+    }
+  ]
+}

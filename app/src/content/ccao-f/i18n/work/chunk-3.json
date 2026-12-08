@@ -1,0 +1,2690 @@
+{
+ "chunk": 3,
+ "chunks": 6,
+ "overlay": "src/content/ccao-f/i18n/ko/chunk-3.json",
+ "count": 85,
+ "firstId": "ccao-f-chi-0104",
+ "lastId": "ccao-f-fou-0080",
+ "questions": [
+  {
+   "id": "ccao-f-chi-0104",
+   "domainId": "D2",
+   "taskId": "2.1",
+   "notes": "no domain in source [untagged (sequencing set, source label [eval])]; assigned D2 task 2.1 Output Evaluation and Fitness for Purpose (ordering accuracy, completeness and reasoning checks before fitness verdict)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "You are an associate who has received a Claude-produced analysis of regional sales performance that you intend to use in a quarterly review pack. Which sequence correctly orders these five activities?\n\n1. Decide whether the analysis is fit to go into the pack\n2. Check the specifics — the figures, the named accounts, the cited sources\n3. Check whether anything the analysis was asked to cover is missing\n4. Establish what the analysis needed to cover to be useful\n5. Check whether the reasoning from the figures to the conclusions holds",
+   "options": [
+    {
+     "id": "A",
+     "en": "4, 2, 3, 5, 1"
+    },
+    {
+     "id": "B",
+     "en": "4, 5, 2, 3, 1"
+    },
+    {
+     "id": "C",
+     "en": "4, 2, 3, 1, 5"
+    },
+    {
+     "id": "D",
+     "en": "4, 2, 5, 1, 3"
+    },
+    {
+     "id": "E",
+     "en": "2, 4, 3, 5, 1"
+    }
+   ],
+   "correctOptionIds": [
+    "A"
+   ],
+   "explanation": "Criteria, then specifics, then completeness, then reasoning, then the fitness judgement. Steps 2 and 3 are **Product Discernment** — accuracy and completeness, which the objectives treat as separate criteria for good reason, since a silent omission gives the reader no signal that anything is missing. Step 5 is **Process Discernment**, assessing how the output was arrived at rather than what it says.\n\nSpecifics are checked early because **fabrication clusters wherever a claim gets specific** — a name, a date, a figure, a citation. Precision is the signal to check rather than a sign of reliability, which makes it the highest-yield check to run first.\n\nAccuracy and completeness are co-equal criteria and either could in principle be checked first. Hold the convention that puts accuracy first, because it is the order the objectives themselves state.",
+   "optionRationales": {
+    "B": "Puts reasoning before the facts it operates on.",
+    "C": "**The early-verdict trap.** Product Discernment is not the whole of Discernment. An analysis whose figures all check out can still reach a conclusion its figures do not support, and that is exactly the failure a review pack carries forward.",
+    "D": "Reaches the fitness verdict before checking whether anything the analysis was asked to cover is missing, so the verdict rests on an incomplete picture.",
+    "E": "Checks specifics before establishing what the analysis was supposed to cover, leaving nothing to assess completeness against."
+   }
+  },
+  {
+   "id": "ccao-f-chi-0105",
+   "domainId": "D6",
+   "taskId": "6.2",
+   "notes": "no domain in source [untagged (sequencing set, source label [approval])]; assigned D6 task 6.2 Data Protection in Practice (checking what sharing an artifact exposes before external release)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "You are an associate who has built an interactive summary as an artifact and wants to share it with a partner organisation outside your own. The conversation that produced it also had internal planning documents attached. Which sequence correctly orders these five activities?\n\n1. Publish and send the link\n2. Confirm the content is accurate and appropriate for an external audience\n3. Create the artifact\n4. Check what files and conversation context the sharing method exposes\n5. Get sign-off from whoever owns the external relationship",
+   "options": [
+    {
+     "id": "A",
+     "en": "3, 2, 4, 1, 5"
+    },
+    {
+     "id": "B",
+     "en": "3, 2, 5, 4, 1"
+    },
+    {
+     "id": "C",
+     "en": "3, 2, 4, 5, 1"
+    },
+    {
+     "id": "D",
+     "en": "2, 3, 4, 5, 1"
+    },
+    {
+     "id": "E",
+     "en": "3, 5, 2, 4, 1"
+    }
+   ],
+   "correctOptionIds": [
+    "C"
+   ],
+   "explanation": "Create, check the content, check the exposure, obtain sign-off, publish. Steps 4, 5 and 1 are **Deployment Diligence** — and step 4 is the one candidates skip, which is why the stem mentions the attached internal documents.\n\nPublishing makes an artifact reachable by anyone holding the link, and sharing can carry more than the artifact itself. Checking the exposure is a distinct act from checking the content, and it has to happen before anyone is asked to approve.",
+   "optionRationales": {
+    "A": "Publishes the link and obtains sign-off afterwards.",
+    "B": "**The premature-approval trap.** Sign-off is being given on the content alone while the exposure question is still open. What the owner is actually accountable for is what reaches the partner, which is not yet known at that point.",
+    "D": "Attempts to check the content of an artifact that has not been created.",
+    "E": "Obtains sign-off before either check has been made, so the relationship owner is approving an artefact nobody has examined."
+   }
+  },
+  {
+   "id": "ccao-f-chi-0106",
+   "domainId": "D4",
+   "taskId": "4.3",
+   "notes": "no domain in source [untagged (sequencing set, source label [handover])]; assigned D4 task 4.3 Repeatable Workflow Design (ordering a workflow handover to a colleague)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "You are an associate who built a Claude-assisted reporting workflow that has run well for two months. The workflow feeds a customer-facing report and carries two human review checkpoints. You are moving to another team and a colleague will take it over. Which sequence correctly orders these five activities?\n\n1. Hand over day-to-day ownership of the workflow\n2. Document where human review is required and what each check is meant to catch\n3. Confirm your colleague can run it and gets the result they expect\n4. Give your colleague access to the Project and its configuration\n5. Document the known limitations and the conditions under which it should not be used",
+   "options": [
+    {
+     "id": "A",
+     "en": "4, 2, 5, 3, 1"
+    },
+    {
+     "id": "B",
+     "en": "2, 5, 4, 3, 1"
+    },
+    {
+     "id": "C",
+     "en": "2, 5, 3, 4, 1"
+    },
+    {
+     "id": "D",
+     "en": "3, 2, 5, 4, 1"
+    },
+    {
+     "id": "E",
+     "en": "2, 5, 4, 1, 3"
+    }
+   ],
+   "correctOptionIds": [
+    "B"
+   ],
+   "explanation": "Document the review points, document the limitations, grant access, verify they can run it, then transfer ownership.\n\nSteps 2 and 5 are the essentials of a handover under the objective on communicating Claude's value **and its limitations** to stakeholders — and note what is *not* on the list: conversation transcripts, tier comparisons, token costs. Those are development detail. What the receiving colleague needs is where the human checkpoints sit and when not to trust the thing.\n\nDocumentation precedes access so the first thing your colleague meets is a documented workflow rather than an undocumented one. Verification precedes transfer because ownership should not move until it is known to work in someone else's hands.",
+   "optionRationales": {
+    "A": "Grants access before the review checkpoints are written down, so the colleague could run a customer-facing workflow without knowing where the human checks sit.",
+    "C": "Verifies your colleague can run it before granting the access needed to run it.",
+    "D": "Asks the colleague to confirm they can run it before they have either the documentation or access to the Project.",
+    "E": "**The handover-before-verification trap.** Ownership is the irreversible step. Transferring before the colleague has run it once successfully means any problem discovered afterwards belongs to someone who has never seen it work."
+   }
+  },
+  {
+   "id": "ccao-f-evg-0003",
+   "domainId": "D2",
+   "taskId": "2.2",
+   "notes": "v1.0 domain: D2 Output Evaluation and Validation [source tag: v1.0 D2/D7]; mapped to D2 task 2.2 Hallucination Detection and Verification (grounding a long-document summary in extracted quotes); importer review: Stem cites a >20k-token threshold and a temperature distractor from API docs, but the key (quote-grounding) is answerable by judgement; consider dropping the token figure.",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "Which is the most reliable way to reduce hallucinations when Claude summarizes a long (>20k token) document?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Ask Claude to express high confidence in its summary."
+    },
+    {
+     "id": "B",
+     "en": "Instruct Claude to extract word-for-word quotes first, then ground the summary in those quotes."
+    },
+    {
+     "id": "C",
+     "en": "Increase the model's temperature."
+    },
+    {
+     "id": "D",
+     "en": "Remove the system prompt so Claude is unconstrained."
+    }
+   ],
+   "correctOptionIds": [
+    "B"
+   ],
+   "explanation": "For long documents, asking Claude to extract word-for-word quotes first grounds the summary in actual text. Confidence expressions are unreliable; raising temperature increases variability; removing the system prompt removes useful constraints. [Source: Reduce hallucinations — https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations]"
+  },
+  {
+   "id": "ccao-f-evg-0004",
+   "domainId": "D6",
+   "taskId": "6.1",
+   "notes": "v1.0 domain: D6 Governance, Risk, and Responsible Use [source tag: v1.0 D6]; mapped to D6 task 6.1 Use-Case Appropriateness (Usage Policy safeguards for high-risk investment-advice use case); importer review: Usage Policy content is in scope; the 'customer-facing chatbot' framing is developer-flavoured but the answer is policy judgement.",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "You are building a customer-facing chatbot that gives investment advice. Under Anthropic's Usage Policy, what is required?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Add a general disclaimer to the chatbot interface and proceed without human review."
+    },
+    {
+     "id": "B",
+     "en": "Human-in-the-loop review by a qualified professional and disclosure that AI is used."
+    },
+    {
+     "id": "C",
+     "en": "Only a disclaimer that the advice \"might be wrong.\""
+    },
+    {
+     "id": "D",
+     "en": "Switching to the Haiku model to reduce risk."
+    }
+   ],
+   "correctOptionIds": [
+    "B"
+   ],
+   "explanation": "Finance/investment advice is a High-Risk Use Case requiring human-in-the-loop review by a qualified professional and AI disclosure. A general disclaimer alone does not satisfy the human-in-the-loop requirement; a disclaimer that the advice \"might be wrong\" is insufficient; switching models does not address the policy requirement. [Source: Usage Policy — https://www.anthropic.com/legal/aup]"
+  },
+  {
+   "id": "ccao-f-evg-0006",
+   "domainId": "D3",
+   "taskId": "3.1",
+   "notes": "v1.0 domain: D3 Product and Model Selection [source tag: v1.0 D3/D4]; mapped to D3 task 3.1 Capability Selection (code execution for CSV analysis and charts); importer review: Citation points to the API code execution tool doc; the claude.ai feature equivalent makes the item in scope.",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A team needs Claude to analyze a large CSV and produce charts. Which product feature is most appropriate?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Artifacts, because charts are visual."
+    },
+    {
+     "id": "B",
+     "en": "Code Execution, because it runs Python in a sandboxed environment with data libraries."
+    },
+    {
+     "id": "C",
+     "en": "Memory, because it persists across sessions."
+    },
+    {
+     "id": "D",
+     "en": "Research, because it searches multiple sources."
+    }
+   ],
+   "correctOptionIds": [
+    "B"
+   ],
+   "explanation": "Code Execution runs Python in a sandboxed environment with data libraries (pandas, matplotlib), ideal for CSV analysis and charts. Artifacts display content but don't compute; Memory persists context; Research searches sources. [Source: Code execution tool — https://platform.claude.com/docs/en/agents-and-tools/tool-use/code-execution-tool]"
+  },
+  {
+   "id": "ccao-f-evg-0007",
+   "domainId": "D4",
+   "taskId": "4.2",
+   "notes": "v1.0 domain: D4 Workflow Integration and Solution Design [source tag: v1.0 D4]; mapped to D4 task 4.2 Delegation and Workflow Redesign (start with simplest augmentation before adding complexity); importer review: Source is the 'Building effective agents' engineering post; the principle is general enough for Associate level.",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "When integrating Claude into an existing business workflow, which approach does Anthropic's guidance favor as the starting point?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Replace the entire workflow with an autonomous agent immediately."
+    },
+    {
+     "id": "B",
+     "en": "Start with the simplest solution that works — often augmenting existing tools with Claude — before adding complexity."
+    },
+    {
+     "id": "C",
+     "en": "Build a thick harness of guardrails around Claude before any use."
+    },
+    {
+     "id": "D",
+     "en": "Wait for a custom framework before deploying."
+    }
+   ],
+   "correctOptionIds": [
+    "B"
+   ],
+   "explanation": "Anthropic's guidance: find the simplest solution that works before adding complexity; start with direct calls and augmentation. Full replacement is premature; a thick harness constrains the model; waiting for a framework delays value. [Source: Building effective agents — https://www.anthropic.com/engineering/building-effective-agents]"
+  },
+  {
+   "id": "ccao-f-evg-0010",
+   "domainId": "D6",
+   "taskId": "6.2",
+   "notes": "v1.0 domain: D6 Governance, Risk, and Responsible Use [source tag: v1.0 D6]; mapped to D6 task 6.2 Data Protection in Practice (contractual training limits on commercial customer data); importer review: Commercial terms on training are contractual data limits (6.2); framed around the API, but the fact applies to commercial plans generally.",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A company uses Claude via the commercial API and is concerned about its data being used for training. What is true?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Anthropic may train models on commercial Customer Content unless the company opts out."
+    },
+    {
+     "id": "B",
+     "en": "Anthropic may not train models on Customer Content from commercial services."
+    },
+    {
+     "id": "C",
+     "en": "The company must delete all data every 24 hours to prevent training."
+    },
+    {
+     "id": "D",
+     "en": "Training on commercial data occurs after 30 days."
+    }
+   ],
+   "correctOptionIds": [
+    "B"
+   ],
+   "explanation": "Commercial Terms state \"Anthropic may not train models on Customer Content from Services.\" The opt-out concern applies to consumer Claude.ai, not commercial API. [Source: Commercial Terms — https://www.anthropic.com/legal/commercial-terms]"
+  },
+  {
+   "id": "ccao-f-fou-0001",
+   "domainId": "D1",
+   "taskId": "1.3",
+   "notes": "v1.0 domain: D1 Prompting and Task Execution [source tag: v1.0 d1]; mapped to D1 task 1.3 Prompt Diagnosis and Iteration (generic draft traced to missing audience, purpose, facts, tone, length)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A marketing coordinator asks Claude: 'Write an email about the event.' The draft is generic and misses key details. What would most improve the next attempt?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Include the audience, purpose, key details (date, place, call to action), tone, and desired length."
+    },
+    {
+     "id": "B",
+     "en": "Ask for ten versions at once and pick whichever seems least generic."
+    },
+    {
+     "id": "C",
+     "en": "Ask the same question again in a new chat, since Claude usually gives a noticeably better and more specific answer on the second try for any kind of writing task."
+    },
+    {
+     "id": "D",
+     "en": "Write 'make it better' after the generic draft."
+    }
+   ],
+   "correctOptionIds": [
+    "A"
+   ],
+   "explanation": "Claude can only use the information it is given. Stating who the email is for, what it must achieve, the facts to include, and the tone and length turns a generic draft into a usable one. Repeating the request, vague feedback, or many versions do not supply the missing details."
+  },
+  {
+   "id": "ccao-f-fou-0002",
+   "domainId": "D1",
+   "taskId": "1.1",
+   "notes": "v1.0 domain: D1 Prompting and Task Execution [source tag: v1.0 d1]; mapped to D1 task 1.1 Prompt Construction (prompt stating audience, format, length, priorities for an executive summary)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A manager wants Claude to summarize a 30-page report for executives who have two minutes to read it. Which prompt is best?",
+   "options": [
+    {
+     "id": "A",
+     "en": "'Summarize this report for busy executives in five bullet points, leading with decisions they need to make and the main risks.'"
+    },
+    {
+     "id": "B",
+     "en": "'Please read every page very carefully and tell me everything that is important in the report, without leaving anything out.'"
+    },
+    {
+     "id": "C",
+     "en": "'Make this shorter, but keep all of the details because executives like detail.'"
+    },
+    {
+     "id": "D",
+     "en": "'Summarize this.'"
+    }
+   ],
+   "correctOptionIds": [
+    "A"
+   ],
+   "explanation": "A good prompt states the audience, the format, the length, and what to prioritize. 'Summarize this' leaves all of that to chance, asking for everything defeats the purpose of a summary, and 'shorter but keep all details' is contradictory."
+  },
+  {
+   "id": "ccao-f-fou-0003",
+   "domainId": "D1",
+   "taskId": "1.1",
+   "notes": "v1.0 domain: D1 Prompting and Task Execution [source tag: v1.0 d1]; mapped to D1 task 1.1 Prompt Construction (supplying example writing as context Claude lacks for company voice)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A user wants Claude's writing to match their company's voice, which is hard to describe in words. What usually works best?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Describe the voice with a list of thirty adjectives, such as warm, confident, and playful, so that Claude can combine them into the right style on its own without seeing any samples."
+    },
+    {
+     "id": "B",
+     "en": "Share two or three examples of past writing in that voice and ask Claude to follow their style."
+    },
+    {
+     "id": "C",
+     "en": "Tell Claude to write 'in our company voice' and trust it to know what that means."
+    },
+    {
+     "id": "D",
+     "en": "Ask Claude to invent a new voice for the company each time."
+    }
+   ],
+   "correctOptionIds": [
+    "B"
+   ],
+   "explanation": "Examples show style more precisely than descriptions. Claude does not know an organization's voice unless it is shown, long adjective lists stay vague, and inventing a new voice each time produces inconsistency."
+  },
+  {
+   "id": "ccao-f-fou-0004",
+   "domainId": "D1",
+   "taskId": "1.1",
+   "notes": "v1.0 domain: D1 Prompting and Task Execution [source tag: v1.0 d1]; mapped to D1 task 1.1 Prompt Construction (providing source material, criteria, and output format for a comparison)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "An analyst needs Claude to compare three vendor proposals and recommend one. Which approach is most likely to give a useful, checkable result?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Provide the proposals, state the criteria and their importance, and ask for a comparison table plus a recommendation with reasons."
+    },
+    {
+     "id": "B",
+     "en": "Ask Claude to choose randomly, since all three proposals probably look similar."
+    },
+    {
+     "id": "C",
+     "en": "Ask 'Which vendor is best?' without sharing the proposals, so that Claude can use its general knowledge."
+    },
+    {
+     "id": "D",
+     "en": "Ask for a recommendation in one word, so the answer is quick to read and needs no further review."
+    }
+   ],
+   "correctOptionIds": [
+    "A"
+   ],
+   "explanation": "Sharing the source material and explicit criteria lets Claude produce a structured, verifiable comparison. Without the proposals, Claude cannot evaluate them; random choice is not analysis, and a one-word answer hides the reasoning a reviewer needs."
+  },
+  {
+   "id": "ccao-f-fou-0005",
+   "domainId": "D1",
+   "taskId": "1.3",
+   "notes": "v1.0 domain: D1 Prompting and Task Execution [source tag: v1.0 d1]; mapped to D1 task 1.3 Prompt Diagnosis and Iteration (iterating with specific feedback in-thread rather than restarting)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "Claude's first draft of a policy summary is close but too formal and too long. What is the most efficient next step?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Accept the draft as it is, because Claude's first answer is always its best possible answer and any later revision tends to drift further away from what was originally requested."
+    },
+    {
+     "id": "B",
+     "en": "Tell Claude 'wrong' and wait for it to figure out what to change."
+    },
+    {
+     "id": "C",
+     "en": "Give specific feedback in the same conversation: 'Make it about half as long and use a friendlier, plain-language tone.'"
+    },
+    {
+     "id": "D",
+     "en": "Start a brand-new conversation and type the original request again word for word."
+    }
+   ],
+   "correctOptionIds": [
+    "C"
+   ],
+   "explanation": "Iterating with concrete feedback in the same conversation keeps the context and targets exactly what to change. Restarting loses the draft, first drafts are not always best, and 'wrong' gives no direction."
+  },
+  {
+   "id": "ccao-f-fou-0006",
+   "domainId": "D1",
+   "taskId": "1.2",
+   "notes": "v1.0 domain: D1 Prompting and Task Execution [source tag: v1.0 d1]; mapped to D1 task 1.2 Task Decomposition and Sequencing (breaking a large launch plan into sequenced steps)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A team asks Claude to plan a product launch, but the task is large and the answer comes back shallow. What is a better way to approach it?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Break it into steps (audience, messaging, timeline, risks) and work through them one at a time, building on each result."
+    },
+    {
+     "id": "B",
+     "en": "Ask for the whole launch plan in one sentence so that Claude is forced to be concise."
+    },
+    {
+     "id": "C",
+     "en": "Ask Claude to complete the plan in under fifty words."
+    },
+    {
+     "id": "D",
+     "en": "Add 'this is extremely important' to the prompt, which makes Claude spend more effort on each part of the plan and produce a deeper, more detailed launch plan in one single response."
+    }
+   ],
+   "correctOptionIds": [
+    "A"
+   ],
+   "explanation": "Complex tasks get better results when divided into focused steps, each reviewed before moving on. Shorter or more urgent prompts do not add depth, and a tiny word limit makes a shallow answer certain."
+  },
+  {
+   "id": "ccao-f-fou-0007",
+   "domainId": "D1",
+   "taskId": "1.1",
+   "notes": "v1.0 domain: D1 Prompting and Task Execution [source tag: v1.0 d1]; mapped to D1 task 1.1 Prompt Construction (specifying exact output format so results paste into a spreadsheet)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A user asks Claude for a list of action items from meeting notes and wants it pasted into a spreadsheet. What should they specify?",
+   "options": [
+    {
+     "id": "A",
+     "en": "The exact output format, for example a table with columns for task, owner, and due date."
+    },
+    {
+     "id": "B",
+     "en": "That the list should be as creative as possible."
+    },
+    {
+     "id": "C",
+     "en": "That Claude should use as many emojis as possible to make the table easy to scan."
+    },
+    {
+     "id": "D",
+     "en": "Nothing; Claude always detects which spreadsheet the user is working in and automatically produces a table with exactly the columns that spreadsheet already uses."
+    }
+   ],
+   "correctOptionIds": [
+    "A"
+   ],
+   "explanation": "Stating the desired structure (columns and their order) gives output that pastes cleanly into the spreadsheet. Claude cannot know the columns you need unless told, and creativity or emojis do not help structured data."
+  },
+  {
+   "id": "ccao-f-fou-0008",
+   "domainId": "D1",
+   "taskId": "1.1",
+   "notes": "v1.0 domain: D1 Prompting and Task Execution [source tag: v1.0 d1]; mapped to D1 task 1.1 Prompt Construction (stating the purpose so Claude adapts choices to the medium)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "Why is it useful to tell Claude the purpose behind a request, for example 'This summary will be read aloud on a radio show'?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Claude can adapt its choices to the purpose, such as avoiding tables, abbreviations, and symbols that do not work when spoken."
+    },
+    {
+     "id": "B",
+     "en": "It changes which Claude model is used for the answer."
+    },
+    {
+     "id": "C",
+     "en": "Explaining purpose makes the answer longer, which is always better."
+    },
+    {
+     "id": "D",
+     "en": "It is not useful; Claude ignores any explanation of purpose and only reads the main instruction, so adding context just makes the prompt longer without changing the result."
+    }
+   ],
+   "correctOptionIds": [
+    "A"
+   ],
+   "explanation": "Context about purpose lets Claude make sensible decisions you did not list explicitly. Claude does use this context; explanations do not automatically lengthen answers, and they do not change the model."
+  },
+  {
+   "id": "ccao-f-fou-0009",
+   "domainId": "D1",
+   "taskId": "1.1",
+   "notes": "v1.0 domain: D1 Prompting and Task Execution [source tag: v1.0 d1]; mapped to D1 task 1.1 Prompt Construction (explicit job criteria applied consistently with cited evidence)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A recruiter wants Claude to screen 40 CVs against a job description. Which prompting approach is most fair and consistent?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Ask Claude to rank candidates by how impressive their writing style is."
+    },
+    {
+     "id": "B",
+     "en": "Provide the job criteria explicitly and ask Claude to assess each CV against the same criteria, citing evidence from the CV."
+    },
+    {
+     "id": "C",
+     "en": "Ask Claude which candidates 'feel' like the best fit, without giving criteria."
+    },
+    {
+     "id": "D",
+     "en": "Give Claude only the candidates' names and ask it to guess who is most qualified."
+    }
+   ],
+   "correctOptionIds": [
+    "B"
+   ],
+   "explanation": "Explicit, job-related criteria applied the same way to every CV, with evidence, support consistency and reviewability. Gut-feel rankings, name-only guessing, and style-based judgments introduce bias and are not grounded in the job's requirements. A human should still make the decisions."
+  },
+  {
+   "id": "ccao-f-fou-0010",
+   "domainId": "D1",
+   "taskId": "1.1",
+   "notes": "v1.0 domain: D1 Prompting and Task Execution [source tag: v1.0 d1]; mapped to D1 task 1.1 Prompt Construction (setting role and rules up front with an example)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A user wants Claude to stay in the role of a strict copy editor for a long editing session. What is the most effective way to set this up?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Remind Claude of the role only after it makes a mistake, since early reminders use up context and Claude naturally learns the expected standard from each correction."
+    },
+    {
+     "id": "B",
+     "en": "Say 'be strict' once in the middle of the conversation."
+    },
+    {
+     "id": "C",
+     "en": "State the role and the editing rules clearly at the start (or in a project's instructions), with an example of the expected edits."
+    },
+    {
+     "id": "D",
+     "en": "Change the role every few messages to keep Claude attentive."
+    }
+   ],
+   "correctOptionIds": [
+    "C"
+   ],
+   "explanation": "Setting the role and rules up front (or as standing instructions in a project) gives consistent behavior for the whole session; an example clarifies what 'strict' means. Reactive reminders, mid-stream hints, and changing roles all cause inconsistency."
+  },
+  {
+   "id": "ccao-f-fou-0011",
+   "domainId": "D1",
+   "taskId": "1.3",
+   "notes": "v1.0 domain: D1 Prompting and Task Execution [source tag: v1.0 d1]; mapped to D1 task 1.3 Prompt Diagnosis and Iteration (rewriting a vague prompt with perspective and specific outputs)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A user asks Claude: 'Is this contract good?' The answer is vague. Which rewrite is most likely to help?",
+   "options": [
+    {
+     "id": "A",
+     "en": "'Tell me everything you know about contracts in general, including the most common clauses, typical risks, and how courts usually interpret them in different countries.'"
+    },
+    {
+     "id": "B",
+     "en": "'Review this contract from the buyer's perspective; list risky clauses, explain why each is risky, and suggest questions for our lawyer.'"
+    },
+    {
+     "id": "C",
+     "en": "'Tell me everything about contracts in general.'"
+    },
+    {
+     "id": "D",
+     "en": "'Is this contract really good or really bad?'"
+    }
+   ],
+   "correctOptionIds": [
+    "B"
+   ],
+   "explanation": "Stating perspective, the specific output wanted, and the next step (questions for a lawyer) focuses the review. Yes/no or good/bad framings stay vague, and general contract knowledge does not review this document. Legal decisions still need a qualified professional."
+  },
+  {
+   "id": "ccao-f-fou-0012",
+   "domainId": "D1",
+   "taskId": "1.1",
+   "notes": "v1.0 domain: D1 Prompting and Task Execution [source tag: v1.0 d1]; mapped to D1 task 1.1 Prompt Construction (structuring a long-document prompt: material first, question last)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A user pastes a long document followed by a question in the same message. Which structure tends to work best for long material?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Split the document into random pieces and send them in random order."
+    },
+    {
+     "id": "B",
+     "en": "Paste only the first page and describe the rest in one sentence."
+    },
+    {
+     "id": "C",
+     "en": "Put the question in the middle of the document so that Claude sees it while reading, which helps it pick out the relevant passages before it reaches the end of the material."
+    },
+    {
+     "id": "D",
+     "en": "Put the document first and the question and instructions at the end, clearly separated from the document."
+    }
+   ],
+   "correctOptionIds": [
+    "D"
+   ],
+   "explanation": "With long material, placing the content first and the question at the end, clearly separated, helps Claude focus on the task. Mixing the question into the document, shuffling it, or omitting most of it all reduce quality."
+  },
+  {
+   "id": "ccao-f-fou-0013",
+   "domainId": "D2",
+   "taskId": "2.2",
+   "notes": "v1.0 domain: D1 Prompting and Task Execution [source tag: v1.0 d1]; mapped to D2 task 2.2 Hallucination Detection and Verification (confident claim about recent event checked against current sources)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "Claude gives an answer that sounds confident about a recent event. The user is not sure Claude has current information. What should the user do?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Trust the answer, since confidence means the information is up to date."
+    },
+    {
+     "id": "B",
+     "en": "Ask the same question five times in separate chats and keep the most common answer, since repeated agreement shows that the information must be current and accurate."
+    },
+    {
+     "id": "C",
+     "en": "Use web search or provide a current source, and check the answer against it."
+    },
+    {
+     "id": "D",
+     "en": "Ask Claude to answer more confidently."
+    }
+   ],
+   "correctOptionIds": [
+    "C"
+   ],
+   "explanation": "Claude's built-in knowledge has a cutoff, and confident wording does not prove accuracy. Using search or supplying current sources, then verifying, is the reliable approach. Repetition can give the same outdated answer."
+  },
+  {
+   "id": "ccao-f-fou-0014",
+   "domainId": "D1",
+   "taskId": "1.1",
+   "notes": "v1.0 domain: D1 Prompting and Task Execution [source tag: v1.0 d1]; mapped to D1 task 1.1 Prompt Construction (context and constraints as the key prompt elements); importer review: Stem ends with a stray ' )' after the question mark (source formatting artifact); left unchanged per brief, consider trimming at import.",
+   "type": "multiple",
+   "selectCount": 2,
+   "stem": "Which TWO prompt elements usually improve results the most for a business writing task?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Leaving the request open-ended so Claude can surprise you."
+    },
+    {
+     "id": "B",
+     "en": "Concrete constraints: length, format, and tone."
+    },
+    {
+     "id": "C",
+     "en": "Clear context: who the audience is and what the text must achieve."
+    },
+    {
+     "id": "D",
+     "en": "Complimenting Claude at length before the request."
+    },
+    {
+     "id": "E",
+     "en": "Typing the request entirely in capital letters."
+    }
+   ],
+   "correctOptionIds": [
+    "B",
+    "C"
+   ],
+   "explanation": "Context and constraints are what Claude needs to produce fit-for-purpose writing. Compliments, open-endedness, and capital letters do not supply useful information."
+  },
+  {
+   "id": "ccao-f-fou-0015",
+   "domainId": "D1",
+   "taskId": "1.2",
+   "notes": "v1.0 domain: D1 Prompting and Task Execution [source tag: v1.0 d1]; mapped to D1 task 1.2 Task Decomposition and Sequencing (separating brainstorming from evaluation in staged prompts)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A user wants Claude to brainstorm names for a new product and then pick the best three. What is an effective way to ask?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Ask for a wide list first with the criteria (short, memorable, available domain ideas), then ask Claude to evaluate them and shortlist three with reasons."
+    },
+    {
+     "id": "B",
+     "en": "Ask for exactly three names immediately, without any criteria."
+    },
+    {
+     "id": "C",
+     "en": "Ask for one name and keep asking 'another' until one sounds right."
+    },
+    {
+     "id": "D",
+     "en": "Ask Claude to pick the name that is most popular on the internet today."
+    }
+   ],
+   "correctOptionIds": [
+    "A"
+   ],
+   "explanation": "Separating idea generation from evaluation, with clear criteria, tends to give better and more explainable choices. Asking for three without criteria skips exploration, Claude cannot check today's internet popularity without tools, and one-at-a-time requests are slow and unfocused."
+  },
+  {
+   "id": "ccao-f-fou-0016",
+   "domainId": "D1",
+   "taskId": "1.3",
+   "notes": "v1.0 domain: D1 Prompting and Task Execution [source tag: v1.0 d1]; mapped to D1 task 1.3 Prompt Diagnosis and Iteration (attributing a summary omission and correcting it with targeted feedback)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A user notices Claude's summary leaves out a section they care about. What is the best way to get it included?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Ask for a much shorter summary so the missing section is less noticeable."
+    },
+    {
+     "id": "B",
+     "en": "Ask Claude to summarize the document again without mentioning the missing section, since a fresh attempt usually covers every section that a reader might care about."
+    },
+    {
+     "id": "C",
+     "en": "Delete the conversation and give up on using Claude for summaries."
+    },
+    {
+     "id": "D",
+     "en": "Tell Claude explicitly which section matters and why, and ask it to revise the summary to cover it."
+    }
+   ],
+   "correctOptionIds": [
+    "D"
+   ],
+   "explanation": "Specific feedback about what is missing and why it matters lets Claude correct the gap. Repeating the request without guidance leaves it to chance, and a shorter summary makes omissions more likely."
+  },
+  {
+   "id": "ccao-f-fou-0017",
+   "domainId": "D1",
+   "taskId": "1.3",
+   "notes": "v1.0 domain: D1 Prompting and Task Execution [source tag: v1.0 d1]; mapped to D1 task 1.3 Prompt Diagnosis and Iteration (guide missing steps attributed to context Claude was never given)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A user wants a step-by-step guide for a process their team follows. The first guide Claude writes skips steps that are specific to their company. Why?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Claude intentionally skips company-specific steps to keep guides short and general, so the team should accept the guide and add their own steps by hand afterwards."
+    },
+    {
+     "id": "B",
+     "en": "Claude does not know the company's internal process unless it is described or shared, for example from existing documentation."
+    },
+    {
+     "id": "C",
+     "en": "Claude only writes guides for public processes and refuses internal ones."
+    },
+    {
+     "id": "D",
+     "en": "The guide was too long, so Claude removed steps at random."
+    }
+   ],
+   "correctOptionIds": [
+    "B"
+   ],
+   "explanation": "Claude cannot know internal, company-specific steps that it has never been shown. Providing the existing documentation or describing the process fills that gap. It does not skip steps on purpose, does not refuse internal topics, and does not remove steps at random."
+  },
+  {
+   "id": "ccao-f-fou-0018",
+   "domainId": "D1",
+   "taskId": "1.3",
+   "notes": "v1.0 domain: D1 Prompting and Task Execution [source tag: v1.0 d1]; mapped to D1 task 1.3 Prompt Diagnosis and Iteration (vague 'make this better' fixed by defining the goal)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A user asks Claude to 'make this better' about a short paragraph. Results vary every time. Which instruction gives more predictable improvements?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Ask for the most improved version possible, with no limits."
+    },
+    {
+     "id": "B",
+     "en": "Ask Claude to make it 'much, much better'."
+    },
+    {
+     "id": "C",
+     "en": "Say 'make this better' twice in the same message."
+    },
+    {
+     "id": "D",
+     "en": "State what 'better' means: for example, clearer for non-experts, under 80 words, with an active voice."
+    }
+   ],
+   "correctOptionIds": [
+    "D"
+   ],
+   "explanation": "'Better' is ambiguous; defining the goal (audience, clarity, length, voice) gives consistent, predictable edits. Repetition or intensifiers do not specify the goal, and 'no limits' invites unpredictable rewrites."
+  },
+  {
+   "id": "ccao-f-fou-0019",
+   "domainId": "D1",
+   "taskId": "1.1",
+   "notes": "v1.0 domain: D1 Prompting and Task Execution [source tag: v1.0 d1]; mapped to D1 task 1.1 Prompt Construction (prompt supplying policy, tone, and commitment limits for drafts)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A team lead wants Claude to draft responses to customer complaints, which a human will review before sending. What should the prompt include?",
+   "options": [
+    {
+     "id": "A",
+     "en": "The company's policy for complaints, the tone to use, what can and cannot be promised, and the complaint itself."
+    },
+    {
+     "id": "B",
+     "en": "Instructions to promise customers whatever resolves the complaint fastest, since a quick resolution is what customers value most and reviewers can always correct promises later."
+    },
+    {
+     "id": "C",
+     "en": "Only the complaint, since Claude knows every company's complaint policy."
+    },
+    {
+     "id": "D",
+     "en": "A request for the shortest possible reply, regardless of the complaint."
+    }
+   ],
+   "correctOptionIds": [
+    "A"
+   ],
+   "explanation": "Drafts are only useful if they follow policy and tone, including limits on commitments. Claude does not know a company's policy unless told, unlimited promises create risk, and length alone does not make a good response."
+  },
+  {
+   "id": "ccao-f-fou-0020",
+   "domainId": "D1",
+   "taskId": "1.1",
+   "notes": "v1.0 domain: D1 Prompting and Task Execution [source tag: v1.0 d1]; mapped to D1 task 1.1 Prompt Construction (template plus source transcript with flagging of unclear points)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A user wants Claude to turn a messy brainstorm transcript into a clean project brief. Which approach is most reliable?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Ask Claude to delete the parts of the transcript it finds boring."
+    },
+    {
+     "id": "B",
+     "en": "Share the transcript, provide a brief template with section headings, and ask Claude to fill each section, flagging anything unclear."
+    },
+    {
+     "id": "C",
+     "en": "Ask for a one-line brief to save time."
+    },
+    {
+     "id": "D",
+     "en": "Ask Claude to write the brief from its general knowledge of what project briefs usually contain, so that the result follows best practice instead of the messy transcript."
+    }
+   ],
+   "correctOptionIds": [
+    "B"
+   ],
+   "explanation": "A template plus the source content gives structure and completeness, and asking Claude to flag unclear points surfaces gaps for the team. Writing from general memory ignores the transcript, deleting 'boring' parts is arbitrary, and one line cannot serve as a brief."
+  },
+  {
+   "id": "ccao-f-fou-0021",
+   "domainId": "D2",
+   "taskId": "2.2",
+   "notes": "v1.0 domain: D1 Prompting and Task Execution [source tag: v1.0 d1]; mapped to D2 task 2.2 Hallucination Detection and Verification (independently verifying calculated figures rather than trusting them); importer review: Key is fine; a 12/7-style answer might prefer code-executed calculation, but none is offered so step-by-step plus spreadsheet check stays best.",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A user asks Claude a math-heavy question about loan payments. To get the most reliable answer, what should they do?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Ask Claude to show the calculation step by step, and verify the key numbers, for example with a spreadsheet."
+    },
+    {
+     "id": "B",
+     "en": "Trust the first number Claude gives, since computers never make arithmetic mistakes and step-by-step work only adds length without changing the accuracy of the final figure."
+    },
+    {
+     "id": "C",
+     "en": "Ask Claude to estimate roughly without any calculation."
+    },
+    {
+     "id": "D",
+     "en": "Ask for the final number only, because extra steps confuse Claude."
+    }
+   ],
+   "correctOptionIds": [
+    "A"
+   ],
+   "explanation": "Asking for step-by-step work makes errors easier to spot, and important figures should be checked independently. Language models can make arithmetic slips, so final numbers should not be trusted blindly, and rough estimates are not reliable for financial decisions."
+  },
+  {
+   "id": "ccao-f-fou-0022",
+   "domainId": "D1",
+   "taskId": "1.3",
+   "notes": "v1.0 domain: D1 Prompting and Task Execution [source tag: v1.0 d1]; mapped to D1 task 1.3 Prompt Diagnosis and Iteration (unfocused answers diagnosed as missing length and focus constraints)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A user keeps writing very short prompts and getting long, unfocused answers. What simple change helps most?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Send each prompt twice."
+    },
+    {
+     "id": "B",
+     "en": "Write even shorter prompts so Claude has less to respond to."
+    },
+    {
+     "id": "C",
+     "en": "Ask Claude to use bigger and more sophisticated words, which signals that a more professional and therefore more focused answer is expected for each question."
+    },
+    {
+     "id": "D",
+     "en": "Say how long the answer should be and what to focus on."
+    }
+   ],
+   "correctOptionIds": [
+    "D"
+   ],
+   "explanation": "Specifying length and focus gives Claude a clear target. Shorter prompts provide even less guidance, vocabulary changes do not focus the answer, and sending prompts twice does not change the instructions."
+  },
+  {
+   "id": "ccao-f-fou-0023",
+   "domainId": "D1",
+   "taskId": "1.1",
+   "notes": "v1.0 domain: D1 Prompting and Task Execution [source tag: v1.0 d1]; mapped to D1 task 1.1 Prompt Construction (stating audience age and knowledge to shape a rewrite)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A user asks Claude to rewrite a technical article for teenagers. Which detail in the prompt matters most?",
+   "options": [
+    {
+     "id": "A",
+     "en": "The name of the original author's favorite color."
+    },
+    {
+     "id": "B",
+     "en": "The font the article will be printed in."
+    },
+    {
+     "id": "C",
+     "en": "The audience's age and background knowledge, so Claude can choose vocabulary, examples, and depth."
+    },
+    {
+     "id": "D",
+     "en": "The number of times the original article was shared online."
+    }
+   ],
+   "correctOptionIds": [
+    "C"
+   ],
+   "explanation": "Audience knowledge determines how simple the language should be and which examples will land. Fonts, unrelated personal details, and share counts do not affect how to rewrite the content."
+  },
+  {
+   "id": "ccao-f-fou-0024",
+   "domainId": "D1",
+   "taskId": "1.3",
+   "notes": "v1.0 domain: D1 Prompting and Task Execution [source tag: v1.0 d1]; mapped to D1 task 1.3 Prompt Diagnosis and Iteration (hard-to-follow answer fixed by requesting sectioned structure)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "Claude's answer to a complex question mixes several topics and is hard to follow. What request improves readability?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Ask Claude to remove all punctuation."
+    },
+    {
+     "id": "B",
+     "en": "Ask Claude to answer only in emojis."
+    },
+    {
+     "id": "C",
+     "en": "Ask Claude to organize the answer with clear headings or numbered sections, one per topic."
+    },
+    {
+     "id": "D",
+     "en": "Ask Claude to put everything into one long paragraph so that the topics flow into each other naturally and the reader does not lose the thread between sections."
+    }
+   ],
+   "correctOptionIds": [
+    "C"
+   ],
+   "explanation": "Requesting structure (headings or numbered sections) makes multi-topic answers easier to scan and use. One long paragraph, missing punctuation, and emoji-only answers reduce clarity."
+  },
+  {
+   "id": "ccao-f-fou-0025",
+   "domainId": "D1",
+   "taskId": "1.1",
+   "notes": "v1.0 domain: D1 Prompting and Task Execution [source tag: v1.0 d1]; mapped to D1 task 1.1 Prompt Construction (precise extraction prompt with table format and source quotes)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A user wants Claude to extract all dates and deadlines from a contract and present them clearly. What is the best prompt?",
+   "options": [
+    {
+     "id": "A",
+     "en": "'Tell me about the contract.'"
+    },
+    {
+     "id": "B",
+     "en": "'Are there any dates in this contract?'"
+    },
+    {
+     "id": "C",
+     "en": "'From the contract below, list every date and deadline in a table with the clause, the date, and what must happen, quoting the source text.'"
+    },
+    {
+     "id": "D",
+     "en": "Ask Claude to guess which deadline is most important and to report only that one, since listing every date would make the answer long and harder to act on quickly."
+    }
+   ],
+   "correctOptionIds": [
+    "C"
+   ],
+   "explanation": "A precise extraction request with a defined table and source quotes makes the output complete and easy to verify. A yes/no question, a general request, or a guess will not reliably produce every deadline."
+  },
+  {
+   "id": "ccao-f-fou-0026",
+   "domainId": "D1",
+   "taskId": "1.1",
+   "notes": "v1.0 domain: D1 Prompting and Task Execution [source tag: v1.0 d1]; mapped to D1 task 1.1 Prompt Construction (role-play prompt with context to rehearse a negotiation)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A user wants Claude to help prepare for a difficult negotiation. Which use of Claude is most helpful?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Ask Claude to promise that the negotiation will go well."
+    },
+    {
+     "id": "B",
+     "en": "Ask Claude for a single magic phrase that wins every negotiation."
+    },
+    {
+     "id": "C",
+     "en": "Ask Claude to negotiate directly with the other company by email on the user's behalf, so that the user does not have to spend time preparing arguments or attending the meeting."
+    },
+    {
+     "id": "D",
+     "en": "Ask Claude to role-play the other party based on the context provided, then give feedback on the user's arguments."
+    }
+   ],
+   "correctOptionIds": [
+    "D"
+   ],
+   "explanation": "Role-play with context and feedback is a practical way to rehearse and refine arguments. Claude cannot guarantee outcomes, should not act on the user's behalf without oversight, and no single phrase wins every negotiation."
+  },
+  {
+   "id": "ccao-f-fou-0027",
+   "domainId": "D4",
+   "taskId": "4.3",
+   "notes": "v1.0 domain: D1 Prompting and Task Execution [source tag: v1.0 d1]; mapped to D4 task 4.3 Repeatable Workflow Design (reusable template or Project instructions for a recurring weekly update)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A user wants Claude to write a weekly status update in the same structure every week. Which approach saves the most effort while keeping consistency?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Rewrite the full instructions from memory every week."
+    },
+    {
+     "id": "B",
+     "en": "Let Claude choose a different format each week to keep it interesting."
+    },
+    {
+     "id": "C",
+     "en": "Create a reusable prompt or project instructions with the template and rules, and paste only the new weekly notes each time."
+    },
+    {
+     "id": "D",
+     "en": "Ask Claude to remember the format from last month's separate conversation, since it keeps a permanent record of every format a user has ever requested in any chat."
+    }
+   ],
+   "correctOptionIds": [
+    "C"
+   ],
+   "explanation": "Standing instructions (for example in a Project) or a saved template keep the structure consistent with minimal effort. Rewriting instructions weekly causes drift, separate conversations may not carry over, and changing formats defeats consistency."
+  },
+  {
+   "id": "ccao-f-fou-0028",
+   "domainId": "D1",
+   "taskId": "1.3",
+   "notes": "v1.0 domain: D1 Prompting and Task Execution [source tag: v1.0 d1]; mapped to D1 task 1.3 Prompt Diagnosis and Iteration (prompt asked for a list when a recommendation was needed)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A user asks Claude to 'list the pros and cons' of two options, but needs a recommendation, not just a list. What should the prompt add?",
+   "options": [
+    {
+     "id": "A",
+     "en": "A request for a recommendation based on stated priorities, with the reasoning behind it."
+    },
+    {
+     "id": "B",
+     "en": "A request for more pros than cons."
+    },
+    {
+     "id": "C",
+     "en": "Ask Claude to leave out the cons entirely so that the decision feels easier and the team can move ahead faster without debating the downsides of either option."
+    },
+    {
+     "id": "D",
+     "en": "A request to list the pros and cons twice."
+    }
+   ],
+   "correctOptionIds": [
+    "A"
+   ],
+   "explanation": "If a recommendation is needed, the prompt should ask for one and give the priorities to weigh. More pros, duplicate lists, or hidden cons do not produce a reasoned recommendation, and hiding cons distorts the decision."
+  },
+  {
+   "id": "ccao-f-fou-0029",
+   "domainId": "D2",
+   "taskId": "2.2",
+   "notes": "v1.0 domain: D2 Output Evaluation and Validation [source tag: v1.0 d2]; mapped to D2 task 2.2 Hallucination Detection and Verification (verifying a statistic and named study before client use)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "Claude writes a market summary that cites a statistic and a named study. The user plans to put it in a client report. What should they do first?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Ask Claude whether it is sure, and use the figure if it says yes."
+    },
+    {
+     "id": "B",
+     "en": "Use it as is, because Claude only produces statistics that come from real, published studies that anyone can look up."
+    },
+    {
+     "id": "C",
+     "en": "Remove the citation but keep the number, so the claim looks less formal."
+    },
+    {
+     "id": "D",
+     "en": "Check the statistic and the study against the original sources before using them."
+    }
+   ],
+   "correctOptionIds": [
+    "D"
+   ],
+   "explanation": "Language models can produce plausible but incorrect or non-existent facts and citations (hallucinations). Anything going to a client should be verified against the original source. Claude's own confirmation is not independent verification, and dropping the citation hides the problem without fixing it."
+  },
+  {
+   "id": "ccao-f-fou-0030",
+   "domainId": "D2",
+   "taskId": "2.2",
+   "notes": "v1.0 domain: D2 Output Evaluation and Validation [source tag: v1.0 d2]; mapped to D2 task 2.2 Hallucination Detection and Verification (defining hallucination as confident unsupported output)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "What is a 'hallucination' in the context of AI assistants?",
+   "options": [
+    {
+     "id": "A",
+     "en": "A deliberate lie that the AI tells to manipulate users into taking a specific action against their own interests."
+    },
+    {
+     "id": "B",
+     "en": "Confident output that is false or not supported by the provided sources."
+    },
+    {
+     "id": "C",
+     "en": "An image generated by the AI."
+    },
+    {
+     "id": "D",
+     "en": "Any answer that the user personally disagrees with or finds surprising."
+    }
+   ],
+   "correctOptionIds": [
+    "B"
+   ],
+   "explanation": "A hallucination is content that sounds plausible and confident but is inaccurate or unsupported. It is not about intent to deceive, not merely disagreement, and not about images."
+  },
+  {
+   "id": "ccao-f-fou-0031",
+   "domainId": "D2",
+   "taskId": "2.2",
+   "notes": "v1.0 domain: D2 Output Evaluation and Validation [source tag: v1.0 d2]; mapped to D2 task 2.2 Hallucination Detection and Verification (checking summary faithfulness via spot checks and quoted passages)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "Claude summarizes a 40-page policy. Which check gives the most confidence that the summary is faithful?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Spot-check key claims against the source, and ask Claude to quote the passages it relied on."
+    },
+    {
+     "id": "B",
+     "en": "Ask a colleague whether the summary sounds right without opening the policy."
+    },
+    {
+     "id": "C",
+     "en": "Check that the summary is well written and free of typos, since good writing shows that the content is accurate as well."
+    },
+    {
+     "id": "D",
+     "en": "Count the words in the summary."
+    }
+   ],
+   "correctOptionIds": [
+    "A"
+   ],
+   "explanation": "Faithfulness is verified against the source: spot checks plus quoted supporting passages make claims traceable. Polish, length, and impressions from someone who has not read the source do not show accuracy."
+  },
+  {
+   "id": "ccao-f-fou-0032",
+   "domainId": "D2",
+   "taskId": "2.2",
+   "notes": "v1.0 domain: D2 Output Evaluation and Validation [source tag: v1.0 d2]; mapped to D2 task 2.2 Hallucination Detection and Verification (recognizing sycophantic agreement and prompting for critique)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A user asks Claude whether a draft plan is good, and Claude agrees enthusiastically with every point. The user suspects the feedback is too agreeable. What helps get a more critical review?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Ask Claude explicitly to identify weaknesses, risks, and counterarguments, or to argue against the plan."
+    },
+    {
+     "id": "B",
+     "en": "Tell Claude the plan was written by a competitor."
+    },
+    {
+     "id": "C",
+     "en": "Accept the praise, because Claude always gives an objective assessment regardless of how the question is phrased."
+    },
+    {
+     "id": "D",
+     "en": "Ask Claude to rate the plan from 1 to 10 without any explanation."
+    }
+   ],
+   "correctOptionIds": [
+    "A"
+   ],
+   "explanation": "Models can lean toward agreeing with the user. Asking directly for weaknesses or a devil's-advocate view prompts a more critical assessment. Phrasing does influence answers, misleading Claude about authorship is not a sound method, and a bare score gives no actionable critique."
+  },
+  {
+   "id": "ccao-f-fou-0033",
+   "domainId": "D2",
+   "taskId": "2.1",
+   "notes": "v1.0 domain: D2 Output Evaluation and Validation [source tag: v1.0 d2]; mapped to D2 task 2.1 Output Evaluation and Fitness for Purpose (validating a formula against known answers and edge cases)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "Claude produced a spreadsheet formula for calculating commissions. The user does not write formulas often. What is a sensible way to validate it?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Test it on a few rows where the correct answer is already known, including edge cases such as zero sales."
+    },
+    {
+     "id": "B",
+     "en": "Ask Claude to make the formula longer, since longer formulas are usually more accurate."
+    },
+    {
+     "id": "C",
+     "en": "Use it on the whole payroll immediately and fix it later if anyone complains."
+    },
+    {
+     "id": "D",
+     "en": "Assume it is correct because it has no syntax errors and the spreadsheet did not show an error message."
+    }
+   ],
+   "correctOptionIds": [
+    "A"
+   ],
+   "explanation": "Testing outputs against known answers, including edge cases, is the practical way to validate calculations. A formula can run without errors and still be wrong, length is not accuracy, and live payroll is not a test environment."
+  },
+  {
+   "id": "ccao-f-fou-0034",
+   "domainId": "D2",
+   "taskId": "2.2",
+   "notes": "v1.0 domain: D2 Output Evaluation and Validation [source tag: v1.0 d2]; mapped to D2 task 2.2 Hallucination Detection and Verification (signals of likely error: recency, unverified specifics); importer review: Stem ends with a stray ' )' after the question mark (source formatting artifact); left unchanged per brief, consider trimming at import.",
+   "type": "multiple",
+   "selectCount": 2,
+   "stem": "Which TWO signals should make a user more cautious about relying on an AI answer?",
+   "options": [
+    {
+     "id": "A",
+     "en": "The topic is recent, fast-changing, or outside the material provided to Claude."
+    },
+    {
+     "id": "B",
+     "en": "The answer is shorter than the user expected."
+    },
+    {
+     "id": "C",
+     "en": "The answer includes specific facts, names, or citations that the user has not verified."
+    },
+    {
+     "id": "D",
+     "en": "The answer is written in clear, well-organized paragraphs."
+    },
+    {
+     "id": "E",
+     "en": "The answer uses everyday vocabulary rather than technical terms."
+    }
+   ],
+   "correctOptionIds": [
+    "A",
+    "C"
+   ],
+   "explanation": "Unverified specifics and recent or out-of-scope topics are where errors are most likely and most costly. Clear writing, brevity, or plain vocabulary say nothing about accuracy."
+  },
+  {
+   "id": "ccao-f-fou-0035",
+   "domainId": "D2",
+   "taskId": "2.3",
+   "notes": "v1.0 domain: D2 Output Evaluation and Validation [source tag: v1.0 d2]; mapped to D2 task 2.3 Review Depth and Escalation (scaling human review to consequence of error)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A team uses Claude to draft answers to legal questions from employees. How should the level of human review be set?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Review only answers longer than a page."
+    },
+    {
+     "id": "B",
+     "en": "Skip review for answers that sound confident."
+    },
+    {
+     "id": "C",
+     "en": "Use the same quick skim for everything, since all Claude answers have the same level of reliability on every topic."
+    },
+    {
+     "id": "D",
+     "en": "Match the review to the risk: high-stakes topics need expert review before any answer is used."
+    }
+   ],
+   "correctOptionIds": [
+    "D"
+   ],
+   "explanation": "Review effort should scale with the consequences of an error; legal, medical, and financial topics usually need qualified human review. Reliability varies by topic, confidence is not evidence, and length is not a risk measure."
+  },
+  {
+   "id": "ccao-f-fou-0036",
+   "domainId": "D2",
+   "taskId": "2.2",
+   "notes": "v1.0 domain: D2 Output Evaluation and Validation [source tag: v1.0 d2]; mapped to D2 task 2.2 Hallucination Detection and Verification (misread figure caught by checking against the source)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "Claude writes that a company's revenue grew 40% last year, based on a report the user uploaded. The report actually says 14%. What is the best lesson for future work?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Ask Claude to round every number to the nearest ten so small errors do not matter."
+    },
+    {
+     "id": "B",
+     "en": "Verify numbers in AI output against the source, especially figures that will be reused or published."
+    },
+    {
+     "id": "C",
+     "en": "Trust percentages but double-check only dollar amounts."
+    },
+    {
+     "id": "D",
+     "en": "Stop uploading reports, because Claude cannot read numbers in documents under any circumstances."
+    }
+   ],
+   "correctOptionIds": [
+    "B"
+   ],
+   "explanation": "Numbers can be misread or mistyped, so figures that matter should be checked against the source. Claude can work with documents, rounding hides errors rather than preventing them, and all types of figures can be wrong."
+  },
+  {
+   "id": "ccao-f-fou-0037",
+   "domainId": "D2",
+   "taskId": "2.1",
+   "notes": "v1.0 domain: D2 Output Evaluation and Validation [source tag: v1.0 d2]; mapped to D2 task 2.1 Output Evaluation and Fitness for Purpose (explicit criteria for consistent evaluation of options)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A user asks Claude to evaluate ten candidate taglines. How can they make the evaluation more consistent?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Ask Claude which tagline it likes best, with no criteria, so it can judge freely."
+    },
+    {
+     "id": "B",
+     "en": "Ask Claude to pick the longest tagline."
+    },
+    {
+     "id": "C",
+     "en": "Ask Claude to evaluate the taglines in alphabetical order, which removes any bias in the scoring."
+    },
+    {
+     "id": "D",
+     "en": "Define the criteria (clarity, memorability, brand fit) and ask Claude to score each tagline against them with a short justification."
+    }
+   ],
+   "correctOptionIds": [
+    "D"
+   ],
+   "explanation": "Explicit criteria applied to every option, with reasons, make comparisons consistent and reviewable. Free preference is inconsistent, alphabetical order does not remove bias, and length is not quality."
+  },
+  {
+   "id": "ccao-f-fou-0038",
+   "domainId": "D2",
+   "taskId": "2.2",
+   "notes": "v1.0 domain: D2 Output Evaluation and Validation [source tag: v1.0 d2]; mapped to D2 task 2.2 Hallucination Detection and Verification (confirming cited sources exist and support the claims)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "Claude's research answer lists several sources with links. What should the user do before citing them in a report?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Open the sources and confirm they exist and actually support the claims attributed to them."
+    },
+    {
+     "id": "B",
+     "en": "Delete the links and keep the claims."
+    },
+    {
+     "id": "C",
+     "en": "Ask Claude to add more links so the report looks well researched."
+    },
+    {
+     "id": "D",
+     "en": "Cite them directly, since any link included in an answer has already been verified by Claude to be correct and relevant."
+    }
+   ],
+   "correctOptionIds": [
+    "A"
+   ],
+   "explanation": "Even when sources are provided, a responsible user confirms that each source exists and says what the answer claims. Links are not proof of support, removing them hides the trail, and adding more unverified links multiplies the risk."
+  },
+  {
+   "id": "ccao-f-fou-0039",
+   "domainId": "D2",
+   "taskId": "2.1",
+   "notes": "v1.0 domain: D2 Output Evaluation and Validation [source tag: v1.0 d2]; mapped to D2 task 2.1 Output Evaluation and Fitness for Purpose (run-to-run variation means important outputs need review)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A user notices that Claude's answer to the same question differs slightly each time they ask. What does this mean?",
+   "options": [
+    {
+     "id": "A",
+     "en": "The answer only varies if the user types the question with different capitalization."
+    },
+    {
+     "id": "B",
+     "en": "Responses can vary between runs; important outputs should be reviewed rather than assumed to be identical every time."
+    },
+    {
+     "id": "C",
+     "en": "The first answer is always correct, and later answers are always worse."
+    },
+    {
+     "id": "D",
+     "en": "Claude is broken and must be reported to support immediately."
+    }
+   ],
+   "correctOptionIds": [
+    "B"
+   ],
+   "explanation": "Generative models produce some variation between runs. This is expected, which is why consistency checks and review matter for important outputs. It does not indicate a malfunction, and neither the first nor later answers are automatically correct."
+  },
+  {
+   "id": "ccao-f-fou-0040",
+   "domainId": "D2",
+   "taskId": "2.3",
+   "notes": "v1.0 domain: D2 Output Evaluation and Validation [source tag: v1.0 d2]; mapped to D2 task 2.3 Review Depth and Escalation (people decisions need manager review and accountability)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A manager wants to use Claude to draft performance reviews. Which validation step is most important before sharing them?",
+   "options": [
+    {
+     "id": "A",
+     "en": "The manager reviews each draft for accuracy, fairness, and evidence, and edits it to reflect their own judgment."
+    },
+    {
+     "id": "B",
+     "en": "Share them directly, because Claude knows each employee's performance from the drafts."
+    },
+    {
+     "id": "C",
+     "en": "Run a spell-check, since spelling is the main risk in performance reviews written with AI."
+    },
+    {
+     "id": "D",
+     "en": "Ask Claude to confirm that the reviews are fair."
+    }
+   ],
+   "correctOptionIds": [
+    "A"
+   ],
+   "explanation": "People decisions require human judgment and accountability: the manager must confirm the content is accurate, fair, and evidence-based. Spelling is minor, self-confirmation is not independent review, and Claude only knows what it was given."
+  },
+  {
+   "id": "ccao-f-fou-0041",
+   "domainId": "D2",
+   "taskId": "2.1",
+   "notes": "v1.0 domain: D2 Output Evaluation and Validation [source tag: v1.0 d2]; mapped to D2 task 2.1 Output Evaluation and Fitness for Purpose (checking extraction completeness via counts, totals, spot checks)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "Claude converts a long table from a PDF into a spreadsheet. What is a quick way to catch extraction errors?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Compare row counts and totals with the original, and spot-check several rows across the table."
+    },
+    {
+     "id": "B",
+     "en": "Look at the column headers only."
+    },
+    {
+     "id": "C",
+     "en": "Check only the first row, because errors always appear at the start of a table if they appear at all."
+    },
+    {
+     "id": "D",
+     "en": "Trust it if the spreadsheet opens without errors."
+    }
+   ],
+   "correctOptionIds": [
+    "A"
+   ],
+   "explanation": "Comparing counts and totals plus sampled rows catches dropped, duplicated, or misread entries. Errors can occur anywhere, headers alone say nothing about the data, and a file that opens can still be wrong."
+  },
+  {
+   "id": "ccao-f-fou-0042",
+   "domainId": "D2",
+   "taskId": "2.2",
+   "notes": "v1.0 domain: D2 Output Evaluation and Validation [source tag: v1.0 d2]; mapped to D2 task 2.2 Hallucination Detection and Verification (detailed but unfindable regulation as possible fabrication)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A user asks Claude about a niche regulation. Claude gives a detailed answer but the user cannot find the rule it describes. What is the most likely explanation and response?",
+   "options": [
+    {
+     "id": "A",
+     "en": "The user searched incorrectly, so they should trust Claude and move on."
+    },
+    {
+     "id": "B",
+     "en": "The regulation must exist, because Claude would not describe a rule in detail unless it was real."
+    },
+    {
+     "id": "C",
+     "en": "Niche topics are always answered more accurately than general ones."
+    },
+    {
+     "id": "D",
+     "en": "Claude may have produced an inaccurate answer; the user should consult the official regulation or an expert."
+    }
+   ],
+   "correctOptionIds": [
+    "D"
+   ],
+   "explanation": "Detailed answers can still be wrong, especially for niche topics with less source material. Official texts or experts are the authority. Detail is not proof, and niche topics carry more risk, not less."
+  },
+  {
+   "id": "ccao-f-fou-0043",
+   "domainId": "D2",
+   "taskId": "2.2",
+   "notes": "v1.0 domain: D2 Output Evaluation and Validation [source tag: v1.0 d2]; mapped to D2 task 2.2 Hallucination Detection and Verification (asking for reasoning and uncertainty to judge reliability)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "What is a good practice when Claude provides an answer the user cannot easily verify?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Ask Claude to repeat the answer in capital letters to show confidence."
+    },
+    {
+     "id": "B",
+     "en": "Ask Claude to explain its reasoning and state any assumptions or uncertainties, then decide how much to rely on it."
+    },
+    {
+     "id": "C",
+     "en": "Treat the answer as final, since asking follow-up questions can confuse the model and lower the quality of what it says."
+    },
+    {
+     "id": "D",
+     "en": "Ignore the answer entirely and never use AI for anything difficult to check."
+    }
+   ],
+   "correctOptionIds": [
+    "B"
+   ],
+   "explanation": "Asking for reasoning, assumptions, and uncertainty makes it easier to judge reliability and spot weak points. Follow-ups usually help rather than confuse, refusing all hard-to-verify help is excessive, and formatting does not signal reliability."
+  },
+  {
+   "id": "ccao-f-fou-0044",
+   "domainId": "D2",
+   "taskId": "2.1",
+   "notes": "v1.0 domain: D2 Output Evaluation and Validation [source tag: v1.0 d2]; mapped to D2 task 2.1 Output Evaluation and Fitness for Purpose (FAQ judged on accuracy and clarity for its audience)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "Claude drafts a customer FAQ. Which review focus is most important before publishing?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Whether each answer has the same number of sentences, since uniform length is the most important quality of an FAQ."
+    },
+    {
+     "id": "B",
+     "en": "Accuracy against company policy and product facts, plus clarity for customers."
+    },
+    {
+     "id": "C",
+     "en": "How quickly Claude produced the draft."
+    },
+    {
+     "id": "D",
+     "en": "Whether the FAQ uses the latest design trends."
+    }
+   ],
+   "correctOptionIds": [
+    "B"
+   ],
+   "explanation": "Published customer content must be correct and consistent with policy, and clear for its readers. Uniform length, visual trends, and generation speed do not determine whether customers get correct answers."
+  },
+  {
+   "id": "ccao-f-fou-0045",
+   "domainId": "D2",
+   "taskId": "2.2",
+   "notes": "v1.0 domain: D2 Output Evaluation and Validation [source tag: v1.0 d2]; mapped to D2 task 2.2 Hallucination Detection and Verification (self-review is not independent verification)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A user asks Claude to check its own previous answer for errors. What should the user expect?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Self-review always catches every mistake, so no further checks are ever needed for any kind of answer."
+    },
+    {
+     "id": "B",
+     "en": "Self-review always makes the answer worse."
+    },
+    {
+     "id": "C",
+     "en": "Self-review can catch some mistakes, but it does not replace independent verification for important content."
+    },
+    {
+     "id": "D",
+     "en": "Claude refuses to review its own answers."
+    }
+   ],
+   "correctOptionIds": [
+    "C"
+   ],
+   "explanation": "Asking Claude to double-check can surface errors, but it shares the same blind spots that produced them, so important content still needs independent checks. It neither guarantees perfection nor always makes things worse, and Claude does review its work when asked."
+  },
+  {
+   "id": "ccao-f-fou-0046",
+   "domainId": "D2",
+   "taskId": "2.2",
+   "notes": "v1.0 domain: D2 Output Evaluation and Validation [source tag: v1.0 d2]; mapped to D2 task 2.2 Hallucination Detection and Verification (checking theme summaries for bias against raw feedback)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A team uses Claude to summarize customer feedback into themes. How can they check that the themes are not biased toward a few loud comments?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Use only the first theme and ignore the rest."
+    },
+    {
+     "id": "B",
+     "en": "Accept the themes, because AI summaries are always perfectly balanced across all inputs."
+    },
+    {
+     "id": "C",
+     "en": "Ask for theme counts with representative quotes, and compare them against a sample of the raw feedback."
+    },
+    {
+     "id": "D",
+     "en": "Ask Claude to make the themes sound more positive."
+    }
+   ],
+   "correctOptionIds": [
+    "C"
+   ],
+   "explanation": "Counts and quotes make themes checkable, and sampling the raw data shows whether they reflect the whole set. Summaries can over-weight vivid comments, making themes more positive distorts them, and ignoring themes loses information."
+  },
+  {
+   "id": "ccao-f-fou-0047",
+   "domainId": "D2",
+   "taskId": "2.2",
+   "notes": "v1.0 domain: D2 Output Evaluation and Validation [source tag: v1.0 d2]; mapped to D2 task 2.2 Hallucination Detection and Verification (resolving conflicting claims with an independent reliable source)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A user receives an answer from Claude that contradicts something they believed. What is the best response?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Always trust their own belief and ignore Claude."
+    },
+    {
+     "id": "B",
+     "en": "Always trust Claude over their own knowledge, since AI systems have read more than any human and are therefore always correct."
+    },
+    {
+     "id": "C",
+     "en": "Check both claims against a reliable source before deciding which is correct."
+    },
+    {
+     "id": "D",
+     "en": "Ask Claude to agree with them instead."
+    }
+   ],
+   "correctOptionIds": [
+    "C"
+   ],
+   "explanation": "When claims conflict, an independent reliable source should decide. Neither Claude nor personal belief is automatically right, and asking Claude to agree produces agreement, not truth."
+  },
+  {
+   "id": "ccao-f-fou-0048",
+   "domainId": "D2",
+   "taskId": "2.3",
+   "notes": "v1.0 domain: D2 Output Evaluation and Validation [source tag: v1.0 d2]; mapped to D2 task 2.3 Review Depth and Escalation (binding translation needs qualified human review)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "Claude drafted a translation of a contract clause. The user does not speak the target language. What is the most appropriate validation?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Have a qualified speaker review the translation before it is used in anything binding."
+    },
+    {
+     "id": "B",
+     "en": "Use it immediately, since translations of legal text are always exact."
+    },
+    {
+     "id": "C",
+     "en": "Check that the translation has about the same number of words as the original."
+    },
+    {
+     "id": "D",
+     "en": "Translate it back with Claude and assume it is fine if the meaning sounds similar enough in the user's own language."
+    }
+   ],
+   "correctOptionIds": [
+    "A"
+   ],
+   "explanation": "For binding documents, a qualified human reviewer is the reliable check. Back-translation can help spot gross errors but can hide subtle ones, word counts do not show accuracy, and legal translation is not automatically exact."
+  },
+  {
+   "id": "ccao-f-fou-0049",
+   "domainId": "D2",
+   "taskId": "2.2",
+   "notes": "v1.0 domain: D2 Output Evaluation and Validation [source tag: v1.0 d2]; mapped to D2 task 2.2 Hallucination Detection and Verification (claim-level citations to make verification traceable)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "Which approach makes it easiest to verify a long answer that Claude based on uploaded documents?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Ask Claude to avoid mentioning documents so that the answer reads more naturally and flows better for the reader."
+    },
+    {
+     "id": "B",
+     "en": "Ask Claude to add its personal opinion to each claim."
+    },
+    {
+     "id": "C",
+     "en": "Ask for the answer in a single sentence."
+    },
+    {
+     "id": "D",
+     "en": "Ask Claude to cite which document and section supports each key claim."
+    }
+   ],
+   "correctOptionIds": [
+    "D"
+   ],
+   "explanation": "Claim-level references to the source make verification fast and targeted. Hiding sources, compressing to one sentence, or adding opinions all make checking harder."
+  },
+  {
+   "id": "ccao-f-fou-0050",
+   "domainId": "D2",
+   "taskId": "2.1",
+   "notes": "v1.0 domain: D2 Output Evaluation and Validation [source tag: v1.0 d2]; mapped to D2 task 2.1 Output Evaluation and Fitness for Purpose (fair comparison of prompt outputs on same inputs and criteria)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A user wants to compare two versions of a prompt for writing product descriptions. Which method gives the most reliable comparison?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Run each prompt once on a different product and pick the version whose single output the user happened to like more."
+    },
+    {
+     "id": "B",
+     "en": "Ask Claude which prompt it prefers."
+    },
+    {
+     "id": "C",
+     "en": "Choose the shorter prompt without testing."
+    },
+    {
+     "id": "D",
+     "en": "Run both prompts on the same set of products and judge the outputs side by side against the same criteria."
+    }
+   ],
+   "correctOptionIds": [
+    "D"
+   ],
+   "explanation": "A fair comparison uses the same inputs and criteria for both versions, ideally on several examples. Single runs on different products are not comparable, length is not quality, and Claude's preference is not evidence of results."
+  },
+  {
+   "id": "ccao-f-fou-0051",
+   "domainId": "D2",
+   "taskId": "2.3",
+   "notes": "v1.0 domain: D2 Output Evaluation and Validation [source tag: v1.0 d2]; mapped to D2 task 2.3 Review Depth and Escalation (untested code reviewed and sandboxed when it touches important systems)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "Claude provides code for an automation, and the user is not a developer. What is the most responsible next step?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Run it directly on the company's main database, since Claude-generated code is always safe to execute anywhere."
+    },
+    {
+     "id": "B",
+     "en": "Test it in a safe environment with sample data, and ask a technical colleague to review it if it touches important systems."
+    },
+    {
+     "id": "C",
+     "en": "Copy it into an email to all employees."
+    },
+    {
+     "id": "D",
+     "en": "Delete it because non-developers should never use code."
+    }
+   ],
+   "correctOptionIds": [
+    "B"
+   ],
+   "explanation": "Untested code can have bugs or unintended effects, so it should run first on sample data in a safe place, with expert review when stakes are high. Running it on production data is risky, mass emails are not testing, and non-developers can use code safely with precautions."
+  },
+  {
+   "id": "ccao-f-fou-0052",
+   "domainId": "D2",
+   "taskId": "2.2",
+   "notes": "v1.0 domain: D2 Output Evaluation and Validation [source tag: v1.0 d2]; mapped to D2 task 2.2 Hallucination Detection and Verification (confident wording is not evidence of accuracy)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "Claude states a fact with phrases such as 'definitely' and 'without a doubt'. How should a user interpret this?",
+   "options": [
+    {
+     "id": "A",
+     "en": "The phrases mean Claude searched the web."
+    },
+    {
+     "id": "B",
+     "en": "The fact is false, because confident wording always indicates a hallucination."
+    },
+    {
+     "id": "C",
+     "en": "These phrases guarantee the fact has been verified, because Claude only uses them for facts it has checked."
+    },
+    {
+     "id": "D",
+     "en": "Confident wording does not guarantee accuracy; the fact still needs checking if it matters."
+    }
+   ],
+   "correctOptionIds": [
+    "D"
+   ],
+   "explanation": "Tone is not evidence: confident language can accompany both correct and incorrect statements. It does not guarantee verification, it does not prove falsehood, and it does not indicate that a web search happened."
+  },
+  {
+   "id": "ccao-f-fou-0053",
+   "domainId": "D2",
+   "taskId": "2.1",
+   "notes": "v1.0 domain: D2 Output Evaluation and Validation [source tag: v1.0 d2]; mapped to D2 task 2.1 Output Evaluation and Fitness for Purpose (calibrating rubric grading against a hand-graded sample)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A user wants Claude to grade 200 short essays with a rubric. Which validation step is most important before relying on the grades?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Rely on the grades immediately, since a rubric guarantees that every grade will be correct for every essay."
+    },
+    {
+     "id": "B",
+     "en": "Grade a sample by hand, compare with Claude's grades, and adjust the rubric or instructions where they disagree."
+    },
+    {
+     "id": "C",
+     "en": "Check only whether all essays received a grade."
+    },
+    {
+     "id": "D",
+     "en": "Ask Claude to give every essay the same grade for fairness."
+    }
+   ],
+   "correctOptionIds": [
+    "B"
+   ],
+   "explanation": "Calibrating AI grading against human grading on a sample shows whether the rubric is applied as intended. A rubric improves consistency but does not guarantee correctness, completeness is not accuracy, and identical grades are not fair grading."
+  },
+  {
+   "id": "ccao-f-fou-0054",
+   "domainId": "D2",
+   "taskId": "2.3",
+   "notes": "v1.0 domain: D2 Output Evaluation and Validation [source tag: v1.0 d2]; mapped to D2 task 2.3 Review Depth and Escalation (source verification and expert review before sharing a report); importer review: Stem ends with a stray ' )' after the question mark (source formatting artifact); left unchanged per brief, consider trimming at import.",
+   "type": "multiple",
+   "selectCount": 2,
+   "stem": "Which TWO practices help catch errors in an important AI-generated report?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Make the report longer so errors are diluted."
+    },
+    {
+     "id": "B",
+     "en": "Verify key facts and figures against original sources."
+    },
+    {
+     "id": "C",
+     "en": "Remove all sources to make the report look cleaner."
+    },
+    {
+     "id": "D",
+     "en": "Trust sections that are formatted as tables."
+    },
+    {
+     "id": "E",
+     "en": "Have a knowledgeable person review the conclusions before the report is shared."
+    }
+   ],
+   "correctOptionIds": [
+    "B",
+    "E"
+   ],
+   "explanation": "Source verification and expert review are the core checks. Length, missing sources, and formatting do not reduce errors; they make them harder to find."
+  },
+  {
+   "id": "ccao-f-fou-0055",
+   "domainId": "D2",
+   "taskId": "2.2",
+   "notes": "v1.0 domain: D2 Output Evaluation and Validation [source tag: v1.0 d2]; mapped to D2 task 2.2 Hallucination Detection and Verification (current price without a live source may be outdated)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A user asks Claude for the current price of a product. Claude answers without using search. What should the user keep in mind?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Without a live source, the price may be outdated or wrong; check the vendor's current information."
+    },
+    {
+     "id": "B",
+     "en": "Prices given by AI are always higher than real prices."
+    },
+    {
+     "id": "C",
+     "en": "Claude always knows today's prices for every product sold anywhere in the world, even without searching."
+    },
+    {
+     "id": "D",
+     "en": "The price is correct if it ends in .99."
+    }
+   ],
+   "correctOptionIds": [
+    "A"
+   ],
+   "explanation": "Prices change often, and without search or a provided source Claude may rely on outdated information. The vendor is the authority. AI prices are not systematically higher, and the format of a number says nothing about accuracy."
+  },
+  {
+   "id": "ccao-f-fou-0056",
+   "domainId": "D2",
+   "taskId": "2.1",
+   "notes": "v1.0 domain: D2 Output Evaluation and Validation [source tag: v1.0 d2]; mapped to D2 task 2.1 Output Evaluation and Fitness for Purpose (checking a chart matches its underlying data)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "Claude creates a chart from a dataset the user uploaded. What should the user check?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Only the chart's colors, since the data itself is always transferred perfectly from the file to the chart."
+    },
+    {
+     "id": "B",
+     "en": "That the chart matches the data: correct columns, totals, and axes, with no missing categories."
+    },
+    {
+     "id": "C",
+     "en": "Whether the chart is three-dimensional."
+    },
+    {
+     "id": "D",
+     "en": "Whether the title uses the word 'analysis'."
+    }
+   ],
+   "correctOptionIds": [
+    "B"
+   ],
+   "explanation": "Charts can mislead if the wrong columns, scales, or filters are used, so the numbers and categories should be compared with the data. Colors, 3D style, and title wording do not show whether the chart is correct."
+  },
+  {
+   "id": "ccao-f-fou-0057",
+   "domainId": "D2",
+   "taskId": "2.1",
+   "notes": "v1.0 domain: D2 Output Evaluation and Validation [source tag: v1.0 d2]; mapped to D2 task 2.1 Output Evaluation and Fitness for Purpose (pre-launch test set with known answers to judge quality)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A team plans to use Claude to answer internal HR questions for employees. How should they evaluate quality before launch?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Test it on a set of realistic questions with known correct answers, including tricky and sensitive ones, and review the results."
+    },
+    {
+     "id": "B",
+     "en": "Launch it and measure quality by how many employees use it."
+    },
+    {
+     "id": "C",
+     "en": "Check that it answers within one second."
+    },
+    {
+     "id": "D",
+     "en": "Ask three people to try it once each, and launch if nobody reports an obviously wrong or offensive answer during that test."
+    }
+   ],
+   "correctOptionIds": [
+    "A"
+   ],
+   "explanation": "A representative test set with known answers, including edge cases, shows whether it is accurate and appropriate before employees rely on it. A few casual tries miss problems, usage is not accuracy, and speed is not correctness."
+  },
+  {
+   "id": "ccao-f-fou-0058",
+   "domainId": "D1",
+   "taskId": "1.3",
+   "notes": "v1.0 domain: D2 Output Evaluation and Validation [source tag: v1.0 d2]; mapped to D1 task 1.3 Prompt Diagnosis and Iteration (generic risks traced to missing project-specific context)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A user asks Claude to identify the main risks in a project plan. Claude lists five generic risks. How can the user get a more useful evaluation?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Accept the generic list, since all projects share the same risks."
+    },
+    {
+     "id": "B",
+     "en": "Ask Claude to only list risks that start with the letter R."
+    },
+    {
+     "id": "C",
+     "en": "Provide the project's specifics and ask for risks tied to them, with likelihood, impact, and mitigations."
+    },
+    {
+     "id": "D",
+     "en": "Ask Claude for fifty risks so that the important ones are probably somewhere in the longer list."
+    }
+   ],
+   "correctOptionIds": [
+    "C"
+   ],
+   "explanation": "Specific context produces specific, actionable risks; asking for likelihood, impact, and mitigation adds structure. A longer generic list adds noise, arbitrary constraints do not help, and projects differ in their risks."
+  },
+  {
+   "id": "ccao-f-fou-0059",
+   "domainId": "D2",
+   "taskId": "2.1",
+   "notes": "v1.0 domain: D2 Output Evaluation and Validation [source tag: v1.0 d2]; mapped to D2 task 2.1 Output Evaluation and Fitness for Purpose (checking summary completeness for decisions against the source)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A user wants to know whether Claude's summary of a meeting left out decisions. Which approach is most effective?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Ask Claude to summarize the summary."
+    },
+    {
+     "id": "B",
+     "en": "Read only the summary's first sentence, since omitted decisions would always be mentioned there."
+    },
+    {
+     "id": "C",
+     "en": "Assume nothing was left out if the summary is long."
+    },
+    {
+     "id": "D",
+     "en": "Ask Claude to list all decisions and action items separately, then compare them with the notes or attendees."
+    }
+   ],
+   "correctOptionIds": [
+    "D"
+   ],
+   "explanation": "A focused list of decisions and actions, checked against the source or attendees, shows what was captured. The first sentence cannot show omissions, summarizing a summary loses more detail, and length does not prove completeness."
+  },
+  {
+   "id": "ccao-f-fou-0060",
+   "domainId": "D2",
+   "taskId": "2.3",
+   "notes": "v1.0 domain: D2 Output Evaluation and Validation [source tag: v1.0 d2]; mapped to D2 task 2.3 Review Depth and Escalation (medical decisions escalated to a qualified professional)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "Claude provides medical information to a user asking about symptoms. What is the appropriate way to use it?",
+   "options": [
+    {
+     "id": "A",
+     "en": "As proof that the symptoms are not serious."
+    },
+    {
+     "id": "B",
+     "en": "As a replacement for any medication instructions."
+    },
+    {
+     "id": "C",
+     "en": "As a diagnosis, since Claude has read medical textbooks and therefore gives answers as reliable as a doctor's."
+    },
+    {
+     "id": "D",
+     "en": "As general information only, consulting a qualified health professional for diagnosis or treatment decisions."
+    }
+   ],
+   "correctOptionIds": [
+    "D"
+   ],
+   "explanation": "AI can provide general information but does not replace professional medical judgment. Decisions about diagnosis and treatment belong with qualified clinicians."
+  },
+  {
+   "id": "ccao-f-fou-0061",
+   "domainId": "D2",
+   "taskId": "2.2",
+   "notes": "v1.0 domain: D2 Output Evaluation and Validation [source tag: v1.0 d2]; mapped to D2 task 2.2 Hallucination Detection and Verification (detecting internal inconsistencies with quotes and locations)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A user asks Claude to check a long document for inconsistencies (for example, different dates for the same event). What helps make the check thorough?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Ask Claude to fix inconsistencies silently without listing them."
+    },
+    {
+     "id": "B",
+     "en": "Check only the document's title page."
+    },
+    {
+     "id": "C",
+     "en": "Ask Claude whether the document is consistent and accept a yes or no answer without any further detail."
+    },
+    {
+     "id": "D",
+     "en": "Ask Claude to list each inconsistency with quotes and locations, then verify a few of them in the document."
+    }
+   ],
+   "correctOptionIds": [
+    "D"
+   ],
+   "explanation": "A list with quotes and locations makes findings verifiable, and spot-checking confirms them. A yes/no answer hides details, silent fixes remove the audit trail, and the title page does not cover the content."
+  },
+  {
+   "id": "ccao-f-fou-0062",
+   "domainId": "D2",
+   "taskId": "2.2",
+   "notes": "v1.0 domain: D2 Output Evaluation and Validation [source tag: v1.0 d2]; mapped to D2 task 2.2 Hallucination Detection and Verification (bias risk when summarizing viewpoints in a debate)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "Why should users be careful when Claude summarizes opinions or debates?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Summaries of debates are always shorter than summaries of facts."
+    },
+    {
+     "id": "B",
+     "en": "Summaries can unintentionally over- or under-represent viewpoints, so check that each side is fairly reflected."
+    },
+    {
+     "id": "C",
+     "en": "Claude always takes a strong side in every debate and refuses to describe the other viewpoints at all."
+    },
+    {
+     "id": "D",
+     "en": "Opinions cannot be summarized by AI."
+    }
+   ],
+   "correctOptionIds": [
+    "B"
+   ],
+   "explanation": "Condensing a debate involves choices that can skew balance, so users should check representation against the sources. Claude can describe multiple views, length is not the issue, and opinions can be summarized."
+  },
+  {
+   "id": "ccao-f-fou-0063",
+   "domainId": "D2",
+   "taskId": "2.1",
+   "notes": "v1.0 domain: D2 Output Evaluation and Validation [source tag: v1.0 d2]; mapped to D2 task 2.1 Output Evaluation and Fitness for Purpose (reviewable edit list with reasons instead of silent rewrite)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A user wants Claude to proofread a press release. Which instruction leads to the most useful review?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Ask for a list of suggested changes with reasons (grammar, clarity, factual concerns) rather than a silent rewrite."
+    },
+    {
+     "id": "B",
+     "en": "Ask Claude to rewrite the release completely in its own style, without explaining any of the changes it makes."
+    },
+    {
+     "id": "C",
+     "en": "Ask Claude to make the release twice as long."
+    },
+    {
+     "id": "D",
+     "en": "Ask Claude to add more exclamation marks."
+    }
+   ],
+   "correctOptionIds": [
+    "A"
+   ],
+   "explanation": "Listed changes with reasons let the user accept or reject each edit and spot factual concerns. A silent full rewrite makes changes hard to review and may alter meaning, while punctuation and length requests do not improve accuracy."
+  },
+  {
+   "id": "ccao-f-fou-0064",
+   "domainId": "D2",
+   "taskId": "2.1",
+   "notes": "v1.0 domain: D2 Output Evaluation and Validation [source tag: v1.0 d2]; mapped to D2 task 2.1 Output Evaluation and Fitness for Purpose (small sample insufficient to judge bot reliability)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A user checks five random answers from a Claude-powered FAQ bot and finds all correct. What can they conclude?",
+   "options": [
+    {
+     "id": "A",
+     "en": "The bot must be tested again only after a year."
+    },
+    {
+     "id": "B",
+     "en": "The bot is perfect and will answer every possible question correctly from now on, without further testing."
+    },
+    {
+     "id": "C",
+     "en": "The bot only works on random questions."
+    },
+    {
+     "id": "D",
+     "en": "The sample is encouraging but small; a larger, varied test set is needed before concluding the bot is reliable."
+    }
+   ],
+   "correctOptionIds": [
+    "D"
+   ],
+   "explanation": "Five correct answers are a good sign but do not represent all question types or edge cases. More systematic testing is needed for confidence, and ongoing monitoring catches later problems."
+  },
+  {
+   "id": "ccao-f-fou-0065",
+   "domainId": "D2",
+   "taskId": "2.2",
+   "notes": "v1.0 domain: D2 Output Evaluation and Validation [source tag: v1.0 d2]; mapped to D2 task 2.2 Hallucination Detection and Verification (tracing an attributed quote to an original source)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "Claude's answer includes a quote attributed to a famous executive. What should the user do before publishing it?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Publish it, since Claude only quotes words that were actually said by the people it names."
+    },
+    {
+     "id": "B",
+     "en": "Find the quote in a reliable original source, such as an interview or publication, before attributing it."
+    },
+    {
+     "id": "C",
+     "en": "Attribute it to 'experts' instead."
+    },
+    {
+     "id": "D",
+     "en": "Change a few words so it becomes a paraphrase without attribution."
+    }
+   ],
+   "correctOptionIds": [
+    "B"
+   ],
+   "explanation": "Quotes can be misattributed or invented, so they must be traced to a reliable source before publication. Rewording or vague attribution avoids accountability rather than fixing accuracy."
+  },
+  {
+   "id": "ccao-f-fou-0066",
+   "domainId": "D2",
+   "taskId": "2.1",
+   "notes": "v1.0 domain: D2 Output Evaluation and Validation [source tag: v1.0 d2]; mapped to D2 task 2.1 Output Evaluation and Fitness for Purpose (predefined success criteria for judging fitness for purpose)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A user wants to judge whether Claude's output is 'good enough' for a task. What is the most useful reference point?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Whether the output was produced in under ten seconds."
+    },
+    {
+     "id": "B",
+     "en": "Clear success criteria defined before reviewing (accuracy, completeness, tone, format) for that task."
+    },
+    {
+     "id": "C",
+     "en": "Whether the output is longer than the user's own draft."
+    },
+    {
+     "id": "D",
+     "en": "How the output compares with a random answer from another tool, without any criteria for comparing them."
+    }
+   ],
+   "correctOptionIds": [
+    "B"
+   ],
+   "explanation": "Defining success criteria in advance makes evaluation objective and repeatable. Random comparisons, length, and speed do not indicate fitness for the task."
+  },
+  {
+   "id": "ccao-f-fou-0067",
+   "domainId": "D3",
+   "taskId": "3.1",
+   "notes": "v1.0 domain: D3 Product and Model Selection [source tag: v1.0 d3]; mapped to D3 task 3.1 Capability Selection (picking the Claude app with Projects for a non-developer team)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A marketing team with no developers wants to draft content, analyze uploaded documents, and share reusable instructions. Which Claude offering fits best?",
+   "options": [
+    {
+     "id": "A",
+     "en": "The Claude API, which requires every team member to write code before they can send a single message to the model."
+    },
+    {
+     "id": "B",
+     "en": "A custom fine-tuned model hosted on the team's own servers."
+    },
+    {
+     "id": "C",
+     "en": "Claude Code, the command-line coding agent."
+    },
+    {
+     "id": "D",
+     "en": "The Claude app with a team plan, using Projects."
+    }
+   ],
+   "correctOptionIds": [
+    "D"
+   ],
+   "explanation": "The Claude apps (web, desktop, mobile) are designed for non-developers, and team plans add collaboration and shared Projects. The API needs development work, Claude Code is aimed at software development, and self-hosted fine-tuned models are not how Claude is offered."
+  },
+  {
+   "id": "ccao-f-fou-0070",
+   "domainId": "D3",
+   "taskId": "3.2",
+   "notes": "v1.0 domain: D3 Product and Model Selection [source tag: v1.0 d3]; mapped to D3 task 3.2 Model and Effort Selection (model tiers traded against speed, cost, reasoning depth)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A user needs quick, inexpensive answers for simple, repetitive tasks, while a colleague needs deep reasoning on complex analysis. Which statement about model choice is most accurate?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Smaller models are only for languages other than English."
+    },
+    {
+     "id": "B",
+     "en": "Smaller, faster models suit simple high-volume tasks; the most capable models suit complex reasoning, at higher cost and latency."
+    },
+    {
+     "id": "C",
+     "en": "All Claude models give identical results, so model choice never matters."
+    },
+    {
+     "id": "D",
+     "en": "The largest model is always the best choice for every task, because it is faster and cheaper than smaller models."
+    }
+   ],
+   "correctOptionIds": [
+    "B"
+   ],
+   "explanation": "Model families trade capability against speed and cost: smaller tiers are fast and economical, the most capable tiers handle harder problems. The largest model is not cheaper or faster, models differ in results, and size is not tied to language."
+  },
+  {
+   "id": "ccao-f-fou-0071",
+   "domainId": "D3",
+   "taskId": "3.1",
+   "notes": "v1.0 domain: D3 Product and Model Selection [source tag: v1.0 d3]; mapped to D3 task 3.1 Capability Selection (Research for multi-source cited answers when waiting is fine)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A consultant needs a thorough, multi-source answer to a complex question, with citations, and can wait several minutes. Which Claude app capability fits?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Artifacts only, without any search."
+    },
+    {
+     "id": "B",
+     "en": "Voice mode, which reads web pages aloud."
+    },
+    {
+     "id": "C",
+     "en": "A very short prompt with no web access, since Claude's built-in knowledge is always current and complete for research."
+    },
+    {
+     "id": "D",
+     "en": "Research mode, which searches multiple sources and returns a cited report."
+    }
+   ],
+   "correctOptionIds": [
+    "D"
+   ],
+   "explanation": "Research mode runs a multi-step investigation across sources and returns cited findings, suited to thorough questions where waiting is acceptable. Built-in knowledge has a cutoff, Artifacts present content but do not search, and voice mode is an interface, not research."
+  },
+  {
+   "id": "ccao-f-fou-0072",
+   "domainId": "D3",
+   "taskId": "3.1",
+   "notes": "v1.0 domain: D3 Product and Model Selection [source tag: v1.0 d3]; mapped to D3 task 3.1 Capability Selection (Artifacts for standalone, shareable interactive output)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A user wants Claude to produce an interactive calculator or a standalone document they can view, edit, and share separately from the chat. Which feature supports this?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Account settings."
+    },
+    {
+     "id": "B",
+     "en": "Artifacts"
+    },
+    {
+     "id": "C",
+     "en": "The model selector."
+    },
+    {
+     "id": "D",
+     "en": "Chat history, which saves each response as a separate shareable application."
+    }
+   ],
+   "correctOptionIds": [
+    "B"
+   ],
+   "explanation": "Artifacts present substantial, self-contained content (documents, code, interactive apps, diagrams) in a dedicated window where it can be iterated and shared. Chat history, model selection, and settings do not create standalone outputs."
+  },
+  {
+   "id": "ccao-f-fou-0073",
+   "domainId": "D5",
+   "taskId": "5.2",
+   "notes": "v1.0 domain: D3 Product and Model Selection [source tag: v1.0 d3]; mapped to D5 task 5.2 Connector and Knowledge Management (connector to cloud drive instead of repeated uploads)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A team wants Claude to answer questions using their files in a cloud drive without manually uploading them each time. What should they look into?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Renaming the files with shorter names."
+    },
+    {
+     "id": "B",
+     "en": "Asking Claude to guess the content of the files."
+    },
+    {
+     "id": "C",
+     "en": "Copying every file into a single message each morning, which is the only way Claude can ever read workplace files."
+    },
+    {
+     "id": "D",
+     "en": "Connectors that link Claude to the cloud drive."
+    }
+   ],
+   "correctOptionIds": [
+    "D"
+   ],
+   "explanation": "Connectors (including MCP-based integrations) let Claude access content from tools such as cloud drives with appropriate permissions. Pasting everything daily is inefficient, guessing produces fabricated content, and file names do not give access."
+  },
+  {
+   "id": "ccao-f-fou-0074",
+   "domainId": "D3",
+   "taskId": "3.1",
+   "notes": "v1.0 domain: D3 Product and Model Selection [source tag: v1.0 d3]; mapped to D3 task 3.1 Capability Selection (choosing an enterprise plan for admin, SSO, governance needs); importer review: Plan/admin selection has no exact 12/7 task; 3.1 closest (6.3 governance also plausible).",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "Which factor matters most when choosing between a personal plan and an enterprise plan for a 2,000-person company?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Administrative controls, security features such as SSO, data governance, and centralized billing."
+    },
+    {
+     "id": "B",
+     "en": "Whether employees prefer typing or voice."
+    },
+    {
+     "id": "C",
+     "en": "The color theme of the interface, which differs between plans and affects how productive employees feel when using it."
+    },
+    {
+     "id": "D",
+     "en": "The number of emojis available."
+    }
+   ],
+   "correctOptionIds": [
+    "A"
+   ],
+   "explanation": "Organizations need admin controls, identity integration, security and data-governance features, and centralized management, which enterprise offerings provide. Interface themes, input preferences, and emojis are not deciding factors."
+  },
+  {
+   "id": "ccao-f-fou-0075",
+   "domainId": "D3",
+   "taskId": "3.2",
+   "notes": "v1.0 domain: D3 Product and Model Selection [source tag: v1.0 d3]; mapped to D3 task 3.2 Model and Effort Selection (extended thinking for complex reasoning over speed)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A user faces a hard analytical problem and the Claude app offers an option to let the model think longer before answering. When is turning it on most useful?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Never; extended thinking only changes the font."
+    },
+    {
+     "id": "B",
+     "en": "Only when the internet is slow."
+    },
+    {
+     "id": "C",
+     "en": "For simple greetings and one-word answers, where extra thinking makes the response shorter and therefore easier to read quickly."
+    },
+    {
+     "id": "D",
+     "en": "For complex reasoning, such as multi-step analysis or tricky calculations, where accuracy matters more than speed."
+    }
+   ],
+   "correctOptionIds": [
+    "D"
+   ],
+   "explanation": "Extended thinking lets the model reason more before answering, which helps on complex problems at the cost of time. It adds little to simple requests, it is not cosmetic, and it is unrelated to network speed."
+  },
+  {
+   "id": "ccao-f-fou-0076",
+   "domainId": "D5",
+   "taskId": "5.1",
+   "notes": "v1.0 domain: D3 Product and Model Selection [source tag: v1.0 d3]; mapped to D5 task 5.1 Project Configuration (Project knowledge plus instructions for standing catalog context)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A sales team wants a Claude assistant that always knows their product catalog and sales playbook across many chats. What is the simplest setup?",
+   "options": [
+    {
+     "id": "A",
+     "en": "A separate account for each product."
+    },
+    {
+     "id": "B",
+     "en": "A new chat each time with no files, relying on Claude to remember the catalog permanently from earlier conversations."
+    },
+    {
+     "id": "C",
+     "en": "A printed copy of the playbook next to each laptop."
+    },
+    {
+     "id": "D",
+     "en": "A Project containing the catalog and playbook as knowledge, plus custom instructions."
+    }
+   ],
+   "correctOptionIds": [
+    "D"
+   ],
+   "explanation": "Projects keep reference documents and instructions available across all chats in the project, so the assistant consistently uses the catalog and playbook. Fresh chats without context lack the material, separate accounts fragment knowledge, and paper copies do not reach Claude."
+  },
+  {
+   "id": "ccao-f-fou-0077",
+   "domainId": "D3",
+   "taskId": "3.1",
+   "notes": "v1.0 domain: D3 Product and Model Selection [source tag: v1.0 d3]; mapped to D3 task 3.1 Capability Selection (code execution on uploaded CSV for analysis and charts)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A data analyst wants Claude to analyze a CSV file and produce charts within the chat. Which capability supports this?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Describing the CSV contents from memory, since Claude can always infer exact numbers without seeing the data."
+    },
+    {
+     "id": "B",
+     "en": "Asking Claude to estimate the averages."
+    },
+    {
+     "id": "C",
+     "en": "Uploading the file and using Claude's analysis and code execution features to compute and visualize."
+    },
+    {
+     "id": "D",
+     "en": "Printing the CSV and taking a photo."
+    }
+   ],
+   "correctOptionIds": [
+    "C"
+   ],
+   "explanation": "With file upload and analysis/code execution, Claude can compute statistics and create charts from the actual data. Descriptions from memory or estimates are not analysis, and photos of printouts lose precision."
+  },
+  {
+   "id": "ccao-f-fou-0079",
+   "domainId": "D3",
+   "taskId": "3.2",
+   "notes": "v1.0 domain: D3 Product and Model Selection [source tag: v1.0 d3]; mapped to D3 task 3.2 Model and Effort Selection (faster cheaper model when quality suffices)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "What is the main reason to choose a faster, smaller model in a customer-facing chat widget, if its quality meets requirements?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Smaller models never make mistakes."
+    },
+    {
+     "id": "B",
+     "en": "Smaller models always give longer, more detailed answers than larger ones, which customers tend to prefer in chat."
+    },
+    {
+     "id": "C",
+     "en": "Lower latency and cost per conversation at the required quality."
+    },
+    {
+     "id": "D",
+     "en": "Smaller models do not need any instructions."
+    }
+   ],
+   "correctOptionIds": [
+    "C"
+   ],
+   "explanation": "When quality is sufficient, faster and cheaper models improve responsiveness and economics. They do not necessarily write more, they can still make mistakes, and they still need clear instructions."
+  },
+  {
+   "id": "ccao-f-fou-0080",
+   "domainId": "D5",
+   "taskId": "5.2",
+   "notes": "v1.0 domain: D3 Product and Model Selection [source tag: v1.0 d3]; mapped to D5 task 5.2 Connector and Knowledge Management (app access depends on enabled, authorized connectors)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A user wants Claude to help with tasks inside apps like email and calendar. What determines whether Claude can access those apps?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Nothing; Claude automatically reads every email and calendar entry of anyone who uses it, without permission or setup."
+    },
+    {
+     "id": "B",
+     "en": "The user's typing speed."
+    },
+    {
+     "id": "C",
+     "en": "Whether the user has a dark-mode screen."
+    },
+    {
+     "id": "D",
+     "en": "Whether an integration or connector for those apps is enabled and authorized."
+    }
+   ],
+   "correctOptionIds": [
+    "D"
+   ],
+   "explanation": "Claude can only access external apps through integrations that are enabled and authorized, which respects permissions. It does not access personal data without setup, and typing speed or display mode are irrelevant."
+  }
+ ]
+}

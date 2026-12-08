@@ -1,0 +1,202 @@
+{
+  "examCode": "CCAR-F",
+  "taskId": "3.4",
+  "facts": [
+    {
+      "id": "f1",
+      "claim": "Plan mode has Claude research and propose changes without making them; it reads files, runs shell commands to explore and writes a plan but does not edit source.",
+      "url": "https://code.claude.com/docs/en/permission-modes.md",
+      "checked": "2026-12-05",
+      "point": 2
+    },
+    {
+      "id": "f2",
+      "claim": "Plan mode is for changes you want to review before they touch disk; no edits are made until you approve.",
+      "url": "https://code.claude.com/docs/en/common-workflows.md",
+      "checked": "2026-12-05",
+      "point": 2
+    },
+    {
+      "id": "f3",
+      "claim": "Using plan mode for complex tasks lets Claude explore and propose an approach for approval, preventing expensive rework when the direction is wrong.",
+      "url": "https://code.claude.com/docs/en/costs.md",
+      "checked": "2026-12-05",
+      "point": 0
+    },
+    {
+      "id": "f4",
+      "claim": "Plan mode is entered with Shift+Tab or by prefixing a single prompt with /plan, and it can also be started from the CLI.",
+      "url": "https://code.claude.com/docs/en/permission-modes.md",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f5",
+      "claim": "Approving a plan exits plan mode and lets Claude start editing under the chosen permission mode.",
+      "url": "https://code.claude.com/docs/en/permission-modes.md",
+      "checked": "2026-12-05",
+      "point": 7
+    },
+    {
+      "id": "f6",
+      "claim": "At the plan prompt you can choose \"No, keep planning\" to stay in plan mode and tell Claude what to change.",
+      "url": "https://code.claude.com/docs/en/permission-modes.md",
+      "checked": "2026-12-05",
+      "point": 2
+    },
+    {
+      "id": "f7",
+      "claim": "The proposed plan can be opened in a text editor with Ctrl+G and edited before Claude proceeds.",
+      "url": "https://code.claude.com/docs/en/permission-modes.md",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f8",
+      "claim": "Plan mode can be made the default for a project by setting defaultMode to plan in .claude/settings.json.",
+      "url": "https://code.claude.com/docs/en/permission-modes.md",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f9",
+      "claim": "For long cross-package work, planning first in plan mode makes Claude write the plan to a file, and the plan is re-injected after each compaction.",
+      "url": "https://code.claude.com/docs/en/large-codebases.md",
+      "checked": "2026-12-05",
+      "point": 7
+    },
+    {
+      "id": "f10",
+      "claim": "In interactive terminal sessions with bypass permissions available, plan mode's blocks should not be relied on.",
+      "url": "https://code.claude.com/docs/en/permission-modes.md",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f11",
+      "claim": "Explore is a built-in subagent optimised for searching and analysing codebases, with Edit, Write and NotebookEdit excluded.",
+      "url": "https://code.claude.com/docs/en/sub-agents.md",
+      "checked": "2026-12-05",
+      "point": 3
+    },
+    {
+      "id": "f12",
+      "claim": "Claude delegates to Explore to search or understand a codebase without changes, keeping exploration results out of the main conversation context.",
+      "url": "https://code.claude.com/docs/en/sub-agents.md",
+      "checked": "2026-12-05",
+      "point": 3
+    },
+    {
+      "id": "f13",
+      "claim": "When invoking Explore, Claude chooses a thoroughness level of quick, medium or very thorough.",
+      "url": "https://code.claude.com/docs/en/sub-agents.md",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f14",
+      "claim": "Explore and Plan subagents start without the CLAUDE.md files and git status snapshot to keep research fast and inexpensive.",
+      "url": "https://code.claude.com/docs/en/sub-agents.md",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f15",
+      "claim": "In plan mode, Claude delegates codebase research to the Plan subagent so exploration output stays in a separate context window while the main conversation stays read-only.",
+      "url": "https://code.claude.com/docs/en/sub-agents.md",
+      "checked": "2026-12-05",
+      "point": 3
+    },
+    {
+      "id": "f16",
+      "claim": "Delegating exploration to a subagent keeps file reads out of the main context so only findings come back.",
+      "url": "https://code.claude.com/docs/en/common-workflows.md",
+      "checked": "2026-12-05",
+      "point": 6
+    },
+    {
+      "id": "f17",
+      "claim": "Delegating large reads to a subagent keeps the file contents in the subagent's context window rather than yours.",
+      "url": "https://code.claude.com/docs/en/context-window.md",
+      "checked": "2026-12-05",
+      "point": 6
+    },
+    {
+      "id": "f18",
+      "claim": "Subagents cost mostly tokens because each sends its own requests, counted against the same usage as the main conversation.",
+      "url": "https://code.claude.com/docs/en/best-practices.md",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f19",
+      "claim": "Broad codebase searches are routed by Claude to the built-in Explore agent.",
+      "url": "https://code.claude.com/docs/en/best-practices.md",
+      "checked": "2026-12-05",
+      "point": 6
+    },
+    {
+      "id": "f20",
+      "claim": "When you cannot yet say what you want, you can have Claude interview you to write a spec, then start a fresh session to build from it.",
+      "url": "https://code.claude.com/docs/en/best-practices.md",
+      "checked": "2026-12-05",
+      "point": 7
+    },
+    {
+      "id": "f21",
+      "claim": "Changing course mid-session is cheap with /rewind, which rolls code, conversation or both back to an earlier prompt.",
+      "url": "https://code.claude.com/docs/en/best-practices.md",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f22",
+      "claim": "The exam guide says plan mode is designed for complex tasks with large-scale changes, multiple valid approaches, architectural decisions and multi-file modifications.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 0
+    },
+    {
+      "id": "f23",
+      "claim": "The exam guide says direct execution suits simple, well-scoped changes such as adding one validation check to one function.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 1
+    },
+    {
+      "id": "f24",
+      "claim": "The exam guide gives a single-file bug fix with a clear stack trace as an example for direct execution.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 5
+    },
+    {
+      "id": "f25",
+      "claim": "The exam guide teaches using the Explore subagent for verbose discovery phases to prevent context window exhaustion.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 6
+    },
+    {
+      "id": "f26",
+      "claim": "The exam guide teaches combining plan mode for investigation with direct execution for implementation.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 7
+    }
+  ],
+  "reading": [
+    {
+      "url": "https://code.claude.com/docs/en/permission-modes.md",
+      "title": "Choose a permission mode",
+      "why": "Section \"Analyze before you edit with plan mode\" explains entering, approving and exiting plan mode."
+    },
+    {
+      "url": "https://code.claude.com/docs/en/sub-agents.md",
+      "title": "Create custom subagents",
+      "why": "Built-in subagents: Explore, Plan and their tools and context."
+    },
+    {
+      "url": "https://code.claude.com/docs/en/costs.md",
+      "title": "Manage costs effectively",
+      "why": "Short guidance that plan mode prevents expensive rework on complex tasks."
+    },
+    {
+      "url": "https://code.claude.com/docs/en/common-workflows.md",
+      "title": "Common workflows",
+      "why": "Plan-before-editing and delegate-research-to-subagents recipes."
+    }
+  ]
+}

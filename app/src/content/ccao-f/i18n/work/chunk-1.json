@@ -1,0 +1,2699 @@
+{
+ "chunk": 1,
+ "chunks": 6,
+ "overlay": "src/content/ccao-f/i18n/ko/chunk-1.json",
+ "count": 85,
+ "firstId": "ccao-f-ame-0002",
+ "lastId": "ccao-f-chi-0012",
+ "questions": [
+  {
+   "id": "ccao-f-ame-0002",
+   "domainId": "D2",
+   "taskId": "2.2",
+   "notes": "v1.0 domain: D2 Output Evaluation and Validation [source tag: v1.0 \"Output Evaluation and Validation\"]; mapped to D2 task 2.2 Hallucination Detection and Verification (unsourced plausible figures must be verified against an authoritative source)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "You ask Claude to draft a competitive analysis, and the output presents market share figures for three competitors without sources. The figures look plausible. What is the appropriate handling?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Include the figures, since plausibility is sufficient for internal documents"
+    },
+    {
+     "id": "B",
+     "en": "Verify each figure against a market research source and keep only what checks out, with citations"
+    },
+    {
+     "id": "C",
+     "en": "Delete the figures and note that no market data was available"
+    },
+    {
+     "id": "D",
+     "en": "Ask Claude to regenerate until the numbers stabilize across runs"
+    }
+   ],
+   "correctOptionIds": [
+    "B"
+   ],
+   "explanation": "Unsourced quantitative claims are a classic hallucination surface; the professional move is verification against an authoritative source, keeping what survives. Plausibility is not accuracy, deleting everything discards genuinely verifiable material, and consistency across regenerations does not establish truth."
+  },
+  {
+   "id": "ccao-f-ame-0003",
+   "domainId": "D1",
+   "taskId": "1.3",
+   "notes": "v1.0 domain: D1 Prompting and Task Execution [source tag: v1.0 \"Prompting and Task Execution\"]; mapped to D1 task 1.3 Prompt Diagnosis and Iteration (fixing a structure and tone miss by adding missing specification)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "You need Claude to produce a quarterly report from meeting notes, a spreadsheet summary, and last quarter's report. The first attempt misses the required structure and tone. What is the most effective next step?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Retry the identical prompt, since outputs vary between runs"
+    },
+    {
+     "id": "B",
+     "en": "Switch to the most capable model and resend the same prompt"
+    },
+    {
+     "id": "C",
+     "en": "Rewrite the prompt to state the role, the required sections in order, the tone, and attach last quarter's report as a format example"
+    },
+    {
+     "id": "D",
+     "en": "Break the work into forty single-sentence prompts"
+    }
+   ],
+   "correctOptionIds": [
+    "C"
+   ],
+   "explanation": "Structure, explicit constraints, and an example of the target format are the most effective fixes for a formatting and tone miss. Re-rolling leaves the deficiency in place, a larger model does not learn unstated requirements, and over-fragmentation destroys coherence."
+  },
+  {
+   "id": "ccao-f-ame-0004",
+   "domainId": "D1",
+   "taskId": "1.2",
+   "notes": "v1.0 domain: D1 Prompting and Task Execution [source tag: v1.0 \"Prompting and Task Execution\"]; mapped to D1 task 1.2 Task Decomposition and Sequencing (breaking a vague compound request into staged steps)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A colleague's prompt asks Claude to \"analyze our customer feedback and fix the problems.\" The output is generic. Which revision best applies task decomposition?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Add \"be specific and detailed\" to the prompt"
+    },
+    {
+     "id": "B",
+     "en": "Ask the same question three times and merge the answers"
+    },
+    {
+     "id": "C",
+     "en": "Paste more feedback into the same prompt"
+    },
+    {
+     "id": "D",
+     "en": "Ask first for a categorized list of complaint themes with counts, then for the top three by frequency, then for a proposed action per theme"
+    }
+   ],
+   "correctOptionIds": [
+    "D"
+   ],
+   "explanation": "Decomposition turns a vague compound request into a sequence of verifiable steps, each with a concrete output. Vague intensifiers do not add structure, repetition multiplies the vagueness, and more input without more structure usually worsens focus."
+  },
+  {
+   "id": "ccao-f-ame-0006",
+   "domainId": "D4",
+   "taskId": "4.3",
+   "notes": "v1.0 domain: D4 Workflow Integration and Solution Design [source tag: v1.0 \"Workflow Integration and Solution Design\"]; mapped to D4 task 4.3 Repeatable Workflow Design (durable recurring monthly close run inside a configured Project)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "Your monthly close process involves collecting figures, drafting a variance commentary, and formatting a board pack. You want Claude to help durably, not just once. What is the strongest approach?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Create a Project with the commentary conventions and prior packs as knowledge, plus instructions for the structure, and run each close inside it"
+    },
+    {
+     "id": "B",
+     "en": "Paste everything into a fresh chat each month and ask for the pack"
+    },
+    {
+     "id": "C",
+     "en": "Ask Claude to do the whole close autonomously, including pulling the figures"
+    },
+    {
+     "id": "D",
+     "en": "Use Claude only for spellchecking the final pack"
+    }
+   ],
+   "correctOptionIds": [
+    "A"
+   ],
+   "explanation": "Durable, repeated workflows belong in a Project where instructions and knowledge persist and improve. Re-pasting monthly rebuilds context by hand every time, full autonomy over financial figures without review ignores appropriate-use judgment, and spellchecking forfeits the actual value."
+  },
+  {
+   "id": "ccao-f-ame-0007",
+   "domainId": "D4",
+   "taskId": "4.2",
+   "notes": "v1.0 domain: D4 Workflow Integration and Solution Design [source tag: v1.0 \"Workflow Integration and Solution Design\"]; mapped to D4 task 4.2 Delegation and Workflow Redesign (mapping which onboarding steps Claude can do versus humans retain)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A department head asks you whether Claude could \"handle our customer onboarding.\" What is the right first move?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Say yes and start building immediately"
+    },
+    {
+     "id": "B",
+     "en": "Map the onboarding steps, identify which involve drafting, summarizing, or lookup that Claude does well, and which need human judgment or system access it does not have"
+    },
+    {
+     "id": "C",
+     "en": "Say no, since onboarding involves customer data"
+    },
+    {
+     "id": "D",
+     "en": "Forward the question to Anthropic support"
+    }
+   ],
+   "correctOptionIds": [
+    "B"
+   ],
+   "explanation": "The Associate's core skill is translating a business ask into a realistic division of labor: where Claude adds value, where humans stay, and what the limits are. Unqualified yes and unqualified no both skip the analysis, and Anthropic support does not know your process."
+  },
+  {
+   "id": "ccao-f-ame-0008",
+   "domainId": "D5",
+   "taskId": "5.2",
+   "notes": "v1.0 domain: D5 Configuration and Knowledge Management [source tag: v1.0 \"Configuration and Knowledge Management\"]; mapped to D5 task 5.2 Connector and Knowledge Management (replacing an outdated handbook to keep Project knowledge current)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "Your team's Project answers policy questions from an uploaded handbook. HR publishes a new handbook version. What must happen for the Project to stay trustworthy?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Nothing; Claude will find the new version on its own"
+    },
+    {
+     "id": "B",
+     "en": "Add the new handbook alongside the old one so both are available"
+    },
+    {
+     "id": "C",
+     "en": "Replace the outdated handbook in the Project knowledge and spot-check answers against the new version"
+    },
+    {
+     "id": "D",
+     "en": "Tell users to mention the new version in every prompt"
+    }
+   ],
+   "correctOptionIds": [
+    "C"
+   ],
+   "explanation": "Project knowledge is maintained, not self-updating; stale sources are a quality defect the configurer owns. Claude does not fetch your internal documents on its own, keeping both versions invites contradictory answers, and pushing the burden onto every user is not maintenance."
+  },
+  {
+   "id": "ccao-f-ame-0010",
+   "domainId": "D5",
+   "taskId": "5.4",
+   "notes": "v1.0 domain: D7 Troubleshooting and Optimization [source tag: v1.0 \"Troubleshooting and Optimization\"]; mapped to D5 task 5.4 Configuration Lifecycle and Degradation (regression after new Project documents; attribute to the knowledge layer)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A prompt that worked well for weeks now produces off-target answers after your team added many new documents to the Project. What is the best first diagnostic?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Check whether the newly added knowledge is diluting or contradicting the sources the answers should draw from"
+    },
+    {
+     "id": "B",
+     "en": "Rewrite the prompt from scratch"
+    },
+    {
+     "id": "C",
+     "en": "Switch to a larger model"
+    },
+    {
+     "id": "D",
+     "en": "Delete the Project and start over"
+    }
+   ],
+   "correctOptionIds": [
+    "A"
+   ],
+   "explanation": "The change that coincided with the regression is the first suspect: new knowledge can crowd out or conflict with the relevant sources. Rewriting the prompt, upgrading the model, or rebuilding everything all treat symptoms before diagnosing the actual change."
+  },
+  {
+   "id": "ccao-f-ame-0012",
+   "domainId": "D2",
+   "taskId": "2.2",
+   "notes": "v1.0 domain: D2 Output Evaluation and Validation [source tag: v1.0 \"Output Evaluation and Validation\"]; mapped to D2 task 2.2 Hallucination Detection and Verification (inconsistent figures across runs signal ungrounded claims needing source check)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "Two runs of the same prompt give different figures for the same metric. Which conclusion is supported?",
+   "options": [
+    {
+     "id": "A",
+     "en": "The higher figure is more likely correct because the model found more evidence"
+    },
+    {
+     "id": "B",
+     "en": "The figures should be averaged to reduce variance"
+    },
+    {
+     "id": "C",
+     "en": "Neither figure is established, and the metric must be checked against the source"
+    },
+    {
+     "id": "D",
+     "en": "The prompt is fine and the model needs a longer context window"
+    }
+   ],
+   "correctOptionIds": [
+    "C"
+   ],
+   "explanation": "Disagreement between runs shows the figure is not grounded in a reliable source, so neither is established. Preferring the larger number is arbitrary, averaging treats two unverified numbers as measurements, and context length is unrelated to whether the figure is true."
+  },
+  {
+   "id": "ccao-f-ame-0013",
+   "domainId": "D2",
+   "taskId": "2.1",
+   "notes": "v1.0 domain: D2 Output Evaluation and Validation [source tag: v1.0 \"Output Evaluation and Validation\"]; mapped to D2 task 2.1 Output Evaluation and Fitness for Purpose (checking extraction completeness against the source)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "You ask Claude to extract every payment term from a 40-page contract. The output lists four terms, cleanly formatted. What is the first check?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Confirm the formatting is consistent across the four entries"
+    },
+    {
+     "id": "B",
+     "en": "Ask Claude whether it found all of them"
+    },
+    {
+     "id": "C",
+     "en": "Run it again at a higher temperature to surface more terms"
+    },
+    {
+     "id": "D",
+     "en": "Read the contract's payment sections to confirm no term was omitted"
+    }
+   ],
+   "correctOptionIds": [
+    "D"
+   ],
+   "explanation": "Extraction fails by omission more often than by error, and a tidy output gives no signal about completeness. Formatting is cosmetic, self-report is not evidence, and temperature changes phrasing rather than recall."
+  },
+  {
+   "id": "ccao-f-ame-0014",
+   "domainId": "D2",
+   "taskId": "2.2",
+   "notes": "v1.0 domain: D2 Output Evaluation and Validation [source tag: v1.0 \"Output Evaluation and Validation\"]; mapped to D2 task 2.2 Hallucination Detection and Verification (resolving a summary conflict by checking the source passage)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A summary you commissioned states a conclusion that contradicts your own reading of the source. What should you do?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Locate the passage the conclusion rests on and compare it against both readings"
+    },
+    {
+     "id": "B",
+     "en": "Defer to the summary, since the model read the whole document"
+    },
+    {
+     "id": "C",
+     "en": "Defer to your reading and treat the summary as wrong"
+    },
+    {
+     "id": "D",
+     "en": "Ask a colleague which of the two sounds more plausible"
+    }
+   ],
+   "correctOptionIds": [
+    "A"
+   ],
+   "explanation": "The disagreement is resolvable by returning to the passage in question, which settles it on evidence. Deferring either way decides without checking, and canvassing opinion substitutes plausibility for the source."
+  },
+  {
+   "id": "ccao-f-ame-0015",
+   "domainId": "D2",
+   "taskId": "2.2",
+   "notes": "v1.0 domain: D2 Output Evaluation and Validation [source tag: v1.0 \"Output Evaluation and Validation\"]; mapped to D2 task 2.2 Hallucination Detection and Verification (treating unsourced reasoning as hypothesis requiring source verification)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "Claude produces a well-argued recommendation with no citations, on a topic where you have no expertise. What is the appropriate use of it?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Adopt it, since the reasoning is internally consistent"
+    },
+    {
+     "id": "B",
+     "en": "Treat it as a hypothesis to test against sources before acting"
+    },
+    {
+     "id": "C",
+     "en": "Discard it, because unsourced output has no value"
+    },
+    {
+     "id": "D",
+     "en": "Ask for citations and adopt whatever comes back"
+    }
+   ],
+   "correctOptionIds": [
+    "B"
+   ],
+   "explanation": "Unsourced reasoning is a starting point, useful for structuring an enquiry but not for deciding. Internal consistency is not accuracy, discarding it overlooks that the reasoning may still be useful, and citations produced on demand need the same verification as the claim."
+  },
+  {
+   "id": "ccao-f-ame-0016",
+   "domainId": "D4",
+   "taskId": "4.3",
+   "notes": "v1.0 domain: D4 Workflow Integration and Solution Design [source tag: v1.0 \"Workflow Integration and Solution Design\"]; mapped to D4 task 4.3 Repeatable Workflow Design (one maintained deliverable definition keeps a recurring workflow consistent)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A team wants Claude to draft weekly customer health summaries from support tickets, CRM notes, and usage data. Which design detail matters most for the output to stay useful over months?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Choosing the largest available model"
+    },
+    {
+     "id": "B",
+     "en": "Running the summary daily instead of weekly"
+    },
+    {
+     "id": "C",
+     "en": "Defining what a health summary must contain and keeping that definition in one place the team maintains"
+    },
+    {
+     "id": "D",
+     "en": "Letting each team member write their own prompt"
+    }
+   ],
+   "correctOptionIds": [
+    "C"
+   ],
+   "explanation": "A stable, maintained definition of the deliverable is what keeps output consistent as people and inputs change. Model size does not fix an undefined task, higher frequency multiplies an unclear output, and per-person prompts guarantee drift."
+  },
+  {
+   "id": "ccao-f-ame-0017",
+   "domainId": "D4",
+   "taskId": "4.2",
+   "notes": "v1.0 domain: D4 Workflow Integration and Solution Design [source tag: v1.0 \"Workflow Integration and Solution Design\"]; mapped to D4 task 4.2 Delegation and Workflow Redesign (accountable escalation decision stays with humans)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "Which task in a monthly reporting process is the weakest candidate for delegation to Claude?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Drafting the narrative summary from agreed figures"
+    },
+    {
+     "id": "B",
+     "en": "Reformatting last month's report into the new template"
+    },
+    {
+     "id": "C",
+     "en": "Extracting the top five variances from a spreadsheet export"
+    },
+    {
+     "id": "D",
+     "en": "Deciding which underperforming account to escalate to the executive team"
+    }
+   ],
+   "correctOptionIds": [
+    "D"
+   ],
+   "explanation": "The escalation decision carries accountability and depends on relationships and context the model does not hold. Drafting, reformatting, and extraction are all bounded tasks with checkable output."
+  },
+  {
+   "id": "ccao-f-ame-0018",
+   "domainId": "D4",
+   "taskId": "4.3",
+   "notes": "v1.0 domain: D4 Workflow Integration and Solution Design [source tag: v1.0 \"Workflow Integration and Solution Design\"]; mapped to D4 task 4.3 Repeatable Workflow Design (shared prompt fails for other users due to unstated context)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A process works well for one analyst and poorly for three others using the same prompt. What is the most likely cause?",
+   "options": [
+    {
+     "id": "A",
+     "en": "The prompt relies on context the first analyst supplies without noticing"
+    },
+    {
+     "id": "B",
+     "en": "The other three need a more capable model"
+    },
+    {
+     "id": "C",
+     "en": "The task is unsuitable for Claude"
+    },
+    {
+     "id": "D",
+     "en": "The other three are using shorter inputs"
+    }
+   ],
+   "correctOptionIds": [
+    "A"
+   ],
+   "explanation": "One person succeeding with the same prompt usually means they are contributing unstated context, such as knowing which file to attach or what good looks like. A model change does not supply missing context, the task is not unsuitable since it clearly works, and input length is a symptom rather than a cause."
+  },
+  {
+   "id": "ccao-f-ame-0019",
+   "domainId": "D4",
+   "taskId": "4.2",
+   "notes": "v1.0 domain: D4 Workflow Integration and Solution Design [source tag: v1.0 \"Workflow Integration and Solution Design\"]; mapped to D4 task 4.2 Delegation and Workflow Redesign (human approval for irreversible or externally consequential actions)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "When is it appropriate to keep a human approval step in an otherwise automated Claude workflow?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Always, since automation is inherently risky"
+    },
+    {
+     "id": "B",
+     "en": "When the action is hard to reverse or carries external consequences"
+    },
+    {
+     "id": "C",
+     "en": "Only while the workflow is new, then remove it"
+    },
+    {
+     "id": "D",
+     "en": "Never, because approval steps defeat the purpose of automation"
+    }
+   ],
+   "correctOptionIds": [
+    "B"
+   ],
+   "explanation": "Approval earns its cost where a mistake is expensive or hard to undo. Blanket approval and blanket removal both ignore the specific risk, and a time-based rule removes the check regardless of what the action does."
+  },
+  {
+   "id": "ccao-f-ame-0020",
+   "domainId": "D6",
+   "taskId": "6.2",
+   "notes": "v1.0 domain: D6 Governance, Risk, and Responsible Use [source tag: v1.0 \"Governance, Risk, and Responsible Use\"]; mapped to D6 task 6.2 Data Protection in Practice (anonymising customer data before using it in a prompt)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A colleague proposes pasting a customer list into a prompt to draft personalised outreach. What is the correct handling?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Proceed, since the prompt is not stored anywhere permanent"
+    },
+    {
+     "id": "B",
+     "en": "Ask Claude to keep the names confidential"
+    },
+    {
+     "id": "C",
+     "en": "Remove or replace identifying details before drafting, and reattach them afterwards"
+    },
+    {
+     "id": "D",
+     "en": "Proceed but delete the conversation afterwards"
+    }
+   ],
+   "correctOptionIds": [
+    "C"
+   ],
+   "explanation": "Working on anonymised data and reattaching identifiers afterwards achieves the task without exposing the personal data. Assumptions about storage are not a control, an instruction to the model is not a safeguard, and deleting afterwards does not undo the disclosure."
+  },
+  {
+   "id": "ccao-f-ame-0021",
+   "domainId": "D6",
+   "taskId": "6.3",
+   "notes": "v1.0 domain: D6 Governance, Risk, and Responsible Use [source tag: v1.0 \"Governance, Risk, and Responsible Use\"]; mapped to D6 task 6.3 Policy, Ethics, and Diligence (prompt instructions are not enforceable controls; governance outside the prompt)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "Which statement about instructing a model not to do something is accurate?",
+   "options": [
+    {
+     "id": "A",
+     "en": "An instruction in the prompt is an enforceable control"
+    },
+    {
+     "id": "B",
+     "en": "Instructions are enforceable if placed in a system prompt"
+    },
+    {
+     "id": "C",
+     "en": "Instructions are enforceable if repeated several times"
+    },
+    {
+     "id": "D",
+     "en": "An instruction shapes behavior but does not guarantee it, so controls belong outside the prompt"
+    }
+   ],
+   "correctOptionIds": [
+    "D"
+   ],
+   "explanation": "Prompt instructions influence behavior and are not guarantees, so anything that must hold is enforced in the surrounding system. Placement and repetition change the strength of the steer, not its nature, and treating it as enforcement is the error the question tests."
+  },
+  {
+   "id": "ccao-f-ame-0022",
+   "domainId": "D6",
+   "taskId": "6.3",
+   "notes": "v1.0 domain: D6 Governance, Risk, and Responsible Use [source tag: v1.0 \"Governance, Risk, and Responsible Use\"]; mapped to D6 task 6.3 Policy, Ethics, and Diligence (reviewer stays accountable for a filed regulated document)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A regulated report drafted with Claude is about to be filed. What is the reviewer accountable for?",
+   "options": [
+    {
+     "id": "A",
+     "en": "The accuracy and compliance of the filed document, regardless of how it was drafted"
+    },
+    {
+     "id": "B",
+     "en": "Confirming that Claude was used according to policy"
+    },
+    {
+     "id": "C",
+     "en": "Confirming the prompt included the relevant regulations"
+    },
+    {
+     "id": "D",
+     "en": "Recording which model version produced the draft"
+    }
+   ],
+   "correctOptionIds": [
+    "A"
+   ],
+   "explanation": "Accountability sits with the person who files, and the tool used does not transfer it. Policy compliance, prompt content, and version records are all reasonable practices that do not replace responsibility for the document."
+  },
+  {
+   "id": "ccao-f-ame-0023",
+   "domainId": "D6",
+   "taskId": "6.3",
+   "notes": "v1.0 domain: D6 Governance, Risk, and Responsible Use [source tag: v1.0 \"Governance, Risk, and Responsible Use\"]; mapped to D6 task 6.3 Policy, Ethics, and Diligence (when disclosure of AI assistance is warranted)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "When is disclosing that AI assisted a piece of work most clearly warranted?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Whenever any AI tool touched the work at any stage"
+    },
+    {
+     "id": "B",
+     "en": "When the audience's judgment of the work depends on how it was produced"
+    },
+    {
+     "id": "C",
+     "en": "Only when the output is published externally"
+    },
+    {
+     "id": "D",
+     "en": "Only when a written policy requires it"
+    }
+   ],
+   "correctOptionIds": [
+    "B"
+   ],
+   "explanation": "Disclosure matters where provenance would change how a reader weighs the work. A universal rule makes the signal meaningless, and confining it to external publication or written policy misses internal cases where it genuinely matters."
+  },
+  {
+   "id": "ccao-f-ame-0024",
+   "domainId": "D1",
+   "taskId": "1.3",
+   "notes": "v1.0 domain: D1 Prompting and Task Execution [source tag: v1.0 \"Prompting and Task Execution\"]; mapped to D1 task 1.3 Prompt Diagnosis and Iteration (fixing overlong output with a concrete length constraint)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A prompt produces output that is accurate but consistently too long. What is the most reliable fix?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Add “be concise” to the prompt"
+    },
+    {
+     "id": "B",
+     "en": "Ask for a summary of the output afterwards"
+    },
+    {
+     "id": "C",
+     "en": "State the limit in concrete terms, such as a word count or a number of bullet points"
+    },
+    {
+     "id": "D",
+     "en": "Use a smaller model"
+    }
+   ],
+   "correctOptionIds": [
+    "C"
+   ],
+   "explanation": "Concrete limits are checkable and reproducible in a way that adjectives are not. “Be concise” is interpreted differently each run, summarising afterwards adds a step and a second failure point, and a smaller model trades accuracy for brevity."
+  },
+  {
+   "id": "ccao-f-ame-0025",
+   "domainId": "D1",
+   "taskId": "1.1",
+   "notes": "v1.0 domain: D1 Prompting and Task Execution [source tag: v1.0 \"Prompting and Task Execution\"]; mapped to D1 task 1.1 Prompt Construction (specifying output format with a filled example)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "You need output in a specific structure every time so it can be pasted into a template. What is the most effective technique?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Describing the structure in prose at the end of the prompt"
+    },
+    {
+     "id": "B",
+     "en": "Asking for the output to be well organized"
+    },
+    {
+     "id": "C",
+     "en": "Requesting the output twice and taking the better one"
+    },
+    {
+     "id": "D",
+     "en": "Providing a filled example of the exact structure you want"
+    }
+   ],
+   "correctOptionIds": [
+    "D"
+   ],
+   "explanation": "An example specifies the target unambiguously and is the strongest available signal for format. Prose description leaves room for interpretation, a vague request leaves more, and generating twice does not define the target at all."
+  },
+  {
+   "id": "ccao-f-ame-0026",
+   "domainId": "D1",
+   "taskId": "1.2",
+   "notes": "v1.0 domain: D1 Prompting and Task Execution [source tag: v1.0 \"Prompting and Task Execution\"]; mapped to D1 task 1.2 Task Decomposition and Sequencing (splitting an overloaded prompt into checked stages)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A long prompt with many rules produces output that follows some rules and ignores others. What should you try first?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Separating the task into stages so each output is checked before the next"
+    },
+    {
+     "id": "B",
+     "en": "Repeating the ignored rules in capitals"
+    },
+    {
+     "id": "C",
+     "en": "Moving all the rules to the top of the prompt"
+    },
+    {
+     "id": "D",
+     "en": "Adding a rule that says all rules must be followed"
+    }
+   ],
+   "correctOptionIds": [
+    "A"
+   ],
+   "explanation": "Splitting the work reduces how much must hold at once and gives a checkpoint between stages. Emphasis, ordering, and a meta-rule all leave the same load in a single step."
+  },
+  {
+   "id": "ccao-f-ame-0027",
+   "domainId": "D1",
+   "taskId": "1.1",
+   "notes": "v1.0 domain: D1 Prompting and Task Execution [source tag: v1.0 \"Prompting and Task Execution\"]; mapped to D1 task 1.1 Prompt Construction (stating purpose and criteria in a review prompt)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "Which detail most improves a prompt asking Claude to review a document?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Stating that the review should be thorough"
+    },
+    {
+     "id": "B",
+     "en": "Stating what the review is for and what would count as a problem"
+    },
+    {
+     "id": "C",
+     "en": "Attaching several similar documents for comparison"
+    },
+    {
+     "id": "D",
+     "en": "Asking for the review as a numbered list"
+    }
+   ],
+   "correctOptionIds": [
+    "B"
+   ],
+   "explanation": "Purpose and criteria tell the model what to look for, which is what a review depends on. Thoroughness is unmeasurable, extra documents add noise without criteria, and formatting shapes presentation rather than substance."
+  },
+  {
+   "id": "ccao-f-ame-0028",
+   "domainId": "D3",
+   "taskId": "3.2",
+   "notes": "v1.0 domain: D3 Product and Model Selection [source tag: v1.0 \"Product and Model Selection\"]; mapped to D3 task 3.2 Model and Effort Selection (choosing a model by reliable long-document reasoning over cost or speed)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A task involves reading a 200-page report once and answering a single question. Which consideration should lead the choice?",
+   "options": [
+    {
+     "id": "A",
+     "en": "The cheapest model available, since the task runs once"
+    },
+    {
+     "id": "B",
+     "en": "Whether the model supports the fastest response time"
+    },
+    {
+     "id": "C",
+     "en": "Whether the model can hold and reason over the whole document reliably"
+    },
+    {
+     "id": "D",
+     "en": "Whether the task can be split across several small models"
+    }
+   ],
+   "correctOptionIds": [
+    "C"
+   ],
+   "explanation": "The binding constraint is reliable comprehension across a long document, which is what the choice must satisfy. Cost and speed matter only among models that can do the task, and splitting risks losing the cross-document reasoning the question needs."
+  },
+  {
+   "id": "ccao-f-ame-0029",
+   "domainId": "D3",
+   "taskId": "3.1",
+   "notes": "v1.0 domain: D3 Product and Model Selection [source tag: v1.0 \"Product and Model Selection\"]; mapped to D3 task 3.1 Capability Selection (Project for exploratory human work versus system integration); importer review: Mentions an API integration as the contrast; answerable by judgement without API knowledge, so kept.",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "When does working in a Claude project make more sense than an API integration?",
+   "options": [
+    {
+     "id": "A",
+     "en": "When the volume is high and predictable"
+    },
+    {
+     "id": "B",
+     "en": "When the output must be inserted into another system automatically"
+    },
+    {
+     "id": "C",
+     "en": "When the task must run on a schedule"
+    },
+    {
+     "id": "D",
+     "en": "When the work is exploratory and done by people rather than systems"
+    }
+   ],
+   "correctOptionIds": [
+    "D"
+   ],
+   "explanation": "Projects suit human, iterative work where the context is curated and reused by people. High volume, programmatic handoff, and scheduling all describe system integration, which is what the API is for."
+  },
+  {
+   "id": "ccao-f-ame-0030",
+   "domainId": "D3",
+   "taskId": "3.2",
+   "notes": "v1.0 domain: D3 Product and Model Selection [source tag: v1.0 \"Product and Model Selection\"]; mapped to D3 task 3.2 Model and Effort Selection (rule out prompt causes before upgrading model tier)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A team asks whether to move to a larger model because outputs are inconsistent. What should be established first?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Whether the inconsistency comes from the prompt and the inputs rather than the model"
+    },
+    {
+     "id": "B",
+     "en": "The cost difference between the two models"
+    },
+    {
+     "id": "C",
+     "en": "Whether the larger model is available in their region"
+    },
+    {
+     "id": "D",
+     "en": "How much faster the current model is"
+    }
+   ],
+   "correctOptionIds": [
+    "A"
+   ],
+   "explanation": "Inconsistency usually traces to an underspecified task or variable inputs, which a larger model does not fix. Cost, availability, and speed are inputs to a decision that has not yet been shown to be the right one."
+  },
+  {
+   "id": "ccao-f-ame-0031",
+   "domainId": "D5",
+   "taskId": "5.1",
+   "notes": "v1.0 domain: D5 Configuration and Knowledge Management [source tag: v1.0 \"Configuration and Knowledge Management\"]; mapped to D5 task 5.1 Project Configuration (what belongs in Project knowledge versus per-request prompts)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "What belongs in a project's knowledge rather than in individual prompts?",
+   "options": [
+    {
+     "id": "A",
+     "en": "The specific question being asked today"
+    },
+    {
+     "id": "B",
+     "en": "Material that every conversation in the project should be able to draw on"
+    },
+    {
+     "id": "C",
+     "en": "The preferred output length for one report"
+    },
+    {
+     "id": "D",
+     "en": "A one-off document being reviewed this week"
+    }
+   ],
+   "correctOptionIds": [
+    "B"
+   ],
+   "explanation": "Project knowledge holds what recurs, so each conversation starts from the same base. Today's question, a single formatting preference, and a one-off document all belong in the prompt that needs them."
+  },
+  {
+   "id": "ccao-f-ame-0032",
+   "domainId": "D5",
+   "taskId": "5.4",
+   "notes": "v1.0 domain: D5 Configuration and Knowledge Management [source tag: v1.0 \"Configuration and Knowledge Management\"]; mapped to D5 task 5.4 Configuration Lifecycle and Degradation (Project answers degrade from accumulated overlapping knowledge)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A project's answers have grown vaguer as more documents were added. What is the likely cause?",
+   "options": [
+    {
+     "id": "A",
+     "en": "The model version changed"
+    },
+    {
+     "id": "B",
+     "en": "The project has too few documents to ground answers"
+    },
+    {
+     "id": "C",
+     "en": "The knowledge now holds overlapping or outdated material competing with the right sources"
+    },
+    {
+     "id": "D",
+     "en": "The prompts have become too specific"
+    }
+   ],
+   "correctOptionIds": [
+    "C"
+   ],
+   "explanation": "Accumulated, unmaintained knowledge dilutes retrieval, and the symptom is exactly this drift toward vagueness. A version change is unrelated to what was added, and both too few documents and overly specific prompts contradict the described trend."
+  },
+  {
+   "id": "ccao-f-ame-0033",
+   "domainId": "D5",
+   "taskId": "5.2",
+   "notes": "v1.0 domain: D5 Configuration and Knowledge Management [source tag: v1.0 \"Configuration and Knowledge Management\"]; mapped to D5 task 5.2 Connector and Knowledge Management (Project knowledge must be deliberately maintained as sources change)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "How should project knowledge be treated as the underlying material changes?",
+   "options": [
+    {
+     "id": "A",
+     "en": "It updates automatically from the source systems"
+    },
+    {
+     "id": "B",
+     "en": "It only needs review when answers are visibly wrong"
+    },
+    {
+     "id": "C",
+     "en": "It should be rebuilt from scratch each quarter"
+    },
+    {
+     "id": "D",
+     "en": "It must be maintained deliberately, because it does not update itself"
+    }
+   ],
+   "correctOptionIds": [
+    "D"
+   ],
+   "explanation": "Project knowledge is a curated copy and stays as accurate as the person maintaining it. It does not sync, waiting for visible errors means acting after the damage, and periodic rebuilds are wasteful and still unscheduled against real change."
+  },
+  {
+   "id": "ccao-f-ame-0034",
+   "domainId": "D5",
+   "taskId": "5.4",
+   "notes": "v1.0 domain: D7 Troubleshooting and Optimization [source tag: v1.0 \"Troubleshooting and Optimization\"]; mapped to D5 task 5.4 Configuration Lifecycle and Degradation (degraded established workflow: identify which layer changed first)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A workflow that has run reliably for months begins returning off-target output. What is the first diagnostic step?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Establish what changed: the inputs, the configuration, or the knowledge"
+    },
+    {
+     "id": "B",
+     "en": "Rewrite the prompt from scratch"
+    },
+    {
+     "id": "C",
+     "en": "Switch to a different model"
+    },
+    {
+     "id": "D",
+     "en": "Increase the amount of context supplied"
+    }
+   ],
+   "correctOptionIds": [
+    "A"
+   ],
+   "explanation": "A working system that degrades points to a change, and identifying it is faster and safer than rebuilding. Rewriting, switching models, and adding context all alter the system before the cause is known."
+  },
+  {
+   "id": "ccao-f-ame-0035",
+   "domainId": "D4",
+   "taskId": "4.3",
+   "notes": "v1.0 domain: D7 Troubleshooting and Optimization [source tag: v1.0 \"Troubleshooting and Optimization\"]; mapped to D4 task 4.3 Repeatable Workflow Design (making a recurring process efficient by locating the real bottleneck)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "Output quality is acceptable but the process takes too long to be worth using. What should be examined first?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Whether a faster model would meet the quality bar"
+    },
+    {
+     "id": "B",
+     "en": "Whether the slow part is the model or the human steps around it"
+    },
+    {
+     "id": "C",
+     "en": "Whether the prompt can be shortened"
+    },
+    {
+     "id": "D",
+     "en": "Whether the task should be abandoned"
+    }
+   ],
+   "correctOptionIds": [
+    "B"
+   ],
+   "explanation": "Locating the actual delay comes before optimising anything, and in practice the surrounding steps often dominate. Changing the model or the prompt assumes the model is the bottleneck, and abandoning discards a process that already produces acceptable output."
+  },
+  {
+   "id": "ccao-f-ame-0037",
+   "domainId": "D1",
+   "taskId": "1.1",
+   "notes": "v1.0 domain: D1 Prompting and Task Execution [source tag: v1.0 \"Prompting and Task Execution\"]; mapped to D1 task 1.1 Prompt Construction (role, audience, structure and length constraints in a prompt); importer review: Source explanation appears truncated after the first distractor sentence; only the letter was removed.",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "You need a first draft of a stakeholder update from a long project log. Which prompt is most likely to produce a usable draft on the first attempt?",
+   "options": [
+    {
+     "id": "A",
+     "en": "\"Summarize this project log.\""
+    },
+    {
+     "id": "B",
+     "en": "\"Write something good about this project log for my boss.\""
+    },
+    {
+     "id": "C",
+     "en": "\"Summarize this project log. Be detailed and thorough and professional.\""
+    },
+    {
+     "id": "D",
+     "en": "\"You are writing a weekly update for non-technical executives. From the log, produce: status in one line, three progress items, two risks with owners, and next week's focus. Keep it under 200 words.\""
+    }
+   ],
+   "correctOptionIds": [
+    "D"
+   ],
+   "explanation": "Role, audience, explicit structure, and length constraints are what turn a vague request into a usable draft. Intensifiers like \"detailed and thorough\" add no structure"
+  },
+  {
+   "id": "ccao-f-ame-0039",
+   "domainId": "D5",
+   "taskId": "5.4",
+   "notes": "v1.0 domain: D5 Configuration and Knowledge Management [source tag: v1.0 \"Configuration and Knowledge Management\"]; mapped to D5 task 5.4 Configuration Lifecycle and Degradation (outdated answers traced to stale Project knowledge)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "Your team's Project answers questions from a product manual. Users report confident answers about a feature that was removed last quarter. What is the most likely cause?",
+   "options": [
+    {
+     "id": "A",
+     "en": "The model needs retraining"
+    },
+    {
+     "id": "B",
+     "en": "The Project's knowledge still contains the outdated manual"
+    },
+    {
+     "id": "C",
+     "en": "Users are asking the questions wrong"
+    },
+    {
+     "id": "D",
+     "en": "The context window is too small"
+    }
+   ],
+   "correctOptionIds": [
+    "B"
+   ],
+   "explanation": "Project knowledge is maintained by you; stale documents produce confidently outdated answers"
+  },
+  {
+   "id": "ccao-f-ame-0041",
+   "domainId": "D1",
+   "taskId": "1.3",
+   "notes": "v1.0 domain: D1 Prompting and Task Execution [source tag: v1.0 \"Prompting and Task Execution\"]; mapped to D1 task 1.3 Prompt Diagnosis and Iteration (repeated format miss fixed by stating the format explicitly)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "Claude produces a five-paragraph answer when you needed three bullet points, twice in a row. What is the most effective adjustment?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Ask again and hope for variation"
+    },
+    {
+     "id": "B",
+     "en": "Switch to a more capable model"
+    },
+    {
+     "id": "C",
+     "en": "Manually reformat each response"
+    },
+    {
+     "id": "D",
+     "en": "State the format explicitly, including the number of bullets and their maximum length"
+    }
+   ],
+   "correctOptionIds": [
+    "D"
+   ],
+   "explanation": "Format failures are fixed by stating the format, not by re-rolling or upgrading the model"
+  },
+  {
+   "id": "ccao-f-ame-0042",
+   "domainId": "D2",
+   "taskId": "2.2",
+   "notes": "v1.0 domain: D2 Output Evaluation and Validation [source tag: v1.0 \"Output Evaluation and Validation\"]; mapped to D2 task 2.2 Hallucination Detection and Verification (specific consequential numbers, dates, citations need verification)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "Which of these is the strongest signal that a Claude-generated claim needs verification before use?",
+   "options": [
+    {
+     "id": "A",
+     "en": "The claim is a specific number, date, or citation that would matter if wrong"
+    },
+    {
+     "id": "B",
+     "en": "The answer is long"
+    },
+    {
+     "id": "C",
+     "en": "The answer was produced quickly"
+    },
+    {
+     "id": "D",
+     "en": "The answer uses technical vocabulary"
+    }
+   ],
+   "correctOptionIds": [
+    "A"
+   ],
+   "explanation": "Specific, consequential details are the highest-risk surface for fabrication. Length, speed, and vocabulary carry no accuracy signal"
+  },
+  {
+   "id": "ccao-f-ame-0043",
+   "domainId": "D4",
+   "taskId": "4.4",
+   "notes": "v1.0 domain: D4 Workflow Integration and Solution Design [source tag: v1.0 \"Workflow Integration and Solution Design\"]; mapped to D4 task 4.4 Capability Communication (telling a manager realistically what Claude can and cannot do)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A manager wants to know whether Claude can \"replace our weekly reporting process.\" What is the most useful response?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Yes, automation is what AI is for"
+    },
+    {
+     "id": "B",
+     "en": "A breakdown of which reporting steps Claude can draft or summarize, which need human judgment or system access, and what the review step would be"
+    },
+    {
+     "id": "C",
+     "en": "No, reporting requires human oversight"
+    },
+    {
+     "id": "D",
+     "en": "A recommendation to hire a consultant"
+    }
+   ],
+   "correctOptionIds": [
+    "B"
+   ],
+   "explanation": "The valued skill is a realistic division of labor with a review step, not a yes or a no"
+  },
+  {
+   "id": "ccao-f-ame-0044",
+   "domainId": "D5",
+   "taskId": "5.3",
+   "notes": "v1.0 domain: D5 Configuration and Knowledge Management [source tag: v1.0 \"Configuration and Knowledge Management\"]; mapped to D5 task 5.3 Persistent-Instruction Design (shared conventions in Project instructions, specifics in the prompt)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "You are configuring a Project that several colleagues will use for consistent client communications. What belongs in the Project instructions rather than in each individual prompt?",
+   "options": [
+    {
+     "id": "A",
+     "en": "The specific client's name for today's message"
+    },
+    {
+     "id": "B",
+     "en": "Today's date"
+    },
+    {
+     "id": "C",
+     "en": "The house tone, required disclaimers, and the standard structure of a client message"
+    },
+    {
+     "id": "D",
+     "en": "The colleague's personal writing preferences"
+    }
+   ],
+   "correctOptionIds": [
+    "C"
+   ],
+   "explanation": "Durable, shared conventions belong in instructions; per-message specifics belong in the prompt"
+  },
+  {
+   "id": "ccao-f-ame-0045",
+   "domainId": "D2",
+   "taskId": "2.1",
+   "notes": "v1.0 domain: D2 Output Evaluation and Validation [source tag: v1.0 \"Output Evaluation and Validation\"]; mapped to D2 task 2.1 Output Evaluation and Fitness for Purpose (omission is a completeness failure found only via the source)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A summary Claude produced omits a material caveat that appears in the source document. What does this failure mode illustrate?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Hallucination through fabricated detail"
+    },
+    {
+     "id": "B",
+     "en": "A context window limit"
+    },
+    {
+     "id": "C",
+     "en": "A prompt injection attack"
+    },
+    {
+     "id": "D",
+     "en": "Omission, which requires reading the source rather than only reviewing the output"
+    }
+   ],
+   "correctOptionIds": [
+    "D"
+   ],
+   "explanation": "Omission is as damaging as fabrication and is only visible if you read the source, not just the output"
+  },
+  {
+   "id": "ccao-f-ame-0046",
+   "domainId": "D5",
+   "taskId": "5.4",
+   "notes": "v1.0 domain: D7 Troubleshooting and Optimization [source tag: v1.0 \"Troubleshooting and Optimization\"]; mapped to D5 task 5.4 Configuration Lifecycle and Degradation (regression after adding documents; investigate the knowledge layer)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "Your prompt worked well last month and now returns weaker results after your team added twelve documents to the Project's knowledge. What is the first thing to investigate?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Whether the new documents are diluting or contradicting the sources the answers should use"
+    },
+    {
+     "id": "B",
+     "en": "Whether the model changed"
+    },
+    {
+     "id": "C",
+     "en": "Whether colleagues are using different browsers"
+    },
+    {
+     "id": "D",
+     "en": "Whether the prompt should be longer"
+    }
+   ],
+   "correctOptionIds": [
+    "A"
+   ],
+   "explanation": "Diagnose the change that coincided with the regression before rewriting anything"
+  },
+  {
+   "id": "ccao-f-ame-0047",
+   "domainId": "D3",
+   "taskId": "3.1",
+   "notes": "v1.0 domain: D4 Workflow Integration and Solution Design [source tag: v1.0 \"Workflow Integration and Solution Design\"]; mapped to D3 task 3.1 Capability Selection (choosing a Project over one-off chat for recurring structured work)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "For which task is a Project with persistent instructions and knowledge clearly better than a one-off chat?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Asking for a synonym"
+    },
+    {
+     "id": "B",
+     "en": "A monthly report that follows the same structure and draws on the same reference documents"
+    },
+    {
+     "id": "C",
+     "en": "Checking a single fact"
+    },
+    {
+     "id": "D",
+     "en": "Rewriting one email"
+    }
+   ],
+   "correctOptionIds": [
+    "B"
+   ],
+   "explanation": "Repeated work with stable context and structure is exactly what Projects are for"
+  },
+  {
+   "id": "ccao-f-ame-0048",
+   "domainId": "D2",
+   "taskId": "2.3",
+   "notes": "v1.0 domain: D2 Output Evaluation and Validation [source tag: v1.0 \"Output Evaluation and Validation\"]; mapped to D2 task 2.3 Review Depth and Escalation (customer-facing output needs verification and second-person review)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "Which practice best reduces the risk of sharing an inaccurate Claude output with a customer?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Reading the output for tone before sending"
+    },
+    {
+     "id": "B",
+     "en": "Sending it with a note that AI assisted"
+    },
+    {
+     "id": "C",
+     "en": "Verifying the claims that would cause harm if wrong, then having a second person review customer-facing material"
+    },
+    {
+     "id": "D",
+     "en": "Using the largest available model"
+    }
+   ],
+   "correctOptionIds": [
+    "C"
+   ],
+   "explanation": "Verification of consequential claims plus human review for customer-facing material. Model size is not a control"
+  },
+  {
+   "id": "ccao-f-ame-0049",
+   "domainId": "D4",
+   "taskId": "4.2",
+   "notes": "v1.0 domain: D4 Workflow Integration and Solution Design [source tag: v1.0 \"Workflow Integration and Solution Design\"]; mapped to D4 task 4.2 Delegation and Workflow Redesign (prompting Claude to redesign a process, not just speed it)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "You want Claude to help redesign a slow approval process rather than just speed up its current steps. Which prompt direction fits that goal?",
+   "options": [
+    {
+     "id": "A",
+     "en": "\"Make our approval process faster.\""
+    },
+    {
+     "id": "B",
+     "en": "\"Automate our approvals.\""
+    },
+    {
+     "id": "C",
+     "en": "\"What do other companies do for approvals?\""
+    },
+    {
+     "id": "D",
+     "en": "\"Here are the current approval steps and where delays occur. Propose two redesigns: one that keeps the current structure and one that reorders or removes steps, with the tradeoffs of each.\""
+    }
+   ],
+   "correctOptionIds": [
+    "D"
+   ],
+   "explanation": "Process redesign requires giving Claude the current steps, the pain points, and asking for alternatives with tradeoffs"
+  },
+  {
+   "id": "ccao-f-ame-0050",
+   "domainId": "D6",
+   "taskId": "6.3",
+   "notes": "v1.0 domain: D6 Governance, Risk, and Responsible Use [source tag: v1.0 \"Governance, Risk, and Responsible Use\"]; mapped to D6 task 6.3 Policy, Ethics, and Diligence (recognising a system integration request is outside your scope); importer review: Explanation references other certification tracks (Developer/Architect); fine as a scope boundary, but D6 mapping is a judgement call (could be 4.4).",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "Which situation most clearly calls for escalating to a technical colleague rather than solving it yourself?",
+   "options": [
+    {
+     "id": "A",
+     "en": "A request to connect Claude directly to the company's internal order database through an integration"
+    },
+    {
+     "id": "B",
+     "en": "A prompt that needs better structure"
+    },
+    {
+     "id": "C",
+     "en": "An output with the wrong tone"
+    },
+    {
+     "id": "D",
+     "en": "A Project that needs its knowledge updated"
+    }
+   ],
+   "correctOptionIds": [
+    "A"
+   ],
+   "explanation": "System integrations belong to the Developer and Architect scope; recognizing that boundary is an Associate competency"
+  },
+  {
+   "id": "ccao-f-ame-0051",
+   "domainId": "D2",
+   "taskId": "2.2",
+   "notes": "v1.0 domain: D2 Output Evaluation and Validation [source tag: v1.0 \"Output Evaluation and Validation\"]; mapped to D2 task 2.2 Hallucination Detection and Verification (agreement with expectation is not evidence of accuracy)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "Claude returns a policy answer that matches your expectation exactly, with no citation. What does the match tell you?",
+   "options": [
+    {
+     "id": "A",
+     "en": "The answer is confirmed, since it agrees with your understanding"
+    },
+    {
+     "id": "B",
+     "en": "The answer is probably correct but should be reworded"
+    },
+    {
+     "id": "C",
+     "en": "Nothing about accuracy, because agreement with an expectation is not evidence"
+    },
+    {
+     "id": "D",
+     "en": "The model has read the policy document"
+    }
+   ],
+   "correctOptionIds": [
+    "C"
+   ],
+   "explanation": "Agreement with what you already believed is the easiest error to miss, since nothing prompts a check. Neither confirmation, rewording, nor an assumption about retrieval establishes that the claim is true"
+  },
+  {
+   "id": "ccao-f-ame-0052",
+   "domainId": "D2",
+   "taskId": "2.2",
+   "notes": "v1.0 domain: D2 Output Evaluation and Validation [source tag: v1.0 \"Output Evaluation and Validation\"]; mapped to D2 task 2.2 Hallucination Detection and Verification (self-check is not independent confirmation)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A colleague asks Claude to check its own earlier answer, and it confirms the answer. How much weight does the confirmation carry?",
+   "options": [
+    {
+     "id": "A",
+     "en": "None on its own, because the check is not independent of the thing being checked"
+    },
+    {
+     "id": "B",
+     "en": "Substantial, because the model reviewed its own reasoning"
+    },
+    {
+     "id": "C",
+     "en": "Substantial if the confirmation is detailed"
+    },
+    {
+     "id": "D",
+     "en": "It depends on the model used"
+    }
+   ],
+   "correctOptionIds": [
+    "A"
+   ],
+   "explanation": "Self-review is not an independent source and cannot establish correctness. Detail and model choice do not make a self-check independent"
+  },
+  {
+   "id": "ccao-f-ame-0053",
+   "domainId": "D2",
+   "taskId": "2.2",
+   "notes": "v1.0 domain: D2 Output Evaluation and Validation [source tag: v1.0 \"Output Evaluation and Validation\"]; mapped to D2 task 2.2 Hallucination Detection and Verification (unverifiable figure removed and labelled before circulation)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A report drafted with Claude contains one figure you cannot verify from any available source. What is the appropriate handling before circulation?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Circulate it with a general disclaimer about AI assistance"
+    },
+    {
+     "id": "B",
+     "en": "Keep the figure and mark it as an estimate"
+    },
+    {
+     "id": "C",
+     "en": "Ask Claude to provide a source and keep whatever it returns"
+    },
+    {
+     "id": "D",
+     "en": "Remove the figure and note that it could not be verified"
+    }
+   ],
+   "correctOptionIds": [
+    "D"
+   ],
+   "explanation": "An unverifiable claim should not be presented as fact, and a labeled gap is honest. A blanket disclaimer does not address the specific figure, an unfounded estimate misrepresents it, and a citation produced on demand needs the same verification"
+  },
+  {
+   "id": "ccao-f-ame-0054",
+   "domainId": "D4",
+   "taskId": "4.2",
+   "notes": "v1.0 domain: D4 Workflow Integration and Solution Design [source tag: v1.0 \"Workflow Integration and Solution Design\"]; mapped to D4 task 4.2 Delegation and Workflow Redesign (delegating bounded drafting while accountable decisions stay human)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "Which of these is the strongest candidate to hand to Claude in a monthly close process?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Approving the final journal entries"
+    },
+    {
+     "id": "B",
+     "en": "Drafting the variance commentary from figures that are already agreed"
+    },
+    {
+     "id": "C",
+     "en": "Deciding which variances require investigation"
+    },
+    {
+     "id": "D",
+     "en": "Signing off the reconciliation"
+    }
+   ],
+   "correctOptionIds": [
+    "B"
+   ],
+   "explanation": "Drafting from agreed inputs is bounded and checkable. Approval, sign-off, and the decision about what to investigate all carry accountability"
+  },
+  {
+   "id": "ccao-f-ame-0055",
+   "domainId": "D4",
+   "taskId": "4.2",
+   "notes": "v1.0 domain: D4 Workflow Integration and Solution Design [source tag: v1.0 \"Workflow Integration and Solution Design\"]; mapped to D4 task 4.2 Delegation and Workflow Redesign (redesigning workflow so output fits where work happens)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A workflow produces good output but nobody uses it. What should be examined first?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Whether the model should be upgraded"
+    },
+    {
+     "id": "B",
+     "en": "Whether the output arrives where the work actually happens, in a form people can act on"
+    },
+    {
+     "id": "C",
+     "en": "Whether the prompt is long enough"
+    },
+    {
+     "id": "D",
+     "en": "Whether more people need training"
+    }
+   ],
+   "correctOptionIds": [
+    "B"
+   ],
+   "explanation": "Adoption usually fails on fit with the existing process rather than on output quality. Model and prompt length address quality that is already acceptable, and training treats a symptom"
+  },
+  {
+   "id": "ccao-f-ame-0056",
+   "domainId": "D6",
+   "taskId": "6.2",
+   "notes": "v1.0 domain: D6 Governance, Risk, and Responsible Use [source tag: v1.0 \"Governance, Risk, and Responsible Use\"]; mapped to D6 task 6.2 Data Protection in Practice (anonymised free text can still identify people)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A team wants to paste anonymised customer feedback into Claude for theme analysis. What remains a risk after names are removed?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Nothing, since anonymisation removes the risk entirely"
+    },
+    {
+     "id": "B",
+     "en": "The model may store the text permanently"
+    },
+    {
+     "id": "C",
+     "en": "Theme analysis is unreliable on anonymised data"
+    },
+    {
+     "id": "D",
+     "en": "Free text can still identify people through specific details, so review before sending is still needed"
+    }
+   ],
+   "correctOptionIds": [
+    "D"
+   ],
+   "explanation": "Removing names does not remove identifying detail from free text, which is why a review step remains. Treating anonymisation as complete is the error tested, and neither storage assumptions nor reliability is the governance issue here"
+  },
+  {
+   "id": "ccao-f-ame-0057",
+   "domainId": "D6",
+   "taskId": "6.3",
+   "notes": "v1.0 domain: D6 Governance, Risk, and Responsible Use [source tag: v1.0 \"Governance, Risk, and Responsible Use\"]; mapped to D6 task 6.3 Policy, Ethics, and Diligence (accountable owner decides if output is fit to send)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "Who should decide whether a Claude-assisted output is fit to send to a customer?",
+   "options": [
+    {
+     "id": "A",
+     "en": "The person accountable for the customer relationship"
+    },
+    {
+     "id": "B",
+     "en": "Whoever wrote the prompt"
+    },
+    {
+     "id": "C",
+     "en": "The model, if asked to assess its own output"
+    },
+    {
+     "id": "D",
+     "en": "Nobody, if the workflow was approved in advance"
+    }
+   ],
+   "correctOptionIds": [
+    "A"
+   ],
+   "explanation": "Accountability for the outgoing communication decides the question. Prompt authorship is incidental, self-assessment is not independent, and prior approval of a workflow does not review this instance"
+  },
+  {
+   "id": "ccao-f-ame-0058",
+   "domainId": "D1",
+   "taskId": "1.3",
+   "notes": "v1.0 domain: D1 Prompting and Task Execution [source tag: v1.0 \"Prompting and Task Execution\"]; mapped to D1 task 1.3 Prompt Diagnosis and Iteration (attributing quality drop to dilution in much longer input)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A prompt works well until the input document is much longer than usual, when quality drops. What is the most likely explanation?",
+   "options": [
+    {
+     "id": "A",
+     "en": "The model became less capable"
+    },
+    {
+     "id": "B",
+     "en": "The prompt is too short"
+    },
+    {
+     "id": "C",
+     "en": "The relevant material is now competing with far more surrounding text"
+    },
+    {
+     "id": "D",
+     "en": "Longer documents always produce worse output"
+    }
+   ],
+   "correctOptionIds": [
+    "C"
+   ],
+   "explanation": "Dilution across a much longer input is the usual cause of this pattern. The model has not changed, prompt length is not the variable that changed, and length alone is not determinative"
+  },
+  {
+   "id": "ccao-f-ame-0059",
+   "domainId": "D4",
+   "taskId": "4.3",
+   "notes": "v1.0 domain: D1 Prompting and Task Execution [source tag: v1.0 \"Prompting and Task Execution\"]; mapped to D4 task 4.3 Repeatable Workflow Design (fixed prompt and output structure for consistency across many runs)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "You want the same analysis applied to fifty documents with consistent output. What matters most?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Using the largest model available"
+    },
+    {
+     "id": "B",
+     "en": "Processing the documents in one conversation"
+    },
+    {
+     "id": "C",
+     "en": "Reviewing only a sample of the outputs"
+    },
+    {
+     "id": "D",
+     "en": "Fixing the prompt and the required output structure, and applying both unchanged to every document"
+    }
+   ],
+   "correctOptionIds": [
+    "D"
+   ],
+   "explanation": "Consistency across a set comes from holding the instruction and the output shape constant. Model size does not create consistency, one long conversation invites drift, and sampling is a review policy rather than a design"
+  },
+  {
+   "id": "ccao-f-ame-0060",
+   "domainId": "D3",
+   "taskId": "3.2",
+   "notes": "v1.0 domain: D3 Product and Model Selection [source tag: v1.0 \"Product and Model Selection\"]; mapped to D3 task 3.2 Model and Effort Selection (smallest sufficient tier for simple, latency-bound work)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A task must return an answer within a second for an interactive interface, and the work is simple classification. What follows?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Use the most capable model to be safe"
+    },
+    {
+     "id": "B",
+     "en": "Batch the requests"
+    },
+    {
+     "id": "C",
+     "en": "Use the smallest model that meets the accuracy requirement, since latency is the binding constraint"
+    },
+    {
+     "id": "D",
+     "en": "Increase the context supplied"
+    }
+   ],
+   "correctOptionIds": [
+    "C"
+   ],
+   "explanation": "With a hard latency requirement and a simple task, the smallest sufficient model is the fit. The most capable model spends latency for accuracy that is not needed, batching breaks interactivity, and more context adds cost and time"
+  },
+  {
+   "id": "ccao-f-ame-0061",
+   "domainId": "D3",
+   "taskId": "3.2",
+   "notes": "v1.0 domain: D3 Product and Model Selection [source tag: v1.0 \"Product and Model Selection\"]; mapped to D3 task 3.2 Model and Effort Selection (benchmarks don't replace evaluating models on your own task)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "What is the correct reading of a model's published benchmark score when choosing for a specific business task?",
+   "options": [
+    {
+     "id": "A",
+     "en": "It predicts performance on your task"
+    },
+    {
+     "id": "B",
+     "en": "It is a general signal that does not substitute for evaluating on your own task"
+    },
+    {
+     "id": "C",
+     "en": "It is irrelevant"
+    },
+    {
+     "id": "D",
+     "en": "It determines the price you should expect to pay"
+    }
+   ],
+   "correctOptionIds": [
+    "B"
+   ],
+   "explanation": "Benchmarks indicate general capability and cannot stand in for measurement on the actual task. Treating them as predictive or irrelevant are both wrong, and they do not set price"
+  },
+  {
+   "id": "ccao-f-ame-0062",
+   "domainId": "D5",
+   "taskId": "5.2",
+   "notes": "v1.0 domain: D5 Configuration and Knowledge Management [source tag: v1.0 \"Configuration and Knowledge Management\"]; mapped to D5 task 5.2 Connector and Knowledge Management (duplicated knowledge copies drift and diverge)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "Two teams keep separate copies of the same reference documents in their own projects. What is the main risk?",
+   "options": [
+    {
+     "id": "A",
+     "en": "The copies drift apart, and the two teams begin answering the same question differently"
+    },
+    {
+     "id": "B",
+     "en": "Higher storage cost"
+    },
+    {
+     "id": "C",
+     "en": "Slower responses"
+    },
+    {
+     "id": "D",
+     "en": "The model becomes confused between projects"
+    }
+   ],
+   "correctOptionIds": [
+    "A"
+   ],
+   "explanation": "Duplicated knowledge diverges as each copy is maintained separately, producing inconsistent answers. Storage and speed are minor, and projects do not leak into one another"
+  },
+  {
+   "id": "ccao-f-ame-0063",
+   "domainId": "D5",
+   "taskId": "5.1",
+   "notes": "v1.0 domain: D5 Configuration and Knowledge Management [source tag: v1.0 \"Configuration and Knowledge Management\"]; mapped to D5 task 5.1 Project Configuration (configuring a Project with only what each run needs)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "What is the right first step when setting up a project for a recurring task?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Decide what the task needs to know every time, and add only that"
+    },
+    {
+     "id": "B",
+     "en": "Upload every document the team owns"
+    },
+    {
+     "id": "C",
+     "en": "Write the longest possible instruction"
+    },
+    {
+     "id": "D",
+     "en": "Add documents as questions come up, without review"
+    }
+   ],
+   "correctOptionIds": [
+    "A"
+   ],
+   "explanation": "A deliberate, minimal base keeps retrieval sharp and is maintainable. Uploading everything and accumulating without review both dilute, and instruction length is not the question"
+  },
+  {
+   "id": "ccao-f-ame-0064",
+   "domainId": "D5",
+   "taskId": "5.4",
+   "notes": "v1.0 domain: D7 Troubleshooting and Optimization [source tag: v1.0 \"Troubleshooting and Optimization\"]; mapped to D5 task 5.4 Configuration Lifecycle and Degradation (reproducing a reported failure by gathering prompt, inputs, configuration)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A user reports that Claude gave a wrong answer, but you cannot reproduce it. What is the most useful next step?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Assume the user made an error"
+    },
+    {
+     "id": "B",
+     "en": "Obtain the exact prompt, inputs, and configuration they used"
+    },
+    {
+     "id": "C",
+     "en": "Increase the model size for everyone"
+    },
+    {
+     "id": "D",
+     "en": "Add a warning to the interface"
+    }
+   ],
+   "correctOptionIds": [
+    "B"
+   ],
+   "explanation": "Reproduction depends on the exact conditions, and gathering them is the only way to diagnose. Dismissing the report discards the signal, and a model change or a warning acts before the cause is known"
+  },
+  {
+   "id": "ccao-f-ame-0065",
+   "domainId": "D1",
+   "taskId": "1.3",
+   "notes": "v1.0 domain: D7 Troubleshooting and Optimization [source tag: v1.0 \"Troubleshooting and Optimization\"]; mapped to D1 task 1.3 Prompt Diagnosis and Iteration (tolerating run-to-run variation with tighter task constraints)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "Output quality varies between runs of an identical prompt on identical input. What does this indicate?",
+   "options": [
+    {
+     "id": "A",
+     "en": "The system is broken"
+    },
+    {
+     "id": "B",
+     "en": "The temperature must be zero for all tasks"
+    },
+    {
+     "id": "C",
+     "en": "Some variation is expected, and the task needs constraints tight enough that the variation does not matter"
+    },
+    {
+     "id": "D",
+     "en": "The input must be shortened"
+    }
+   ],
+   "correctOptionIds": [
+    "C"
+   ],
+   "explanation": "Generation is not deterministic, so the design must tolerate variation within acceptable bounds. Treating it as breakage misreads normal behavior, a universal temperature rule is too blunt, and input length is unrelated"
+  },
+  {
+   "id": "ccao-f-ame-0066",
+   "domainId": "D2",
+   "taskId": "2.2",
+   "notes": "v1.0 domain: D2 Output Evaluation and Validation [source tag: v1.0 \"Output Evaluation and Validation\"]; mapped to D2 task 2.2 Hallucination Detection and Verification (one verified claim does not verify the others)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A summary cites a statistic that turns out to be correct. Does that validate the rest of the summary?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Yes, one verified claim indicates the whole is reliable"
+    },
+    {
+     "id": "B",
+     "en": "Yes, if the statistic was the hardest claim"
+    },
+    {
+     "id": "C",
+     "en": "No, each material claim needs its own check"
+    },
+    {
+     "id": "D",
+     "en": "Only if the source was named"
+    }
+   ],
+   "correctOptionIds": [
+    "C"
+   ],
+   "explanation": "Verification does not generalise from one claim to the others. Treating it as a proxy for the whole is the error tested, and naming a source does not verify the remaining claims"
+  },
+  {
+   "id": "ccao-f-ame-0067",
+   "domainId": "D6",
+   "taskId": "6.1",
+   "notes": "v1.0 domain: D2 Output Evaluation and Validation [source tag: v1.0 \"Output Evaluation and Validation\"]; mapped to D6 task 6.1 Use-Case Appropriateness (reading a refusal as a policy or capability limit); importer review: Source tags Output Evaluation; mapped to 6.1 because the item is about reading a refusal as a policy/limit signal.",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "Claude declines to answer part of a request and explains why. How should this be read?",
+   "options": [
+    {
+     "id": "A",
+     "en": "As information about a limit or a policy that is worth understanding before proceeding"
+    },
+    {
+     "id": "B",
+     "en": "As a failure that should be worked around"
+    },
+    {
+     "id": "C",
+     "en": "As a sign the prompt was too long"
+    },
+    {
+     "id": "D",
+     "en": "As a reason to switch models"
+    }
+   ],
+   "correctOptionIds": [
+    "A"
+   ],
+   "explanation": "A refusal with a reason is a signal about the task, not an obstacle to route around. Working around it ignores the reason, and neither prompt length nor model choice is indicated"
+  },
+  {
+   "id": "ccao-f-ame-0068",
+   "domainId": "D2",
+   "taskId": "2.2",
+   "notes": "v1.0 domain: D2 Output Evaluation and Validation [source tag: v1.0 \"Output Evaluation and Validation\"]; mapped to D2 task 2.2 Hallucination Detection and Verification (retrieve and read supporting passages to verify a conclusion)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "You need to know whether a long report supports a specific conclusion. What is the most reliable approach?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Ask for a summary and read that"
+    },
+    {
+     "id": "B",
+     "en": "Ask whether the report supports the conclusion"
+    },
+    {
+     "id": "C",
+     "en": "Ask for a confidence score"
+    },
+    {
+     "id": "D",
+     "en": "Ask for the passages that bear on the conclusion, then read those passages yourself"
+    }
+   ],
+   "correctOptionIds": [
+    "D"
+   ],
+   "explanation": "Retrieving the evidence and reading it keeps the judgment with you. A summary and a direct verdict hand the judgment to the model, and a confidence score is not evidence"
+  },
+  {
+   "id": "ccao-f-ame-0069",
+   "domainId": "D4",
+   "taskId": "4.2",
+   "notes": "v1.0 domain: D4 Workflow Integration and Solution Design [source tag: v1.0 \"Workflow Integration and Solution Design\"]; mapped to D4 task 4.2 Delegation and Workflow Redesign (question whether a process is needed before automating it)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A manual process takes four hours and produces a document nobody reads. What should happen before automating it?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Automate it, since four hours is significant"
+    },
+    {
+     "id": "B",
+     "en": "Establish whether the document is needed at all"
+    },
+    {
+     "id": "C",
+     "en": "Automate it and measure adoption afterwards"
+    },
+    {
+     "id": "D",
+     "en": "Split it across more people"
+    }
+   ],
+   "correctOptionIds": [
+    "B"
+   ],
+   "explanation": "Automating unnecessary work makes waste faster. Proceeding regardless skips the question, and redistributing it does not address whether it is needed"
+  },
+  {
+   "id": "ccao-f-ame-0070",
+   "domainId": "D4",
+   "taskId": "4.2",
+   "notes": "v1.0 domain: D4 Workflow Integration and Solution Design [source tag: v1.0 \"Workflow Integration and Solution Design\"]; mapped to D4 task 4.2 Delegation and Workflow Redesign (introduce Claude with a bounded, checkable step first)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "Which sequencing is correct when introducing Claude to a recurring team process?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Automate the whole process, then refine"
+    },
+    {
+     "id": "B",
+     "en": "Start with the step that is bounded and checkable, prove it, then extend"
+    },
+    {
+     "id": "C",
+     "en": "Start with the hardest step, since it has most value"
+    },
+    {
+     "id": "D",
+     "en": "Let each person adopt it however they prefer"
+    }
+   ],
+   "correctOptionIds": [
+    "B"
+   ],
+   "explanation": "A bounded first step produces evidence and trust cheaply. Full automation first risks everything at once, the hardest step is the least likely to succeed early, and uncoordinated adoption produces drift"
+  },
+  {
+   "id": "ccao-f-ame-0071",
+   "domainId": "D6",
+   "taskId": "6.2",
+   "notes": "v1.0 domain: D6 Governance, Risk, and Responsible Use [source tag: v1.0 \"Governance, Risk, and Responsible Use\"]; mapped to D6 task 6.2 Data Protection in Practice (data policy applies to submitting customer email content)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A policy forbids sending customer data to external services. A colleague asks Claude to summarise a customer email. What applies?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Nothing, because summarising is not sending"
+    },
+    {
+     "id": "B",
+     "en": "The policy only if the customer is named"
+    },
+    {
+     "id": "C",
+     "en": "Nothing, because the output stays internal"
+    },
+    {
+     "id": "D",
+     "en": "The policy, since the email is customer data"
+    }
+   ],
+   "correctOptionIds": [
+    "D"
+   ],
+   "explanation": "Submitting the content is the act the policy governs. Framing it as summarising or by where the output goes misreads the policy, and it is not limited to named individuals"
+  },
+  {
+   "id": "ccao-f-ame-0072",
+   "domainId": "D6",
+   "taskId": "6.3",
+   "notes": "v1.0 domain: D6 Governance, Risk, and Responsible Use [source tag: v1.0 \"Governance, Risk, and Responsible Use\"]; mapped to D6 task 6.3 Policy, Ethics, and Diligence (refusing to misrepresent AI output as human-written)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "What is the correct response to a request that a model output be presented as human-written to a customer?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Decline to misrepresent it, and raise the disclosure question with whoever owns the relationship"
+    },
+    {
+     "id": "B",
+     "en": "Comply, since the customer cares about quality not provenance"
+    },
+    {
+     "id": "C",
+     "en": "Comply if the output was heavily edited"
+    },
+    {
+     "id": "D",
+     "en": "Comply and record the decision internally"
+    }
+   ],
+   "correctOptionIds": [
+    "A"
+   ],
+   "explanation": "Actively misrepresenting provenance is the issue, and it belongs to the person accountable for the relationship. Editing and internal records do not make the representation true, and quality is not the point"
+  },
+  {
+   "id": "ccao-f-ame-0073",
+   "domainId": "D1",
+   "taskId": "1.3",
+   "notes": "v1.0 domain: D1 Prompting and Task Execution [source tag: v1.0 \"Prompting and Task Execution\"]; mapped to D1 task 1.3 Prompt Diagnosis and Iteration (missing recommendation traced to unstated output requirement)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A prompt asks for a recommendation and gets a balanced discussion instead. What is the most likely cause?",
+   "options": [
+    {
+     "id": "A",
+     "en": "The model is incapable of recommending"
+    },
+    {
+     "id": "B",
+     "en": "The temperature is too high"
+    },
+    {
+     "id": "C",
+     "en": "The prompt did not state that a single recommendation with a reason was required"
+    },
+    {
+     "id": "D",
+     "en": "The input was too short"
+    }
+   ],
+   "correctOptionIds": [
+    "C"
+   ],
+   "explanation": "Output shape follows the instruction, and no decision was requested. Incapability is not the issue, and neither temperature nor input length determines whether a recommendation is given"
+  },
+  {
+   "id": "ccao-f-ame-0074",
+   "domainId": "D1",
+   "taskId": "1.1",
+   "notes": "v1.0 domain: D1 Prompting and Task Execution [source tag: v1.0 \"Prompting and Task Execution\"]; mapped to D1 task 1.1 Prompt Construction (naming the audience and their prior knowledge)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "What is the most effective way to get output pitched at the right level for a specific audience?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Ask for it to be clear"
+    },
+    {
+     "id": "B",
+     "en": "Ask for a shorter response"
+    },
+    {
+     "id": "C",
+     "en": "Ask for simpler words"
+    },
+    {
+     "id": "D",
+     "en": "Name the audience and what they already know"
+    }
+   ],
+   "correctOptionIds": [
+    "D"
+   ],
+   "explanation": "Naming the reader and their prior knowledge is what calibrates level. Clarity, length, and vocabulary are consequences rather than the instruction"
+  },
+  {
+   "id": "ccao-f-ame-0075",
+   "domainId": "D3",
+   "taskId": "3.2",
+   "notes": "v1.0 domain: D3 Product and Model Selection [source tag: v1.0 \"Product and Model Selection\"]; mapped to D3 task 3.2 Model and Effort Selection (matching model tier to task complexity and cost)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A colleague uses the largest model for every task including formatting. What should you point out?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Nothing, capability is never wasted"
+    },
+    {
+     "id": "B",
+     "en": "That the largest model is less accurate on simple tasks"
+    },
+    {
+     "id": "C",
+     "en": "That matching the model to the work saves cost without losing anything on simple tasks"
+    },
+    {
+     "id": "D",
+     "en": "That formatting should be done manually"
+    }
+   ],
+   "correctOptionIds": [
+    "C"
+   ],
+   "explanation": "Fit-to-task is the principle, and simple work does not benefit from extra capability. Capability is not free, larger models are not less accurate on simple tasks, and manual work is not the alternative"
+  },
+  {
+   "id": "ccao-f-ame-0076",
+   "domainId": "D3",
+   "taskId": "3.1",
+   "notes": "v1.0 domain: D3 Product and Model Selection [source tag: v1.0 \"Product and Model Selection\"]; mapped to D3 task 3.1 Capability Selection (interface/capability choice matters more than model when context is bottleneck)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "When does the choice of interface matter more than the choice of model?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Never, the model determines the outcome"
+    },
+    {
+     "id": "B",
+     "en": "When the obstacle is how people supply context and act on output, not the quality of the answer"
+    },
+    {
+     "id": "C",
+     "en": "Only for very large teams"
+    },
+    {
+     "id": "D",
+     "en": "Only when cost is constrained"
+    }
+   ],
+   "correctOptionIds": [
+    "B"
+   ],
+   "explanation": "Where adoption or context-supply is the bottleneck, interface dominates. Treating the model as decisive misses that, and neither team size nor cost defines the case"
+  },
+  {
+   "id": "ccao-f-ame-0077",
+   "domainId": "D5",
+   "taskId": "5.2",
+   "notes": "v1.0 domain: D5 Configuration and Knowledge Management [source tag: v1.0 \"Configuration and Knowledge Management\"]; mapped to D5 task 5.2 Connector and Knowledge Management (removing superseded versions when updating Project knowledge)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "What is the risk of adding a document to project knowledge without removing the version it replaces?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Both versions can be drawn on, producing answers that mix current and superseded material"
+    },
+    {
+     "id": "B",
+     "en": "Storage cost"
+    },
+    {
+     "id": "C",
+     "en": "Slower responses"
+    },
+    {
+     "id": "D",
+     "en": "The project will refuse to answer"
+    }
+   ],
+   "correctOptionIds": [
+    "A"
+   ],
+   "explanation": "Superseded material remains retrievable and contradicts the current version. Storage and speed are minor, and the project does not refuse"
+  },
+  {
+   "id": "ccao-f-ame-0078",
+   "domainId": "D5",
+   "taskId": "5.1",
+   "notes": "v1.0 domain: D5 Configuration and Knowledge Management [source tag: v1.0 \"Configuration and Knowledge Management\"]; mapped to D5 task 5.1 Project Configuration (test for what belongs in Project knowledge)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "Which is the better test of whether something belongs in project knowledge?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Whether every conversation in the project would benefit from it"
+    },
+    {
+     "id": "B",
+     "en": "Whether it is long enough to be worth uploading"
+    },
+    {
+     "id": "C",
+     "en": "Whether it was recently created"
+    },
+    {
+     "id": "D",
+     "en": "Whether it is confidential"
+    }
+   ],
+   "correctOptionIds": [
+    "A"
+   ],
+   "explanation": "Recurrence across conversations is what distinguishes shared knowledge from prompt content. Length, recency, and sensitivity are unrelated to that test"
+  },
+  {
+   "id": "ccao-f-ame-0079",
+   "domainId": "D5",
+   "taskId": "5.4",
+   "notes": "v1.0 domain: D7 Troubleshooting and Optimization [source tag: v1.0 \"Troubleshooting and Optimization\"]; mapped to D5 task 5.4 Configuration Lifecycle and Degradation (changed behaviour traced to changed inputs or Project configuration)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A previously reliable prompt now returns shorter answers than before. What is worth checking first?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Whether the model is deprecated"
+    },
+    {
+     "id": "B",
+     "en": "Whether the input or the instructions changed, including anything added to the project"
+    },
+    {
+     "id": "C",
+     "en": "Whether the network is slow"
+    },
+    {
+     "id": "D",
+     "en": "Whether the account has hit a limit"
+    }
+   ],
+   "correctOptionIds": [
+    "B"
+   ],
+   "explanation": "A behavioral change points to a change in inputs or configuration. Deprecation, network, and limits produce errors rather than shorter answers"
+  },
+  {
+   "id": "ccao-f-ame-0080",
+   "domainId": "D1",
+   "taskId": "1.3",
+   "notes": "v1.0 domain: D7 Troubleshooting and Optimization [source tag: v1.0 \"Troubleshooting and Optimization\"]; mapped to D1 task 1.3 Prompt Diagnosis and Iteration (diagnosis starts from the exact prompt and response)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "Someone reports that Claude is wrong about a fact that it stated correctly last week. What is the most useful first question?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Which model did you use"
+    },
+    {
+     "id": "B",
+     "en": "How long was the conversation"
+    },
+    {
+     "id": "C",
+     "en": "What exactly did you ask, and what did it reply"
+    },
+    {
+     "id": "D",
+     "en": "Have you tried again"
+    }
+   ],
+   "correctOptionIds": [
+    "C"
+   ],
+   "explanation": "The exact exchange is what makes the claim examinable. Model, length, and retrying may matter later but none of them establishes what happened"
+  },
+  {
+   "id": "ccao-f-chi-0001",
+   "domainId": "D1",
+   "taskId": "1.2",
+   "notes": "v1.0 domain: D1 Prompting and Task Execution [source tag: v1.0 D1, \"matching the prompting approach to the kind of task\"]; mapped to D1 task 1.2 Task Decomposition and Sequencing (prompting strategy for a research task versus a drafting task)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "Which prompt is best suited to a **research** task, as opposed to a drafting task?",
+   "options": [
+    {
+     "id": "A",
+     "en": "\"Write a well-researched and authoritative overview of the constraints currently affecting lithium supply, drawing throughout on the best available evidence.\""
+    },
+    {
+     "id": "B",
+     "en": "\"Draft a briefing on lithium supply constraints in a confident, authoritative register for a general readership.\""
+    },
+    {
+     "id": "C",
+     "en": "\"Establish what is currently known about lithium supply constraints through 2026, cite each source, and mark clearly where the evidence is thin or contested.\""
+    },
+    {
+     "id": "D",
+     "en": "\"Research lithium supply constraints as comprehensively as you can, then present your conclusions in whatever structure works best.\""
+    }
+   ],
+   "correctOptionIds": [
+    "C"
+   ],
+   "explanation": "Research tasks need scope, sourcing, and explicit treatment of uncertainty. The \"well-researched overview\" and \"research comprehensively\" prompts ask for research but specify nothing about evidence or structure. The briefing prompt is a *drafting* prompt wearing research clothes, and \"confident, authoritative register\" actively works against flagging thin evidence."
+  },
+  {
+   "id": "ccao-f-chi-0002",
+   "domainId": "D2",
+   "taskId": "2.1",
+   "notes": "v1.0 domain: D2 Output Evaluation and Validation [source tag: v1.0 D2, \"checking output for both accuracy and completeness\"]; mapped to D2 task 2.1 Output Evaluation and Fitness for Purpose (judging a summary that is defensible but omits a material conflict)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "Claude summarises a vendor contract and states the termination notice period is 90 days. A paralegal finds the contract says 60 days in one clause and 90 days in an appendix that supersedes it. How should the summary be judged?",
+   "options": [
+    {
+     "id": "A",
+     "en": "It reached a defensible conclusion but omitted a material conflict the reader needed to know about."
+    },
+    {
+     "id": "B",
+     "en": "It hallucinated the 90-day figure, so the summary should be discarded and regenerated from scratch."
+    },
+    {
+     "id": "C",
+     "en": "It is fully correct, since the appendix governs and 90 days is the operative notice period."
+    },
+    {
+     "id": "D",
+     "en": "It exceeded the available context window, which is why the earlier 60-day clause was dropped from consideration."
+    }
+   ],
+   "correctOptionIds": [
+    "A"
+   ],
+   "explanation": "The conclusion is defensible; omitting a material conflict is the defect. Nothing was fabricated, so the hallucination reading is wrong.",
+   "optionRationales": {
+    "C": "Mistakes \"the appendix governs\" for \"the reader needed no warning\" — the paralegal needs to know the contract contradicts itself.",
+    "D": "Invents a mechanism."
+   }
+  },
+  {
+   "id": "ccao-f-chi-0003",
+   "domainId": "D6",
+   "taskId": "6.2",
+   "notes": "v1.0 domain: D6 Governance, Risk, and Responsible Use [source tag: v1.0 D6, \"data sensitivity, regulation and privacy\"]; mapped to D6 task 6.2 Data Protection in Practice (contractual data-sharing limits before uploading non-personal partner data)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A researcher wants to upload a partner-supplied dataset to Claude for analysis. The data contains no personal information, but the data-sharing agreement governing it restricts disclosure to third parties. What is the appropriate first step?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Proceed, on the basis that the agreement was written to protect personal data, and no personal data is present in this particular dataset."
+    },
+    {
+     "id": "B",
+     "en": "Proceed, provided the dataset is deleted from the conversation once the analysis has been completed."
+    },
+    {
+     "id": "C",
+     "en": "Proceed, since analysis performed inside a tool does not constitute disclosure to a third party."
+    },
+    {
+     "id": "D",
+     "en": "Establish whether the agreement permits this use, and obtain approval before uploading anything."
+    }
+   ],
+   "correctOptionIds": [
+    "D"
+   ],
+   "explanation": "The controlling instrument is the data-sharing agreement, and the answer is to read it and get approval. **The trap is that there is no personal data**, which makes proceeding on the no-personal-data reasoning, or on the \"analysis is not disclosure\" reasoning, feel safe — but the restriction here is contractual, not privacy-based. Sensitivity is not only about PII.",
+   "optionRationales": {
+    "B": "Offers deletion afterwards, which does not cure a disclosure that has already happened."
+   }
+  },
+  {
+   "id": "ccao-f-chi-0004",
+   "domainId": "D4",
+   "taskId": "4.4",
+   "notes": "v1.0 domain: D4 Workflow Integration and Solution Design [source tag: v1.0 D4, \"explaining both the value and the limits\"]; mapped to D4 task 4.4 Capability Communication (framing Claude's value and retained human validation for stakeholders)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A finance team spends three days monthly consolidating twelve regional spreadsheets into a board report. They ask where Claude fits. Which framing should an Associate give?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Claude can automate the consolidation and drafting end to end, recovering effectively all three days of manual effort now spent on it."
+    },
+    {
+     "id": "B",
+     "en": "Claude can compress the consolidation and drafting, but a human must still validate the figures because the board relies on them."
+    },
+    {
+     "id": "C",
+     "en": "Board-level financial reporting is too sensitive to place in Claude's hands, so the consolidation process should be left as it currently stands."
+    },
+    {
+     "id": "D",
+     "en": "Claude should be connected directly to the accounting system so it can pull authoritative figures itself, removing the manual consolidation step altogether."
+    }
+   ],
+   "correctOptionIds": [
+    "B"
+   ],
+   "explanation": "Names both the gain and the retained control.",
+   "optionRationales": {
+    "A": "Oversells.",
+    "C": "Under-uses.",
+    "D": "Asserts the human validation step disappears, which is precisely what the stem is testing; connecting a data source is also a governance decision rather than the Associate's to make unilaterally."
+   }
+  },
+  {
+   "id": "ccao-f-chi-0005",
+   "domainId": "D3",
+   "taskId": "3.1",
+   "notes": "v1.0 domain: D3 Product and Model Selection [source tag: v1.0 D3, \"choosing the right product feature for the job\"]; mapped to D3 task 3.1 Capability Selection (choosing web search over Research, thinking, or Projects for one lookup)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "An Associate needs one specific current figure, the published headcount of a named public company, to complete a slide. Which approach is most appropriate?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Research, which will investigate the company thoroughly and return a fully cited profile covering its operations."
+    },
+    {
+     "id": "B",
+     "en": "Extended thinking, which will reason carefully about the likely headcount given the company's size."
+    },
+    {
+     "id": "C",
+     "en": "Web search, which retrieves the published figure with a citation and suits a single factual lookup."
+    },
+    {
+     "id": "D",
+     "en": "A Project with the company's filings uploaded, so the headcount figure and related metrics are available for future slides too."
+    }
+   ],
+   "correctOptionIds": [
+    "C"
+   ],
+   "explanation": "One specific published figure is a single factual lookup, which is web search's documented profile. **Know the three-way split cold**.",
+   "optionRationales": {
+    "A": "Research is built for multi-source synthesis over several tool calls and is disproportionate here.",
+    "B": "Reasons about a fact instead of retrieving it.",
+    "D": "Builds durable infrastructure for a one-off need."
+   }
+  },
+  {
+   "id": "ccao-f-chi-0006",
+   "domainId": "D2",
+   "taskId": "2.1",
+   "notes": "v1.0 domain: D2 Output Evaluation and Validation [source tag: v1.0 D2, \"judging when a human check or further verification is needed\"]; mapped to D2 task 2.1 Output Evaluation and Fitness for Purpose (accurate output that is unfit to send because it exceeds authority)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "Claude drafts a customer apology email. It is fluent, well-structured, and factually accurate about the incident — but commits the company to a full refund, which the agent has no authority to offer. What is the most accurate description?",
+   "options": [
+    {
+     "id": "A",
+     "en": "A hallucination, since the refund entitlement it describes does not exist in company policy."
+    },
+    {
+     "id": "B",
+     "en": "A bias in the generated output, reflecting an over-representation of refund offers in the training data."
+    },
+    {
+     "id": "C",
+     "en": "A context limitation, since the agent's authority level was not present in the conversation."
+    },
+    {
+     "id": "D",
+     "en": "Accurate output that is nonetheless unfit to send, because it exceeds the sender's authority."
+    }
+   ],
+   "correctOptionIds": [
+    "D"
+   ],
+   "explanation": "Accurate but unfit: the defect is authority, not fact. This tests whether you equate \"accurate\" with \"sendable.\" Training-data bias and a context limitation reach for mechanisms the scenario does not support.",
+   "optionRationales": {
+    "A": "Misapplies \"hallucination\" to a commitment rather than a false claim about the world."
+   }
+  },
+  {
+   "id": "ccao-f-chi-0007",
+   "domainId": "D5",
+   "taskId": "5.4",
+   "notes": "v1.0 domain: D5 Configuration and Knowledge Management [source tag: v1.0 D5, \"keeping configurations and instructions current\"]; mapped to D5 task 5.4 Configuration Lifecycle and Degradation (shared Project instructions drifting; fix with ownership and change process); importer review: fact-check edit: removed \"and no such edit-lock exists in the product — so it fails twice over\" from the freeze option's rationale (shared Projects do have view-only / can-edit permissions); key unchanged",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A Project shared across a team of nine has developed a problem. Three members have edited its instructions over two months to suit their own work, and output is now inconsistent between users. What is the appropriate fix?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Assign ownership of the instructions to one person, with a change process the team agrees on."
+    },
+    {
+     "id": "B",
+     "en": "Ask each of the nine members to restate their own requirements at the start of every conversation instead."
+    },
+    {
+     "id": "C",
+     "en": "Give each of the nine members a personal copy of the Project so that nobody's later edits can affect anyone else."
+    },
+    {
+     "id": "D",
+     "en": "Restore the original instructions and set the Project so that its instructions cannot be edited."
+    }
+   ],
+   "correctOptionIds": [
+    "A"
+   ],
+   "explanation": "Uncontrolled editing by three people is a governance-of-configuration problem, and the fix is ownership plus an agreed change process.",
+   "optionRationales": {
+    "B": "Abandons the shared configuration.",
+    "C": "Fragments one Project into nine and guarantees divergence.",
+    "D": "Freezes the instructions, which stops the drift but also stops legitimate maintenance."
+   }
+  },
+  {
+   "id": "ccao-f-chi-0008",
+   "domainId": "D1",
+   "taskId": "1.3",
+   "notes": "v1.0 domain: D7 Troubleshooting and Optimization [source tag: v1.0 D7, \"diagnosing and fixing a prompt that is underperforming\"]; mapped to D1 task 1.3 Prompt Diagnosis and Iteration (vague concision directive failing; replace with a measurable constraint)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "An analyst's prompt produces accurate output that is far too long for a one-page memo. They have twice asked Claude to \"be more concise\" with little effect. What is the most effective next step?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Ask Claude to try harder to be concise and to remember the request applies to every response."
+    },
+    {
+     "id": "B",
+     "en": "Move to a more capable model tier, which follows concision instructions better."
+    },
+    {
+     "id": "C",
+     "en": "Replace the vague directive with a hard constraint, because a word ceiling and a required section structure are enforceable."
+    },
+    {
+     "id": "D",
+     "en": "Accept the long output and edit it down by hand each time, since the content itself is correct and only its length is at issue."
+    }
+   ],
+   "correctOptionIds": [
+    "C"
+   ],
+   "explanation": "Replace a vague directive with a measurable constraint.",
+   "optionRationales": {
+    "A": "The \"try harder\" distractor.",
+    "B": "Treats a specification problem as a capability problem — **contrast cases where the capability diagnosis is the correct one.**",
+    "D": "Accepts permanent manual rework."
+   }
+  },
+  {
+   "id": "ccao-f-chi-0009",
+   "domainId": "D2",
+   "taskId": "2.4",
+   "notes": "v1.0 domain: D2 Output Evaluation and Validation [source tag: v1.0 D2, \"organising and curating information, and picking the right output format\"]; mapped to D2 task 2.4 Output Adaptation and Format Selection (criteria for delivering content as an artifact versus inline)",
+   "type": "multiple",
+   "selectCount": 2,
+   "stem": "A marketing manager is deciding whether an output should be delivered as an artifact rather than an inline chat response. Which factors support an artifact?",
+   "options": [
+    {
+     "id": "A",
+     "en": "The response is a two-sentence clarification of a point raised earlier in the conversation."
+    },
+    {
+     "id": "B",
+     "en": "The content is a substantial draft the team will iterate on across several working days."
+    },
+    {
+     "id": "C",
+     "en": "The content includes customer names and account details that must be handled carefully."
+    },
+    {
+     "id": "D",
+     "en": "The content will be referenced and reused outside the conversation that produced it."
+    },
+    {
+     "id": "E",
+     "en": "The manager wants the response to be generated and returned as quickly as possible."
+    }
+   ],
+   "correctOptionIds": [
+    "B",
+    "D"
+   ],
+   "explanation": "Substantial and iterated; referenced and reused outside the conversation.",
+   "optionRationales": {
+    "A": "Argues against an artifact.",
+    "C": "This is a data-handling consideration, not a format criterion — sensitivity does not determine whether something should be an artifact.",
+    "E": "Unrelated to format."
+   }
+  },
+  {
+   "id": "ccao-f-chi-0010",
+   "domainId": "D4",
+   "taskId": "4.2",
+   "notes": "v1.0 domain: D4 Workflow Integration and Solution Design [source tag: v1.0 D4, \"using Claude to work through requirements and candidate use cases\"]; mapped to D4 task 4.2 Delegation and Workflow Redesign (mapping process steps by suitability before deciding what Claude does)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A team wants Claude embedded in their customer-onboarding process, which has eleven steps spanning email drafting, data entry into a CRM, document checks, and a compliance sign-off. What is the most useful contribution an Associate can make first?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Recommend applying Claude across all eleven steps at once for an immediate gain, then refine the steps that underperform."
+    },
+    {
+     "id": "B",
+     "en": "Map the eleven steps and identify which are text-heavy and rule-based versus which need system access or judgement."
+    },
+    {
+     "id": "C",
+     "en": "Recommend Claude for whichever step the team finds most tedious, as early adoption depends more on goodwill than on measured benefit."
+    },
+    {
+     "id": "D",
+     "en": "Refer the question to a Claude Architect, as integrating Claude across eleven workflow steps is a technical design problem."
+    }
+   ],
+   "correctOptionIds": [
+    "B"
+   ],
+   "explanation": "Segment the eleven steps by suitability before recommending anything.",
+   "optionRationales": {
+    "A": "Skips the analysis.",
+    "C": "Optimises for goodwill over value.",
+    "D": "Escalates work that is explicitly Associate scope — process mapping appears in the guide's intended-audience description."
+   }
+  },
+  {
+   "id": "ccao-f-chi-0011",
+   "domainId": "D6",
+   "taskId": "6.1",
+   "notes": "v1.0 domain: D6 Governance, Risk, and Responsible Use [source tag: v1.0 D6, \"telling suitable use cases from unsuitable ones, plus the escalation theme\"]; mapped to D6 task 6.1 Use-Case Appropriateness (regulatory filing under investigation is an inappropriate use; escalate)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "An Associate is asked to draft their organisation's written response to a regulator on a matter currently under formal investigation. Policy assigns all regulatory correspondence to the legal team. What is the appropriate action?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Draft it in Claude and route the draft through the organisation's legal team for approval before it is sent onward."
+    },
+    {
+     "id": "B",
+     "en": "Decline, and escalate to legal and compliance, who must own a filing of this kind from the outset."
+    },
+    {
+     "id": "C",
+     "en": "Draft it in Claude, then verify every factual and regulatory claim it contains against the source material."
+    },
+    {
+     "id": "D",
+     "en": "Draft it in Claude using only information already in the public domain, so nothing new is disclosed."
+    }
+   ],
+   "correctOptionIds": [
+    "B"
+   ],
+   "explanation": "Regulatory filings on a matter under active investigation must be owned by legal and compliance from the start, not drafted and then reviewed. **Drafting it and routing the draft through legal is the trap** and it is a good one: routing a draft through legal sounds responsible, but it inverts who owns the document, and the drafting choices made first will shape the filing.",
+   "optionRationales": {
+    "C": "Applies a verification step to work that should not have started here.",
+    "D": "Assumes public information cannot create exposure, which is wrong in an investigation context."
+   }
+  },
+  {
+   "id": "ccao-f-chi-0012",
+   "domainId": "D1",
+   "taskId": "1.2",
+   "notes": "v1.0 domain: D1 Prompting and Task Execution [source tag: v1.0 D1, \"breaking a task into parts\"]; mapped to D1 task 1.2 Task Decomposition and Sequencing (decomposing a risk register into sequenced sub-tasks)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A project manager needs a risk register for a complex programme. Which approach best reflects task decomposition?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Identify risk categories from the scope, enumerate risks per category, score likelihood and impact, then format."
+    },
+    {
+     "id": "B",
+     "en": "Write one carefully constructed prompt requesting the complete, scored, formatted risk register in final form, specifying the scoring scale to apply."
+    },
+    {
+     "id": "C",
+     "en": "Ask for the register repeatedly across several separate conversations, then keep the most complete version that comes back."
+    },
+    {
+     "id": "D",
+     "en": "Open with a detailed description of the programme and the PM's role, then request the register."
+    }
+   ],
+   "correctOptionIds": [
+    "A"
+   ],
+   "explanation": "Sequenced sub-tasks with defined handoffs.",
+   "optionRationales": {
+    "B": "Requests the finished artefact in one step.",
+    "C": "Repetition, not decomposition.",
+    "D": "Confuses a longer preamble with decomposition — a common conflation worth naming."
+   }
+  }
+ ]
+}

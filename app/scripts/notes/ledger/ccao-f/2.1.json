@@ -1,0 +1,189 @@
+{
+  "examCode": "CCAO-F",
+  "taskId": "2.1",
+  "facts": [
+    {
+      "id": "f1",
+      "claim": "Discernment is the ability to evaluate what AI produces, how it produces it, and how it behaves.",
+      "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-discernment",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f2",
+      "claim": "Product Discernment evaluates the quality of the output itself: accuracy, appropriateness, coherence and relevance.",
+      "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-discernment",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f3",
+      "claim": "Process Discernment assesses how the output was reached, looking for logical errors, attention gaps or inappropriate reasoning.",
+      "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-discernment",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f4",
+      "claim": "Performance Discernment evaluates the AI's behavior within the collaboration, such as whether its communication style suits the user's needs.",
+      "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-discernment",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f5",
+      "claim": "Discernment and Description work together in a continuous feedback loop.",
+      "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-discernment",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f6",
+      "claim": "Even the most advanced AI systems benefit from human judgment and oversight.",
+      "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-discernment",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f7",
+      "claim": "Product Description defines what is wanted in outputs, format, audience and style, which are the terms an output can then be evaluated against.",
+      "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-description",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f8",
+      "claim": "In an Academy study, about half of participants checked Claude's output against something external such as source documents, their own data, another person or another AI.",
+      "url": "https://academy.claude.com/tutorials/discernment-toolkit",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f9",
+      "claim": "Judging an answer is hard when the reviewer is unsure what good looks like; lack of domain expertise was the most named barrier.",
+      "url": "https://academy.claude.com/tutorials/discernment-toolkit",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f10",
+      "claim": "The suggested way to make checking repeatable is to build tests for the work products one produces most often, for example rubrics for voice, tone and format.",
+      "url": "https://academy.claude.com/tutorials/discernment-toolkit",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f11",
+      "claim": "For writing, a rubric for voice, tone and format serves as the test.",
+      "url": "https://academy.claude.com/tutorials/discernment-toolkit",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f12",
+      "claim": "A reviewer that was not involved in producing the output is more likely to catch errors or dangerous assumptions.",
+      "url": "https://academy.claude.com/tutorials/discernment-toolkit",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f13",
+      "claim": "Claude can be asked to label which claims come from general knowledge (\"unsourced\") so the reviewer knows what to check first.",
+      "url": "https://academy.claude.com/tutorials/discernment-toolkit",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f14",
+      "claim": "A simple evaluation compares Claude's responses on a recurring task with examples the user has already produced.",
+      "url": "https://academy.claude.com/courses/claude-101/getting-better-results",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f15",
+      "claim": "The questions to ask in comparing are whether it captures the key information, whether tone and style fit, and what is missing.",
+      "url": "https://academy.claude.com/courses/claude-101/getting-better-results",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f16",
+      "claim": "In the worked example, Claude got the headline correlation right but missed a critical insight, so a correct-looking result was still incomplete.",
+      "url": "https://academy.claude.com/courses/claude-101/getting-better-results",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f17",
+      "claim": "If Claude can reproduce results the user already knows, it can be trusted for similar tasks; if not, the task should not be delegated.",
+      "url": "https://academy.claude.com/courses/claude-101/getting-better-results",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f18",
+      "claim": "Validation builds confidence but does not remove the user's responsibility to check that results make sense.",
+      "url": "https://academy.claude.com/courses/claude-101/getting-better-results",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f19",
+      "claim": "Claude can write things that look correct but are very mistaken.",
+      "url": "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f20",
+      "claim": "Fabrication concentrates in specifics such as names, dates, statistics, citations, URLs and quotes, and the more precise the claim, the more it warrants verification.",
+      "url": "https://academy.claude.com/courses/ai-capabilities-and-limitations/next-token-prediction",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f21",
+      "claim": "Context limits can fail silently: there is a cliff rather than a gradient, and the user is not always warned.",
+      "url": "https://academy.claude.com/courses/ai-capabilities-and-limitations/working-memory",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f22",
+      "claim": "Claude's stated confidence is only loosely calibrated to its actual reliability.",
+      "url": "https://academy.claude.com/courses/ai-capabilities-and-limitations/how-ai-gets-its-character",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f23",
+      "claim": "Deployment Diligence is taking responsibility for verifying and vouching for outputs that are used or shared.",
+      "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-diligence",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f24",
+      "claim": "The loop names three things to evaluate: the output (Product), how Claude approached the task (Process), and whether its behavior helped (Performance).",
+      "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations/the-description-discernment-loop",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f25",
+      "claim": "Knowing what kind of wrong an output is points to the fix, which is Discernment applied.",
+      "url": "https://academy.claude.com/courses/ai-capabilities-and-limitations/when-properties-collide",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f26",
+      "claim": "The exam guide frames output evaluation against requirements, source material or professional standards, covering accuracy, completeness, relevance and fitness for purpose, and classifying outputs as ready to use, requiring revision, or requiring human correction.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+      "checked": "2026-12-05"
+    }
+  ],
+  "reading": [
+    {
+      "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-discernment",
+      "title": "A closer look at Discernment",
+      "why": "Product, Process and Performance Discernment."
+    },
+    {
+      "url": "https://academy.claude.com/tutorials/discernment-toolkit",
+      "title": "How people check Claude's work",
+      "why": "How practitioners verify, with a five-tool toolkit."
+    },
+    {
+      "url": "https://academy.claude.com/courses/claude-101/getting-better-results",
+      "title": "Getting better results",
+      "why": "A simple eval: compare Claude to work whose answer you already know."
+    },
+    {
+      "url": "https://academy.claude.com/courses/ai-capabilities-and-limitations/next-token-prediction",
+      "title": "Next token prediction",
+      "why": "Why fluent output can be wrong and where errors concentrate."
+    },
+    {
+      "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-diligence",
+      "title": "A closer look at Diligence",
+      "why": "Deployment Diligence and accountability for what you share."
+    }
+  ]
+}

@@ -1,0 +1,201 @@
+{
+  "examCode": "CCAR-F",
+  "taskId": "4.2",
+  "facts": [
+    {
+      "id": "f1",
+      "claim": "Anthropic's guide calls examples one of the most reliable ways to steer Claude's output format, tone and structure, and says a few well-crafted few-shot examples improve accuracy and consistency.",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+      "checked": "2026-12-05",
+      "point": 0
+    },
+    {
+      "id": "f2",
+      "claim": "Anthropic's prompt-engineering article lists 'simple instructions haven't produced consistent results' as a situation where examples help.",
+      "url": "https://claude.com/resources/articles/best-practices-for-prompt-engineering",
+      "checked": "2026-12-05",
+      "point": 0
+    },
+    {
+      "id": "f3",
+      "claim": "The same article says examples show rather than tell, clarifying subtle requirements that are hard to express through description alone.",
+      "url": "https://claude.com/resources/articles/best-practices-for-prompt-engineering",
+      "checked": "2026-12-05",
+      "point": 0
+    },
+    {
+      "id": "f4",
+      "claim": "The output-consistency guide says examples of the wanted output are more effective than abstract instructions.",
+      "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/increase-consistency",
+      "checked": "2026-12-05",
+      "point": 5
+    },
+    {
+      "id": "f5",
+      "claim": "The output-consistency guide says to specify the exact output format with JSON, XML or a template so Claude follows every formatting element.",
+      "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/increase-consistency",
+      "checked": "2026-12-05",
+      "point": 5
+    },
+    {
+      "id": "f6",
+      "claim": "For guaranteed JSON schema conformance the consistency guide points to Structured Outputs instead of prompt-engineering techniques such as examples.",
+      "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/increase-consistency",
+      "checked": "2026-12-05",
+      "point": 5
+    },
+    {
+      "id": "f7",
+      "claim": "Examples should mirror the real use case and be diverse enough to cover edge cases without teaching unintended patterns.",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+      "checked": "2026-12-05",
+      "point": 4
+    },
+    {
+      "id": "f8",
+      "claim": "The guide recommends 3 to 5 examples for best results (the exam guide says 2 to 4 targeted examples).",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+      "checked": "2026-12-05",
+      "point": 4
+    },
+    {
+      "id": "f9",
+      "claim": "The article suggests starting with one example and adding more only if the output still does not match.",
+      "url": "https://claude.com/resources/articles/best-practices-for-prompt-engineering",
+      "checked": "2026-12-05",
+      "point": 4
+    },
+    {
+      "id": "f10",
+      "claim": "Modern Claude models pay close attention to details in examples, so examples must match the behavior you want and avoid patterns you do not want copied.",
+      "url": "https://claude.com/resources/articles/best-practices-for-prompt-engineering",
+      "checked": "2026-12-05",
+      "point": 2
+    },
+    {
+      "id": "f11",
+      "claim": "Worked examples in a prompt shape how Claude approaches similar problems in its own thinking blocks, so examples that show the method and not only the answer transfer to new problems.",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+      "checked": "2026-12-05",
+      "point": 1
+    },
+    {
+      "id": "f12",
+      "claim": "The guide says to present each worked example as a problem, the method to apply, and the expected answer.",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+      "checked": "2026-12-05",
+      "point": 4
+    },
+    {
+      "id": "f13",
+      "claim": "Examples should be wrapped in example tags (examples tags for several) so Claude can tell them apart from instructions.",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+      "checked": "2026-12-05",
+      "point": 5
+    },
+    {
+      "id": "f14",
+      "claim": "For tools, Anthropic says clear descriptions matter most, and input_examples (schema-valid example inputs) can help for complex, nested or format-sensitive inputs.",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools",
+      "checked": "2026-12-05",
+      "point": 1
+    },
+    {
+      "id": "f15",
+      "claim": "Anthropic advises at least 3 to 4 sentences per tool description, more for complex tools, which is the first lever for ambiguous tool choice.",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools",
+      "checked": "2026-12-05",
+      "point": 1
+    },
+    {
+      "id": "f16",
+      "claim": "To reduce hallucination in extraction-like tasks, give Claude explicit permission to say it is unsure or lacks the information.",
+      "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+      "checked": "2026-12-05",
+      "point": 3
+    },
+    {
+      "id": "f17",
+      "claim": "For long documents (over 20k tokens), asking Claude to extract word-for-word quotes first grounds its later work in the actual text.",
+      "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+      "checked": "2026-12-05",
+      "point": 3
+    },
+    {
+      "id": "f18",
+      "claim": "The hallucination guide cautions that its techniques reduce hallucinations but do not eliminate them, so critical information must still be validated.",
+      "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+      "checked": "2026-12-05",
+      "point": 3
+    },
+    {
+      "id": "f19",
+      "claim": "The exam guide calls few-shot examples the most effective technique for consistently formatted, actionable output when detailed instructions alone give inconsistent results.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 0
+    },
+    {
+      "id": "f20",
+      "claim": "The exam guide says few-shot examples let the model generalize judgment to novel patterns rather than match only pre-specified cases.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 2
+    },
+    {
+      "id": "f21",
+      "claim": "The exam guide says to create 2-4 targeted few-shot examples for ambiguous scenarios that show the reasoning for why one action was chosen over plausible alternatives.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 4
+    },
+    {
+      "id": "f22",
+      "claim": "The exam guide lists few-shot examples showing the desired output format (location, issue, severity, suggested fix) to achieve consistency.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 5
+    },
+    {
+      "id": "f23",
+      "claim": "The exam guide lists few-shot examples that distinguish acceptable code patterns from genuine issues, to reduce false positives while enabling generalization.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 6
+    },
+    {
+      "id": "f24",
+      "claim": "The exam guide lists few-shot examples of correct extraction from documents with varied formats to address empty or null extraction of required fields.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 8
+    }
+  ],
+  "reading": [
+    {
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+      "title": "Prompting best practices",
+      "why": "'Use examples effectively': relevance, diversity, structure and count."
+    },
+    {
+      "url": "https://claude.com/resources/articles/best-practices-for-prompt-engineering",
+      "title": "Best practices for prompt engineering (claude.com)",
+      "why": "When to use examples, and the one-shot-first advice."
+    },
+    {
+      "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/increase-consistency",
+      "title": "Increase output consistency",
+      "why": "Examples versus abstract instructions, and when to use structured outputs instead."
+    },
+    {
+      "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+      "title": "Reduce hallucinations",
+      "why": "Techniques to curb invented values when a document lacks the information."
+    },
+    {
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools",
+      "title": "Define tools",
+      "why": "Descriptions first, input_examples for complex tool inputs."
+    }
+  ]
+}

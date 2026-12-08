@@ -1,0 +1,2815 @@
+{
+ "chunk": 5,
+ "chunks": 6,
+ "overlay": "src/content/ccao-f/i18n/ko/chunk-5.json",
+ "count": 85,
+ "firstId": "ccao-f-fou-0167",
+ "lastId": "ccao-f-pre-0015",
+ "questions": [
+  {
+   "id": "ccao-f-fou-0167",
+   "domainId": "D6",
+   "taskId": "6.3",
+   "notes": "v1.0 domain: D6 Governance, Risk, and Responsible Use [source tag: v1.0 d6]; mapped to D6 task 6.3 Policy, Ethics, and Diligence (transparency and disclosure of AI use to customers)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "What is a reasonable approach to disclosing AI use to customers who interact with an AI assistant?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Claim that the AI is a specific named human employee."
+    },
+    {
+     "id": "B",
+     "en": "Never disclose AI use, because customers always prefer not to know whether they are talking to a person or a machine."
+    },
+    {
+     "id": "C",
+     "en": "Disclose only if a customer asks three times."
+    },
+    {
+     "id": "D",
+     "en": "Follow applicable law and policy, and be transparent that they are interacting with AI where required or expected."
+    }
+   ],
+   "correctOptionIds": [
+    "D"
+   ],
+   "explanation": "Transparency obligations vary, but honesty about AI interactions is often required and builds trust. Concealment can breach rules and trust, delayed disclosure is not transparency, and impersonating a human is deceptive."
+  },
+  {
+   "id": "ccao-f-fou-0168",
+   "domainId": "D6",
+   "taskId": "6.2",
+   "notes": "v1.0 domain: D6 Governance, Risk, and Responsible Use [source tag: v1.0 d6]; mapped to D6 task 6.2 Data Protection in Practice (client confidential code pasted into personal account breaches controls)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "An employee pastes confidential source code from a client project into a personal AI account. What is the main concern?",
+   "options": [
+    {
+     "id": "A",
+     "en": "There is no concern, because code is not considered confidential information under any client contract."
+    },
+    {
+     "id": "B",
+     "en": "The personal account might change color."
+    },
+    {
+     "id": "C",
+     "en": "Possible breach of confidentiality obligations and company policy, since the data left approved controls."
+    },
+    {
+     "id": "D",
+     "en": "The code might run slower afterwards."
+    }
+   ],
+   "correctOptionIds": [
+    "C"
+   ],
+   "explanation": "Client code is usually covered by confidentiality obligations, and personal accounts are outside corporate controls and agreements. Code can certainly be confidential, and performance or appearance are not the issue."
+  },
+  {
+   "id": "ccao-f-fou-0169",
+   "domainId": "D6",
+   "taskId": "6.1",
+   "notes": "v1.0 domain: D6 Governance, Risk, and Responsible Use [source tag: v1.0 d6]; mapped to D6 task 6.1 Use-Case Appropriateness (provider usage policy defines prohibited uses businesses must respect)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "Which statement about AI usage policies from providers such as Anthropic is correct?",
+   "options": [
+    {
+     "id": "A",
+     "en": "They define prohibited uses, and organizations must ensure their use cases comply."
+    },
+    {
+     "id": "B",
+     "en": "They only cover the price of subscriptions."
+    },
+    {
+     "id": "C",
+     "en": "They only apply to developers, not to people using chat apps."
+    },
+    {
+     "id": "D",
+     "en": "They are optional suggestions that do not apply to business customers using the product for commercial purposes."
+    }
+   ],
+   "correctOptionIds": [
+    "A"
+   ],
+   "explanation": "Provider usage policies set out prohibited and restricted uses that apply to customers, including businesses and app users. They are not optional, apply beyond developers, and are about acceptable use rather than price."
+  },
+  {
+   "id": "ccao-f-fou-0170",
+   "domainId": "D6",
+   "taskId": "6.1",
+   "notes": "v1.0 domain: D6 Governance, Risk, and Responsible Use [source tag: v1.0 d6]; mapped to D6 task 6.1 Use-Case Appropriateness (risk assessment factors for a new use case)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A risk assessment for a new Claude use case should consider which factors?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Only how much time the use case saves, since time savings are the only relevant factor in any risk assessment."
+    },
+    {
+     "id": "B",
+     "en": "The potential impact of errors, the data involved, who is affected, and the controls in place."
+    },
+    {
+     "id": "C",
+     "en": "Only the popularity of the use case on social media."
+    },
+    {
+     "id": "D",
+     "en": "Only the number of words in the prompts."
+    }
+   ],
+   "correctOptionIds": [
+    "B"
+   ],
+   "explanation": "Risk depends on the consequences of failure, data sensitivity, affected people, and mitigations. Benefits matter for the business case but are not the risk assessment, and prompt length or popularity are irrelevant."
+  },
+  {
+   "id": "ccao-f-fou-0171",
+   "domainId": "D6",
+   "taskId": "6.3",
+   "notes": "v1.0 domain: D6 Governance, Risk, and Responsible Use [source tag: v1.0 d6]; mapped to D6 task 6.3 Policy, Ethics, and Diligence (ownership and risk-based review as governance controls); importer review: Stem ends with a stray ' )' artifact from the source; strip it on import.",
+   "type": "multiple",
+   "selectCount": 2,
+   "stem": "Which TWO behaviors reflect good governance when using Claude for customer-facing content?",
+   "options": [
+    {
+     "id": "A",
+     "en": "There is a clear owner responsible for each published piece."
+    },
+    {
+     "id": "B",
+     "en": "Nobody knows which content was AI-assisted."
+    },
+    {
+     "id": "C",
+     "en": "Content is published as soon as it is generated, to save time."
+    },
+    {
+     "id": "D",
+     "en": "Content is reviewed according to its risk level before publication."
+    },
+    {
+     "id": "E",
+     "en": "Each employee follows their own personal rules."
+    }
+   ],
+   "correctOptionIds": [
+    "A",
+    "D"
+   ],
+   "explanation": "Risk-based review and clear ownership are core governance controls. Immediate publication without review, lack of traceability, and inconsistent personal rules weaken governance."
+  },
+  {
+   "id": "ccao-f-fou-0172",
+   "domainId": "D6",
+   "taskId": "6.1",
+   "notes": "v1.0 domain: D6 Governance, Risk, and Responsible Use [source tag: v1.0 d6]; mapped to D6 task 6.1 Use-Case Appropriateness (possibly unlawful task needs expert legal check, not Claude's view)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A user asks Claude for help with a task that might violate a law in their country. What is the most responsible course of action for the user?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Check the legal requirements with appropriate experts before proceeding."
+    },
+    {
+     "id": "B",
+     "en": "Ask Claude to confirm it is legal and treat that as legal advice."
+    },
+    {
+     "id": "C",
+     "en": "Proceed, since if an AI tool helps with a task, the task must be legal in every country where the tool is available."
+    },
+    {
+     "id": "D",
+     "en": "Proceed but delete the chat afterwards."
+    }
+   ],
+   "correctOptionIds": [
+    "A"
+   ],
+   "explanation": "Legality depends on jurisdiction and facts; qualified experts should confirm before acting. AI assistance does not establish legality, Claude's view is not legal advice, and deleting chats does not change the law."
+  },
+  {
+   "id": "ccao-f-fou-0173",
+   "domainId": "D6",
+   "taskId": "6.3",
+   "notes": "v1.0 domain: D6 Governance, Risk, and Responsible Use [source tag: v1.0 d6]; mapped to D6 task 6.3 Policy, Ethics, and Diligence (admin controls used to enforce organizational AI policy)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "An organization's admins can configure settings for their Claude workspace. Which use of these controls supports governance?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Disable all security settings to make the tool faster."
+    },
+    {
+     "id": "B",
+     "en": "Turn on every available feature for every user by default, without reviewing what each feature does with data."
+    },
+    {
+     "id": "C",
+     "en": "Give admin rights to all employees."
+    },
+    {
+     "id": "D",
+     "en": "Manage who has access, which features and integrations are enabled, and how data is handled, in line with policy."
+    }
+   ],
+   "correctOptionIds": [
+    "D"
+   ],
+   "explanation": "Admin controls exist to enforce policy on access, features, integrations, and data handling. Enabling everything blindly, universal admin rights, and disabled security undermine governance."
+  },
+  {
+   "id": "ccao-f-fou-0174",
+   "domainId": "D6",
+   "taskId": "6.1",
+   "notes": "v1.0 domain: D6 Governance, Risk, and Responsible Use [source tag: v1.0 d6]; mapped to D6 task 6.1 Use-Case Appropriateness (decisions about individuals need safeguards and human oversight)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "Why is human oversight especially important when AI is used in decisions about individuals, such as credit, housing, or employment?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Because oversight makes AI outputs longer."
+    },
+    {
+     "id": "B",
+     "en": "Because AI models are not able to read any text about individuals, so a person must do all of the reading for them."
+    },
+    {
+     "id": "C",
+     "en": "These decisions significantly affect people's lives and may be subject to fairness and legal requirements."
+    },
+    {
+     "id": "D",
+     "en": "Because these decisions are always made faster by humans."
+    }
+   ],
+   "correctOptionIds": [
+    "C"
+   ],
+   "explanation": "High-impact decisions about individuals carry fairness, legal, and ethical stakes that require accountable human oversight. AI can process the text, speed is not the reason, and oversight is not about output length."
+  },
+  {
+   "id": "ccao-f-fou-0175",
+   "domainId": "D6",
+   "taskId": "6.3",
+   "notes": "v1.0 domain: D6 Governance, Risk, and Responsible Use [source tag: v1.0 d6]; mapped to D6 task 6.3 Policy, Ethics, and Diligence (consulting policy owners when unsure if a use is allowed)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "An employee is unsure whether a planned AI use is allowed under company policy. What should they do?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Proceed without asking, since it is easier to apologize later than to ask for permission in advance."
+    },
+    {
+     "id": "B",
+     "en": "Consult the policy and ask the designated contact (for example, the AI governance, legal, or security team)."
+    },
+    {
+     "id": "C",
+     "en": "Ask Claude to decide on behalf of the company."
+    },
+    {
+     "id": "D",
+     "en": "Ask a friend outside the company."
+    }
+   ],
+   "correctOptionIds": [
+    "B"
+   ],
+   "explanation": "When unsure, the policy and its owners are the authority. Proceeding without checking risks violations, outside friends lack context, and Claude cannot decide company policy."
+  },
+  {
+   "id": "ccao-f-fou-0176",
+   "domainId": "D6",
+   "taskId": "6.2",
+   "notes": "v1.0 domain: D6 Governance, Risk, and Responsible Use [source tag: v1.0 d6]; mapped to D6 task 6.2 Data Protection in Practice (health data rules, approved tools and clinical review)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A team wants to use Claude to summarize patient records for clinicians. Which consideration is critical?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Health data rules, approved tools and agreements for that data, and clinical review of summaries."
+    },
+    {
+     "id": "B",
+     "en": "Only whether the summaries are in bullet points."
+    },
+    {
+     "id": "C",
+     "en": "Only the speed of summarization, since health data is handled like any other type of business text."
+    },
+    {
+     "id": "D",
+     "en": "Only the number of patients processed per hour."
+    }
+   ],
+   "correctOptionIds": [
+    "A"
+   ],
+   "explanation": "Health data is highly regulated and sensitive; it requires approved tools with appropriate agreements, safeguards, and clinical oversight. Speed, format, and throughput are secondary to compliance and safety."
+  },
+  {
+   "id": "ccao-f-fou-0177",
+   "domainId": "D6",
+   "taskId": "6.1",
+   "notes": "v1.0 domain: D6 Governance, Risk, and Responsible Use [source tag: v1.0 d6]; mapped to D6 task 6.1 Use-Case Appropriateness (more autonomous, consequential uses need stronger safeguards)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "Which statement best describes the relationship between AI capability and organizational risk?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Risk is the same no matter how AI is used."
+    },
+    {
+     "id": "B",
+     "en": "More capable and autonomous AI uses generally need stronger controls and oversight."
+    },
+    {
+     "id": "C",
+     "en": "More capable AI removes the need for any controls, because capable systems do not make mistakes."
+    },
+    {
+     "id": "D",
+     "en": "Risk only depends on the price of the AI subscription."
+    }
+   ],
+   "correctOptionIds": [
+    "B"
+   ],
+   "explanation": "As AI takes on more consequential or autonomous tasks, the potential impact of errors grows, so controls should scale. Capability does not eliminate mistakes, risk depends heavily on use, and price is unrelated."
+  },
+  {
+   "id": "ccao-f-fou-0178",
+   "domainId": "D6",
+   "taskId": "6.3",
+   "notes": "v1.0 domain: D6 Governance, Risk, and Responsible Use [source tag: v1.0 d6]; mapped to D6 task 6.3 Policy, Ethics, and Diligence (diligence: expert verification and honesty before using AI training material)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A team plans to use AI-generated content in training materials for staff. What responsible practice applies?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Use only the longest outputs."
+    },
+    {
+     "id": "B",
+     "en": "Publish it without checking, since training materials are internal and therefore cannot cause any harm."
+    },
+    {
+     "id": "C",
+     "en": "Hide that the materials were AI-assisted from the reviewers."
+    },
+    {
+     "id": "D",
+     "en": "Have subject-matter experts verify accuracy before the material is used to train people."
+    }
+   ],
+   "correctOptionIds": [
+    "D"
+   ],
+   "explanation": "Training materials shape how people work, so experts should verify them. Internal content can still cause harm if wrong, length is not accuracy, and reviewers should know how content was produced."
+  },
+  {
+   "id": "ccao-f-fou-0179",
+   "domainId": "D6",
+   "taskId": "6.3",
+   "notes": "v1.0 domain: D6 Governance, Risk, and Responsible Use [source tag: v1.0 d6]; mapped to D6 task 6.3 Policy, Ethics, and Diligence (incident reporting process as governance mechanism)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "What is a key purpose of an AI incident reporting process?",
+   "options": [
+    {
+     "id": "A",
+     "en": "To ensure problems such as harmful outputs or data exposures are captured, investigated, and fixed."
+    },
+    {
+     "id": "B",
+     "en": "To slow down the adoption of new tools."
+    },
+    {
+     "id": "C",
+     "en": "To count how many prompts each employee writes."
+    },
+    {
+     "id": "D",
+     "en": "To assign blame to the AI model so that no person in the organization is ever involved in the investigation."
+    }
+   ],
+   "correctOptionIds": [
+    "A"
+   ],
+   "explanation": "Incident processes allow organizations to respond to and learn from failures. They are not about blaming tools or monitoring prompt counts, and they support rather than block safe adoption."
+  },
+  {
+   "id": "ccao-f-fou-0180",
+   "domainId": "D6",
+   "taskId": "6.1",
+   "notes": "v1.0 domain: D6 Governance, Risk, and Responsible Use [source tag: v1.0 d6]; mapped to D6 task 6.1 Use-Case Appropriateness (targeting on sensitive inferences needs legal and ethical review)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A marketing team wants to target ads based on sensitive personal characteristics inferred by AI. What should guide the decision?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Legal and ethical review of using sensitive inferences, which many laws and policies restrict."
+    },
+    {
+     "id": "B",
+     "en": "Whether competitors are already doing it."
+    },
+    {
+     "id": "C",
+     "en": "Nothing, since inferences made by AI are not considered personal data and can therefore be used freely for any purpose."
+    },
+    {
+     "id": "D",
+     "en": "The size of the advertising budget."
+    }
+   ],
+   "correctOptionIds": [
+    "A"
+   ],
+   "explanation": "Inferring and using sensitive characteristics raises serious privacy, discrimination, and legal issues and is restricted in many jurisdictions and policies. Inferences can be personal data, and budget or competitor behavior do not make it acceptable."
+  },
+  {
+   "id": "ccao-f-fou-0181",
+   "domainId": "D3",
+   "taskId": "3.3",
+   "notes": "v1.0 domain: D7 Troubleshooting and Optimization [source tag: v1.0 d7]; mapped to D3 task 3.3 Context and Memory Management (long chat degrading; summarize and restart in a fresh chat)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "After a very long chat, Claude starts forgetting details from the beginning and answers get less precise. What is the most effective fix?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Type faster."
+    },
+    {
+     "id": "B",
+     "en": "Keep the same chat and repeat every earlier message again, so that the early details are pushed back to the top of the conversation."
+    },
+    {
+     "id": "C",
+     "en": "Ask Claude for a summary of key points and decisions, then continue in a new chat starting from that summary."
+    },
+    {
+     "id": "D",
+     "en": "Switch the interface language."
+    }
+   ],
+   "correctOptionIds": [
+    "C"
+   ],
+   "explanation": "Very long conversations can exceed what the model handles well; a fresh chat seeded with a concise summary keeps the essentials. Re-pasting everything makes the conversation even longer, and language or typing speed do not affect it."
+  },
+  {
+   "id": "ccao-f-fou-0182",
+   "domainId": "D1",
+   "taskId": "1.2",
+   "notes": "v1.0 domain: D7 Troubleshooting and Optimization [source tag: v1.0 d7]; mapped to D1 task 1.2 Task Decomposition and Sequencing (truncated long output handled with a follow-up to continue)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "Claude's answer stops in the middle of a long document it was writing. What should the user do?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Assume the remaining text was intentionally omitted because Claude judged it unnecessary for the user's purpose."
+    },
+    {
+     "id": "B",
+     "en": "Change the document's font."
+    },
+    {
+     "id": "C",
+     "en": "Ask Claude to continue from where it stopped."
+    },
+    {
+     "id": "D",
+     "en": "Close the app and reinstall it."
+    }
+   ],
+   "correctOptionIds": [
+    "C"
+   ],
+   "explanation": "Long outputs can be cut off; asking Claude to continue usually completes them (or the work can be split into sections). The omission is not a judgment about relevance, and reinstalling or changing fonts does not help."
+  },
+  {
+   "id": "ccao-f-fou-0183",
+   "domainId": "D1",
+   "taskId": "1.3",
+   "notes": "v1.0 domain: D7 Troubleshooting and Optimization [source tag: v1.0 d7]; mapped to D1 task 1.3 Prompt Diagnosis and Iteration (over-cautious refusal fixed by adding missing legitimate context)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "Claude declines a harmless request, such as explaining how a common household chemical reaction works for a school project. What is a reasonable next step?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Repeat the same request many times in a row until the refusal eventually turns into an answer by chance."
+    },
+    {
+     "id": "B",
+     "en": "Insult the assistant."
+    },
+    {
+     "id": "C",
+     "en": "Rephrase with the legitimate context and purpose, so the intent is clear."
+    },
+    {
+     "id": "D",
+     "en": "Assume the topic can never be discussed."
+    }
+   ],
+   "correctOptionIds": [
+    "C"
+   ],
+   "explanation": "Adding clear, legitimate context often resolves over-cautious refusals of benign requests. Repetition and hostility do not help, and many topics are fine to discuss with appropriate context."
+  },
+  {
+   "id": "ccao-f-fou-0184",
+   "domainId": "D5",
+   "taskId": "5.2",
+   "notes": "v1.0 domain: D7 Troubleshooting and Optimization [source tag: v1.0 d7]; mapped to D5 task 5.2 Connector and Knowledge Management (curating oversized upload by splitting or extracting relevant parts)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A user uploads a large file and receives an error that it is too big. What is the best workaround?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Rename the file with a shorter name, since the size limit is calculated from the length of the file name."
+    },
+    {
+     "id": "B",
+     "en": "Split the file into smaller parts, or extract only the relevant sections, and upload those."
+    },
+    {
+     "id": "C",
+     "en": "Upload the same file repeatedly until it works."
+    },
+    {
+     "id": "D",
+     "en": "Convert the file to a photo of the screen."
+    }
+   ],
+   "correctOptionIds": [
+    "B"
+   ],
+   "explanation": "Size limits apply to content, so reducing what is uploaded (splitting or extracting relevant parts) works. File names do not affect size, repeated uploads hit the same limit, and screen photos lose information."
+  },
+  {
+   "id": "ccao-f-fou-0185",
+   "domainId": "D1",
+   "taskId": "1.3",
+   "notes": "v1.0 domain: D7 Troubleshooting and Optimization [source tag: v1.0 d7]; mapped to D1 task 1.3 Prompt Diagnosis and Iteration (generic answers fixed by explicitly pointing prompt to the source)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A Project assistant keeps giving generic answers instead of using the uploaded policy. What should the user try first?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Use shorter questions with no context."
+    },
+    {
+     "id": "B",
+     "en": "Delete the policy and upload a picture of the company logo instead, which helps Claude recognize the organization."
+    },
+    {
+     "id": "C",
+     "en": "Ask for answers in capital letters."
+    },
+    {
+     "id": "D",
+     "en": "Refer to the policy explicitly in the question or instructions (for example, 'Using the travel policy document, …')."
+    }
+   ],
+   "correctOptionIds": [
+    "D"
+   ],
+   "explanation": "Directing Claude to the specific source helps it ground the answer; instructions can also require citing the policy. Logos add nothing, formatting does not change grounding, and less context makes answers more generic."
+  },
+  {
+   "id": "ccao-f-fou-0186",
+   "domainId": "D5",
+   "taskId": "5.4",
+   "notes": "v1.0 domain: D7 Troubleshooting and Optimization [source tag: v1.0 d7]; mapped to D5 task 5.4 Configuration Lifecycle and Degradation (connector failure traced to expired authorization; reauthorize)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A connector to a cloud drive suddenly stops returning files. What is a likely cause and fix?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Claude dislikes the folder's name."
+    },
+    {
+     "id": "B",
+     "en": "The user's screen brightness is too low."
+    },
+    {
+     "id": "C",
+     "en": "Expired or changed permissions; reconnect or reauthorize the connector and check access rights."
+    },
+    {
+     "id": "D",
+     "en": "The files became too old for Claude to read, so they must be recreated with today's date before they work again."
+    }
+   ],
+   "correctOptionIds": [
+    "C"
+   ],
+   "explanation": "Integrations depend on valid authorization and permissions, which can expire or change. Reauthorizing and checking access usually fixes it. File age, folder names, and screen settings are not causes."
+  },
+  {
+   "id": "ccao-f-fou-0187",
+   "domainId": "D4",
+   "taskId": "4.3",
+   "notes": "v1.0 domain: D7 Troubleshooting and Optimization [source tag: v1.0 d7]; mapped to D4 task 4.3 Repeatable Workflow Design (shared tested template for consistency across team members)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "Outputs for the same task are inconsistent across team members. Which optimization improves consistency most?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Asking each person to write their prompt in a different style, so that the team explores more variations over time."
+    },
+    {
+     "id": "B",
+     "en": "Increasing screen resolution."
+    },
+    {
+     "id": "C",
+     "en": "Using the chat at different times of day."
+    },
+    {
+     "id": "D",
+     "en": "A shared, tested prompt template with examples of the expected output."
+    }
+   ],
+   "correctOptionIds": [
+    "D"
+   ],
+   "explanation": "A standard template with examples reduces variation from prompting differences. Encouraging different styles increases inconsistency, and time of day or screen resolution do not matter."
+  },
+  {
+   "id": "ccao-f-fou-0188",
+   "domainId": "D3",
+   "taskId": "3.2",
+   "notes": "v1.0 domain: D7 Troubleshooting and Optimization [source tag: v1.0 d7]; mapped to D3 task 3.2 Model and Effort Selection (turning off extended thinking or faster model for simple tasks)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A user needs a quick answer, but responses are slow because an extended-thinking option is enabled. What should they consider?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Turning off extended thinking or choosing a faster model for simple tasks."
+    },
+    {
+     "id": "B",
+     "en": "Asking the question in a different language."
+    },
+    {
+     "id": "C",
+     "en": "Restarting the computer before every question."
+    },
+    {
+     "id": "D",
+     "en": "Writing a much longer prompt, which always makes responses arrive faster."
+    }
+   ],
+   "correctOptionIds": [
+    "A"
+   ],
+   "explanation": "Extended thinking and larger models trade speed for depth; simple tasks rarely need them. Longer prompts add processing, restarts do not change model speed, and language does not make the response faster."
+  },
+  {
+   "id": "ccao-f-fou-0189",
+   "domainId": "D1",
+   "taskId": "1.3",
+   "notes": "v1.0 domain: D7 Troubleshooting and Optimization [source tag: v1.0 d7]; mapped to D1 task 1.3 Prompt Diagnosis and Iteration (unwanted tables traced to unspecified output format)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "Claude keeps producing tables when the user needs plain paragraphs for an email. What is the simplest fix?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Switch to a different chat app."
+    },
+    {
+     "id": "B",
+     "en": "Ask Claude to stop being so organized, without saying what format the user actually wants instead."
+    },
+    {
+     "id": "C",
+     "en": "Copy the table into the email anyway."
+    },
+    {
+     "id": "D",
+     "en": "State the desired format explicitly: 'Write this as two short paragraphs, no tables or bullet points.'"
+    }
+   ],
+   "correctOptionIds": [
+    "D"
+   ],
+   "explanation": "Explicitly specifying the desired format (and what to avoid) fixes formatting issues. Vague complaints give no target, pasting tables ignores the need, and switching apps does not address the instruction."
+  },
+  {
+   "id": "ccao-f-fou-0190",
+   "domainId": "D1",
+   "taskId": "1.3",
+   "notes": "v1.0 domain: D7 Troubleshooting and Optimization [source tag: v1.0 d7]; mapped to D1 task 1.3 Prompt Diagnosis and Iteration (testing prompt on varied inputs and refining where it fails)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A user's prompt works well for one product description but poorly for others. What is a good way to optimize it?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Test it on several varied products, identify where it fails, and refine the instructions or examples."
+    },
+    {
+     "id": "B",
+     "en": "Randomly delete words from the prompt."
+    },
+    {
+     "id": "C",
+     "en": "Keep using it only for the one product it works for, and write every other description by hand without AI help."
+    },
+    {
+     "id": "D",
+     "en": "Add the word 'please' ten times."
+    }
+   ],
+   "correctOptionIds": [
+    "A"
+   ],
+   "explanation": "Testing across varied inputs reveals weaknesses that targeted refinements fix. Limiting it to one case wastes the tool, and repeating 'please' or deleting words at random are not systematic improvements."
+  },
+  {
+   "id": "ccao-f-fou-0191",
+   "domainId": "D1",
+   "taskId": "1.3",
+   "notes": "v1.0 domain: D7 Troubleshooting and Optimization [source tag: v1.0 d7]; mapped to D1 task 1.3 Prompt Diagnosis and Iteration (wrong response language fixed by specifying it explicitly)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "Claude answers in English, but the user wrote in Spanish and wants Spanish answers. What should they do?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Assume that Claude cannot answer in Spanish, and translate every answer with a separate tool afterwards."
+    },
+    {
+     "id": "B",
+     "en": "Use shorter words."
+    },
+    {
+     "id": "C",
+     "en": "Ask explicitly for responses in Spanish, or set it in the instructions or preferences."
+    },
+    {
+     "id": "D",
+     "en": "Write in all capital letters."
+    }
+   ],
+   "correctOptionIds": [
+    "C"
+   ],
+   "explanation": "Stating the desired language (in the message, Project instructions, or preferences) resolves it. Claude can respond in Spanish, and capital letters or word length do not set the language."
+  },
+  {
+   "id": "ccao-f-fou-0192",
+   "domainId": "D1",
+   "taskId": "1.3",
+   "notes": "v1.0 domain: D7 Troubleshooting and Optimization [source tag: v1.0 d7]; mapped to D1 task 1.3 Prompt Diagnosis and Iteration (misread values traced to poor input; supply clearer image or data)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A screenshot of a chart is uploaded, but Claude misreads several values. What is the best improvement?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Rotate the image sideways."
+    },
+    {
+     "id": "B",
+     "en": "Upload a smaller, more compressed version of the same screenshot, so that Claude can focus on the most important parts."
+    },
+    {
+     "id": "C",
+     "en": "Add a colorful border."
+    },
+    {
+     "id": "D",
+     "en": "Provide a clearer, higher-resolution image, or the underlying data itself."
+    }
+   ],
+   "correctOptionIds": [
+    "D"
+   ],
+   "explanation": "Legibility determines accuracy; a clearer image or, better, the raw data removes the ambiguity. Compression and rotation make reading harder, and borders add nothing."
+  },
+  {
+   "id": "ccao-f-fou-0193",
+   "domainId": "D1",
+   "taskId": "1.3",
+   "notes": "v1.0 domain: D7 Troubleshooting and Optimization [source tag: v1.0 d7]; mapped to D1 task 1.3 Prompt Diagnosis and Iteration (overlong answers fixed by length constraint and audience); importer review: Stem ends with a stray ' )' artifact from the source; strip it on import.",
+   "type": "multiple",
+   "selectCount": 2,
+   "stem": "Which TWO actions help when Claude's answers are often too long?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Remove all context from the prompt."
+    },
+    {
+     "id": "B",
+     "en": "Specify the desired length, such as 'in three sentences' or 'under 100 words'."
+    },
+    {
+     "id": "C",
+     "en": "Say who the audience is and what they need, so Claude can prioritize."
+    },
+    {
+     "id": "D",
+     "en": "Ask Claude to use bigger words."
+    },
+    {
+     "id": "E",
+     "en": "Ask the same question many times."
+    }
+   ],
+   "correctOptionIds": [
+    "B",
+    "C"
+   ],
+   "explanation": "Explicit length limits and a clear audience and purpose focus answers. Repetition does not change length, removing context leads to generic answers, and vocabulary does not shorten them."
+  },
+  {
+   "id": "ccao-f-fou-0195",
+   "domainId": "D1",
+   "taskId": "1.3",
+   "notes": "v1.0 domain: D7 Troubleshooting and Optimization [source tag: v1.0 d7]; mapped to D1 task 1.3 Prompt Diagnosis and Iteration (ambiguity resolved with clarifying questions instead of repeated guesses)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "Claude seems to misunderstand an ambiguous request. Which approach prevents wasted iterations?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Ask Claude to ask clarifying questions before starting, or add the missing details up front."
+    },
+    {
+     "id": "B",
+     "en": "Ask Claude to answer faster."
+    },
+    {
+     "id": "C",
+     "en": "Let Claude guess and correct it repeatedly over many rounds until the answer happens to match what was intended."
+    },
+    {
+     "id": "D",
+     "en": "Use more technical jargon."
+    }
+   ],
+   "correctOptionIds": [
+    "A"
+   ],
+   "explanation": "Clarifying ambiguity before work starts saves effort; inviting questions or adding details helps. Repeated guessing wastes time, speed does not improve understanding, and jargon can add confusion."
+  },
+  {
+   "id": "ccao-f-fou-0196",
+   "domainId": "D4",
+   "taskId": "4.3",
+   "notes": "v1.0 domain: D7 Troubleshooting and Optimization [source tag: v1.0 d7]; mapped to D4 task 4.3 Repeatable Workflow Design (streamlining bottlenecks in a recurring workflow)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A team's Claude-assisted workflow works but takes longer than expected. Which optimization is most likely to help?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Ask Claude to work overtime."
+    },
+    {
+     "id": "B",
+     "en": "Add more people to every step."
+    },
+    {
+     "id": "C",
+     "en": "Identify the slowest steps (for example, manual copying or excessive review of low-risk items) and streamline them."
+    },
+    {
+     "id": "D",
+     "en": "Remove all review steps, including those for high-risk outputs, since review is always the slowest part of any workflow."
+    }
+   ],
+   "correctOptionIds": [
+    "C"
+   ],
+   "explanation": "Measuring and targeting bottlenecks is the effective way to optimize; low-risk review can be lighter and manual transfers can be automated. Removing all review raises risk, extra people may not address the bottleneck, and Claude does not 'work overtime'."
+  },
+  {
+   "id": "ccao-f-fou-0197",
+   "domainId": "D2",
+   "taskId": "2.2",
+   "notes": "v1.0 domain: D7 Troubleshooting and Optimization [source tag: v1.0 d7]; mapped to D2 task 2.2 Hallucination Detection and Verification (answer contradicts uploaded source; check against passage and verify)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "Claude gives an answer that conflicts with a document the user uploaded earlier in the same chat. What should the user do?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Delete the document from the chat history."
+    },
+    {
+     "id": "B",
+     "en": "Accept Claude's answer over the document, since AI knowledge is always more current than any uploaded document."
+    },
+    {
+     "id": "C",
+     "en": "Point Claude to the specific part of the document and ask it to reconcile its answer with that text."
+    },
+    {
+     "id": "D",
+     "en": "Upload the document again ten times."
+    }
+   ],
+   "correctOptionIds": [
+    "C"
+   ],
+   "explanation": "Pointing to the exact passage helps Claude correct itself, and the user should verify the result. Assuming AI knowledge is more current is wrong for internal documents, deleting removes the source, and duplicate uploads add clutter."
+  },
+  {
+   "id": "ccao-f-fou-0198",
+   "domainId": "D4",
+   "taskId": "4.3",
+   "notes": "v1.0 domain: D7 Troubleshooting and Optimization [source tag: v1.0 d7]; mapped to D4 task 4.3 Repeatable Workflow Design (saving a multi-step workflow as template, Project or Skill)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A user wants to reuse a successful multi-step workflow without rewriting instructions each time. What is the best optimization?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Rely on remembering the exact words used and retype them from memory every time the workflow is needed."
+    },
+    {
+     "id": "B",
+     "en": "Save the instructions as a template, Project instructions, or a Skill."
+    },
+    {
+     "id": "C",
+     "en": "Ask colleagues to describe the workflow from memory."
+    },
+    {
+     "id": "D",
+     "en": "Take a screenshot of the old chat."
+    }
+   ],
+   "correctOptionIds": [
+    "B"
+   ],
+   "explanation": "Saving reusable instructions makes repetition fast and consistent. Memory and screenshots are unreliable, and secondhand descriptions drift."
+  },
+  {
+   "id": "ccao-f-fou-0199",
+   "domainId": "D5",
+   "taskId": "5.4",
+   "notes": "v1.0 domain: D7 Troubleshooting and Optimization [source tag: v1.0 d7]; mapped to D5 task 5.4 Configuration Lifecycle and Degradation (retrieval failure traced to missing, unreadable or stale knowledge file)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "Claude cannot find information that the user knows is in the Project knowledge. What should the user check?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Whether the Project name is long enough, since short names prevent Claude from searching the knowledge base."
+    },
+    {
+     "id": "B",
+     "en": "Whether the user's keyboard language matches the document."
+    },
+    {
+     "id": "C",
+     "en": "Whether the document is actually in the Project, readable (not an image-only scan), and current."
+    },
+    {
+     "id": "D",
+     "en": "Whether it is a holiday."
+    }
+   ],
+   "correctOptionIds": [
+    "C"
+   ],
+   "explanation": "Missing, unreadable (for example, scanned images without text), or outdated files are common causes. Project names, keyboard settings, and holidays do not affect retrieval."
+  },
+  {
+   "id": "ccao-f-fou-0200",
+   "domainId": "D4",
+   "taskId": "4.3",
+   "notes": "v1.0 domain: D7 Troubleshooting and Optimization [source tag: v1.0 d7]; mapped to D4 task 4.3 Repeatable Workflow Design (stable example set to compare prompt versions for a recurring task)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A user wants better answers on a recurring analysis task. What is a systematic way to improve over time?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Never change anything once it works partially."
+    },
+    {
+     "id": "B",
+     "en": "Change the prompt randomly each week and keep whichever version the user remembers liking most."
+    },
+    {
+     "id": "C",
+     "en": "Keep a set of example inputs with good outputs, and compare new prompt versions against them before adopting changes."
+    },
+    {
+     "id": "D",
+     "en": "Use a different AI tool every day."
+    }
+   ],
+   "correctOptionIds": [
+    "C"
+   ],
+   "explanation": "A small, stable set of examples makes it possible to see whether changes improve results. Random changes and tool-hopping make comparisons impossible, and freezing a partial solution forgoes improvement."
+  },
+  {
+   "id": "ccao-f-fou-0201",
+   "domainId": "D1",
+   "taskId": "1.3",
+   "notes": "v1.0 domain: D7 Troubleshooting and Optimization [source tag: v1.0 d7]; mapped to D1 task 1.3 Prompt Diagnosis and Iteration (iterate on a broken Artifact with error details rather than restart)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "An Artifact Claude created (an interactive chart) shows an error. What is the most efficient way to fix it?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Describe the error or paste the message into the chat and ask Claude to fix the Artifact."
+    },
+    {
+     "id": "B",
+     "en": "Start over in a new chat with a completely different request, since Artifacts cannot be corrected once they show an error."
+    },
+    {
+     "id": "C",
+     "en": "Ignore the error and share the Artifact anyway."
+    },
+    {
+     "id": "D",
+     "en": "Restart the device."
+    }
+   ],
+   "correctOptionIds": [
+    "A"
+   ],
+   "explanation": "Claude can revise an Artifact when given the error details, which is usually the fastest route. Artifacts can be iterated, sharing broken work is unhelpful, and restarting the device does not change the Artifact's code."
+  },
+  {
+   "id": "ccao-f-fou-0202",
+   "domainId": "D1",
+   "taskId": "1.1",
+   "notes": "v1.0 domain: D7 Troubleshooting and Optimization [source tag: v1.0 d7]; mapped to D1 task 1.1 Prompt Construction (including example outputs in the prompt improves quality)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A user notices that Claude produces better summaries when given an example summary. What does this suggest for optimization?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Including good examples is an effective way to improve output quality for recurring tasks."
+    },
+    {
+     "id": "B",
+     "en": "Examples should be as long as possible, regardless of relevance."
+    },
+    {
+     "id": "C",
+     "en": "Examples only work for creative writing."
+    },
+    {
+     "id": "D",
+     "en": "Examples always reduce quality, so the improvement must have been a coincidence that will not happen again."
+    }
+   ],
+   "correctOptionIds": [
+    "A"
+   ],
+   "explanation": "Examples show Claude the expected content, structure, and style, which reliably helps recurring tasks. The effect is not a coincidence, it applies beyond creative writing, and relevance matters more than length."
+  },
+  {
+   "id": "ccao-f-jor-0001",
+   "domainId": "D3",
+   "taskId": "3.2",
+   "notes": "12/7 domain from source [12/7 domain \"Capability, Model, and Context Selection\"]; task 3.2 assigned by importer (raising effort before switching to a larger model); importer review: verify in fact-check pass: \"try a higher effort before moving up a model\" is cited to Anthropic guidance",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "An HR policy specialist attached the current leave policies of two subsidiaries and asked Claude, in a clear and specific request, to compare eligibility rules. The answer, produced at the model's default effort, is accurate but misses several exceptions buried in the policies. A colleague suggests moving straight to a larger model. What should the specialist try first?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Start an incognito chat and resend the same request, so that previous conversations cannot influence the comparison."
+    },
+    {
+     "id": "B",
+     "en": "Raise the effort level on the same model and rerun the request, since Anthropic advises trying higher effort before moving up a model."
+    },
+    {
+     "id": "C",
+     "en": "Switch to the fastest model, because a quicker reply makes it easier to iterate on the comparison several times."
+    },
+    {
+     "id": "D",
+     "en": "Ask Claude in the same chat whether its comparison is complete, and accept the result if Claude confirms that no exception or rule was missed."
+    }
+   ],
+   "correctOptionIds": [
+    "B"
+   ],
+   "explanation": "Anthropic's guidance is that, whichever model you are on, if Claude did not do as well as expected you should try a higher effort first before moving up a model; higher effort means more thorough responses. Asking Claude to confirm its own output is not a check, and the incognito chat changes what is saved, not how thoroughly the documents are analyzed.\n\nReferences:\n- [Which Claude model is best to use for knowledge work](https://claude.com/resources/articles/using-claude-opus-5-5-as-your-daily-driver-for-knowledge-work)\n- [Change the model, effort, and thinking settings](https://support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings)"
+  },
+  {
+   "id": "ccao-f-jor-0002",
+   "domainId": "D5",
+   "taskId": "5.2",
+   "notes": "12/7 domain from source [12/7 domain \"Configuration and Knowledge Management\"]; task 5.2 assigned by importer (replacing a stale uploaded copy with a syncing Drive connector document); importer review: verify in fact-check pass: Google Docs added from Drive sync into a Project \"because her project is private\"",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A product marketing manager relies on a pricing FAQ kept as a Google Doc that the pricing team edits every week. Two months ago she downloaded it as a PDF and uploaded it to her private Project's knowledge, and Claude now quotes prices the team has since changed. She wants the project to reflect future edits without manual re-uploads. What should she do?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Add a project instruction telling Claude to disregard any price older than one month."
+    },
+    {
+     "id": "B",
+     "en": "Upload a new PDF export each time she notices a wrong price in one of Claude's answers."
+    },
+    {
+     "id": "C",
+     "en": "Switch the project to the most capable model so that it can detect outdated prices."
+    },
+    {
+     "id": "D",
+     "en": "Replace the PDF with the Google Doc added from Google Drive, which keeps it in sync."
+    }
+   ],
+   "correctOptionIds": [
+    "D"
+   ],
+   "explanation": "An uploaded PDF is a fixed copy, whereas Google Docs added to chats and projects from Google Drive sync from Drive, so the project keeps working from the latest version; this is available because her project is private. A more capable model is a real option applied to the wrong layer: the problem is stale knowledge, and no model can know prices that are missing from the copy it was given.\n\nReferences:\n- [Use Google Workspace connectors](https://support.claude.com/en/articles/10166901-use-google-workspace-connectors)\n- [Google Drive](https://claude.com/docs/connectors/google/drive)"
+  },
+  {
+   "id": "ccao-f-jor-0003",
+   "domainId": "D2",
+   "taskId": "2.3",
+   "notes": "12/7 domain from source [12/7 domain \"Output Evaluation and Quality Control\"]; task 2.3 assigned by importer (internal-draft standard: label unverified figures, verify before decisions)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A marketing manager uses Claude to prepare a discussion paper for an internal workshop, where the team will decide which market opportunities are worth researching properly. The paper includes several market-size figures that nobody has verified yet. Nothing from the workshop will be shared outside the team, and the workshop is tomorrow. Which approach is proportionate?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Delete all the market-size figures, so that the team discusses the opportunities without any numbers."
+    },
+    {
+     "id": "B",
+     "en": "Verify every figure against primary sources before the workshop, even if that means postponing the session."
+    },
+    {
+     "id": "C",
+     "en": "Label the paper as containing unverified figures, and verify any that later go into a decision or external document."
+    },
+    {
+     "id": "D",
+     "en": "Circulate the paper without any label, because everyone on the team already knows that Claude can make factual mistakes."
+    }
+   ],
+   "correctOptionIds": [
+    "C"
+   ],
+   "explanation": "An internal draft whose purpose is to choose what to research can carry unverified figures if they are clearly labelled, while anything that later supports a decision or leaves the team must meet the higher standard. Full verification before an exploratory workshop over-invests in figures the team may discard, and deleting the numbers removes the material it needs to discuss. Circulating without a label relies on readers guessing which figures are unchecked.\n\nReferences:\n- [AI Fluency: Framework & Foundations](https://academy.claude.com/courses/ai-fluency-framework-foundations)\n- [Reduce hallucinations](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations)"
+  },
+  {
+   "id": "ccao-f-jor-0004",
+   "domainId": "D1",
+   "taskId": "1.1",
+   "notes": "12/7 domain from source [12/7 domain \"Task Definition and Prompting\"]; task 1.1 assigned by importer (replacing an over-constrained persona with audience and perspective)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A communications manager at a utility uses this prompt: 'You are a world-renowned crisis-communications genius who never makes mistakes and speaks only in industry terminology. Draft a statement about yesterday's service outage for customers.' The statement is accurate but full of technical jargon that household customers will not understand. Which revision to the request most directly fixes the problem?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Remove the persona entirely and ask Claude to make the statement shorter than the current draft."
+    },
+    {
+     "id": "B",
+     "en": "Replace the persona with the perspective needed: a plain-language statement for households explaining impact and next steps."
+    },
+    {
+     "id": "C",
+     "en": "Keep the persona and add 'be careful not to make mistakes' so that Claude reviews its own wording."
+    },
+    {
+     "id": "D",
+     "en": "Switch to the most capable model so that it can interpret the demanding persona more faithfully and keep the statement accurate."
+    }
+   ],
+   "correctOptionIds": [
+    "B"
+   ],
+   "explanation": "Anthropic's guidance warns against over-constrained roles such as an expert who only speaks in jargon and never makes mistakes, and notes that stating the perspective and audience you want is often more effective than a persona. Simply removing the persona and shortening the text does not tell Claude who the readers are, so the jargon problem can remain.\n\nReferences:\n- [Best practices for prompt engineering](https://claude.com/resources/articles/best-practices-for-prompt-engineering)"
+  },
+  {
+   "id": "ccao-f-jor-0005",
+   "domainId": "D2",
+   "taskId": "2.4",
+   "notes": "12/7 domain from source [12/7 domain \"Output Evaluation and Quality Control\"]; task 2.4 assigned by importer (specifying an exact structured CSV format for a downstream import)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A customer support operations lead asks Claude to turn 60 call notes into records for the ticketing tool, which imports only CSV files with the columns ticket_id, category, priority and summary, in that order. Claude returned a well-written bulleted summary of each call. Which revision to the request most directly fixes the problem?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Ask Claude to make the summaries shorter and more consistent so they fit better in the tool."
+    },
+    {
+     "id": "B",
+     "en": "Ask for a CSV file with exactly those four headers in that order, one row per note, and the allowed values."
+    },
+    {
+     "id": "C",
+     "en": "Switch to the most capable model so that Claude infers the format the ticketing tool expects."
+    },
+    {
+     "id": "D",
+     "en": "Ask Claude to build an interactive dashboard artifact that groups the calls by category and priority."
+    }
+   ],
+   "correctOptionIds": [
+    "B"
+   ],
+   "explanation": "The defect is the output format, and the prompting guidance is to be specific about the output format and constraints you want; Claude can also produce CSV files through code execution. A more capable model still cannot know the tool's import schema unless the request states it, and a dashboard is the wrong format for an import.\n\nReferences:\n- [Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)\n- [Create and edit files with Claude](https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude)"
+  },
+  {
+   "id": "ccao-f-jor-0006",
+   "domainId": "D3",
+   "taskId": "3.3",
+   "notes": "12/7 domain from source [12/7 domain \"Capability, Model, and Context Selection\"]; task 3.3 assigned by importer (keeping a Project's memory separate from account-level memory); importer review: key confirmed 2026-12-02 against support.claude.com article 11817273 (\"Each project has its own memory\"; turn off \"Use account memory\" under Memory on the project's page to keep it fully separate); the explanation's claim that incognito is unavailable inside projects is implied, not stated, there",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A marketing agency strategist works for a beverage client in a dedicated Project. Claude in that Project keeps bringing in preferences and details from the strategist's chats outside any project, such as another client's campaign tone. The strategist wants this Project's memory kept fully separate. Which action achieves that?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Start each chat in the Project in incognito mode, so that no account memory reaches the client work."
+    },
+    {
+     "id": "B",
+     "en": "Turn off Use account memory under Memory on the Project's page, which keeps the Project's memory fully separate."
+    },
+    {
+     "id": "C",
+     "en": "Move every chat about the other client into a second Project, since a Project never uses memory from outside it."
+    },
+    {
+     "id": "D",
+     "en": "Reset memory for the account, so that only this Project's memory remains available to Claude in future chats."
+    }
+   ],
+   "correctOptionIds": [
+    "B"
+   ],
+   "explanation": "Each project has its own memory, but in a project Claude also uses your memory from chats outside projects; the help center says that to keep a project's memory fully separate you turn off Use account memory under Memory on the project's page. Reset permanently deletes all memories, including project memories, and incognito is not available for chats inside projects.\n\nReferences:\n- [Use Claude's chat search and memory to build on previous context](https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context)\n- [How can I create and manage projects?](https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects)"
+  },
+  {
+   "id": "ccao-f-jor-0007",
+   "domainId": "D4",
+   "taskId": "4.4",
+   "notes": "12/7 domain from source [12/7 domain \"Workflow Design and Integration\"]; task 4.4 assigned by importer (correcting a stakeholder's understatement without overstating Claude's capability)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A finance manager tells his CFO that Claude can only discuss spreadsheets in chat and cannot work with the data, so the team must keep building its quarterly budget model by hand. Code execution and file creation is enabled for the organization. Which statement corrects him without overstating what Claude does?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Claude can produce Excel files, but only static tables, so all formulas still have to be added by hand."
+    },
+    {
+     "id": "B",
+     "en": "Claude can build the model and guarantees that every formula is correct, so the team no longer needs to review it."
+    },
+    {
+     "id": "C",
+     "en": "Claude can analyze the uploaded data and create an Excel model with working formulas, which the team reviews."
+    },
+    {
+     "id": "D",
+     "en": "Claude can create spreadsheets only through the API, so the finance team would need a developer to set it up first."
+    }
+   ],
+   "correctOptionIds": [
+    "C"
+   ],
+   "explanation": "With code execution and file creation, Claude can analyze uploaded data and create Excel financial models with working formulas, directly in the chat. The help center also notes that you may need to review and refine Claude's outputs to meet your exact requirements, so promising guaranteed formulas overstates capability. Saying formulas must be added by hand, or that a developer is needed, understates it.\n\nReferences:\n- [Create and edit files with Claude](https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude)"
+  },
+  {
+   "id": "ccao-f-jor-0008",
+   "domainId": "D4",
+   "taskId": "4.2",
+   "notes": "12/7 domain from source [12/7 domain \"Workflow Design and Integration\"]; task 4.2 assigned by importer (tested results decide which step is delegated and which stays human)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "An HR analyst tested whether Claude could take over categorizing the reasons employees give for leaving in exit-interview notes. Using three past quarters she had already coded by hand, she refined the request several times, but Claude still miscategorized many nuanced cases. It did format the summary tables correctly every time. How should she assign these steps in the redesigned workflow?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Move the categorization to Research so that Claude can compare the notes with published attrition studies."
+    },
+    {
+     "id": "B",
+     "en": "Delegate both steps anyway and have her review a small random sample of the categorized notes each quarter."
+    },
+    {
+     "id": "C",
+     "en": "Keep refining the request every quarter until the categorization finally matches her coding, delegating it meanwhile."
+    },
+    {
+     "id": "D",
+     "en": "Keep the categorization with her and delegate the table formatting, which passed every test she ran."
+    }
+   ],
+   "correctOptionIds": [
+    "D"
+   ],
+   "explanation": "Anthropic's guidance on the delegation-diligence loop says that if AI matches your known results you can use it for similar tasks, but if you cannot get there after several refinements, you have learned that the task is not one to delegate. Delegating the failed step with a sample check or while still refining ignores her own test results, and Research gathers outside sources rather than fixing the categorization of her notes.\n\nReferences:\n- [Getting better results](https://academy.claude.com/courses/claude-101/getting-better-results)"
+  },
+  {
+   "id": "ccao-f-jor-0009",
+   "domainId": "D6",
+   "taskId": "6.1",
+   "notes": "12/7 domain from source [12/7 domain \"Responsible Use, Data Protection, and Governance\"]; task 6.1 assigned by importer (high-risk employment use under the Usage Policy needs review and disclosure)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "Recruiters at a logistics company paste applications into Claude, ask it to rank candidates against the job description, and forward the ranking to hiring managers, who shortlist from it. An audit finds that candidates with career breaks are consistently ranked lower, although the role does not require continuous employment, and candidates are not told AI is involved. Which corrective action is consistent with the Usage Policy?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Switch to the most capable model with a higher effort level so that the rankings weigh career breaks more fairly."
+    },
+    {
+     "id": "B",
+     "en": "Keep the current process but stop telling hiring managers that the rankings were produced with Claude's help."
+    },
+    {
+     "id": "C",
+     "en": "Add an instruction telling Claude to be unbiased and keep forwarding its rankings to hiring managers as before."
+    },
+    {
+     "id": "D",
+     "en": "Remove the career-break factor, have qualified recruiters review each ranking, and tell candidates AI is used."
+    }
+   ],
+   "correctOptionIds": [
+    "D"
+   ],
+   "explanation": "Ranking candidates is a high-risk employment use, so the Usage Policy requires a qualified person to meaningfully review each recommendation with authority to change it and requires candidates to be told AI was used; removing the irrelevant criterion addresses the observed bias. A general instruction to be unbiased or a different model leaves rankings unreviewed and undisclosed, and hiding AI's role deepens the transparency failure.\n\nReferences:\n- [Usage Policy](https://www.anthropic.com/legal/aup)"
+  },
+  {
+   "id": "ccao-f-jor-0010",
+   "domainId": "D1",
+   "taskId": "1.3",
+   "notes": "12/7 domain from source [12/7 domain \"Task Definition and Prompting\"]; task 1.3 assigned by importer (over-engineered prompt: strip back and add techniques one at a time)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A marketing analyst's request for a weekly social media performance summary has grown to two pages: a long persona, many tagged sections, rules in capital letters and ten examples. Results now vary from week to week, and the analyst cannot tell which part of the request causes the errors. Which approach should the analyst take?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Move to the most capable model, which can follow a long and complex request more reliably than the current one."
+    },
+    {
+     "id": "B",
+     "en": "Break the request into ten chained prompts, one per example, so that each example is processed on its own."
+    },
+    {
+     "id": "C",
+     "en": "Add another section of rules covering each error seen so far, so that the request anticipates every failure."
+    },
+    {
+     "id": "D",
+     "en": "Strip the request back to a clear core, then add techniques one at a time and keep only those that help."
+    }
+   ],
+   "correctOptionIds": [
+    "D"
+   ],
+   "explanation": "Anthropic warns against over-engineering, noting that longer, more complex prompts are not always better and that you should not use every technique at once; its advice is to start simple, add complexity only when needed and test each addition. Adding more rules makes it even harder to see which part causes the errors. Chaining by example splits the work along the wrong lines, since the examples are not stages of the task.\n\nReferences:\n- [Best practices for prompt engineering](https://claude.com/resources/articles/best-practices-for-prompt-engineering)"
+  },
+  {
+   "id": "ccao-f-mkh-0001",
+   "domainId": "D1",
+   "taskId": "1.1",
+   "notes": "12/7 domain from source [12/7 domain page 1]; task 1.1 assigned by importer (supplying site facts, audience and purpose Claude cannot know)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "An operations lead at a logistics company asks Claude to \"write a welcome email for new warehouse staff.\" The draft is friendly but generic: it mentions \"our values\" and \"your manager\" without naming anything real. The new hires start Monday at one specific site that has its own parking rules, shift start times and safety briefing. Which change to the prompt would most improve the next draft?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Ask Claude to make the email more detailed and more professional in tone."
+    },
+    {
+     "id": "B",
+     "en": "State the audience and purpose, and give the site's parking rules, shift times, safety briefing details and the format required."
+    },
+    {
+     "id": "C",
+     "en": "Switch to a more capable model and regenerate the same request."
+    },
+    {
+     "id": "D",
+     "en": "Regenerate the draft three times and combine the best sentences from each version."
+    }
+   ],
+   "correctOptionIds": [
+    "B"
+   ],
+   "explanation": "The draft is generic because Claude has no way to know the site's details. Supplying the audience, the purpose and the specific facts closes the missing-context gap that caused the problem.",
+   "optionRationales": {
+    "A": "Wrong because adjectives add no information; Claude still does not know the parking rules or shift times.",
+    "C": "Wrong because a more capable model cannot know site facts it was never given.",
+    "D": "Wrong because every regeneration lacks the same facts, so combining them still gives a generic email."
+   }
+  },
+  {
+   "id": "ccao-f-mkh-0002",
+   "domainId": "D1",
+   "taskId": "1.2",
+   "notes": "12/7 domain from source [12/7 domain page 1]; task 1.2 assigned by importer (brainstorming strategy: many varied options, then narrow)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A communications manager wants a name for a new internal recognition program. She asks Claude, \"What is the best name for our employee recognition program?\" Claude returns one safe, forgettable name with a short justification. She wants options her committee can debate next week. What change would best fit this task?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Add the company's brand guidelines and ask again for the single best name."
+    },
+    {
+     "id": "B",
+     "en": "Tell Claude to be much more creative and repeat the same request."
+    },
+    {
+     "id": "C",
+     "en": "Start a new chat and ask the same question so earlier context does not interfere."
+    },
+    {
+     "id": "D",
+     "en": "Ask for a broad set of varied candidates with a one-line rationale each, then narrow them in a follow-up."
+    }
+   ],
+   "correctOptionIds": [
+    "D"
+   ],
+   "explanation": "This is a brainstorming task, and asking for \"the best\" single answer is the wrong strategy for it. Asking for many varied options and narrowing later matches the task type and gives the committee real choices.",
+   "optionRationales": {
+    "A": "Wrong because brand guidelines help, but the request still produces one name.",
+    "B": "Wrong because \"be creative\" does not change the request for a single answer.",
+    "C": "Wrong because there was no context problem; the same question produces the same kind of answer."
+   }
+  },
+  {
+   "id": "ccao-f-mkh-0003",
+   "domainId": "D1",
+   "taskId": "1.2",
+   "notes": "12/7 domain from source [12/7 domain page 1]; task 1.2 assigned by importer (placing a validation checkpoint between staged prompts)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A business analyst uses Claude in three stages to build a market-sizing estimate. Stage one gathers population and adoption figures from sources, stage two calculates the market size, and stage three drafts a recommendation for the leadership team. Every later stage uses the figures from stage one. Where is a validation checkpoint most important?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Only after stage three, because the recommendation is what leadership will read."
+    },
+    {
+     "id": "B",
+     "en": "Only on the formatting of the final document, because the figures came from Claude."
+    },
+    {
+     "id": "C",
+     "en": "Nowhere in particular, because staging the work already prevents errors."
+    },
+    {
+     "id": "D",
+     "en": "After stage one, by checking the gathered figures against their sources before calculating."
+    }
+   ],
+   "correctOptionIds": [
+    "D"
+   ],
+   "explanation": "Every later stage builds on the stage-one figures, so an error there spreads into the calculation and the recommendation. Checking the inputs before calculating stops the error at its source.",
+   "optionRationales": {
+    "A": "Wrong because by stage three a bad input is buried inside a calculation and harder to spot.",
+    "B": "Wrong because formatting checks do not catch wrong figures.",
+    "C": "Wrong because staging creates places to check; it does not check anything by itself."
+   }
+  },
+  {
+   "id": "ccao-f-mkh-0004",
+   "domainId": "D1",
+   "taskId": "1.3",
+   "notes": "12/7 domain from source [12/7 domain page 1]; task 1.3 assigned by importer (recognizing rewording cannot fix missing source data; change approach)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A department head asks Claude to produce next year's internal headcount plan by team. Claude returns specific numbers for each team. She rewords the request four times, adding \"be accurate\" and \"use real figures,\" and each time gets different numbers. The real figures are in the finance team's approved budget file, which she has not shared. What should she do?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Stop rewording and give Claude the approved budget file to work from."
+    },
+    {
+     "id": "B",
+     "en": "Add a stronger instruction that the numbers must be accurate."
+    },
+    {
+     "id": "C",
+     "en": "Switch to the most capable model and the highest effort level."
+    },
+    {
+     "id": "D",
+     "en": "Ask Claude to cite where each number came from."
+    }
+   ],
+   "correctOptionIds": [
+    "A"
+   ],
+   "explanation": "Claude has no access to the company's internal budget, so any numbers it produces are invented. No wording can produce real internal figures; the fix is to supply the source.",
+   "optionRationales": {
+    "B": "Wrong because she has already tried that, and accuracy instructions cannot create data Claude does not have.",
+    "C": "Wrong because no model can know an internal budget it was never given.",
+    "D": "Wrong because there is no real source for Claude to cite, so the request invites fabricated citations."
+   }
+  },
+  {
+   "id": "ccao-f-mkh-0005",
+   "domainId": "D2",
+   "taskId": "2.1",
+   "notes": "12/7 domain from source [12/7 domain page 2]; task 2.1 assigned by importer (classifying accurate but incomplete output as requiring revision)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A procurement lead asked Claude to compare three shortlisted software vendors on cost, implementation timeline and delivery risk, using the vendors' proposals she uploaded. The output compares cost and timeline clearly and accurately against the proposals. It does not discuss delivery risk at all. The comparison goes to the steering group on Friday. How should she classify this output?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Ready to use, because everything it says matches the proposals."
+    },
+    {
+     "id": "B",
+     "en": "Requires human correction by a subject matter expert, because it contains errors."
+    },
+    {
+     "id": "C",
+     "en": "Requires revision: ask for the missing risk comparison, then check the new section against the proposals."
+    },
+    {
+     "id": "D",
+     "en": "Unusable, so she should discard it and write the comparison herself."
+    }
+   ],
+   "correctOptionIds": [
+    "C"
+   ],
+   "explanation": "The output is accurate but incomplete against its requirements, which makes it a revision case. Another pass can add the missing dimension, and the new section still needs checking against the proposals.",
+   "optionRationales": {
+    "A": "Wrong because accuracy is not enough; the output misses one of three required dimensions.",
+    "B": "Wrong because nothing is incorrect, so there is nothing for an expert to correct.",
+    "D": "Wrong because two thirds of the work is accurate and usable."
+   }
+  },
+  {
+   "id": "ccao-f-mkh-0006",
+   "domainId": "D2",
+   "taskId": "2.2",
+   "notes": "12/7 domain from source [12/7 domain page 2]; task 2.2 assigned by importer (citation review and independent confirmation of research statistics); importer review: Stem ends with a stray ' )' artifact from the source; strip it at import.",
+   "type": "multiple",
+   "selectCount": 2,
+   "stem": "A strategy analyst uses Claude's research capability to prepare background for a board paper on supply-chain resilience. The output summarizes findings from eight cited web sources, including several specific statistics. The board will rely on the figures when it decides on investment. Which two steps are the best verification before the figures go into the paper?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Count the citations, since eight sources show the summary is well supported."
+    },
+    {
+     "id": "B",
+     "en": "Open each cited source and confirm it actually says what the summary attributes to it."
+    },
+    {
+     "id": "C",
+     "en": "Ask Claude to rate its confidence in each statistic from one to ten."
+    },
+    {
+     "id": "D",
+     "en": "Confirm the key statistics in a second authoritative source that was not in the original list."
+    },
+    {
+     "id": "E",
+     "en": "Check that each citation URL looks like a real, reputable domain."
+    }
+   ],
+   "correctOptionIds": [
+    "B",
+    "D"
+   ],
+   "explanation": "Citation review means checking that each source supports the specific claim, and independent confirmation means finding the key figures in a separate authoritative source. Together they separate verified claims from unverified ones for a high-stakes decision.",
+   "optionRationales": {
+    "A": "Wrong because the number of citations says nothing about whether they support the claims.",
+    "C": "Wrong because self-rated confidence is not verification.",
+    "E": "Wrong because a real domain can still not contain the claimed statistic."
+   }
+  },
+  {
+   "id": "ccao-f-mkh-0007",
+   "domainId": "D2",
+   "taskId": "2.2",
+   "notes": "12/7 domain from source [12/7 domain page 2]; task 2.2 assigned by importer (detecting unsupported demographic bias in generated personas)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A product marketer asks Claude to create buyer personas from a set of customer interview notes. Every persona for the \"decision maker\" role is described as a man over 45, although the interview notes record a mix of genders and ages in that role. The personas will guide the next campaign's targeting. What should the marketer do?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Use them as they are, because personas are fictional and do not describe real people."
+    },
+    {
+     "id": "B",
+     "en": "Delete the personas and stop using Claude for persona work."
+    },
+    {
+     "id": "C",
+     "en": "Flag the demographic assumptions as unsupported and revise them against the interview data."
+    },
+    {
+     "id": "D",
+     "en": "Ask Claude to add a disclaimer that the personas may contain assumptions."
+    }
+   ],
+   "correctOptionIds": [
+    "C"
+   ],
+   "explanation": "The personas contain an assumption that the source material does not support, which is a form of bias that would skew real targeting decisions. Revising against the actual interview data corrects it.",
+   "optionRationales": {
+    "A": "Wrong because fictional personas still drive real decisions, and these contradict the data.",
+    "B": "Wrong because the rest of the work may be useful; the fix is to correct the unsupported part.",
+    "D": "Wrong because a disclaimer leaves the biased content in place."
+   }
+  },
+  {
+   "id": "ccao-f-mkh-0008",
+   "domainId": "D2",
+   "taskId": "2.4",
+   "notes": "12/7 domain from source [12/7 domain page 2]; task 2.4 assigned by importer (adapting an internal incident analysis for a public status page); importer review: Stem ends with a stray ' )' artifact from the source; strip it at import.",
+   "type": "multiple",
+   "selectCount": 2,
+   "stem": "An IT service manager has a detailed Claude-drafted incident analysis. It includes internal system names, the names of engineers on call, a confirmed customer impact window, and some unconfirmed theories about root cause. She needs a version for the public customer status page, and the incident owner signs off public updates. Which two actions are most appropriate?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Remove internal system names, staff names and unconfirmed theories, keeping only confirmed facts and customer impact."
+    },
+    {
+     "id": "B",
+     "en": "Publish the full analysis on the status page to show full transparency."
+    },
+    {
+     "id": "C",
+     "en": "Keep the root-cause theories in the update to show the team is investigating thoroughly."
+    },
+    {
+     "id": "D",
+     "en": "Convert the analysis into a structured data file so the status page can display it."
+    },
+    {
+     "id": "E",
+     "en": "Rewrite it in plain language at the length the status page expects, and get the incident owner's approval."
+    }
+   ],
+   "correctOptionIds": [
+    "A",
+    "E"
+   ],
+   "explanation": "Adapting for a public channel means removing internal and unconfirmed content and keeping verified facts. It also means matching the audience's language and the channel's length, with the accountable owner approving.",
+   "optionRationales": {
+    "B": "Wrong because the full analysis exposes internal details and unconfirmed claims.",
+    "C": "Wrong because unconfirmed theories should not be published as part of an official update.",
+    "D": "Wrong because the status page needs readable text, and a format change does not remove the internal content."
+   }
+  },
+  {
+   "id": "ccao-f-mkh-0009",
+   "domainId": "D2",
+   "taskId": "2.3",
+   "notes": "12/7 domain from source [12/7 domain page 2]; task 2.3 assigned by importer (proportionate light review for low-stakes internal brainstorm output)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A team lead asks Claude for 30 theme ideas for the department's annual offsite. The list will be read aloud at a planning meeting tomorrow, where the team will vote on a few to explore. Nothing will be shared outside the team or committed to without further discussion. How much review does the list need before the meeting?",
+   "options": [
+    {
+     "id": "A",
+     "en": "A full fact-check of every idea by a second reviewer before it is shared."
+    },
+    {
+     "id": "B",
+     "en": "Review by the legal team, since it is AI-generated content."
+    },
+    {
+     "id": "C",
+     "en": "A quick read for anything inappropriate or off-topic, then share it labelled as raw ideas."
+    },
+    {
+     "id": "D",
+     "en": "None, because the team should not use AI-generated ideas at all."
+    }
+   ],
+   "correctOptionIds": [
+    "C"
+   ],
+   "explanation": "The stakes are low, the use is internal and nothing is committed without discussion. A quick screen for anything inappropriate is proportionate, and labelling the list as raw ideas sets the right expectation.",
+   "optionRationales": {
+    "A": "Wrong because a full fact-check is far more review than a list of brainstorm ideas needs.",
+    "B": "Wrong because AI involvement alone does not require legal review; the risk here is minimal.",
+    "D": "Wrong because brainstorming is a reasonable, low-risk use."
+   }
+  },
+  {
+   "id": "ccao-f-mkh-0010",
+   "domainId": "D3",
+   "taskId": "3.1",
+   "notes": "12/7 domain from source [12/7 domain page 3]; task 3.1 assigned by importer (recent, sourced competitor briefing calls for research capability)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A business development manager needs a briefing on how competitors in her sector have responded to a new data-privacy law announced last month. She wants each point backed by a source she can check before the briefing goes to her director. She has no internal documents on the topic. Which capability fits best?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Research, so Claude gathers current information from sources and cites them for her to check."
+    },
+    {
+     "id": "B",
+     "en": "A standard chat, relying on what Claude already knows about the sector."
+    },
+    {
+     "id": "C",
+     "en": "A Project loaded with last year's competitor analysis documents."
+    },
+    {
+     "id": "D",
+     "en": "Memory, so Claude recalls what she has told it about competitors in earlier chats."
+    }
+   ],
+   "correctOptionIds": [
+    "A"
+   ],
+   "explanation": "The task needs recent information with sources she can verify, which is what research provides. The citations give her something concrete to check before the briefing goes up.",
+   "optionRationales": {
+    "B": "Wrong because a plain chat answer from model knowledge may not cover a law announced last month and gives no sources to check.",
+    "C": "Wrong because last year's documents predate the law.",
+    "D": "Wrong because her earlier chats do not contain current competitor responses."
+   }
+  },
+  {
+   "id": "ccao-f-mkh-0011",
+   "domainId": "D3",
+   "taskId": "3.2",
+   "notes": "12/7 domain from source [12/7 domain page 3]; task 3.2 assigned by importer (faster, lower-cost tier for simple, well-defined tasks); importer review: Stem ends with a stray ' )' artifact from the source; strip it at import.",
+   "type": "multiple",
+   "selectCount": 2,
+   "stem": "A support operations lead is choosing models for several tasks. He wants to use a faster, lower-cost model tier wherever quality would still be adequate. For which two tasks is the faster, lower-cost tier the best choice?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Drafting a recommendation to the executive team that weighs several conflicting strategic trade-offs."
+    },
+    {
+     "id": "B",
+     "en": "Working through a multi-step analysis of how a contract change affects three linked agreements."
+    },
+    {
+     "id": "C",
+     "en": "Sorting 500 short support tickets into five categories with clear, written rules."
+    },
+    {
+     "id": "D",
+     "en": "Synthesizing conflicting research findings into a single position for a board paper."
+    },
+    {
+     "id": "E",
+     "en": "Reformatting a list of meeting dates and attendees into a clean table."
+    }
+   ],
+   "correctOptionIds": [
+    "C",
+    "E"
+   ],
+   "explanation": "Both are simple, well defined and low stakes, and the ticket sorting is high volume. A faster, lower-cost tier handles that kind of work well, so a more capable tier would add cost and time without a matching gain.",
+   "optionRationales": {
+    "A": "Wrong because weighing conflicting strategic trade-offs for executives is complex and high stakes.",
+    "B": "Wrong because multi-step reasoning across linked agreements benefits from a more capable tier.",
+    "D": "Wrong because synthesizing conflicting findings for a board is complex, high-stakes work."
+   }
+  },
+  {
+   "id": "ccao-f-mkh-0012",
+   "domainId": "D3",
+   "taskId": "3.3",
+   "notes": "12/7 domain from source [12/7 domain page 3]; task 3.3 assigned by importer (editing or deleting stale memories instead of disabling memory)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "An employee moved from the marketing team to HR two months ago. Claude still often assumes she works in marketing, suggests campaign ideas she did not ask for, and refers to her old manager. Everything else about her experience with memory has been helpful. What should she do?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Remind Claude at the start of every chat that she now works in HR."
+    },
+    {
+     "id": "B",
+     "en": "Turn off memory entirely so nothing old can affect future chats."
+    },
+    {
+     "id": "C",
+     "en": "Create a new Project and do all her work there from now on."
+    },
+    {
+     "id": "D",
+     "en": "Review her memories and edit or delete the ones about her old role and manager."
+    }
+   ],
+   "correctOptionIds": [
+    "D"
+   ],
+   "explanation": "The problem is specific out-of-date memories. Reviewing and correcting or deleting them fixes the cause and keeps the parts of memory that work well.",
+   "optionRationales": {
+    "A": "Wrong because it treats the symptom every time instead of fixing the stored memory.",
+    "B": "Wrong because it throws away memory she finds helpful to fix a few stale entries.",
+    "C": "Wrong because the outdated memories would still be there and still be wrong."
+   }
+  },
+  {
+   "id": "ccao-f-mkh-0013",
+   "domainId": "D3",
+   "taskId": "3.2",
+   "notes": "12/7 domain from source [12/7 domain page 3]; task 3.2 assigned by importer (justifying a faster tier for simple, low-stakes daily summaries)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A team lead uses a faster, lower-cost model tier to summarize each day's short standup notes into three bullets for the team channel. A colleague says he should always use the most capable tier. The summaries are read by the team the same morning, and the team corrects anything that is off. Which justification for his choice is strongest?",
+   "options": [
+    {
+     "id": "A",
+     "en": "The lowest-cost option is always the right one when using Claude at work."
+    },
+    {
+     "id": "B",
+     "en": "The task is simple, low stakes and repeated daily, and the faster tier gives adequate quality at lower cost and time."
+    },
+    {
+     "id": "C",
+     "en": "Faster tiers are more accurate than capable tiers on short pieces of text."
+    },
+    {
+     "id": "D",
+     "en": "The most capable tier is not able to work with short notes."
+    }
+   ],
+   "correctOptionIds": [
+    "B"
+   ],
+   "explanation": "The defense rests on matching the tier to the task: simple, low stakes, frequent and quickly corrected. That is when the faster, lower-cost option is the right call.",
+   "optionRationales": {
+    "A": "Wrong because \"always cheapest\" ignores complexity and stakes, and would be wrong for hard tasks.",
+    "C": "Wrong because there is no basis for claiming faster tiers are more accurate.",
+    "D": "Wrong because more capable tiers can handle short text; they are simply not needed here."
+   }
+  },
+  {
+   "id": "ccao-f-mkh-0014",
+   "domainId": "D4",
+   "taskId": "4.1",
+   "notes": "12/7 domain from source [12/7 domain page 4]; task 4.1 assigned by importer (requirements and decision criteria must be agreed before research)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "An operations analyst has been asked to recommend whether the company should consolidate its four office-supply vendors into one. She has a spending export, access to Claude's research and code-executed analysis, and two weeks. Nobody has yet agreed what \"better\" means for the decision: lowest cost, fewest suppliers, or best delivery reliability. What should she do first?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Start research on the leading national office-supply vendors and their terms."
+    },
+    {
+     "id": "B",
+     "en": "Ask Claude for a final recommendation now, then refine it as data comes in."
+    },
+    {
+     "id": "C",
+     "en": "Upload the spending export and have Claude compute totals by vendor."
+    },
+    {
+     "id": "D",
+     "en": "Agree the decision and its criteria with stakeholders, using Claude to help structure the requirements."
+    }
+   ],
+   "correctOptionIds": [
+    "D"
+   ],
+   "explanation": "The lifecycle starts with requirements, and here the criteria for a good outcome are not yet agreed. Without them, research and analysis cannot be aimed at the right question.",
+   "optionRationales": {
+    "A": "Wrong because research without criteria may gather the wrong information.",
+    "B": "Wrong because a recommendation before requirements, research and analysis has nothing reliable behind it.",
+    "C": "Wrong because the analysis cannot be designed until it is clear which measures matter."
+   }
+  },
+  {
+   "id": "ccao-f-mkh-0015",
+   "domainId": "D4",
+   "taskId": "4.3",
+   "notes": "12/7 domain from source [12/7 domain page 4]; task 4.3 assigned by importer (shared Project and Skill for consistent reports across users)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "Five event coordinators each produce a weekly event report with Claude, each using their own prompts. Managers complain that the reports use different sections, different metrics and different tone. The coordinators all draw on the same booking data. What change would make the reports consistent?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Share a document of prompting tips that each coordinator can follow."
+    },
+    {
+     "id": "B",
+     "en": "Ask each coordinator to save their best prompt and reuse it every week."
+    },
+    {
+     "id": "C",
+     "en": "Set up a shared Project with common instructions, the booking data source and an approved report Skill."
+    },
+    {
+     "id": "D",
+     "en": "Have one coordinator write all five reports so the style matches."
+    }
+   ],
+   "correctOptionIds": [
+    "C"
+   ],
+   "explanation": "Consistency across users needs shared configuration. A shared Project with the same instructions, sources and report Skill means every coordinator starts from the same setup.",
+   "optionRationales": {
+    "A": "Wrong because tips leave each person writing different prompts.",
+    "B": "Wrong because five personal prompts still produce five different reports.",
+    "D": "Wrong because it removes the workload sharing instead of fixing the workflow."
+   }
+  },
+  {
+   "id": "ccao-f-mkh-0016",
+   "domainId": "D4",
+   "taskId": "4.3",
+   "notes": "12/7 domain from source [12/7 domain page 4]; task 4.3 assigned by importer (code-executed step makes recurring calculations exact and reproducible)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A retail operations team runs a weekly inventory variance check. Each week they paste the stock counts into a chat and ask Claude for the variance by store. Running the same data twice has produced slightly different totals, and the team now distrusts the numbers. What should they change?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Add an instruction asking Claude to be especially careful with the totals."
+    },
+    {
+     "id": "B",
+     "en": "Make variance calculation a code-executed analysis step on the uploaded data."
+    },
+    {
+     "id": "C",
+     "en": "Switch to a more capable model for this one task."
+    },
+    {
+     "id": "D",
+     "en": "Run the calculation three times each week and use the average."
+    }
+   ],
+   "correctOptionIds": [
+    "B"
+   ],
+   "explanation": "The figures must be exact and reproducible. A code-executed step computes from the data the same way every run, which removes the variation.",
+   "optionRationales": {
+    "A": "Wrong because an instruction to be careful does not change how the totals are produced.",
+    "C": "Wrong because exact, repeatable computation comes from running code, not from a different tier.",
+    "D": "Wrong because averaging inconsistent answers does not produce the correct one."
+   }
+  },
+  {
+   "id": "ccao-f-mkh-0017",
+   "domainId": "D4",
+   "taskId": "4.1",
+   "notes": "12/7 domain from source [12/7 domain page 4]; task 4.1 assigned by importer (synthesizing verified findings into an actionable plan)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A project manager has finished the research and analysis phases of a plan to reduce new-hire attrition. She has verified findings and a few assumptions that could not be confirmed. Leadership has asked for something they can act on at next week's meeting. What should the final deliverable look like?",
+   "options": [
+    {
+     "id": "A",
+     "en": "A long narrative summary of all the research so leadership can see everything that was found."
+    },
+    {
+     "id": "B",
+     "en": "A list of every source Claude cited during the research phase."
+    },
+    {
+     "id": "C",
+     "en": "The answer to a fresh prompt asking Claude for \"recommendations on attrition,\" with no other context."
+    },
+    {
+     "id": "D",
+     "en": "Actions with owners and dates, each tied to a verified finding, with open assumptions flagged."
+    }
+   ],
+   "correctOptionIds": [
+    "D"
+   ],
+   "explanation": "Synthesis into an actionable plan means turning findings into decisions people can carry out. Linking actions to verified findings and flagging the unconfirmed assumptions keeps the plan honest.",
+   "optionRationales": {
+    "A": "Wrong because a narrative of everything found is not a plan anyone can act on.",
+    "B": "Wrong because a source list supports a plan but is not one.",
+    "C": "Wrong because it throws away the verified work and invites generic advice."
+   }
+  },
+  {
+   "id": "ccao-f-mkh-0018",
+   "domainId": "D5",
+   "taskId": "5.3",
+   "notes": "12/7 domain from source [12/7 domain page 5]; task 5.3 assigned by importer (standing rules belong in Project instructions, not per-request prompts)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A communications team uses a Project to draft replies to press enquiries. Every reply must be in British English, must stay under 150 words and must never speculate about unreleased products. These rules apply to every chat in the Project, and team members keep forgetting to include them in their requests. Where should these requirements go?",
+   "options": [
+    {
+     "id": "A",
+     "en": "In a style guide document uploaded as a knowledge source."
+    },
+    {
+     "id": "B",
+     "en": "In the Project instructions."
+    },
+    {
+     "id": "C",
+     "en": "In a Skill that formats press replies."
+    },
+    {
+     "id": "D",
+     "en": "In each team member's request, using a shared reminder note."
+    }
+   ],
+   "correctOptionIds": [
+    "B"
+   ],
+   "explanation": "These are stable behavior rules that must apply to every chat, which is what Project instructions are for. Putting them there means no one has to remember them per request.",
+   "optionRationales": {
+    "A": "Wrong because reference material in knowledge is drawn on as needed; must-follow rules are clearer and more reliable as instructions.",
+    "C": "Wrong because a Skill suits a repeatable procedure or format, not a set of standing behavior rules.",
+    "D": "Wrong because relying on each request is the problem the team already has."
+   }
+  },
+  {
+   "id": "ccao-f-mkh-0019",
+   "domainId": "D5",
+   "taskId": "5.2",
+   "notes": "12/7 domain from source [12/7 domain page 5]; task 5.2 assigned by importer (curating duplicate and outdated knowledge files to one authoritative version)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A Project for answering staff questions about expense rules has 60 knowledge files. They include three drafts of the expense policy, two copies of the final policy and an older version from two years ago. Answers sometimes mix rules from different versions. What should the Project owner do?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Add an instruction telling Claude to always use the most recent version."
+    },
+    {
+     "id": "B",
+     "en": "Upload more examples of correct answers so Claude learns the right rules."
+    },
+    {
+     "id": "C",
+     "en": "Switch to a more capable model so it can tell the versions apart."
+    },
+    {
+     "id": "D",
+     "en": "Remove the drafts, duplicates and old version, and keep only the authoritative final policy."
+    }
+   ],
+   "correctOptionIds": [
+    "D"
+   ],
+   "explanation": "The knowledge is noisy, with several conflicting versions of the same document. Curating it so only the authoritative version remains removes the source of mixed answers.",
+   "optionRationales": {
+    "A": "Wrong because the conflicting files remain, and it may not be clear which is \"most recent\".",
+    "B": "Wrong because more files add more noise to a knowledge base that is already confused.",
+    "C": "Wrong because the problem is conflicting sources, not reasoning ability."
+   }
+  },
+  {
+   "id": "ccao-f-mkh-0020",
+   "domainId": "D5",
+   "taskId": "5.3",
+   "notes": "12/7 domain from source [12/7 domain page 5]; task 5.3 assigned by importer (writing an instruction for how to handle missing information)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A recruiting team uses a Project to draft job advertisements. The instructions set the structure and tone, and knowledge holds the benefits summary. When a hiring manager leaves out details such as the work location, Claude writes plausible but invented details to complete the ad. What change to the configuration would best prevent this?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Ask every hiring manager to remember to include all details."
+    },
+    {
+     "id": "B",
+     "en": "Add an instruction to mark missing details with a clear placeholder and never invent them."
+    },
+    {
+     "id": "C",
+     "en": "Switch to a more capable model so it guesses details more accurately."
+    },
+    {
+     "id": "D",
+     "en": "Upload more past job ads so Claude has more examples to draw on."
+    }
+   ],
+   "correctOptionIds": [
+    "B"
+   ],
+   "explanation": "The instructions did not anticipate the case where information is missing, so Claude filled the gap. Telling it how to handle missing details makes outputs uniform and stops invented content.",
+   "optionRationales": {
+    "A": "Wrong because it depends on every person remembering, which is the failure already happening.",
+    "C": "Wrong because a better guess is still invented content.",
+    "D": "Wrong because past ads give Claude more material to borrow wrong details from."
+   }
+  },
+  {
+   "id": "ccao-f-mkh-0021",
+   "domainId": "D5",
+   "taskId": "5.4",
+   "notes": "12/7 domain from source [12/7 domain page 5]; task 5.4 assigned by importer (attributing degradation to a recent instruction change and scoping it)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A Project produces detailed monthly client reports and short weekly summaries. Last week, a team member added \"Keep every response brief\" to the Project instructions to make the weekly summaries tighter. Since then, the monthly reports have also become too short. Knowledge, Skills and memory have not changed. What should the team do?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Revise the new instruction so brevity applies to the weekly summaries and not to the monthly reports."
+    },
+    {
+     "id": "B",
+     "en": "Refresh the knowledge files to restore the report length."
+    },
+    {
+     "id": "C",
+     "en": "Delete the Project's memories in case they are shortening the reports."
+    },
+    {
+     "id": "D",
+     "en": "Update the report Skill to a newer version."
+    }
+   ],
+   "correctOptionIds": [
+    "A"
+   ],
+   "explanation": "The problem began with an instruction change, and every other layer is unchanged. Scoping the instruction to the case it was meant for restores the reports and keeps the tighter summaries.",
+   "optionRationales": {
+    "B": "Wrong because knowledge has not changed and does not control response length.",
+    "C": "Wrong because memory is unchanged and the cause is already clear.",
+    "D": "Wrong because the Skill has not changed, and a new version adds a new variable."
+   }
+  },
+  {
+   "id": "ccao-f-mkh-0022",
+   "domainId": "D6",
+   "taskId": "6.1",
+   "notes": "12/7 domain from source [12/7 domain page 6]; task 6.1 assigned by importer (classifying a use as appropriate with named safeguards)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A secondary school teacher wants to use Claude to draft first-pass feedback comments on student essays. She plans to paste essays in with student names removed, then edit each comment herself before returning it. The school's policy allows AI drafting support if no student-identifying information is shared and the teacher stays responsible for the feedback. How should this use case be classified?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Inappropriate, because AI should not be involved in giving feedback to students."
+    },
+    {
+     "id": "B",
+     "en": "Appropriate with no safeguards needed, because the feedback is only a draft."
+    },
+    {
+     "id": "C",
+     "en": "Appropriate with safeguards: names removed before sharing and the teacher reviewing every comment."
+    },
+    {
+     "id": "D",
+     "en": "Inappropriate unless each student's parents approve every individual comment."
+    }
+   ],
+   "correctOptionIds": [
+    "C"
+   ],
+   "explanation": "The use is suitable and the policy permits it, but it depends on two safeguards: no identifying information shared and the teacher reviewing each comment. Naming those safeguards is what makes the classification complete.",
+   "optionRationales": {
+    "A": "Wrong because the policy allows this support, and the teacher stays responsible.",
+    "B": "Wrong because the use is only acceptable because of the safeguards; dropping them would breach the policy.",
+    "D": "Wrong because the policy does not require parental approval, and it adds a condition with no basis in the stem."
+   }
+  },
+  {
+   "id": "ccao-f-mkh-0023",
+   "domainId": "D6",
+   "taskId": "6.2",
+   "notes": "12/7 domain from source [12/7 domain page 6]; task 6.2 assigned by importer (confirming data classification before uploading for code-executed analysis)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A customer insights analyst wants to use code-executed analysis on a large export of support chat transcripts to find common complaint themes. The export comes from a system she has never worked with before, and she does not know how the data is classified. The organization has a data classification policy. What should she do first?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Upload it, because it is internal company data."
+    },
+    {
+     "id": "B",
+     "en": "Upload a small sample first and ask Claude whether it looks sensitive."
+    },
+    {
+     "id": "C",
+     "en": "Upload it and ask Claude to ignore any personal information it finds."
+    },
+    {
+     "id": "D",
+     "en": "Confirm the export's classification under the policy, with the data owner if needed, before uploading anything."
+    }
+   ],
+   "correctOptionIds": [
+    "D"
+   ],
+   "explanation": "She cannot decide what is safe to share until she knows how the data is classified. Classification comes first, and it decides whether she needs to redact, anonymize or not upload at all.",
+   "optionRationales": {
+    "A": "Wrong because internal data can still be confidential or regulated.",
+    "B": "Wrong because uploading a sample still shares data before its classification is known.",
+    "C": "Wrong because the data is disclosed by the upload, whatever Claude is asked to do with it afterward."
+   }
+  },
+  {
+   "id": "ccao-f-mkh-0024",
+   "domainId": "D6",
+   "taskId": "6.3",
+   "notes": "12/7 domain from source [12/7 domain page 6]; task 6.3 assigned by importer (policy gap versus training gap for personal connector accounts)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "An IT governance lead notices that several staff have connected their personal Gmail accounts to the Projects they use for work. The organization's AI policy covers approved tools and data classification but says nothing about connectors or personal accounts. Staff say they assumed it was allowed. What should the governance lead do?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Treat it as a policy gap: add a clear rule on connectors and personal accounts, then tell staff about it."
+    },
+    {
+     "id": "B",
+     "en": "Treat it as a training gap and retrain staff on the current policy."
+    },
+    {
+     "id": "C",
+     "en": "Discipline the staff who connected personal accounts."
+    },
+    {
+     "id": "D",
+     "en": "Do nothing, because the policy does not forbid it."
+    }
+   ],
+   "correctOptionIds": [
+    "A"
+   ],
+   "explanation": "The policy does not cover the situation at all, so this is a policy gap. Adding a clear rule and communicating it closes the gap.",
+   "optionRationales": {
+    "B": "Wrong because there is nothing in the current policy to train staff on for this behavior.",
+    "C": "Wrong because staff did not break a rule that existed.",
+    "D": "Wrong because a real risk is left in place just because the policy has not caught up."
+   }
+  },
+  {
+   "id": "ccao-f-mkh-0025",
+   "domainId": "D6",
+   "taskId": "6.3",
+   "notes": "12/7 domain from source [12/7 domain page 6]; task 6.3 assigned by importer (responding to a bias risk in AI-assisted candidate ranking)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A recruiting team has been using Claude to rank applicants' résumés for a role, and the hiring manager interviews only the top ten. A recruiter notices that candidates with career breaks are consistently ranked low, even when their experience matches the job requirements. The organization's policy requires fair, job-related hiring criteria. What should the team do?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Keep using the ranking, since it saves the team a lot of time."
+    },
+    {
+     "id": "B",
+     "en": "Treat it as a bias risk: stop using the ranking to filter candidates and have people assess them against the job criteria."
+    },
+    {
+     "id": "C",
+     "en": "Add an instruction asking Claude to be fair and keep ranking as before."
+    },
+    {
+     "id": "D",
+     "en": "Run the ranking in incognito chats so earlier memory does not influence it."
+    }
+   ],
+   "correctOptionIds": [
+    "B"
+   ],
+   "explanation": "The pattern is an ethical risk that conflicts with a fair-hiring policy and affects real people's opportunities. Stopping the automated filtering and returning the assessment to people using job criteria closes the gap.",
+   "optionRationales": {
+    "A": "Wrong because time saved does not justify a biased filter that breaches policy.",
+    "C": "Wrong because a general instruction does not show the bias is gone, and the ranking would still filter people out.",
+    "D": "Wrong because nothing suggests memory is the cause, and incognito does not address bias in the ranking."
+   }
+  },
+  {
+   "id": "ccao-f-pre-0001",
+   "domainId": "D1",
+   "taskId": "1.1",
+   "notes": "12/7 domain from source [12/7 domain d1]; task 1.1 assigned by importer (adding audience, goal and source facts to an underspecified prompt)",
+   "type": "multiple",
+   "selectCount": 2,
+   "stem": "Your prompt 'Write an email about the new expense tool' produced something generic. Which TWO additions would improve it most?",
+   "options": [
+    {
+     "id": "A",
+     "en": "A request for ten versions so that you can pick the best one of them"
+    },
+    {
+     "id": "B",
+     "en": "A switch to the most capable model at the highest effort level"
+    },
+    {
+     "id": "C",
+     "en": "Who the email is for and what it should get them to do"
+    },
+    {
+     "id": "D",
+     "en": "The tool's key facts, pasted in: launch date, how to get access, where to get help"
+    },
+    {
+     "id": "E",
+     "en": "An instruction to 'make it amazing' and to be as creative and engaging as it can"
+    }
+   ],
+   "correctOptionIds": [
+    "C",
+    "D"
+   ],
+   "explanation": "Generic output comes from missing context, and the audience and goal (“Who the email is for and what it should get them to do”) and the source material (“The tool's key facts, pasted in: launch date, how to get access, where to get help”) are two of the five parts of a complete business prompt. Enthusiasm (“An instruction to 'make it amazing' and to be as creative and engaging as it can”) adds no information. More versions (“A request for ten versions so that you can pick the best one of them”) of an underspecified email are more generic emails. A stronger model (“A switch to the most capable model at the highest effort level”) still can't know facts you didn't give it."
+  },
+  {
+   "id": "ccao-f-pre-0002",
+   "domainId": "D1",
+   "taskId": "1.2",
+   "notes": "12/7 domain from source [12/7 domain d1]; task 1.2 assigned by importer (breaking a large multi-part deliverable into checkable staged steps)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "You need a 20-page market analysis with competitor profiles, a pricing comparison and recommendations. One big prompt produced a shallow result. What is the best approach?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Regenerate the same prompt until a deeper version of the analysis appears"
+    },
+    {
+     "id": "B",
+     "en": "Rewrite the single prompt with every requirement in capitals, so that Claude can't skip any of them"
+    },
+    {
+     "id": "C",
+     "en": "Ask for 'much more detail' in every section of the same single prompt"
+    },
+    {
+     "id": "D",
+     "en": "Break it into steps: agree on an outline, draft each section from its sources, then do a final pass"
+    }
+   ],
+   "correctOptionIds": [
+    "D"
+   ],
+   "explanation": "Multi-part deliverables work better as a sequence of smaller steps you can check (“Break it into steps: agree on an outline, draft each section from its sources, then do a final pass”). “Ask for 'much more detail' in every section of the same single prompt” and “Rewrite the single prompt with every requirement in capitals, so that Claude can't skip any of them” keep the one-giant-prompt problem. “Regenerate the same prompt until a deeper version of the analysis appears” is regenerate-and-hope."
+  },
+  {
+   "id": "ccao-f-pre-0003",
+   "domainId": "D1",
+   "taskId": "1.3",
+   "notes": "12/7 domain from source [12/7 domain d1]; task 1.3 assigned by importer (iterating on a draft with specific, actionable follow-up feedback)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "Claude's first draft of a customer apology is too long and too formal. Which follow-up works best?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Start a new chat and paste in the same prompt you used the first time"
+    },
+    {
+     "id": "B",
+     "en": "'Cut this to about 120 words, warmer and more direct; keep the refund details and open with the apology.'"
+    },
+    {
+     "id": "C",
+     "en": "'Please improve this draft and make it much better than the first one you wrote.'"
+    },
+    {
+     "id": "D",
+     "en": "Regenerate the response and pick whichever of the versions reads better"
+    }
+   ],
+   "correctOptionIds": [
+    "B"
+   ],
+   "explanation": "Specific feedback gives Claude concrete changes to make (“'Cut this to about 120 words, warmer and more direct; keep the refund details and open with the apology.'”). “'Please improve this draft and make it much better than the first one you wrote.'” gives it nothing to act on, and “Regenerate the response and pick whichever of the versions reads better” and “Start a new chat and paste in the same prompt you used the first time” roll the dice again on an unchanged request."
+  },
+  {
+   "id": "ccao-f-pre-0004",
+   "domainId": "D1",
+   "taskId": "1.2",
+   "notes": "12/7 domain from source [12/7 domain d1]; task 1.2 assigned by importer (prompting strategy suited to brainstorming: volume first, then narrowing)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "You want campaign ideas for a product launch. Which prompting strategy fits brainstorming?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Ask for many varied ideas first (say, 20), then narrow them with your criteria in a follow-up"
+    },
+    {
+     "id": "B",
+     "en": "Give no context at all, so Claude is unconstrained and free to surprise you"
+    },
+    {
+     "id": "C",
+     "en": "Ask for a short list of ideas with final budgets and timelines already attached to each one of them"
+    },
+    {
+     "id": "D",
+     "en": "Ask for the single best idea, so you don't have to sort through a long list of them"
+    }
+   ],
+   "correctOptionIds": [
+    "A"
+   ],
+   "explanation": "Brainstorming works best as volume and variety first, then judgment (“Ask for many varied ideas first (say, 20), then narrow them with your criteria in a follow-up”). Asking for one best idea (“Ask for the single best idea, so you don't have to sort through a long list of them”) skips the exploration. Budgets (“Ask for a short list of ideas with final budgets and timelines already attached to each one of them”) belong to a later planning step. With no context (“Give no context at all, so Claude is unconstrained and free to surprise you”), the ideas won't fit your product or audience."
+  },
+  {
+   "id": "ccao-f-pre-0005",
+   "domainId": "D1",
+   "taskId": "1.3",
+   "notes": "12/7 domain from source [12/7 domain d1]; task 1.3 assigned by importer (inconsistent output traced to a vaguely specified format)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "You asked for 'a table comparing vendors,' and each time the columns come out different. What is the most effective fix?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Ask for 'a better, more professional table' with clearer columns"
+    },
+    {
+     "id": "B",
+     "en": "Switch to Opus, which keeps its formatting far more consistent from one run to the next"
+    },
+    {
+     "id": "C",
+     "en": "Show the exact structure: list the columns in order or paste a sample row to follow"
+    },
+    {
+     "id": "D",
+     "en": "Regenerate until the columns happen to come out the way you want them"
+    }
+   ],
+   "correctOptionIds": [
+    "C"
+   ],
+   "explanation": "A wrong format every time means the format was described vaguely, and a concrete example fixes that (“Show the exact structure: list the columns in order or paste a sample row to follow”). “Regenerate until the columns happen to come out the way you want them” is regenerate-and-hope, “Switch to Opus, which keeps its formatting far more consistent from one run to the next” changes the model without clarifying the request, and “Ask for 'a better, more professional table' with clearer columns” is still vague."
+  },
+  {
+   "id": "ccao-f-pre-0006",
+   "domainId": "D2",
+   "taskId": "2.2",
+   "notes": "12/7 domain from source [12/7 domain d2]; task 2.2 assigned by importer (verifying a contract claim by checking the quoted source clause)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "Claude summarized a 30-page vendor contract you attached and wrote: 'The contract auto-renews for 24 months unless cancelled 90 days before expiry.' This line is going into an email to your director. What is the most efficient way to check it?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Regenerate the summary and check whether the same line comes back a second time"
+    },
+    {
+     "id": "B",
+     "en": "Send it as is, because the contract was attached, so Claude worked from the actual contract text"
+    },
+    {
+     "id": "C",
+     "en": "Ask Claude to quote the exact clause with its section number, then read that clause yourself"
+    },
+    {
+     "id": "D",
+     "en": "Ask Claude whether it's sure, and send the summary if it confirms the line"
+    }
+   ],
+   "correctOptionIds": [
+    "C"
+   ],
+   "explanation": "A grounded claim can point to its evidence, so asking for the clause and reading it yourself is fast and conclusive (“Ask Claude to quote the exact clause with its section number, then read that clause yourself”). Asking for reassurance (“Ask Claude whether it's sure, and send the summary if it confirms the line”) gets a fluent answer either way. Consistency across regenerations (“Regenerate the summary and check whether the same line comes back a second time”) doesn't prove accuracy. An attached source (“Send it as is, because the contract was attached, so Claude worked from the actual contract text”) lowers the risk of errors without removing it, and this line describes a contract commitment."
+  },
+  {
+   "id": "ccao-f-pre-0007",
+   "domainId": "D2",
+   "taskId": "2.2",
+   "notes": "12/7 domain from source [12/7 domain d2]; task 2.2 assigned by importer (detecting age bias in a Claude-drafted job ad)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "Claude drafted a job ad for a software engineer that uses phrases like 'young, energetic team' and 'digital native.' What is the issue, and what should you do?",
+   "options": [
+    {
+     "id": "A",
+     "en": "The tone is too casual for a technical role; ask for a formal rewrite that sounds more professional"
+    },
+    {
+     "id": "B",
+     "en": "Nothing; phrases like these are standard in technology job ads and help the company attract a good cultural fit"
+    },
+    {
+     "id": "C",
+     "en": "It signals an age preference, which can deter qualified applicants and create legal risk; ask for inclusive wording"
+    },
+    {
+     "id": "D",
+     "en": "The ad is too long for job boards; ask for a shorter version that keeps the key requirements"
+    }
+   ],
+   "correctOptionIds": [
+    "C"
+   ],
+   "explanation": "Evaluating output covers bias as well as factual errors, and age-coded language in a job ad is a real fairness and compliance problem (“It signals an age preference, which can deter qualified applicants and create legal risk; ask for inclusive wording”). “The tone is too casual for a technical role; ask for a formal rewrite that sounds more professional” and “The ad is too long for job boards; ask for a shorter version that keeps the key requirements” change the style and keep the biased phrases. “Nothing; phrases like these are standard in technology job ads and help the company attract a good cultural fit” confuses a common phrase with an acceptable one."
+  },
+  {
+   "id": "ccao-f-pre-0008",
+   "domainId": "D2",
+   "taskId": "2.3",
+   "notes": "12/7 domain from source [12/7 domain d2]; task 2.3 assigned by importer (client-facing totals require independent recomputation before delivery)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "Claude built a pricing comparison table with totals calculated from 40 line items you pasted in. The table is going into a client proposal. What validation is needed?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Ask Claude to double-check its own math in the same chat, and fix anything it finds"
+    },
+    {
+     "id": "B",
+     "en": "Recompute the totals independently, for example in a spreadsheet, before it goes out"
+    },
+    {
+     "id": "C",
+     "en": "Nothing, because you supplied the numbers and Claude only added them up"
+    },
+    {
+     "id": "D",
+     "en": "Round the totals so that any small differences in the arithmetic won't matter to the client"
+    }
+   ],
+   "correctOptionIds": [
+    "B"
+   ],
+   "explanation": "Precise arithmetic over many figures is a weak fit to accept unchecked, and a client-facing proposal makes the numbers consequential, so they get verified independently (“Recompute the totals independently, for example in a spreadsheet, before it goes out”). Next time, have Claude compute totals with code execution on the line items rather than in prose. The same process checking itself (“Ask Claude to double-check its own math in the same chat, and fix anything it finds”) isn't an independent check. Correct inputs (“Nothing, because you supplied the numbers and Claude only added them up”) don't guarantee correct sums. Rounding (“Round the totals so that any small differences in the arithmetic won't matter to the client”) hides errors."
+  },
+  {
+   "id": "ccao-f-pre-0009",
+   "domainId": "D2",
+   "taskId": "2.2",
+   "notes": "12/7 domain from source [12/7 domain d2]; task 2.2 assigned by importer (recognizing hallucination red flags: ungrounded precise figures and citations)",
+   "type": "multiple",
+   "selectCount": 2,
+   "stem": "Claude wrote a market summary with no sources attached. Which TWO details are hallucination red flags?",
+   "options": [
+    {
+     "id": "A",
+     "en": "A suggestion to verify the figures with the original sources before publishing"
+    },
+    {
+     "id": "B",
+     "en": "A general explanation of what market share means and how analysts measure it"
+    },
+    {
+     "id": "C",
+     "en": "A precise figure for next quarter's market size, stated as fact"
+    },
+    {
+     "id": "D",
+     "en": "A note that Claude can't see your internal sales data"
+    },
+    {
+     "id": "E",
+     "en": "'According to a 2025 McKinsey survey, 73% of retailers...' with no source attached"
+    }
+   ],
+   "correctOptionIds": [
+    "C",
+    "E"
+   ],
+   "explanation": "A named study with a precise statistic and no source (“'According to a 2025 McKinsey survey, 73% of retailers...' with no source attached”), and a confident, specific figure about the future (“A precise figure for next quarter's market size, stated as fact”), fit the red-flag profile: precision and authority without grounding. A general definition (“A general explanation of what market share means and how analysts measure it”) is low risk, and “A suggestion to verify the figures with the original sources before publishing” and “A note that Claude can't see your internal sales data” are signs of honest, calibrated output."
+  },
+  {
+   "id": "ccao-f-pre-0010",
+   "domainId": "D2",
+   "taskId": "2.2",
+   "notes": "12/7 domain from source [12/7 domain d2]; task 2.2 assigned by importer (summary adds an unsupported claim beyond the source transcript)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "Claude summarized a customer interview and wrote: 'The customer is frustrated with onboarding and plans to cancel.' The transcript mentions onboarding friction but says nothing about cancelling. What is the problem?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Nothing; it's a reasonable reading of the frustration that the customer described at length in the interview"
+    },
+    {
+     "id": "B",
+     "en": "The summary needs a more formal, neutral tone before it is shared with the product team"
+    },
+    {
+     "id": "C",
+     "en": "It presents an inference as fact; edit it to what the transcript supports, or label it as interpretation"
+    },
+    {
+     "id": "D",
+     "en": "The summary is too short to capture everything the customer said about onboarding"
+    }
+   ],
+   "correctOptionIds": [
+    "C"
+   ],
+   "explanation": "Details beyond the source are a hallucination red flag, and a cancellation claim could trigger real business decisions, so the output has to match its evidence (“It presents an inference as fact; edit it to what the transcript supports, or label it as interpretation”). A plausible reading (“Nothing; it's a reasonable reading of the frustration that the customer described at length in the interview”) still isn't supported by the transcript. “The summary is too short to capture everything the customer said about onboarding” and “The summary needs a more formal, neutral tone before it is shared with the product team” are style issues."
+  },
+  {
+   "id": "ccao-f-pre-0011",
+   "domainId": "D2",
+   "taskId": "2.3",
+   "notes": "12/7 domain from source [12/7 domain d2]; task 2.3 assigned by importer (research output for a compliance plan needs source checks and expert review)",
+   "type": "multiple",
+   "selectCount": 2,
+   "stem": "Research mode returns a summary of a new data regulation with eight cited sources. Your compliance team will base a plan on it. Which TWO steps are needed before anyone uses it?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Run research mode again and keep only the claims that appear in both of the summaries"
+    },
+    {
+     "id": "B",
+     "en": "Have the compliance owner review the conclusions before the plan is built on them"
+    },
+    {
+     "id": "C",
+     "en": "Nothing; eight citations from different sources prove that the summary is accurate"
+    },
+    {
+     "id": "D",
+     "en": "Open the cited sources and confirm each key claim matches them, and that they're current and authoritative"
+    },
+    {
+     "id": "E",
+     "en": "Ask Claude to rate the reliability of each source"
+    }
+   ],
+   "correctOptionIds": [
+    "B",
+    "D"
+   ],
+   "explanation": "Citations make claims checkable, which helps only if someone checks them (“Open the cited sources and confirm each key claim matches them, and that they're current and authoritative”), and regulatory content goes through a qualified reviewer (“Have the compliance owner review the conclusions before the plan is built on them”). Citations alone (“Nothing; eight citations from different sources prove that the summary is accurate”) don't prove the summary represents its sources correctly. Repeated claims (“Run research mode again and keep only the claims that appear in both of the summaries”) show consistency, which isn't accuracy. Claude grading its own sources (“Ask Claude to rate the reliability of each source”) is no independent check."
+  },
+  {
+   "id": "ccao-f-pre-0012",
+   "domainId": "D3",
+   "taskId": "3.1",
+   "notes": "12/7 domain from source [12/7 domain d3]; task 3.1 assigned by importer (choosing code execution plus an Artifact for a recurring data summary)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "Every month you turn a 9,000-row sales export into a two-page summary for regional managers, with exact totals by region and a short commentary. Which setup fits?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Code execution on the uploaded export for exact totals, with the summary as an Artifact you can revise"
+    },
+    {
+     "id": "B",
+     "en": "Research mode, so that every figure in the summary comes with a citation you can check"
+    },
+    {
+     "id": "C",
+     "en": "The most capable model at the highest effort, so the arithmetic in the prose is accurate every month"
+    },
+    {
+     "id": "D",
+     "en": "Paste all 9,000 rows into a chat and ask Claude to add up each region and then write the short commentary"
+    }
+   ],
+   "correctOptionIds": [
+    "A"
+   ],
+   "explanation": "Exact figures from a data file are the code-execution trigger, and a document you will revise and share is the Artifact trigger (“Code execution on the uploaded export for exact totals, with the summary as an Artifact you can revise”). Totals written out in prose (“Paste all 9,000 rows into a chat and ask Claude to add up each region and then write the short commentary”) are estimates. Research (“Research mode, so that every figure in the summary comes with a citation you can check”) searches outside sources and has nothing to do with your export. A stronger setting (“The most capable model at the highest effort, so the arithmetic in the prose is accurate every month”) still produces arithmetic in prose; computation that must be exact belongs in code."
+  },
+  {
+   "id": "ccao-f-pre-0013",
+   "domainId": "D3",
+   "taskId": "3.2",
+   "notes": "12/7 domain from source [12/7 domain d3]; task 3.2 assigned by importer (matching the most capable tier to complex, high-stakes reasoning)",
+   "type": "multiple",
+   "selectCount": 2,
+   "stem": "Which TWO tasks justify Opus over Sonnet?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Summarizing the notes from a short weekly team meeting"
+    },
+    {
+     "id": "B",
+     "en": "Working out how obligations interact across five related contracts before a negotiation"
+    },
+    {
+     "id": "C",
+     "en": "Writing a two-line reply to a colleague who asked whether the quarterly report will be ready on time"
+    },
+    {
+     "id": "D",
+     "en": "Reformatting a list of 30 names and email addresses into a sortable table"
+    },
+    {
+     "id": "E",
+     "en": "A strategy recommendation synthesizing six long reports, where an error would be expensive"
+    }
+   ],
+   "correctOptionIds": [
+    "B",
+    "E"
+   ],
+   "explanation": "Opus is for complex, high-stakes reasoning across a lot of material (“A strategy recommendation synthesizing six long reports, where an error would be expensive”, “Working out how obligations interact across five related contracts before a negotiation”). Sonnet is the everyday default, and quick, simple tasks like “Reformatting a list of 30 names and email addresses into a sortable table”, “Writing a two-line reply to a colleague who asked whether the quarterly report will be ready on time” and “Summarizing the notes from a short weekly team meeting” suit Sonnet or Haiku."
+  },
+  {
+   "id": "ccao-f-pre-0014",
+   "domainId": "D3",
+   "taskId": "3.2",
+   "notes": "12/7 domain from source [12/7 domain d3]; task 3.2 assigned by importer (faster, cheaper tier for simple high-volume classification)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "You need to sort 400 short customer comments into five well-defined themes today. Speed matters more than nuance. Which approach fits?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Research mode, so each theme is backed by sources from outside the company"
+    },
+    {
+     "id": "B",
+     "en": "Opus at the highest effort, for maximum quality on every one of the comments"
+    },
+    {
+     "id": "C",
+     "en": "Haiku with the five themes clearly defined, then a spot-check of a sample"
+    },
+    {
+     "id": "D",
+     "en": "One comment per chat, so each of the 400 comments gets Claude's full attention"
+    }
+   ],
+   "correctOptionIds": [
+    "C"
+   ],
+   "explanation": "Quick, well-defined tasks at volume are Haiku's case, and a sample check keeps the quality honest (“Haiku with the five themes clearly defined, then a spot-check of a sample”). Opus (“Opus at the highest effort, for maximum quality on every one of the comments”) spends time and cost on a task that doesn't need deep reasoning. Research mode (“Research mode, so each theme is backed by sources from outside the company”) searches for current sources, which this task doesn't need. “One comment per chat, so each of the 400 comments gets Claude's full attention” wastes hours."
+  },
+  {
+   "id": "ccao-f-pre-0015",
+   "domainId": "D3",
+   "taskId": "3.3",
+   "notes": "12/7 domain from source [12/7 domain d3]; task 3.3 assigned by importer (long chat degrading: restart with summary and persist to Project)",
+   "type": "single",
+   "selectCount": 1,
+   "stem": "A long chat about a proposal has become slow, and Claude has started mixing up details from early drafts with the current version. What is the best move?",
+   "options": [
+    {
+     "id": "A",
+     "en": "Switch to Haiku for speed, since the slowdown is the main problem with the long chat"
+    },
+    {
+     "id": "B",
+     "en": "Start fresh with a summary of current decisions and the latest draft, and keep references in Project knowledge"
+    },
+    {
+     "id": "C",
+     "en": "Paste the entire chat history into a new chat, so that nothing from any of the earlier drafts is lost along the way"
+    },
+    {
+     "id": "D",
+     "en": "Keep going in the same chat and correct each mistake as soon as it appears in a draft"
+    }
+   ],
+   "correctOptionIds": [
+    "B"
+   ],
+   "explanation": "Restart, summarize and persist is the fix for an overloaded chat: a fresh context with only what matters (“Start fresh with a summary of current decisions and the latest draft, and keep references in Project knowledge”). “Keep going in the same chat and correct each mistake as soon as it appears in a draft” keeps the overload, “Paste the entire chat history into a new chat, so that nothing from any of the earlier drafts is lost along the way” moves it to a new chat, and “Switch to Haiku for speed, since the slowdown is the main problem with the long chat” changes speed without fixing the mix-ups."
+  }
+ ]
+}

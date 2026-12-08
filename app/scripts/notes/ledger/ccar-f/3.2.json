@@ -1,0 +1,242 @@
+{
+  "examCode": "CCAR-F",
+  "taskId": "3.2",
+  "facts": [
+    {
+      "id": "f1",
+      "claim": "A Markdown file in .claude/commands/ is the older format that still works and supports the same frontmatter as a skill except name and paths.",
+      "url": "https://code.claude.com/docs/en/skills.md",
+      "checked": "2026-12-05",
+      "point": 0
+    },
+    {
+      "id": "f2",
+      "claim": "Custom commands have been merged into skills, and existing .claude/commands/ files keep working.",
+      "url": "https://code.claude.com/docs/en/skills.md",
+      "checked": "2026-12-05",
+      "point": 4
+    },
+    {
+      "id": "f3",
+      "claim": "When a skill and a .claude/commands/ file share a name, the skill is the one that runs.",
+      "url": "https://code.claude.com/docs/en/skills.md",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f4",
+      "claim": "For new work the docs prefer a skill over a command file because skills support supporting files.",
+      "url": "https://code.claude.com/docs/en/skills.md",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f5",
+      "claim": "Commands in ~/.claude/commands/ use the same format as project commands and are available in all of the user's projects.",
+      "url": "https://code.claude.com/docs/en/claude-directory.md",
+      "checked": "2026-12-05",
+      "point": 0
+    },
+    {
+      "id": "f6",
+      "claim": "A committed project skill is shared with everyone who works in the repository, while a skill in the home directory is available in every project of that user.",
+      "url": "https://code.claude.com/docs/en/skills.md",
+      "checked": "2026-12-05",
+      "point": 3
+    },
+    {
+      "id": "f7",
+      "claim": "Every skill is a SKILL.md with YAML frontmatter that tells Claude when to use it and markdown instructions.",
+      "url": "https://code.claude.com/docs/en/skills.md",
+      "checked": "2026-12-05",
+      "point": 1
+    },
+    {
+      "id": "f8",
+      "claim": "If a personal and a project skill share a name, the personal one runs, so a differently named personal variant is what avoids affecting teammates.",
+      "url": "https://code.claude.com/docs/en/skills.md",
+      "checked": "2026-12-05",
+      "point": 3
+    },
+    {
+      "id": "f9",
+      "claim": "Personal skills in ~/.claude/skills/ are available in all of the user's projects.",
+      "url": "https://code.claude.com/docs/en/claude-directory.md",
+      "checked": "2026-12-05",
+      "point": 3
+    },
+    {
+      "id": "f10",
+      "claim": "context: fork runs a skill in a new subagent that receives the skill content as its prompt and does not see the conversation history.",
+      "url": "https://code.claude.com/docs/en/skills.md",
+      "checked": "2026-12-05",
+      "point": 2
+    },
+    {
+      "id": "f11",
+      "claim": "A forked skill keeps its working output in the subagent context and its result arrives in the main conversation when done (background by default).",
+      "url": "https://code.claude.com/docs/en/skills.md",
+      "checked": "2026-12-05",
+      "point": 5
+    },
+    {
+      "id": "f12",
+      "claim": "A subagent handles research in its own context window so large file reads stay out of the main one, and only a summary comes back.",
+      "url": "https://code.claude.com/docs/en/context-window.md",
+      "checked": "2026-12-05",
+      "point": 5
+    },
+    {
+      "id": "f13",
+      "claim": "context: fork only suits skills with explicit task instructions; a skill that only holds guidelines gives the subagent nothing to act on.",
+      "url": "https://code.claude.com/docs/en/skills.md",
+      "checked": "2026-12-05",
+      "point": 2
+    },
+    {
+      "id": "f14",
+      "claim": "A skill with context: fork does not run in a fork of the current conversation, so it does not inherit what was discussed.",
+      "url": "https://code.claude.com/docs/en/skills.md",
+      "checked": "2026-12-05",
+      "point": 2
+    },
+    {
+      "id": "f15",
+      "claim": "allowed-tools pre-approves the listed tools for the turn that invokes the skill.",
+      "url": "https://code.claude.com/docs/en/skills.md",
+      "checked": "2026-12-05",
+      "point": 6
+    },
+    {
+      "id": "f16",
+      "claim": "allowed-tools does not restrict which tools are available; every tool stays callable and permission settings still govern unlisted tools.",
+      "url": "https://code.claude.com/docs/en/skills.md",
+      "checked": "2026-12-05",
+      "point": 6
+    },
+    {
+      "id": "f17",
+      "claim": "The disallowed-tools frontmatter field removes tools from Claude's pool while a skill is active.",
+      "url": "https://code.claude.com/docs/en/skills.md",
+      "checked": "2026-12-05",
+      "point": 6
+    },
+    {
+      "id": "f18",
+      "claim": "argument-hint is a hint shown in autocomplete to indicate expected arguments, for example [issue-number].",
+      "url": "https://code.claude.com/docs/en/skills.md",
+      "checked": "2026-12-05",
+      "point": 7
+    },
+    {
+      "id": "f19",
+      "claim": "Arguments typed after a skill name are available through the $ARGUMENTS placeholder.",
+      "url": "https://code.claude.com/docs/en/skills.md",
+      "checked": "2026-12-05",
+      "point": 7
+    },
+    {
+      "id": "f20",
+      "claim": "If a skill is invoked with arguments but its content has no placeholder, Claude Code appends the input as ARGUMENTS: <your input>.",
+      "url": "https://code.claude.com/docs/en/skills.md",
+      "checked": "2026-12-05",
+      "point": 7
+    },
+    {
+      "id": "f21",
+      "claim": "disable-model-invocation: true stops Claude from loading a skill automatically so it runs only when triggered manually with /name.",
+      "url": "https://code.claude.com/docs/en/skills.md",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f22",
+      "claim": "Put in CLAUDE.md what Claude should always know; put in a skill reference material needed sometimes or a workflow triggered with /name.",
+      "url": "https://code.claude.com/docs/en/features-overview.md",
+      "checked": "2026-12-05",
+      "point": 8
+    },
+    {
+      "id": "f23",
+      "claim": "CLAUDE.md loads every session automatically, while a skill loads on demand.",
+      "url": "https://code.claude.com/docs/en/features-overview.md",
+      "checked": "2026-12-05",
+      "point": 8
+    },
+    {
+      "id": "f24",
+      "claim": "Unlike CLAUDE.md content, a skill body loads only when used, so long reference material costs almost nothing until needed.",
+      "url": "https://code.claude.com/docs/en/skills.md",
+      "checked": "2026-12-05",
+      "point": 8
+    },
+    {
+      "id": "f25",
+      "claim": "A forked skill that uses agent: Explore starts without any CLAUDE.md files, so the SKILL.md must carry everything the task needs.",
+      "url": "https://code.claude.com/docs/en/skills.md",
+      "checked": "2026-12-05",
+      "point": 5
+    },
+    {
+      "id": "f26",
+      "claim": "The exam guide contrasts project-scoped commands in .claude/commands/, shared via version control, with personal user-scoped commands in ~/.claude/commands/.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 0
+    },
+    {
+      "id": "f27",
+      "claim": "The exam guide teaches configuring allowed-tools in skill frontmatter to restrict tool access during skill execution.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 6
+    },
+    {
+      "id": "f28",
+      "claim": "The exam guide teaches using argument-hint to prompt developers for required parameters when they invoke the skill without arguments.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 7
+    },
+    {
+      "id": "f29",
+      "claim": "The exam guide teaches creating personal variants of skills in ~/.claude/skills/ under different names so teammates are not affected.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 3
+    },
+    {
+      "id": "f30",
+      "claim": "The exam guide contrasts skills (on-demand invocation for task-specific workflows) with CLAUDE.md (always-loaded universal standards).",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 8
+    },
+    {
+      "id": "f31",
+      "claim": "When a skill name exists at two of enterprise, personal and project level, the order is enterprise over personal, and personal over project.",
+      "url": "https://code.claude.com/docs/en/skills.md",
+      "checked": "2026-12-05",
+      "point": 3
+    }
+  ],
+  "reading": [
+    {
+      "url": "https://code.claude.com/docs/en/skills.md",
+      "title": "Extend Claude with skills",
+      "why": "Locations, frontmatter reference, arguments, allowed-tools and context: fork in one page."
+    },
+    {
+      "url": "https://code.claude.com/docs/en/features-overview.md",
+      "title": "Extend Claude Code",
+      "why": "Compares CLAUDE.md, rules and skills so you can choose the right place."
+    },
+    {
+      "url": "https://code.claude.com/docs/en/claude-directory.md",
+      "title": "Explore the .claude directory",
+      "why": "Shows where commands and skills live at project and user level."
+    },
+    {
+      "url": "https://code.claude.com/docs/en/best-practices.md",
+      "title": "Best practices for Claude Code",
+      "why": "Section on putting team procedures in skills and using disable-model-invocation."
+    }
+  ]
+}

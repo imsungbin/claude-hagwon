@@ -1,0 +1,206 @@
+{
+  "examCode": "CCAO-F",
+  "taskId": "5.4",
+  "facts": [
+    {
+      "id": "f1",
+      "claim": "The guide's sample item treats citing a retired pricing schedule as the signature of a stale knowledge source.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f2",
+      "claim": "The guide's sample rationale says unchanged instructions and Skill cannot explain a change in output, and a different model or effort level affects reasoning quality, not grounding in current knowledge.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f3",
+      "claim": "Academy: outdated documents lead to outdated responses, so knowledge should be reviewed periodically.",
+      "url": "https://academy.claude.com/courses/claude-101/introduction-to-projects",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f4",
+      "claim": "Google Docs added from Drive sync, so Claude works with the latest version.",
+      "url": "https://support.claude.com/en/articles/10166901-use-google-workspace-connectors",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f5",
+      "claim": "Project knowledge is kept in the project and used across all its chats.",
+      "url": "https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f6",
+      "claim": "Each project has its own memory; Claude uses it together with memory from chats outside projects but not memory from other projects.",
+      "url": "https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f7",
+      "claim": "\"Use account memory\" off on the project page keeps the project's memory fully separate.",
+      "url": "https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f8",
+      "claim": "Memory can be turned off for one chat while staying on for the account, so Claude neither uses nor saves memory in that chat.",
+      "url": "https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f9",
+      "claim": "On Pro, Max and Ultra plans Claude periodically reviews memory in the background, merging duplicates and moving outdated lines under a History heading without adding new facts.",
+      "url": "https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f10",
+      "claim": "Everything Claude remembers can be read and edited or deleted topic by topic in Settings, and a fix applies to later conversations.",
+      "url": "https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f11",
+      "claim": "Deleting a conversation does not remove memory entries generated from it; individual memories can be deleted while memory is on.",
+      "url": "https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f12",
+      "claim": "Resetting memory permanently deletes all memories, including project memories.",
+      "url": "https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f13",
+      "claim": "Pause memory keeps existing memories but stops Claude from using memory or making new ones.",
+      "url": "https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f14",
+      "claim": "A Skill you share is view-only for recipients, and edits reach them automatically at next use.",
+      "url": "https://support.claude.com/en/articles/12512180-use-skills-in-claude",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f15",
+      "claim": "For an organization-published Skill, users stay on the approved version until an owner approves a new one, then everyone gets the update automatically.",
+      "url": "https://support.claude.com/en/articles/13119606-provision-and-manage-skills-for-your-organization",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f16",
+      "claim": "A reviewer sees a fixed version; the author's later edits do not reach the organization until a new version is approved.",
+      "url": "https://support.claude.com/en/articles/13119606-provision-and-manage-skills-for-your-organization",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f17",
+      "claim": "Skills can be switched on or off individually, which lets a team test with and without a Skill.",
+      "url": "https://support.claude.com/en/articles/12512180-use-skills-in-claude",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f18",
+      "claim": "Members with Can edit can change a shared Project's instructions and knowledge.",
+      "url": "https://support.claude.com/en/articles/9519189-manage-project-visibility-and-sharing",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f19",
+      "claim": "Governance concern: customizations can spread untested, or make sensitive data reachable by sharing a project organization-wide.",
+      "url": "https://academy.claude.com/courses/deploying-claude-enterprise-with-confidence/governing-customizations",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f20",
+      "claim": "Contradictory instructions can leave Claude following neither reliably.",
+      "url": "https://support.claude.com/en/articles/14546867-set-organization-instructions",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f21",
+      "claim": "Instructions should be tested in a new conversation after saving and reviewed regularly.",
+      "url": "https://support.claude.com/en/articles/14546867-set-organization-instructions",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f22",
+      "claim": "Academy: naming which properties collided points to the targeted fix.",
+      "url": "https://academy.claude.com/courses/ai-capabilities-and-limitations/when-properties-collide",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f23",
+      "claim": "Academy lists long-conversation drift as working memory plus steerability.",
+      "url": "https://academy.claude.com/courses/ai-capabilities-and-limitations/when-properties-collide",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f24",
+      "claim": "Academy: a model's knowledge is frozen at its training cutoff and staleness is a characteristic knowledge failure.",
+      "url": "https://academy.claude.com/courses/ai-capabilities-and-limitations/knowledge",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f25",
+      "claim": "Quality with RAG is described as consistent with in-context processing.",
+      "url": "https://support.claude.com/en/articles/11473015-retrieval-augmented-generation-rag-for-projects",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f26",
+      "claim": "Help centre: Claude can produce incorrect or misleading responses, and users should not rely on it as a single source of truth.",
+      "url": "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f27",
+      "claim": "The guide's sample rationale: terminology from another client's engagement is the signature of memory accumulated across workstreams.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f28",
+      "claim": "The guide's sample rationale: replacing the document and clearing the cross-client memories addresses both symptoms.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+      "checked": "2026-12-05"
+    }
+  ],
+  "reading": [
+    {
+      "url": "https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context",
+      "title": "Use Claude's chat search and memory",
+      "why": "Project memory scope, review/edit, pause versus reset: the memory layer of a configuration."
+    },
+    {
+      "url": "https://academy.claude.com/courses/claude-101/introduction-to-projects",
+      "title": "Introduction to projects (Claude 101)",
+      "why": "Keeping knowledge current and instructions clear."
+    },
+    {
+      "url": "https://support.claude.com/en/articles/13119606-provision-and-manage-skills-for-your-organization",
+      "title": "Provision and manage skills for your organization",
+      "why": "How Skill versions reach users and why they can change underneath a workflow."
+    },
+    {
+      "url": "https://support.claude.com/en/articles/12512180-use-skills-in-claude",
+      "title": "Use skills in Claude",
+      "why": "Sharing, updating and toggling Skills."
+    },
+    {
+      "url": "https://support.claude.com/en/articles/14546867-set-organization-instructions",
+      "title": "Set organization instructions",
+      "why": "Testing and reviewing instructions as a maintenance habit."
+    },
+    {
+      "url": "https://academy.claude.com/courses/ai-capabilities-and-limitations/when-properties-collide",
+      "title": "When Properties Collide",
+      "why": "Naming the failing layer to pick the targeted fix."
+    }
+  ]
+}

@@ -1,0 +1,269 @@
+{
+  "examCode": "CCAR-F",
+  "taskId": "2.2",
+  "facts": [
+    {
+      "id": "f1",
+      "claim": "MCP tool execution errors carry actionable feedback that models can use to self-correct and retry with adjusted parameters.",
+      "url": "https://modelcontextprotocol.io/specification/2026-07-28/server/tools.md",
+      "checked": "2026-12-05",
+      "point": 0
+    },
+    {
+      "id": "f2",
+      "claim": "MCP clients should give tool execution errors to the language model so it can self-correct.",
+      "url": "https://modelcontextprotocol.io/specification/2026-07-28/server/tools.md",
+      "checked": "2026-12-05",
+      "point": 0
+    },
+    {
+      "id": "f3",
+      "claim": "On the Messages API, a failed or invalid client tool call is reported by sending a tool_result with is_error set to true.",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls.md",
+      "checked": "2026-12-05",
+      "point": 0
+    },
+    {
+      "id": "f4",
+      "claim": "MCP protocol errors concern the request structure and are ones models are less likely to be able to fix.",
+      "url": "https://modelcontextprotocol.io/specification/2026-07-28/server/tools.md",
+      "checked": "2026-12-05",
+      "point": 1
+    },
+    {
+      "id": "f5",
+      "claim": "The spec lists API failures, input validation errors and business logic errors as tool execution errors.",
+      "url": "https://modelcontextprotocol.io/specification/2026-07-28/server/tools.md",
+      "checked": "2026-12-05",
+      "point": 1
+    },
+    {
+      "id": "f6",
+      "claim": "Input validation errors were moved to tool execution errors because only those are forwarded to the model, which can then correct and retry.",
+      "url": "https://modelcontextprotocol.io/seps/1303-input-validation-errors-as-tool-execution-errors.md",
+      "checked": "2026-12-05",
+      "point": 1
+    },
+    {
+      "id": "f7",
+      "claim": "If a handler throws, Claude sees only the raw exception message.",
+      "url": "https://code.claude.com/docs/en/agent-sdk/custom-tools.md",
+      "checked": "2026-12-05",
+      "point": 2
+    },
+    {
+      "id": "f8",
+      "claim": "Returning isError lets the author add context the raw exception lacks, such as what failed or what to try instead.",
+      "url": "https://code.claude.com/docs/en/agent-sdk/custom-tools.md",
+      "checked": "2026-12-05",
+      "point": 2
+    },
+    {
+      "id": "f9",
+      "claim": "Generic error text leaves Claude guessing; the docs advise saying what went wrong and what to try next.",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls.md",
+      "checked": "2026-12-05",
+      "point": 2
+    },
+    {
+      "id": "f10",
+      "claim": "Error messages should tell Claude what went wrong and what it should try next.",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls.md",
+      "checked": "2026-12-05",
+      "point": 3
+    },
+    {
+      "id": "f11",
+      "claim": "Claude may retry a failed tool with a new call, so the retry count in the agent loop should be capped.",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls.md",
+      "checked": "2026-12-05",
+      "point": 3
+    },
+    {
+      "id": "f12",
+      "claim": "After an error result Claude can retry, try a different tool or explain the failure, so the message should give it enough to choose.",
+      "url": "https://code.claude.com/docs/en/agent-sdk/custom-tools.md",
+      "checked": "2026-12-05",
+      "point": 3
+    },
+    {
+      "id": "f13",
+      "claim": "Only a subagent’s final message returns to its parent; its intermediate tool calls and results stay inside.",
+      "url": "https://code.claude.com/docs/en/agent-sdk/subagents.md",
+      "checked": "2026-12-05",
+      "point": 6
+    },
+    {
+      "id": "f14",
+      "claim": "If a server error cuts off a subagent that already produced output, the Agent tool returns that partial output with a note that it did not finish.",
+      "url": "https://code.claude.com/docs/en/sub-agents.md",
+      "checked": "2026-12-05",
+      "point": 6
+    },
+    {
+      "id": "f15",
+      "claim": "When a subagent hits its maxTurns limit, Claude Code marks the output as partial so the parent knows the run is unfinished.",
+      "url": "https://code.claude.com/docs/en/agent-sdk/subagents.md",
+      "checked": "2026-12-05",
+      "point": 6
+    },
+    {
+      "id": "f16",
+      "claim": "An empty result is ambiguous: it can mean the thing exists but is empty, or that it does not exist.",
+      "url": "https://modelcontextprotocol.io/specification/2026-07-28/server/resources.md",
+      "checked": "2026-12-05",
+      "point": 7
+    },
+    {
+      "id": "f17",
+      "claim": "Claude Code once reported a rejected Grep input as \"No files found\" instead of an error, hiding a failure behind an empty result.",
+      "url": "https://code.claude.com/docs/en/tools-reference.md",
+      "checked": "2026-12-05",
+      "point": 7
+    },
+    {
+      "id": "f18",
+      "claim": "Exit code 1 is treated as a valid result for Bash only for commands where it is a benign outcome (for example no match), not for every command.",
+      "url": "https://code.claude.com/docs/en/tools-reference.md",
+      "checked": "2026-12-05",
+      "point": 7
+    },
+    {
+      "id": "f19",
+      "claim": "With tool search, Claude Code tells Claude which MCP server failed to connect so it can report the failure.",
+      "url": "https://code.claude.com/docs/en/mcp.md",
+      "checked": "2026-12-05",
+      "point": 7
+    },
+    {
+      "id": "f20",
+      "claim": "Claude Code retries MCP capability discovery on transient network or server errors but not on authentication errors, 4xx responses or timeouts.",
+      "url": "https://code.claude.com/docs/en/mcp.md",
+      "checked": "2026-12-05",
+      "point": 3
+    },
+    {
+      "id": "f21",
+      "claim": "The SEP argues models can fix input validation errors and retry, but only if the error feedback reaches their context.",
+      "url": "https://modelcontextprotocol.io/seps/1303-input-validation-errors-as-tool-execution-errors.md",
+      "checked": "2026-12-05",
+      "point": 1
+    },
+    {
+      "id": "f22",
+      "claim": "Anthropic advises prompt-engineering error responses to give specific, actionable improvements rather than opaque error codes or tracebacks.",
+      "url": "https://www.anthropic.com/engineering/writing-tools-for-agents",
+      "checked": "2026-12-05",
+      "point": 2
+    },
+    {
+      "id": "f23",
+      "claim": "Anthropic says that letting the agent know when a tool is failing and letting it adapt works surprisingly well.",
+      "url": "https://www.anthropic.com/engineering/multi-agent-research-system",
+      "checked": "2026-12-05",
+      "point": 6
+    },
+    {
+      "id": "f24",
+      "claim": "Anthropic notes that in agentic systems minor system failures can be catastrophic without mitigations, because agents are stateful and errors compound.",
+      "url": "https://www.anthropic.com/engineering/multi-agent-research-system",
+      "checked": "2026-12-05",
+      "point": 3
+    },
+    {
+      "id": "f25",
+      "claim": "The exam guide states that tools should return structured error metadata including errorCategory (transient/validation/permission), an isRetryable boolean and human-readable descriptions.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 4
+    },
+    {
+      "id": "f26",
+      "claim": "The exam guide states that business rule violations should return a retriable: false flag and a customer-friendly explanation so the agent can communicate appropriately.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 5
+    },
+    {
+      "id": "f27",
+      "claim": "The exam guide states that subagents should recover locally from transient failures and propagate to the coordinator only errors that cannot be resolved locally, along with partial results and what was attempted.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 6
+    },
+    {
+      "id": "f28",
+      "claim": "The exam guide names the MCP isError flag pattern for communicating tool failures to the agent.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 0
+    },
+    {
+      "id": "f29",
+      "claim": "The exam guide distinguishes transient, validation, business and permission errors.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 1
+    },
+    {
+      "id": "f30",
+      "claim": "The exam guide says uniform error responses such as a generic \"Operation failed\" prevent appropriate recovery decisions.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 2
+    },
+    {
+      "id": "f31",
+      "claim": "The exam guide says structured metadata about retryability prevents wasted retry attempts.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 3
+    },
+    {
+      "id": "f32",
+      "claim": "The exam guide distinguishes access failures, which need retry decisions, from valid empty results, which are successful queries with no matches.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 7
+    },
+    {
+      "id": "f33",
+      "claim": "The exam guide (task 5.3) calls returning empty results as success, and terminating a whole workflow on one failure, anti-patterns.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f34",
+      "claim": "The exam guide preparation exercise says to test that the agent retries transient errors and explains business errors to the user.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05"
+    }
+  ],
+  "reading": [
+    {
+      "url": "https://modelcontextprotocol.io/specification/2026-07-28/server/tools.md",
+      "title": "Tools (MCP specification 2026-07-28)",
+      "why": "Defines protocol errors versus tool execution errors and the isError flag."
+    },
+    {
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls.md",
+      "title": "Handle tool calls",
+      "why": "is_error on tool_result and how to write instructive error messages."
+    },
+    {
+      "url": "https://code.claude.com/docs/en/agent-sdk/custom-tools.md",
+      "title": "Custom tools (Agent SDK)",
+      "why": "What Claude sees when a handler throws versus returns isError, and how to compose the message."
+    },
+    {
+      "url": "https://code.claude.com/docs/en/agent-sdk/subagents.md",
+      "title": "Subagents in the Agent SDK",
+      "why": "Only a subagent’s final message reaches the parent; partial output marking."
+    },
+    {
+      "url": "https://modelcontextprotocol.io/specification/2026-07-28/server/resources.md",
+      "title": "Resources (MCP specification 2026-07-28)",
+      "why": "Why an empty result is ambiguous and must be distinguishable from an error."
+    }
+  ]
+}

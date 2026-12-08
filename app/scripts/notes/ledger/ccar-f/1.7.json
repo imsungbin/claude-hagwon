@@ -1,0 +1,250 @@
+{
+  "examCode": "CCAR-F",
+  "taskId": "1.7",
+  "facts": [
+    {
+      "id": "f1",
+      "claim": "A session is the conversation history the SDK accumulates, including the prompt, every tool call, every tool result and every response.",
+      "url": "https://code.claude.com/docs/en/agent-sdk/sessions.md",
+      "checked": "2026-12-05",
+      "point": 3
+    },
+    {
+      "id": "f2",
+      "claim": "Returning to a session restores full context: files already read, analysis already performed and decisions already made.",
+      "url": "https://code.claude.com/docs/en/agent-sdk/sessions.md",
+      "checked": "2026-12-05",
+      "point": 6
+    },
+    {
+      "id": "f3",
+      "claim": "Sessions persist the conversation, not the filesystem.",
+      "url": "https://code.claude.com/docs/en/agent-sdk/sessions.md",
+      "checked": "2026-12-05",
+      "point": 2
+    },
+    {
+      "id": "f4",
+      "claim": "Resume takes a specific session ID and is required when you have several sessions or want one that is not the most recent.",
+      "url": "https://code.claude.com/docs/en/agent-sdk/sessions.md",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f5",
+      "claim": "Continue finds the most recent session in the current directory without tracking an ID.",
+      "url": "https://code.claude.com/docs/en/agent-sdk/sessions.md",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f6",
+      "claim": "A named Claude Code session can be resumed with claude --resume followed by its name.",
+      "url": "https://code.claude.com/docs/en/cli-reference.md",
+      "checked": "2026-12-05",
+      "point": 0
+    },
+    {
+      "id": "f7",
+      "claim": "The --name (-n) flag sets a display name for the session, shown in /resume and the terminal title.",
+      "url": "https://code.claude.com/docs/en/cli-reference.md",
+      "checked": "2026-12-05",
+      "point": 0
+    },
+    {
+      "id": "f8",
+      "claim": "--resume accepts a session ID or name, or shows an interactive picker.",
+      "url": "https://code.claude.com/docs/en/cli-reference.md",
+      "checked": "2026-12-05",
+      "point": 4
+    },
+    {
+      "id": "f9",
+      "claim": "The --fork-session flag, used with --resume or --continue, creates a new session ID instead of reusing the original.",
+      "url": "https://code.claude.com/docs/en/cli-reference.md",
+      "checked": "2026-12-05",
+      "point": 1
+    },
+    {
+      "id": "f10",
+      "claim": "In the TypeScript SDK, the forkSession option makes a resumed session fork to a new session ID instead of continuing the original.",
+      "url": "https://code.claude.com/docs/en/agent-sdk/typescript.md",
+      "checked": "2026-12-05",
+      "point": 1
+    },
+    {
+      "id": "f11",
+      "claim": "A fork starts with a copy of the original's history and diverges; the fork gets its own session ID and the original is unchanged.",
+      "url": "https://code.claude.com/docs/en/agent-sdk/sessions.md",
+      "checked": "2026-12-05",
+      "point": 1
+    },
+    {
+      "id": "f12",
+      "claim": "Forking branches the conversation history, not the filesystem, so file edits by a forked agent are real and visible to any session in the same directory.",
+      "url": "https://code.claude.com/docs/en/agent-sdk/sessions.md",
+      "checked": "2026-12-05",
+      "point": 5
+    },
+    {
+      "id": "f13",
+      "claim": "Resuming the same session in two terminals or runs at once writes to one transcript and messages can go missing; --fork-session on each command keeps both conversations.",
+      "url": "https://code.claude.com/docs/en/sessions.md",
+      "checked": "2026-12-05",
+      "point": 5
+    },
+    {
+      "id": "f14",
+      "claim": "/branch copies the conversation so far into a new session and leaves the original intact, for trying a different approach.",
+      "url": "https://code.claude.com/docs/en/sessions.md",
+      "checked": "2026-12-05",
+      "point": 5
+    },
+    {
+      "id": "f15",
+      "claim": "Resuming restores the full context from previous turns, and forking branches into a different approach without modifying the original.",
+      "url": "https://code.claude.com/docs/en/agent-sdk/agent-loop.md",
+      "checked": "2026-12-05",
+      "point": 1
+    },
+    {
+      "id": "f16",
+      "claim": "Session files are local to the machine that created them, so resuming elsewhere needs a session store or a moved file.",
+      "url": "https://code.claude.com/docs/en/agent-sdk/sessions.md",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f17",
+      "claim": "For cross-host cases the docs suggest capturing results as application state and passing them into a fresh session's prompt, often more robust than shipping transcript files.",
+      "url": "https://code.claude.com/docs/en/agent-sdk/sessions.md",
+      "checked": "2026-12-05",
+      "point": 3
+    },
+    {
+      "id": "f18",
+      "claim": "When a context window is cleared, starting a brand new window can be preferable to compaction because the model can discover state from the filesystem.",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md",
+      "checked": "2026-12-05",
+      "point": 6
+    },
+    {
+      "id": "f19",
+      "claim": "When starting a fresh context window, the guidance is to be prescriptive about how the new window should start.",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md",
+      "checked": "2026-12-05",
+      "point": 6
+    },
+    {
+      "id": "f20",
+      "claim": "Restoring code via checkpoints can discard changes that you or another session made to a file Claude edited after the checkpoint.",
+      "url": "https://code.claude.com/docs/en/checkpointing.md",
+      "checked": "2026-12-05",
+      "point": 2
+    },
+    {
+      "id": "f21",
+      "claim": "Some flags are not restored on --continue or --resume and must be passed again.",
+      "url": "https://code.claude.com/docs/en/sessions.md",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f22",
+      "claim": "Sessions created with claude -p or the Agent SDK are left out of the picker and --continue, but can be resumed by passing the session ID to --resume.",
+      "url": "https://code.claude.com/docs/en/sessions.md",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f23",
+      "claim": "Anthropic describes agents summarizing completed work phases, storing essential information in external memory, and spawning fresh subagents with clean contexts as limits approach, keeping continuity through careful handoffs.",
+      "url": "https://www.anthropic.com/engineering/multi-agent-research-system",
+      "checked": "2026-12-05",
+      "point": 3
+    },
+    {
+      "id": "f24",
+      "claim": "Anthropic describes agents summarizing completed work phases and storing essential information in external memory before proceeding to new tasks.",
+      "url": "https://www.anthropic.com/engineering/multi-agent-research-system",
+      "checked": "2026-12-05",
+      "point": 3
+    },
+    {
+      "id": "f25",
+      "claim": "Anthropic says that when errors occur in long-running agents it built systems that resume from where the agent was, because restarting from the beginning is expensive.",
+      "url": "https://www.anthropic.com/engineering/multi-agent-research-system",
+      "checked": "2026-12-05",
+      "point": 0
+    },
+    {
+      "id": "f26",
+      "claim": "The exam guide states that candidates should understand the importance of informing the agent about changes to previously analyzed files when resuming sessions after code modifications.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 2
+    },
+    {
+      "id": "f27",
+      "claim": "The exam guide states that starting a new session with a structured summary is more reliable than resuming with stale tool results.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 3
+    },
+    {
+      "id": "f28",
+      "claim": "The exam guide states that candidates should choose between session resumption (when prior context is mostly valid) and starting fresh with injected summaries (when prior tool results are stale).",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 6
+    },
+    {
+      "id": "f29",
+      "claim": "The exam guide states that a resumed session should be informed about specific file changes for targeted re-analysis rather than requiring full re-exploration.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 7
+    },
+    {
+      "id": "f30",
+      "claim": "The exam guide states fork_session for creating independent branches from a shared analysis baseline to explore divergent approaches.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 1
+    },
+    {
+      "id": "f31",
+      "claim": "The exam guide gives comparing two testing strategies or refactoring approaches from a shared codebase analysis as fork_session examples.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 5
+    }
+  ],
+  "reading": [
+    {
+      "url": "https://code.claude.com/docs/en/agent-sdk/sessions.md",
+      "title": "Work with sessions (SDK)",
+      "why": "Continue, resume and fork in the Agent SDK, and what forking does not isolate."
+    },
+    {
+      "url": "https://code.claude.com/docs/en/sessions.md",
+      "title": "Manage sessions (Claude Code)",
+      "why": "Naming, --resume <name>, /branch and --fork-session."
+    },
+    {
+      "url": "https://code.claude.com/docs/en/cli-reference.md",
+      "title": "CLI reference",
+      "why": "Exact semantics of --resume, --name and --fork-session."
+    },
+    {
+      "url": "https://code.claude.com/docs/en/agent-sdk/agent-loop.md",
+      "title": "How the agent loop works",
+      "why": "Sessions and continuity inside the loop."
+    },
+    {
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md",
+      "title": "Prompting best practices",
+      "why": "Fresh context versus compaction for long-horizon work."
+    },
+    {
+      "url": "https://www.anthropic.com/engineering/multi-agent-research-system",
+      "title": "How we built our multi-agent research system",
+      "why": "Appendix on long-horizon conversation management: summarize, store in memory, hand off to a clean context."
+    }
+  ]
+}

@@ -1,0 +1,120 @@
+/*
+ * ToriSays: Tori plus a speech bubble in the picture-book world: a cream paper slip a shade
+ * lighter than the page, brown ink text, a soft tan-brown line. No chalk.
+ * Colours follow the inherited color-scheme.
+ * Public hooks: --tori-bubble-bg/-ink/-line/-shadow and --tori-says-max. Set them on
+ * .tori-says or any ancestor, from any cascade layer (e.g. map them onto surface tokens);
+ * this file only reads them, with the defaults below as fallbacks.
+ */
+
+.tori-says {
+  --_tori-bubble-bg: var(--tori-bubble-bg, #fffaf3);
+  --_tori-bubble-ink: var(--tori-bubble-ink, #4d3d32);
+  --_tori-bubble-line: var(--tori-bubble-line, #cfb293);
+  --_tori-bubble-shadow: var(--tori-bubble-shadow, rgb(97 73 58 / 0.1));
+
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  max-inline-size: 100%;
+}
+
+@supports (color: light-dark(#000, #fff)) {
+  .tori-says {
+    --_tori-bubble-bg: var(--tori-bubble-bg, light-dark(#fffaf3, #362920));
+    --_tori-bubble-ink: var(--tori-bubble-ink, light-dark(#4d3d32, #f4e3cf));
+    --_tori-bubble-line: var(--tori-bubble-line, light-dark(#cfb293, #6b5546));
+    --_tori-bubble-shadow: var(--tori-bubble-shadow, light-dark(rgb(97 73 58 / 0.1), rgb(0 0 0 / 0.3)));
+  }
+}
+
+.tori-says[data-placement='left'] {
+  flex-direction: row-reverse;
+}
+.tori-says[data-placement='top'] {
+  flex-direction: column-reverse;
+  gap: 16px;
+}
+
+.tori-says-bubble {
+  position: relative;
+  flex: 0 1 auto;
+  min-inline-size: 0;
+  max-inline-size: var(--tori-says-max, 30em);
+  padding: 0.65em 1em 0.7em;
+  border: 1.5px solid var(--_tori-bubble-line);
+  border-radius: 1.1em;
+  background: var(--_tori-bubble-bg);
+  color: var(--_tori-bubble-ink);
+  /* Flat on purpose: a 1px drop shadow only. drop-shadow (not box-shadow) follows the bubble
+     and its tail as one shape, and still works when the line is set to transparent. */
+  filter: drop-shadow(0 1px 2px var(--_tori-bubble-shadow));
+}
+
+.tori-says-text {
+  margin: 0;
+  line-height: 1.55;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  line-break: strict;
+  text-wrap: pretty;
+}
+
+.tori-says-tail {
+  position: absolute;
+  display: block;
+  inline-size: 12px;
+  block-size: 22px;
+  inset-block-start: 50%;
+  inset-inline-start: -11.5px;
+  translate: 0 -50%;
+  overflow: visible;
+}
+.tori-says[data-placement='left'] .tori-says-tail {
+  inset-inline-start: auto;
+  inset-inline-end: -11.5px;
+  scale: -1 1;
+}
+.tori-says[data-placement='top'] .tori-says-tail {
+  inline-size: 22px;
+  block-size: 12px;
+  inset-block-start: calc(100% - 0.5px);
+  inset-inline-start: 50%;
+  translate: -50% 0;
+}
+.tori-says-tail-fill {
+  fill: var(--_tori-bubble-bg);
+}
+.tori-says-tail-line {
+  fill: none;
+  stroke: var(--_tori-bubble-line);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tori-says[data-motion='on'] .tori-says-bubble {
+    animation: tori-says-in 280ms 90ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    transform-origin: 0 50%;
+  }
+  .tori-says[data-motion='on'][data-placement='left'] .tori-says-bubble {
+    transform-origin: 100% 50%;
+  }
+  .tori-says[data-motion='on'][data-placement='top'] .tori-says-bubble {
+    animation-name: tori-says-in-up;
+    transform-origin: 50% 100%;
+  }
+}
+
+@keyframes tori-says-in {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+}
+@keyframes tori-says-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(4px) scale(0.96);
+  }
+}

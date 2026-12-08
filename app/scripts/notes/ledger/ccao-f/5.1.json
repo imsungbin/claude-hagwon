@@ -1,0 +1,194 @@
+{
+  "examCode": "CCAO-F",
+  "taskId": "5.1",
+  "facts": [
+    {
+      "id": "f1",
+      "claim": "A Project is a self-contained workspace with its own chat histories and knowledge base.",
+      "url": "https://support.claude.com/en/articles/9517075-what-are-projects",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f2",
+      "claim": "Project knowledge is where documents, text, code or other files are uploaded so Claude has background for chats in that project.",
+      "url": "https://support.claude.com/en/articles/9517075-what-are-projects",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f3",
+      "claim": "Project instructions are set per project to tailor Claude's responses, for example tone or a role or industry perspective.",
+      "url": "https://support.claude.com/en/articles/9517075-what-are-projects",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f4",
+      "claim": "Project instructions apply to every chat in the project.",
+      "url": "https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f5",
+      "claim": "Information in one chat is not available to other chats in the project unless it is added to project knowledge.",
+      "url": "https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f6",
+      "claim": "A project's name and description are not visible to Claude, so instructions put there do not reach Claude.",
+      "url": "https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f7",
+      "claim": "Skills are folders of instructions, scripts and resources that Claude loads dynamically for specialized tasks, to do them in a repeatable way.",
+      "url": "https://support.claude.com/en/articles/12512176-what-are-skills",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f8",
+      "claim": "Skills load only the information a task needs (progressive disclosure), which helps avoid context window overload.",
+      "url": "https://support.claude.com/en/articles/12512176-what-are-skills",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f9",
+      "claim": "Projects hold static background knowledge that is always loaded in the project; Skills hold procedures that activate when needed and work everywhere.",
+      "url": "https://support.claude.com/en/articles/12512176-what-are-skills",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f10",
+      "claim": "Custom instructions apply broadly to all conversations, while Skills are task-specific and load only when relevant.",
+      "url": "https://support.claude.com/en/articles/12512176-what-are-skills",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f11",
+      "claim": "Academy summarises the split as Projects storing knowledge and Skills performing tasks.",
+      "url": "https://academy.claude.com/courses/claude-101/working-with-skills",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f12",
+      "claim": "A Skill can draw on knowledge stored in a Project: the project supplies the information, the Skill supplies the process.",
+      "url": "https://academy.claude.com/courses/claude-101/working-with-skills",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f13",
+      "claim": "Skills need code execution to be enabled.",
+      "url": "https://support.claude.com/en/articles/12512176-what-are-skills",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f14",
+      "claim": "Skills you upload are not visible to colleagues until you share them.",
+      "url": "https://support.claude.com/en/articles/12512180-use-skills-in-claude",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f15",
+      "claim": "Each project has its own memory; Claude uses it together with memory from chats outside projects, but not memory from other projects.",
+      "url": "https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f16",
+      "claim": "Turning off \"Use account memory\" on the project page keeps a project's memory fully separate.",
+      "url": "https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f17",
+      "claim": "A chat started with memory off inside a project uses neither the account memory nor the project's memory.",
+      "url": "https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f18",
+      "claim": "Account-wide Instructions apply to all of a person's conversations, while project instructions apply only to chats in that project.",
+      "url": "https://support.claude.com/en/articles/10185728-understanding-claude-s-personalization-features",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f19",
+      "claim": "Project instructions only apply to chats within that project.",
+      "url": "https://support.claude.com/en/articles/10185728-understanding-claude-s-personalization-features",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f20",
+      "claim": "Academy says Projects suit ongoing work with repeated reference material and consistent response requirements, not one-off questions.",
+      "url": "https://academy.claude.com/courses/claude-101/introduction-to-projects",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f21",
+      "claim": "Academy advises starting from a specific use case rather than building one project for everything.",
+      "url": "https://academy.claude.com/courses/claude-101/introduction-to-projects",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f22",
+      "claim": "Content needed only in one conversation can be uploaded in that chat and stays separate from project knowledge.",
+      "url": "https://academy.claude.com/courses/claude-101/introduction-to-projects",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f23",
+      "claim": "In a shared project, members with Can view see contents, knowledge and instructions and can chat; Can edit lets them change instructions and knowledge.",
+      "url": "https://support.claude.com/en/articles/9519189-manage-project-visibility-and-sharing",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f24",
+      "claim": "Even in a project shared with the organization, a member's chats in it stay private unless that member shares them.",
+      "url": "https://support.claude.com/en/articles/9519189-manage-project-visibility-and-sharing",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f25",
+      "claim": "Projects on the new beta version are a different model (one conversation with parallel threads); the classic project is what the help articles describe.",
+      "url": "https://support.claude.com/en/articles/9517075-what-are-projects",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f26",
+      "claim": "The guide's skill statement: choose among instruction, knowledge source and Skill for each requirement while keeping unrelated work streams isolated.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+      "checked": "2026-12-05"
+    }
+  ],
+  "reading": [
+    {
+      "url": "https://support.claude.com/en/articles/9517075-what-are-projects",
+      "title": "What are projects?",
+      "why": "Defines project knowledge, instructions, memory scope and sharing in one place."
+    },
+    {
+      "url": "https://support.claude.com/en/articles/12512176-what-are-skills",
+      "title": "What are skills?",
+      "why": "Draws the line between Projects, Skills and custom instructions."
+    },
+    {
+      "url": "https://academy.claude.com/courses/claude-101/introduction-to-projects",
+      "title": "Introduction to projects (Claude 101)",
+      "why": "Academy walk-through of instructions, knowledge and best practices."
+    },
+    {
+      "url": "https://academy.claude.com/courses/claude-101/working-with-skills",
+      "title": "Working with skills (Claude 101)",
+      "why": "Academy rule of thumb: projects store knowledge, skills perform tasks."
+    },
+    {
+      "url": "https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects",
+      "title": "How can I create and manage projects?",
+      "why": "Shows project memory scoping and what is shared across chats."
+    },
+    {
+      "url": "https://support.claude.com/en/articles/10185728-understanding-claude-s-personalization-features",
+      "title": "Understanding Claude's personalization features",
+      "why": "Which layer (account, project, Skill) a requirement belongs to."
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.output/
+.tanstack/
+.nitro/
+*.local
+.env
+.env.*
+# Paraglide output (generated from messages/*.json by the Vite plugin / `pnpm i18n`)
+src/paraglide/
+# inlang SDK cache
+project.inlang/cache/
+# Playwright outputs (pnpm test:e2e)
+test-results/
+playwright-report/
+blob-report/

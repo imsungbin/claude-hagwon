@@ -1,0 +1,8 @@
+.DS_Store
+.claude/settings.local.json
+
+# Claude Code worktrees (agent isolation), local only
+.claude/worktrees/
+
+# Design proposals (시안): decision boards, never committed (.agents/skills/design-proposal)
+design-proposals/

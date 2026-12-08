@@ -1,0 +1,189 @@
+{
+  "examCode": "CCAO-F",
+  "taskId": "1.1",
+  "facts": [
+    {
+      "id": "f1",
+      "claim": "A prompt can be planned in three parts, and the first is setting the stage: the user's role, objectives and relevant context about their work.",
+      "url": "https://academy.claude.com/courses/claude-101/your-first-conversation-with-claude",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f2",
+      "claim": "The second part of a prompt is defining the task, meaning the action Claude should take.",
+      "url": "https://academy.claude.com/courses/claude-101/your-first-conversation-with-claude",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f3",
+      "claim": "The third part is specifying rules, meaning style, tone and attached examples.",
+      "url": "https://academy.claude.com/courses/claude-101/your-first-conversation-with-claude",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f4",
+      "claim": "Claude has no context about the user, the task or the organization unless it is given, which is why the help centre compares it to a newly hired contractor.",
+      "url": "https://support.claude.com/en/articles/7996853-introduction-to-prompt-design",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f5",
+      "claim": "The help centre advises including as much context as possible, written as if for someone with no background on the subject.",
+      "url": "https://support.claude.com/en/articles/7996857-my-prompt-isn-t-giving-me-a-helpful-answer",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f6",
+      "claim": "A practical test of a prompt is to hand it to a colleague who knows little about the task; if they would be confused, Claude will be too.",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f7",
+      "claim": "Explaining the reason or motivation behind an instruction gives Claude more information about the goal and yields more targeted responses.",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f8",
+      "claim": "A prompt should state the output format and constraints explicitly.",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f9",
+      "claim": "Examples are among the most reliable ways to steer Claude's output format, tone and structure.",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f10",
+      "claim": "When the output is too generic, the cause given is that the prompt lacked context about the user's situation, and the fix is to add audience, role or constraints.",
+      "url": "https://academy.claude.com/courses/claude-101/getting-better-results",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f11",
+      "claim": "When length is wrong, the cause given is that Claude is guessing at the appropriate length, so the user should state a length.",
+      "url": "https://academy.claude.com/courses/claude-101/getting-better-results",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f12",
+      "claim": "When Claude gets the content right but the layout wrong, the recommended fix is to provide an example of the format or describe the structure explicitly.",
+      "url": "https://academy.claude.com/courses/claude-101/getting-better-results",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f13",
+      "claim": "Claude defaults to a helpful and professional tone that may not match what the user needs, so tone has to be described.",
+      "url": "https://academy.claude.com/courses/claude-101/getting-better-results",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f14",
+      "claim": "One of six foundational prompting techniques is to give context: what is wanted, why it is wanted, and the relevant background.",
+      "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations/effective-prompting-techniques",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f15",
+      "claim": "Another of the six techniques is to show examples that demonstrate the desired output style or format.",
+      "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations/effective-prompting-techniques",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f16",
+      "claim": "Another technique is to specify constraints such as format and length.",
+      "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations/effective-prompting-techniques",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f17",
+      "claim": "Another technique is to define the AI's role or tone.",
+      "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations/effective-prompting-techniques",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f18",
+      "claim": "Product Description means defining what is wanted in terms of outputs, format, audience and style.",
+      "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-description",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f19",
+      "claim": "Uploading documents or background information into a chat makes Claude consider that material in its response, so source material can be supplied directly.",
+      "url": "https://academy.claude.com/courses/claude-101/your-first-conversation-with-claude",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f20",
+      "claim": "Claude's knowledge comes only from training data and stops at a cutoff, so without tools it cannot know anything after that date.",
+      "url": "https://academy.claude.com/courses/ai-capabilities-and-limitations/knowledge",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f21",
+      "claim": "Claude does not learn from the user's corrections; it responds only to what is currently in context.",
+      "url": "https://academy.claude.com/courses/ai-capabilities-and-limitations/working-memory",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f22",
+      "claim": "For long documents, the guidance is to place the documents at the top of the prompt, above the query and instructions.",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f23",
+      "claim": "Short, concrete, verifiable instructions such as format specs, length limits and explicit roles are where Claude follows instructions best.",
+      "url": "https://academy.claude.com/courses/ai-capabilities-and-limitations/steerability",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f24",
+      "claim": "Project instructions apply to every conversation in the project and can set tone, expertise level and response style.",
+      "url": "https://academy.claude.com/courses/claude-101/introduction-to-projects",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f25",
+      "claim": "Telling Claude who will use or read the output helps it make suitable choices for that audience.",
+      "url": "https://academy.claude.com/courses/claude-101/creating-with-artifacts",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f26",
+      "claim": "Claude tends toward verbosity by default, along with sycophancy and loosely calibrated confidence, as a result of fine-tuning on human judgments.",
+      "url": "https://academy.claude.com/courses/ai-capabilities-and-limitations/how-ai-gets-its-character",
+      "checked": "2026-12-05"
+    }
+  ],
+  "reading": [
+    {
+      "url": "https://academy.claude.com/courses/claude-101/your-first-conversation-with-claude",
+      "title": "Your first conversation with Claude",
+      "why": "Setting the stage, defining the task, specifying rules: the basic prompt frame."
+    },
+    {
+      "url": "https://academy.claude.com/courses/claude-101/getting-better-results",
+      "title": "Getting better results",
+      "why": "Table of common prompt failures and the matching fix."
+    },
+    {
+      "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations/effective-prompting-techniques",
+      "title": "Effective prompting techniques",
+      "why": "Six techniques: context, examples, constraints, steps, thinking first, role."
+    },
+    {
+      "url": "https://support.claude.com/en/articles/7996857-my-prompt-isn-t-giving-me-a-helpful-answer",
+      "title": "My prompt isn't giving me a helpful answer.",
+      "why": "Short help-centre checklist of prompt principles."
+    },
+    {
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+      "title": "Prompting best practices",
+      "why": "Clarity, examples, long-document placement (API-oriented but the principles apply to any user)."
+    }
+  ]
+}

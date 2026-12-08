@@ -1,0 +1,202 @@
+{
+  "examCode": "CCAR-F",
+  "taskId": "3.5",
+  "facts": [
+    {
+      "id": "f1",
+      "claim": "Examples are one of the most reliable ways to steer Claude's output format, tone and structure, and a few well-crafted examples improve accuracy and consistency.",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md",
+      "checked": "2026-12-05",
+      "point": 0
+    },
+    {
+      "id": "f2",
+      "claim": "Good examples are relevant to the real use case and diverse enough to cover edge cases without teaching unintended patterns.",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md",
+      "checked": "2026-12-05",
+      "point": 4
+    },
+    {
+      "id": "f3",
+      "claim": "The prompting guide suggests including 3-5 examples for best results.",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md",
+      "checked": "2026-12-05",
+      "point": 4
+    },
+    {
+      "id": "f4",
+      "claim": "When Claude lacks something, hand it over rather than describing it: a file via @, a screenshot, or piped command output.",
+      "url": "https://code.claude.com/docs/en/best-practices.md",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f5",
+      "claim": "Naming the file, describing the symptom and saying what fixed looks like in the prompt usually saves a round of corrections.",
+      "url": "https://code.claude.com/docs/en/best-practices.md",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f6",
+      "claim": "Claude cannot read a preference between two reasonable approaches from the code, so state it up front.",
+      "url": "https://code.claude.com/docs/en/best-practices.md",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f7",
+      "claim": "Claude stops when work looks done, so without something to run that shows whether it is done, \"looks done\" is all it has.",
+      "url": "https://code.claude.com/docs/en/best-practices.md",
+      "checked": "2026-12-05",
+      "point": 1
+    },
+    {
+      "id": "f8",
+      "claim": "Given a pass/fail check, Claude can make a change, run the check, read the output and fix before re-running.",
+      "url": "https://code.claude.com/docs/en/best-practices.md",
+      "checked": "2026-12-05",
+      "point": 1
+    },
+    {
+      "id": "f9",
+      "claim": "A specific prompt can ask Claude to write a failing test that reproduces the bug and then fix it.",
+      "url": "https://code.claude.com/docs/en/best-practices.md",
+      "checked": "2026-12-05",
+      "point": 7
+    },
+    {
+      "id": "f10",
+      "claim": "The prompt example for a login bug asks Claude to write a failing test that reproduces the problem before fixing it.",
+      "url": "https://code.claude.com/docs/en/best-practices.md",
+      "checked": "2026-12-05",
+      "point": 7
+    },
+    {
+      "id": "f11",
+      "claim": "For long tasks, asking Claude to write tests before starting work and track them in a structured format supports iteration.",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md",
+      "checked": "2026-12-05",
+      "point": 5
+    },
+    {
+      "id": "f12",
+      "claim": "Giving verification targets such as test cases or expected output lets Claude catch issues before you request fixes.",
+      "url": "https://code.claude.com/docs/en/costs.md",
+      "checked": "2026-12-05",
+      "point": 5
+    },
+    {
+      "id": "f13",
+      "claim": "Command output such as an error log can be piped into claude -p so Claude sees the real failure.",
+      "url": "https://code.claude.com/docs/en/best-practices.md",
+      "checked": "2026-12-05",
+      "point": 1
+    },
+    {
+      "id": "f14",
+      "claim": "When unsure what you want, you can ask Claude to interview you until it could write the spec.",
+      "url": "https://code.claude.com/docs/en/best-practices.md",
+      "checked": "2026-12-05",
+      "point": 2
+    },
+    {
+      "id": "f15",
+      "claim": "In the interview, Claude asks multiple-choice questions about parts the developer has not pinned down, such as limits, over-limit behaviour and scope.",
+      "url": "https://code.claude.com/docs/en/best-practices.md",
+      "checked": "2026-12-05",
+      "point": 6
+    },
+    {
+      "id": "f16",
+      "claim": "The interview keeps asking until the answers add up to a spec.",
+      "url": "https://code.claude.com/docs/en/best-practices.md",
+      "checked": "2026-12-05",
+      "point": 6
+    },
+    {
+      "id": "f17",
+      "claim": "After two failed corrections, /clear and a better prompt work better than a third correction.",
+      "url": "https://code.claude.com/docs/en/best-practices.md",
+      "checked": "2026-12-05",
+      "point": 3
+    },
+    {
+      "id": "f18",
+      "claim": "A third correction mostly adds to a conversation that already holds two failed attempts for Claude to re-read.",
+      "url": "https://code.claude.com/docs/en/best-practices.md",
+      "checked": "2026-12-05",
+      "point": 3
+    },
+    {
+      "id": "f19",
+      "claim": "Testing incrementally, one file at a time, catches issues early.",
+      "url": "https://code.claude.com/docs/en/costs.md",
+      "checked": "2026-12-05",
+      "point": 3
+    },
+    {
+      "id": "f20",
+      "claim": "The exam guide calls concrete input/output examples the most effective way to communicate a transformation when prose is interpreted inconsistently.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 0
+    },
+    {
+      "id": "f21",
+      "claim": "The exam guide teaches providing 2-3 concrete input/output examples when natural language descriptions give inconsistent results.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 4
+    },
+    {
+      "id": "f22",
+      "claim": "The exam guide describes test-driven iteration: write the test suite first, then iterate by sharing test failures.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 1
+    },
+    {
+      "id": "f23",
+      "claim": "The exam guide describes the interview pattern: Claude asks questions to surface considerations the developer may not have anticipated, before implementing.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 2
+    },
+    {
+      "id": "f24",
+      "claim": "The exam guide ties the interview pattern to unfamiliar domains, with cache invalidation strategies and failure modes as examples.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 6
+    },
+    {
+      "id": "f25",
+      "claim": "The exam guide teaches addressing interacting issues in one detailed message and iterating sequentially on independent issues.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 8
+    },
+    {
+      "id": "f26",
+      "claim": "The exam guide teaches giving specific test cases with example input and expected output to fix edge-case handling, such as null values in migration scripts.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 7
+    }
+  ],
+  "reading": [
+    {
+      "url": "https://code.claude.com/docs/en/best-practices.md",
+      "title": "Best practices for Claude Code",
+      "why": "Specific prompts, the interview pattern and giving Claude a check to run."
+    },
+    {
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md",
+      "title": "Prompting best practices",
+      "why": "Section on using examples effectively (relevant, diverse, structured)."
+    },
+    {
+      "url": "https://code.claude.com/docs/en/costs.md",
+      "title": "Manage costs effectively",
+      "why": "Tips on verification targets and testing incrementally."
+    }
+  ]
+}

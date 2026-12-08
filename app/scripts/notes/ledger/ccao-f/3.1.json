@@ -1,0 +1,194 @@
+{
+  "examCode": "CCAO-F",
+  "taskId": "3.1",
+  "facts": [
+    {
+      "id": "f1",
+      "claim": "The exam guide defines this task as analysing a work task against the available Claude capabilities and selecting the combination that best accomplishes it.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f2",
+      "claim": "Web search suits straightforward factual queries that take one or two tool calls, such as a specific company detail or recent headlines.",
+      "url": "https://support.claude.com/en/articles/11095361-when-should-i-use-web-search-extended-thinking-and-research",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f3",
+      "claim": "Extended thinking suits complex reasoning that does not need recent information from the web.",
+      "url": "https://support.claude.com/en/articles/11095361-when-should-i-use-web-search-extended-thinking-and-research",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f4",
+      "claim": "Research is for comprehensive gathering that needs five or more tool calls over one to three minutes and synthesises web and integration sources.",
+      "url": "https://support.claude.com/en/articles/11095361-when-should-i-use-web-search-extended-thinking-and-research",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f5",
+      "claim": "Research can be combined with extended thinking, and it synthesises multiple sources with citations into a longer final report.",
+      "url": "https://support.claude.com/en/articles/11095361-when-should-i-use-web-search-extended-thinking-and-research",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f6",
+      "claim": "Research only functions when web search is turned on.",
+      "url": "https://support.claude.com/en/articles/11088861-use-research-on-claude",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f7",
+      "claim": "Research searches the web and the connected tools enabled for the chat, such as Gmail, Google Calendar and Google Docs.",
+      "url": "https://support.claude.com/en/articles/11088861-use-research-on-claude",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f8",
+      "claim": "Research started in Claude Mobile searches only the web and skips connectors without any error.",
+      "url": "https://support.claude.com/en/articles/11088861-use-research-on-claude",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f9",
+      "claim": "Research runs on Claude Opus 5.5 (falling back to Opus 4.8) regardless of the model selected for the chat.",
+      "url": "https://support.claude.com/en/articles/11088861-use-research-on-claude",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f10",
+      "claim": "Research sessions can consume usage limits faster than normal conversations.",
+      "url": "https://support.claude.com/en/articles/11088861-use-research-on-claude",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f11",
+      "claim": "Claude can run code to create and work with files in the conversation, including Excel, PowerPoint, Word and PDF files.",
+      "url": "https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f12",
+      "claim": "Code execution supports analysis of uploaded data and chart output, including CSV files and PNG visualisations.",
+      "url": "https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f13",
+      "claim": "Claude can create Python scripts for data analysis and data visualisations as image files.",
+      "url": "https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f14",
+      "claim": "An artifact is something Claude makes that you would put in front of someone; it opens beside the conversation and can be edited, revisited and shared.",
+      "url": "https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f15",
+      "claim": "A project is a self-contained workspace with its own chat histories and knowledge base.",
+      "url": "https://support.claude.com/en/articles/9517075-what-are-projects",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f16",
+      "claim": "Project instructions can be defined per project to further tailor Claude's responses.",
+      "url": "https://support.claude.com/en/articles/9517075-what-are-projects",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f17",
+      "claim": "Projects hold static background knowledge that is always loaded, while Skills hold procedures that activate dynamically when needed and work everywhere in Claude.",
+      "url": "https://support.claude.com/en/articles/12512176-what-are-skills",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f18",
+      "claim": "Skills are task-specific and load only when relevant, whereas custom instructions apply broadly to all conversations.",
+      "url": "https://support.claude.com/en/articles/12512176-what-are-skills",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f19",
+      "claim": "Skills provide procedures (how to do a task) while MCP connectors give access to external services and data; they can be used together.",
+      "url": "https://support.claude.com/en/articles/12512176-what-are-skills",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f20",
+      "claim": "Skills require code execution to be enabled.",
+      "url": "https://support.claude.com/en/articles/12512176-what-are-skills",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f21",
+      "claim": "Connectors let Claude access apps and services, retrieve data and take actions in them.",
+      "url": "https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f22",
+      "claim": "A connector inherits each person's permissions in the connected service.",
+      "url": "https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f23",
+      "claim": "Claude saves memory as individual topics as you chat, rather than summarising conversations after they end.",
+      "url": "https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f24",
+      "claim": "In the new Claude experience, Claude cannot create files or run code in incognito chats.",
+      "url": "https://support.claude.com/en/articles/12260368-use-incognito-chats",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f25",
+      "claim": "Team and Enterprise plans add sharing of classic projects with other organisation members.",
+      "url": "https://support.claude.com/en/articles/9517075-what-are-projects",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f26",
+      "claim": "Claude can produce incorrect or misleading responses, and users should scrutinise high-stakes advice instead of treating Claude as the single source of truth.",
+      "url": "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on",
+      "checked": "2026-12-05"
+    }
+  ],
+  "reading": [
+    {
+      "url": "https://support.claude.com/en/articles/11095361-when-should-i-use-web-search-extended-thinking-and-research",
+      "title": "When should I use web search, extended thinking, and research?",
+      "why": "The three-way split between lookup, reasoning and multi-source investigation, which the bank tests directly."
+    },
+    {
+      "url": "https://support.claude.com/en/articles/12512176-what-are-skills",
+      "title": "What are skills?",
+      "why": "Skills compared with Projects, MCP connectors and custom instructions, the distinctions behind most \"which feature\" questions."
+    },
+    {
+      "url": "https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude",
+      "title": "Create and edit files with Claude",
+      "why": "What code execution and file creation can and cannot do, and where it is enabled."
+    },
+    {
+      "url": "https://support.claude.com/en/articles/9517075-what-are-projects",
+      "title": "What are projects?",
+      "why": "What a Project holds (knowledge, instructions, history) and how it differs from a one-off chat."
+    },
+    {
+      "url": "https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities",
+      "title": "Use connectors to extend Claude's capabilities",
+      "why": "What connectors do and the permission model."
+    },
+    {
+      "url": "https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them",
+      "title": "What are artifacts and how do I use them?",
+      "why": "When an artifact is the right output container."
+    }
+  ]
+}

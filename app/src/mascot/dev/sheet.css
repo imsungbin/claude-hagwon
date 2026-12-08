@@ -1,0 +1,305 @@
+/* Dev-only review sheet for Tori. Scoped to .mascot-sheet. */
+
+.mascot-sheet {
+  --ms-ink: #26211d;
+  --ms-mute: #6b625a;
+  --ms-line: #e4ddd4;
+  --ms-accent: #8a5431;
+
+  box-sizing: border-box;
+  max-inline-size: 1320px;
+  margin-inline: auto;
+  padding: 24px max(16px, 3vw) 64px;
+  color: var(--ms-ink);
+  font: 15px/1.5 system-ui, -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+  word-break: keep-all;
+}
+.mascot-sheet *,
+.mascot-sheet *::before,
+.mascot-sheet *::after {
+  box-sizing: border-box;
+}
+.mascot-sheet code {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: 0.86em/1 ui-monospace, 'SF Mono', Menlo, monospace;
+}
+
+.ms-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 12px 24px;
+  padding-block-end: 16px;
+  border-block-end: 1px solid var(--ms-line);
+}
+.ms-head h1 {
+  margin: 0 0 4px;
+  font-size: 26px;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+.ms-head p {
+  margin: 0;
+  color: var(--ms-mute);
+}
+.ms-head a[aria-current='page'] {
+  color: var(--ms-ink);
+  font-weight: 700;
+  text-decoration: none;
+}
+.ms-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.mascot-sheet button {
+  padding: 6px 12px;
+  border: 1px solid var(--ms-line);
+  border-radius: 8px;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.mascot-sheet button:hover {
+  border-color: var(--ms-accent);
+}
+.mascot-sheet button[aria-pressed='true'] {
+  border-color: var(--ms-accent);
+  background: #f6ead9;
+  font-weight: 650;
+}
+.mascot-sheet :focus-visible {
+  outline: 2px solid var(--ms-accent);
+  outline-offset: 2px;
+}
+
+.ms-section {
+  margin-block-start: 40px;
+}
+.ms-section h2 {
+  margin: 0 0 14px;
+  font-size: 19px;
+  line-height: 1.25;
+}
+.ms-note {
+  max-inline-size: 70ch;
+  margin: -6px 0 16px;
+  color: var(--ms-mute);
+}
+
+/* Theme panels: explicit neutral grounds, colour-scheme drives Tori's light-dark() palette. */
+.ms-panel {
+  border-radius: 16px;
+  padding: 16px;
+  color-scheme: light;
+  background: #f8efe6;
+  color: #26211d;
+}
+.ms-panel[data-scheme='dark'] {
+  color-scheme: dark;
+  background: #221a14;
+  color: #ece7e1;
+}
+.ms-panel-label {
+  margin: 0 0 10px;
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  opacity: 0.7;
+}
+
+.ms-pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+  gap: 16px;
+}
+.ms-pair-wide {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 620px), 1fr));
+}
+
+.ms-grid {
+  display: grid;
+  grid-template-columns: minmax(96px, auto) repeat(var(--cols), auto);
+  align-items: center;
+  justify-content: start;
+  gap: 10px 22px;
+}
+.ms-row {
+  display: contents;
+}
+.ms-col-head {
+  font-size: 12px;
+  opacity: 0.7;
+}
+.ms-row-head {
+  display: flex;
+  flex-direction: column;
+  font-size: 13px;
+  line-height: 1.3;
+}
+.ms-row-head span {
+  opacity: 0.65;
+  font-size: 12px;
+}
+.ms-cell {
+  display: flex;
+  align-items: center;
+}
+
+.ms-large {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(256px, 1fr));
+  gap: 8px 16px;
+}
+.ms-section > .ms-panel + .ms-panel {
+  margin-block-start: 16px;
+}
+.ms-large-item {
+  margin: 0;
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+}
+.ms-large-item figcaption {
+  font-size: 13px;
+  opacity: 0.75;
+}
+
+.ms-motion {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 300px)) minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+.ms-stage {
+  display: grid;
+  place-items: center;
+  min-block-size: 300px;
+}
+.ms-stage .ms-panel-label {
+  justify-self: start;
+}
+.ms-motion-controls {
+  display: grid;
+  gap: 14px;
+}
+.ms-mood-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.ms-replay {
+  justify-self: start;
+}
+.ms-motion-notes {
+  margin: 0;
+  display: grid;
+  gap: 4px;
+  font-size: 13px;
+}
+.ms-motion-notes div {
+  display: grid;
+  grid-template-columns: 76px 1fr;
+  gap: 8px;
+  color: var(--ms-mute);
+}
+.ms-motion-notes div[data-active] {
+  color: var(--ms-ink);
+}
+.ms-motion-notes dt {
+  font-weight: 650;
+}
+.ms-motion-notes dd {
+  margin: 0;
+}
+@media (max-width: 860px) {
+  .ms-motion {
+    grid-template-columns: 1fr 1fr;
+  }
+  .ms-motion-controls {
+    grid-column: 1 / -1;
+  }
+}
+
+.ms-bubbles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+  gap: 16px;
+}
+.ms-bubble-stack {
+  display: grid;
+  gap: 22px;
+}
+.ms-bubble-sample {
+  display: grid;
+  gap: 6px;
+}
+.ms-bubble-sample code {
+  font-size: 12px;
+  opacity: 0.7;
+}
+.ms-bubble-sample[data-placement='left'] .tori-says {
+  justify-content: flex-end;
+}
+.ms-phones {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.ms-phone {
+  inline-size: 360px;
+  max-inline-size: 100%;
+  display: grid;
+  gap: 18px;
+  padding-inline: 16px;
+}
+.ms-phone .ms-panel-label {
+  margin-block-end: 0;
+}
+.ms-phone-label {
+  margin: -10px 0 0;
+  font-size: 12px;
+  opacity: 0.7;
+}
+
+.ms-copy {
+  display: grid;
+  gap: 10px;
+}
+.ms-copy-row {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr) minmax(0, 1fr);
+  gap: 16px;
+  padding: 12px 0;
+  border-block-start: 1px solid var(--ms-line);
+}
+.ms-copy-row header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.ms-copy-row h3 {
+  margin: 0;
+  font-size: 14px;
+}
+.ms-copy-row header p {
+  margin: 0;
+  font-size: 12px;
+  color: var(--ms-mute);
+}
+.ms-copy-row ol {
+  margin: 0;
+  padding-inline-start: 1.3em;
+  display: grid;
+  gap: 4px;
+}
+@media (max-width: 860px) {
+  .ms-copy-row {
+    grid-template-columns: 1fr;
+  }
+}

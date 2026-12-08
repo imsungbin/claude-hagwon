@@ -1,0 +1,3221 @@
+[
+  {
+    "id": "ccar-f-ham-0001",
+    "examCode": "CCAR-F",
+    "domainId": "D1",
+    "taskId": "1.4",
+    "scenarioId": "customer-support-resolution-agent",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "Production data shows that in 12% of cases, the support agent skips `get_customer` and calls `process_refund` directly using only the customer's stated name, occasionally leading to misidentified accounts and incorrect refunds. What change most reliably fixes this?",
+      "ko": "프로덕션 데이터를 보면 12%의 경우 지원 에이전트가 `get_customer`를 건너뛰고 고객이 말한 이름만으로 `process_refund`를 바로 호출해서, 가끔 계정을 잘못 식별하고 엉뚱한 환불을 해요. 이를 가장 확실하게 고치는 변경은 무엇인가요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Strengthen the system prompt: \"Customer verification via get_customer is mandatory before any order operation.\"",
+          "ko": "시스템 프롬프트를 강화한다: \"주문 작업 전에는 반드시 get_customer로 고객을 확인해야 한다.\""
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Add few-shot examples always showing get_customer called first, even when the customer volunteers an order ID.",
+          "ko": "고객이 주문 ID를 먼저 말하더라도 항상 get_customer가 먼저 호출되는 퓨샷 예시를 추가한다."
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Add a programmatic prerequisite that blocks lookup_order and process_refund until get_customer has returned a verified customer ID.",
+          "ko": "get_customer가 확인된 고객 ID를 돌려줄 때까지 lookup_order와 process_refund를 막는 프로그램적 선행 조건을 추가한다."
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Deploy a routing classifier that analyses each request and enables only the appropriate tool subset.",
+          "ko": "요청마다 분석해 알맞은 도구 일부만 활성화하는 라우팅 분류기를 배포한다."
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "C"
+    ],
+    "explanation": {
+      "en": "Deterministic enforcement beats probabilistic guidance when real money is at stake. Prompt instructions and few-shot examples have non-zero failure rates, so when a wrong sequence causes financial harm, only programmatic enforcement (hooks or prerequisite gates) guarantees the ordering every time. A routing classifier controls which tools are available, not the order they run in.",
+      "ko": "실제 돈이 걸려 있으면 결정론적 방식이 확률적 방식보다 나아요. `get_customer`를 건너뛰고 `process_refund`를 부르면 순서가 틀려 금전 피해가 생길 수 있어요. 그럴 때 순서를 매번 보장하는 건 훅이나 선행 조건 게이트 같은 코드 강제뿐이에요. 프롬프트 지시와 퓨샷 예시는 실패율이 0이 아니에요. 라우팅 분류기는 어떤 도구를 쓸 수 있는지를 정할 뿐, 도구 순서는 정하지 않아요."
+    },
+    "optionRationales": {
+      "A": {
+        "en": "Stronger wording is still a prompt instruction with a non-zero failure rate, so some refunds can still go out before `get_customer` runs.",
+        "ko": "문구를 '반드시'로 세게 써도 실패율이 0이 아닌 프롬프트 지시라서, `get_customer` 없이 나가는 환불이 남을 수 있어요."
+      },
+      "B": {
+        "en": "Few-shot examples may lower the 12% but stay probabilistic, so they cannot guarantee `get_customer` is called first.",
+        "ko": "퓨샷 예시로 12%가 줄 수는 있어도 확률적인 방식이라, `get_customer`가 먼저 호출된다고 보장하지 못해요."
+      },
+      "D": {
+        "en": "A classifier decides which tools are available, not the order they run in; once both tools are enabled, the agent can still skip `get_customer`.",
+        "ko": "라우팅 분류기는 어떤 도구를 쓸 수 있는지만 정해서, 두 도구가 함께 켜지면 에이전트는 그대로 `get_customer`를 건너뛸 수 있어요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://code.claude.com/docs/en/hooks-guide",
+        "title": "Automate workflows with hooks"
+      },
+      {
+        "url": "https://code.claude.com/docs/en/hooks",
+        "title": "Hooks reference"
+      }
+    ],
+    "source": {
+      "name": "hamzafarooq/claude-certified-architect",
+      "url": "https://github.com/hamzafarooq/claude-certified-architect/blob/75473f1fea1e4def232ab8e4011710e275a35900/practice-exam.html",
+      "license": "MIT",
+      "author": "Hamza Farooq",
+      "originalId": "practice-exam D1 #1"
+    },
+    "review": {
+      "status": "verified"
+    }
+  },
+  {
+    "id": "ccar-f-ham-0002",
+    "examCode": "CCAR-F",
+    "domainId": "D1",
+    "taskId": "1.4",
+    "scenarioId": "multi-agent-research-system",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "Your agent runs retries on transient API failures, but customers occasionally report being charged twice after a network timeout. Investigation shows the server processed the first request before the timeout. The retry then issued a second charge. Which fix addresses this completely?",
+      "ko": "에이전트가 일시적인 API 실패에 재시도를 하는데, 네트워크 타임아웃 뒤에 결제가 두 번 됐다는 고객 신고가 가끔 들어와요. 조사해 보니 서버는 타임아웃 전에 첫 요청을 처리했고, 재시도가 두 번째 결제를 일으켰어요. 이 문제를 완전히 해결하는 방법은 무엇인가요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Fix the backoff policy — longer delays between retries reduce duplicate processing on the server.",
+          "ko": "백오프 정책을 고친다. 재시도 간격을 늘리면 서버의 중복 처리가 줄어든다."
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Add idempotency keys only — a unique key per operation prevents the server from processing the same request twice.",
+          "ko": "멱등성 키만 추가한다. 작업마다 고유한 키가 있으면 서버가 같은 요청을 두 번 처리하지 않는다."
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Fix the retry policy to classify errors before retrying — transient failures retry, permanent failures don't.",
+          "ko": "재시도 전에 오류를 분류하도록 재시도 정책을 고친다. 일시적 실패는 재시도하고 영구적 실패는 재시도하지 않는다."
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Both error classification AND idempotency keys are required — either alone is insufficient.",
+          "ko": "오류 분류와 멱등성 키가 둘 다 필요하다. 어느 하나만으로는 부족하다."
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "D"
+    ],
+    "explanation": {
+      "en": "**The paired-fix pattern.** Error classification alone won't prevent duplicates if the server already processed a request before timing out. You need both: classify errors correctly so only safe retries happen, AND use idempotency keys so safe retries don't double-process.",
+      "ko": "**두 가지를 함께 고치는 패턴이에요.** 서버가 타임아웃 전에 이미 요청을 처리했다면 오류 분류만으로는 중복을 막지 못해요. 그래서 둘 다 필요해요. 오류를 제대로 분류해 안전한 재시도만 하고, 멱등성 키를 붙여 안전한 재시도가 두 번 처리되지 않게 해요."
+    },
+    "optionRationales": {
+      "A": {
+        "en": "A longer delay changes when the retry is sent, not whether it is sent; a request the server already processed is still charged a second time.",
+        "ko": "간격을 늘려도 재시도를 보내는 시점만 바뀌어서, 서버가 이미 처리한 요청은 그대로 한 번 더 결제돼요."
+      },
+      "B": {
+        "en": "Keys leave the retry policy unchanged, so failures that will never succeed are still retried; deciding which failures are safe to retry needs error classification.",
+        "ko": "키만 붙이면 재시도 정책은 그대로라서 성공할 수 없는 실패도 계속 재시도돼요. 어떤 실패를 재시도해도 되는지는 오류 분류가 정해요."
+      },
+      "C": {
+        "en": "A timeout is transient, so it is still retried after classification, and the server may already have processed the first request.",
+        "ko": "타임아웃은 일시적 실패라 분류해도 재시도 대상이고, 서버가 이미 처리했다면 두 번째 결제가 그대로 나가요."
+      }
+    },
+    "source": {
+      "name": "hamzafarooq/claude-certified-architect",
+      "url": "https://github.com/hamzafarooq/claude-certified-architect/blob/75473f1fea1e4def232ab8e4011710e275a35900/practice-exam.html",
+      "license": "MIT",
+      "author": "Hamza Farooq",
+      "originalId": "practice-exam D1 #5"
+    },
+    "review": {
+      "status": "needs-fix",
+      "notes": "ko-review: The stem's only failure is a double charge from retrying a request the server already processed; idempotency keys alone stop that completely, so the keys-only option is as defensible as the key, which says either alone is insufficient. No fact covers retries or idempotency (refs empty)."
+    }
+  },
+  {
+    "id": "ccar-f-ham-0005",
+    "examCode": "CCAR-F",
+    "domainId": "D1",
+    "taskId": "1.3",
+    "scenarioId": "multi-agent-research-system",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "You've defined a coordinator agent with a system prompt instructing it to delegate research subtasks to specialized subagents. During testing, the coordinator produces detailed analysis but never delegates to any subagent — it handles everything itself. The most likely cause is:",
+      "ko": "리서치 하위 작업을 전문 서브에이전트에 위임하라고 지시하는 시스템 프롬프트로 코디네이터 에이전트를 정의했어요. 테스트해 보니 코디네이터는 자세한 분석은 내놓지만 어떤 서브에이전트에도 위임하지 않고 모든 걸 혼자 처리해요. 가장 그럴듯한 원인은 무엇인가요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "The coordinator's system prompt doesn't explicitly name which subagents to invoke.",
+          "ko": "코디네이터의 시스템 프롬프트가 어떤 서브에이전트를 호출할지 이름을 명시하지 않았다."
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "The subagent definitions don't have system prompts configured.",
+          "ko": "서브에이전트 정의에 시스템 프롬프트가 설정돼 있지 않다."
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "`\"Task\"` is not included in the coordinator's `allowedTools` configuration.",
+          "ko": "코디네이터의 `allowedTools` 설정에 `\"Task\"`가 포함돼 있지 않다."
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "The coordinator needs more context about the research topic before it will decide to delegate.",
+          "ko": "코디네이터가 위임을 결정하려면 리서치 주제에 대한 컨텍스트가 더 필요하다."
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "C"
+    ],
+    "explanation": {
+      "en": "Per the exam guide, the Task tool is the mechanism for spawning subagents and a coordinator can invoke them only if its allowedTools includes \"Task\", so without it the coordinator handles everything itself whatever its system prompt says. That makes this a configuration problem, not a prompting one, and the subagents' own system prompts do not affect whether the coordinator can call them. In the current Agent SDK, `allowedTools` is a pre-approval list: a tool that is not on it can still be used, subject to the permission mode. Claude Code now calls this tool Agent; `Task(...)` still works as an alias.",
+      "ko": "가이드 기준으로는 Task 도구가 서브에이전트를 띄우는 수단이고, 코디네이터의 `allowedTools`에 `\"Task\"`가 있어야만 부를 수 있어요. 그래서 없으면 시스템 프롬프트에 뭐라고 적든 코디네이터가 모든 걸 혼자 처리해요. 프롬프트가 아니라 설정 문제이고, 서브에이전트의 시스템 프롬프트는 코디네이터가 그 서브에이전트를 부를 수 있는지와 상관없어요. 지금 Agent SDK에서 `allowedTools`는 미리 승인하는 목록이에요. 목록에 없는 도구도 권한 모드에 따라 쓸 수 있어요. Claude Code는 이제 이 도구를 Agent라고 부르고, `Task(...)`도 별칭으로 계속 동작해요."
+    },
+    "optionRationales": {
+      "A": {
+        "en": "Naming the subagents in the prompt does not give the coordinator the Task tool that, per the exam guide, it needs to call any of them.",
+        "ko": "프롬프트에 서브에이전트 이름을 적어도, 가이드 기준으로 서브에이전트를 부르는 데 필요한 Task 도구가 생기지는 않아요."
+      },
+      "B": {
+        "en": "Subagent system prompts shape how a subagent behaves once spawned, not whether the coordinator can spawn it.",
+        "ko": "서브에이전트의 시스템 프롬프트는 띄운 뒤의 동작을 정할 뿐, 코디네이터가 그 서브에이전트를 부를 수 있는지는 바꾸지 못해요."
+      },
+      "D": {
+        "en": "The coordinator already produces detailed analysis; what it lacks, per the exam guide, is the Task tool to delegate with, not context.",
+        "ko": "코디네이터는 이미 자세한 분석을 내놓아요. 가이드 기준으로 모자란 건 컨텍스트가 아니라 위임에 쓸 Task 도구예요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+        "title": "Claude Certified Architect – Foundations Exam Guide"
+      },
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/permissions",
+        "title": "Configure permissions"
+      },
+      {
+        "url": "https://code.claude.com/docs/en/sub-agents",
+        "title": "Create custom subagents"
+      }
+    ],
+    "source": {
+      "name": "hamzafarooq/claude-certified-architect",
+      "url": "https://github.com/hamzafarooq/claude-certified-architect/blob/75473f1fea1e4def232ab8e4011710e275a35900/practice-exam.html",
+      "license": "MIT",
+      "author": "Hamza Farooq",
+      "originalId": "practice-exam D1 #8"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "ko-review: 시험 가이드 기준으로는 코디네이터의 allowedTools에 Task(현재 이름 Agent, Claude Code v2.1.63에서 변경)가 있어야 서브에이전트를 만들 수 있다고 봐요. 하지만 현재 Agent SDK에서 allowedTools는 자동 승인 목록이라, 목록에 없어도 Agent 도구는 계속 쓸 수 있고 권한 확인도 필요 없어서 실제 동작은 달라요(https://code.claude.com/docs/en/agent-sdk/permissions#allow-and-deny-rules). 시험 대비용으로 가이드 기준 정답을 유지해요."
+    }
+  },
+  {
+    "id": "ccar-f-ham-0006",
+    "examCode": "CCAR-F",
+    "domainId": "D1",
+    "taskId": "1.6",
+    "scenarioId": "claude-code-for-continuous-integration",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "Your automated code review runs three steps on every PR: (1) analyze each file individually for local issues, (2) run a cross-file integration pass for data flow and contract issues, (3) generate a severity-ranked summary. The structure never varies. Which decomposition pattern is this, and is it the right choice?",
+      "ko": "자동 코드 리뷰는 모든 PR에 세 단계를 실행해요. (1) 파일별로 로컬 이슈를 분석하고, (2) 데이터 흐름과 계약 이슈를 보는 파일 간 통합 단계를 실행하고, (3) 심각도 순으로 정렬한 요약을 만들어요. 구조는 절대 바뀌지 않아요. 이건 어떤 분해 패턴이고, 올바른 선택일까요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Dynamic decomposition — appropriate because findings from step 1 could change what step 2 needs to examine.",
+          "ko": "동적 분해. 1단계의 발견 사항에 따라 2단계에서 봐야 할 것이 바뀔 수 있으므로 적절하다."
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Fixed sequential pipeline (prompt chaining) — appropriate because the structure is stable and each step consumes the prior step's output.",
+          "ko": "고정 순차 파이프라인(프롬프트 체이닝). 구조가 안정적이고 각 단계가 이전 단계의 출력을 쓰므로 적절하다."
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Evaluator-optimiser — appropriate because step 3 evaluates the quality of the prior steps.",
+          "ko": "평가자-최적화자(evaluator-optimiser). 3단계가 이전 단계의 품질을 평가하므로 적절하다."
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Fixed sequential pipeline — but wrong; dynamic decomposition would skip unnecessary passes on simple PRs.",
+          "ko": "고정 순차 파이프라인. 하지만 틀렸다. 동적 분해라면 단순한 PR에서 불필요한 단계를 건너뛸 수 있다."
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "en": "Use a fixed sequential pipeline for stable, predictable workflows. Prompt chaining is the right pattern when the structure doesn't need to adapt based on intermediate findings; each step consumes the prior step's output in a defined sequence. Dynamic decomposition adds overhead without benefit here since all three passes are always valuable regardless of PR content. Evaluator-optimiser requires an objective quality signal to iterate against.",
+      "ko": "세 단계의 구조가 절대 바뀌지 않고 각 단계가 앞 단계의 출력을 받아 쓰니, 고정 순차 파이프라인인 프롬프트 체이닝이 맞아요. 워크플로가 안정적이고 예측 가능해서 중간 발견에 따라 구조를 바꿀 필요가 없을 때 쓰는 패턴이에요. PR 내용과 상관없이 세 단계가 늘 가치 있어서, 동적 분해는 이득 없이 부담만 더해요. 평가자-최적화자 패턴을 쓰려면 객관적인 품질 신호가 있어야 하고, 그 신호를 기준으로 반복해요."
+    },
+    "optionRationales": {
+      "A": {
+        "en": "The structure never varies, so whatever step 1 finds, the same passes run; there is nothing for dynamic decomposition to decide.",
+        "ko": "구조가 절대 바뀌지 않으니 1단계에서 무엇을 찾든 돌릴 단계는 같아서, 동적 분해가 정할 일이 없어요."
+      },
+      "C": {
+        "en": "Step 3 summarizes and ranks findings; it does not evaluate the prior steps against a quality signal and loop back.",
+        "ko": "3단계는 발견을 심각도 순으로 요약할 뿐, 품질 신호를 기준으로 앞 단계를 평가하고 다시 돌리지 않아요."
+      },
+      "D": {
+        "en": "All three passes are valuable regardless of PR content, so there is nothing worth skipping; dynamic decomposition only adds overhead.",
+        "ko": "PR이 단순해도 세 단계는 모두 가치가 있어서, 건너뛰려고 동적 분해를 들이면 부담만 늘어요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://www.anthropic.com/engineering/building-effective-agents",
+        "title": "Building effective agents"
+      }
+    ],
+    "source": {
+      "name": "hamzafarooq/claude-certified-architect",
+      "url": "https://github.com/hamzafarooq/claude-certified-architect/blob/75473f1fea1e4def232ab8e4011710e275a35900/practice-exam.html",
+      "license": "MIT",
+      "author": "Hamza Farooq",
+      "originalId": "practice-exam D1 #9"
+    },
+    "review": {
+      "status": "verified"
+    }
+  },
+  {
+    "id": "ccar-f-ham-0007",
+    "examCode": "CCAR-F",
+    "domainId": "D1",
+    "taskId": "1.7",
+    "scenarioId": "multi-agent-research-system",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "You want to explore two competing architectural approaches for the research pipeline — a sequential pipeline vs a parallel fan-out design — starting from the same codebase analysis you completed this morning. You need both explorations to stay independent so findings don't cross-contaminate. Which mechanism is designed for this?",
+      "ko": "오늘 아침 끝낸 같은 코드베이스 분석에서 출발해, 리서치 파이프라인의 경쟁하는 두 아키텍처 접근(순차 파이프라인 대 병렬 팬아웃 설계)을 탐색하고 싶어요. 발견 사항이 서로 섞이지 않도록 두 탐색은 독립적이어야 해요. 이를 위해 설계된 메커니즘은 무엇인가요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Open two separate Claude Code terminal sessions and manually synchronize findings at the end.",
+          "ko": "Claude Code 터미널 세션 두 개를 따로 열고 마지막에 발견 사항을 수동으로 맞춘다."
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Use `--resume` with two different session names, one per approach.",
+          "ko": "접근마다 하나씩, 서로 다른 세션 이름 두 개로 `--resume`을 쓴다."
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Use `fork_session` to create two independent branches from the shared analysis baseline.",
+          "ko": "`fork_session`으로 공유 분석 기준점에서 독립된 분기 두 개를 만든다."
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Run two Task tool calls in a single coordinator response, one per approach.",
+          "ko": "코디네이터 응답 하나에서 접근마다 하나씩 Task 도구 호출 두 개를 실행한다."
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "C"
+    ],
+    "explanation": {
+      "en": "`fork_session` creates independent exploration branches from a shared analysis baseline. Both branches start with the same codebase understanding; their findings don't contaminate each other. `--resume` continues a session linearly; it doesn't branch. Two terminal sessions don't share the prior analysis. `Task` tool calls are for spawning subagents in a multi-agent system, not for branching your own exploration.",
+      "ko": "오늘 아침 분석에서 `fork_session`으로 분기 두 개를 만들면, 순차 파이프라인과 병렬 팬아웃이 같은 코드베이스 이해에서 출발해요. `fork_session`이 공유 분석 기준점에서 만드는 탐색 분기는 서로 독립돼서 발견 사항이 섞이지 않아요. `--resume`은 세션을 직선으로 이어 갈 뿐 분기하지 않아요. 터미널 세션 두 개는 이전 분석을 공유하지 않아요. `Task` 도구 호출은 멀티 에이전트 시스템에서 서브에이전트를 띄우는 데 쓰고, 내 탐색을 분기하는 데 쓰지 않아요."
+    },
+    "optionRationales": {
+      "A": {
+        "en": "Two separately opened sessions do not carry this morning's analysis, so neither starts from the shared baseline.",
+        "ko": "터미널 세션을 따로 열면 오늘 아침 분석을 이어받지 못해서, 어느 쪽도 공유 분석 기준점에서 출발하지 않아요."
+      },
+      "B": {
+        "en": "`--resume` continues a session linearly and does not branch; two different named sessions are not branches of this morning's analysis.",
+        "ko": "`--resume`은 세션을 직선으로 이어 갈 뿐 분기하지 않아서, 이름이 다른 두 세션은 오늘 아침 분석에서 갈라진 분기가 아니에요."
+      },
+      "D": {
+        "en": "Task tool calls spawn subagents in a multi-agent system; they do not branch your own exploration from the shared analysis.",
+        "ko": "Task 도구 호출은 멀티 에이전트 시스템에서 서브에이전트를 띄우는 데 쓰고, 공유 분석에서 내 탐색을 분기해 주지 않아요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/sessions",
+        "title": "Work with sessions"
+      },
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/agent-loop",
+        "title": "How the agent loop works"
+      }
+    ],
+    "source": {
+      "name": "hamzafarooq/claude-certified-architect",
+      "url": "https://github.com/hamzafarooq/claude-certified-architect/blob/75473f1fea1e4def232ab8e4011710e275a35900/practice-exam.html",
+      "license": "MIT",
+      "author": "Hamza Farooq",
+      "originalId": "practice-exam D1 #10"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "ko-review: Claude Code v2.1.63부터 Task 도구 이름이 Agent로 바뀌었어요(Task는 별칭으로 계속 동작, https://code.claude.com/docs/en/sub-agents). 정답에는 영향이 없어요."
+    }
+  },
+  {
+    "id": "ccar-f-ham-0008",
+    "examCode": "CCAR-F",
+    "domainId": "D1",
+    "taskId": "1.7",
+    "scenarioId": "code-generation-with-claude-code",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "Last week you ran a deep codebase exploration session, mapping authentication flows and service boundaries. Since then, the team merged a major refactor of the auth module. You want to continue analysis using the prior findings. What's the most reliable approach?",
+      "ko": "지난주 인증 흐름과 서비스 경계를 파악하는 깊은 코드베이스 탐색 세션을 진행했어요. 그 뒤 팀이 인증 모듈의 대규모 리팩터링을 머지했어요. 이전 발견 사항을 활용해 분석을 이어 가고 싶어요. 가장 확실한 방법은 무엇인가요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Resume the prior session using `--resume` — it already has the full codebase map and tool results.",
+          "ko": "`--resume`으로 이전 세션을 재개한다. 이미 전체 코드베이스 지도와 도구 결과가 있다."
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Start a new session and re-explore the entire codebase from scratch to avoid any stale assumptions.",
+          "ko": "낡은 가정을 피하려고 새 세션을 시작해 코드베이스 전체를 처음부터 다시 탐색한다."
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Start a new session, inject a structured summary of the valid prior findings, and explicitly note that the auth module has changed.",
+          "ko": "새 세션을 시작해 여전히 유효한 이전 발견 사항의 구조화된 요약을 넣고, 인증 모듈이 바뀌었다고 명시한다."
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Resume the prior session and instruct Claude to ignore its previous observations about the auth module.",
+          "ko": "이전 세션을 재개하고 인증 모듈에 대한 이전 관찰은 무시하라고 Claude에게 지시한다."
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "C"
+    ],
+    "explanation": {
+      "en": "**New session + structured summary when prior tool results are stale.** The auth module refactor means prior tool results for that area are stale — resuming imports them as if current. The reliable pattern: start fresh, inject a summary of findings that remain valid, and call out what changed so the new session investigates correctly. Resume is appropriate when prior context is mostly valid — here, a major refactor invalidates a key portion.",
+      "ko": "인증 모듈이 크게 리팩터링돼서 그 영역의 이전 도구 결과는 낡았고, 재개하면 그 결과를 지금 것처럼 가져와요. 이전 도구 결과가 낡았다면 새 세션에 구조화된 요약을 넣는 편이 확실해요. 새로 시작해 아직 유효한 발견 사항의 요약을 넣고 바뀐 부분을 짚어 줘야 새 세션이 올바르게 조사해요. 재개는 이전 컨텍스트가 대부분 유효할 때 맞는데, 여기서는 대규모 리팩터링으로 핵심 부분이 무효가 됐어요."
+    },
+    "optionRationales": {
+      "A": {
+        "en": "Resuming brings back the pre-refactor tool results for the auth module as if they were current.",
+        "ko": "재개하면 리팩터링 전 인증 모듈의 도구 결과를 지금 것처럼 다시 가져와요."
+      },
+      "B": {
+        "en": "Only the auth module changed; re-exploring everything throws away prior findings that are still valid.",
+        "ko": "바뀐 건 인증 모듈뿐인데 코드베이스 전체를 다시 탐색하면, 아직 유효한 이전 발견 사항까지 버려요."
+      },
+      "D": {
+        "en": "Telling Claude to ignore the old auth observations does not remove those stale tool results from the resumed context.",
+        "ko": "인증 모듈 관찰을 무시하라고 지시해도, 그 낡은 도구 결과는 재개한 컨텍스트에서 사라지지 않아요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/sessions",
+        "title": "Work with sessions"
+      },
+      {
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+        "title": "Claude Certified Architect – Foundations Exam Guide"
+      }
+    ],
+    "source": {
+      "name": "hamzafarooq/claude-certified-architect",
+      "url": "https://github.com/hamzafarooq/claude-certified-architect/blob/75473f1fea1e4def232ab8e4011710e275a35900/practice-exam.html",
+      "license": "MIT",
+      "author": "Hamza Farooq",
+      "originalId": "practice-exam D1 #11"
+    },
+    "review": {
+      "status": "verified"
+    }
+  },
+  {
+    "id": "ccar-f-ham-0009",
+    "examCode": "CCAR-F",
+    "domainId": "D2",
+    "taskId": "2.1",
+    "scenarioId": "customer-support-resolution-agent",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "Production logs show the agent frequently calls `get_customer` when users ask about orders (e.g., \"check my order #12345\"), instead of `lookup_order`. Both tools have minimal descriptions (\"Retrieves customer information\" / \"Retrieves order details\") and accept similar identifier formats. What is the most effective first step to improve tool selection reliability?",
+      "ko": "프로덕션 로그를 보면 사용자가 주문에 대해 물을 때(예: \"주문 #12345 확인해 주세요\") 에이전트가 `lookup_order` 대신 `get_customer`를 자주 호출해요. 두 도구 모두 설명이 아주 짧고(\"고객 정보를 조회합니다\" / \"주문 상세를 조회합니다\") 비슷한 식별자 형식을 받아요. 도구 선택 신뢰성을 높이는 가장 효과적인 첫 단계는 무엇인가요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Add few-shot examples to the system prompt demonstrating correct tool selection patterns, with 5–8 examples showing order-related queries routing to lookup_order.",
+          "ko": "주문 관련 질의가 lookup_order로 가는 예시 5~8개로, 올바른 도구 선택 패턴을 보여 주는 퓨샷 예시를 시스템 프롬프트에 추가한다."
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Expand each tool's description to include input formats it handles, example queries, edge cases, and boundaries explaining when to use it versus similar tools.",
+          "ko": "각 도구 설명을 늘려 처리하는 입력 형식, 예시 질의, 엣지 케이스, 비슷한 도구 대신 언제 써야 하는지에 대한 경계를 담는다."
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Implement a routing layer that parses user input before each turn and pre-selects the appropriate tool based on detected keywords.",
+          "ko": "턴마다 사용자 입력을 파싱하고 감지된 키워드로 알맞은 도구를 미리 고르는 라우팅 계층을 구현한다."
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Consolidate both tools into a single lookup_entity tool that accepts any identifier and internally determines which backend to query.",
+          "ko": "두 도구를 어떤 식별자든 받아 내부에서 조회할 백엔드를 정하는 lookup_entity 도구 하나로 합친다."
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "en": "**Tool descriptions ARE the routing mechanism.** Fix at the cheapest layer that addresses the root cause. Expanding descriptions is the highest-leverage first step — low effort, targets root cause directly. Few-shot examples (A) treat the symptom with added token overhead. A routing layer (C) is over-engineered. Consolidation (D) is a valid architecture but far more costly than a description edit.",
+      "ko": "`get_customer`와 `lookup_order`의 설명이 \"고객 정보를 조회합니다\", \"주문 상세를 조회합니다\"처럼 아주 짧아요. 그래서 설명을 늘리는 게 첫 단계로 가장 효과가 커요. 도구 설명이 곧 라우팅 장치예요. 원인을 다루는 계층 중 가장 싼 곳에서 고쳐요. 설명 수정은 품이 적게 들고 원인을 바로 겨냥해요. 퓨샷 예시는 토큰 부담을 더하면서 증상을 다루고, 라우팅 계층은 지나친 설계예요. 도구 통합도 타당한 아키텍처지만 설명 수정보다 훨씬 비싸요."
+    },
+    "optionRationales": {
+      "A": {
+        "en": "Few-shot examples treat the symptom and add token overhead, while the minimal descriptions that cause the misrouting stay as they are.",
+        "ko": "퓨샷 예시는 토큰 부담을 더하며 증상을 다루고, 잘못된 라우팅을 일으키는 짧은 설명은 그대로 남아요."
+      },
+      "C": {
+        "en": "A keyword routing layer is over-engineered for a problem that a description edit fixes at the root.",
+        "ko": "설명을 고치면 원인에서 풀리는 문제에 키워드 라우팅 계층을 새로 만들어서 지나치게 설계해요."
+      },
+      "D": {
+        "en": "Consolidation is a valid architecture, but with minimal descriptions as the cause it is a far more costly first step than a description edit.",
+        "ko": "통합도 타당한 아키텍처지만, 원인이 짧은 설명이라 설명 수정보다 훨씬 비싼 첫 단계예요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/troubleshooting-tool-use",
+        "title": "Troubleshooting tool use"
+      },
+      {
+        "url": "https://www.anthropic.com/engineering/building-effective-agents",
+        "title": "Building effective agents"
+      }
+    ],
+    "source": {
+      "name": "hamzafarooq/claude-certified-architect",
+      "url": "https://github.com/hamzafarooq/claude-certified-architect/blob/75473f1fea1e4def232ab8e4011710e275a35900/practice-exam.html",
+      "license": "MIT",
+      "author": "Hamza Farooq",
+      "originalId": "practice-exam D2 #1"
+    },
+    "review": {
+      "status": "needs-fix",
+      "notes": "ko-review: 공식 가이드의 예시 문항을 복사하거나 가깝게 바꾼 문항이에요. 출처 규칙에 맞지 않아 연습과 모의시험에서 제외해요. 해설만 고쳐서는 출처 문제가 해결되지 않아요. (캐시된 Architect 가이드의 Sample Questions 절)"
+    }
+  },
+  {
+    "id": "ccar-f-ham-0010",
+    "examCode": "CCAR-F",
+    "domainId": "D2",
+    "taskId": "2.1",
+    "scenarioId": "multi-agent-research-system",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "After expanding tool descriptions to fix misrouting, 30% of requests still route to the wrong tool. What should you investigate next?",
+      "ko": "잘못된 라우팅을 고치려고 도구 설명을 늘린 뒤에도 요청의 30%가 여전히 엉뚱한 도구로 가요. 다음에는 무엇을 조사해야 할까요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Add 10–15 more few-shot examples until routing accuracy improves past 95%.",
+          "ko": "라우팅 정확도가 95%를 넘을 때까지 퓨샷 예시를 10~15개 더 추가한다."
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Audit the system prompt for keyword-sensitive instructions that create unintended tool associations — overriding the improved descriptions.",
+          "ko": "개선된 설명을 덮어쓰는, 의도치 않은 도구 연결을 만드는 키워드에 민감한 지시가 시스템 프롬프트에 있는지 점검한다."
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Merge the two tools to eliminate the routing decision entirely.",
+          "ko": "두 도구를 합쳐 라우팅 결정 자체를 없앤다."
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Deploy a dedicated routing classifier as a pre-processing step.",
+          "ko": "전처리 단계로 전용 라우팅 분류기를 배포한다."
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "en": "Even with improved tool descriptions, a system prompt instruction like \"Always look up the customer first\" creates a keyword-tool association that overrides the descriptions. After fixing descriptions, audit the system prompt for conflicting instructions. The fix is to remove those associations, not add more routing rules that compete with descriptions.",
+      "ko": "도구 설명을 늘렸는데도 30%가 엉뚱한 도구로 가요. \"항상 고객부터 조회하라\" 같은 시스템 프롬프트 지시는 키워드와 도구를 묶어서, 개선한 설명을 덮어써요. 그래서 설명을 고친 다음에는 시스템 프롬프트에 충돌하는 지시가 있는지 점검해요. 그런 연결을 없애야 풀리고, 설명과 다투는 라우팅 규칙을 더 넣는 건 해결책이 아니에요."
+    },
+    "optionRationales": {
+      "A": {
+        "en": "More examples add tokens and leave in place any keyword-sensitive system prompt instruction that may be overriding the improved descriptions.",
+        "ko": "토큰이 늘고, 개선한 설명을 덮어쓰고 있을지 모르는 시스템 프롬프트의 키워드 지시는 그대로 남아요."
+      },
+      "C": {
+        "en": "Merging removes the routing decision instead of checking the system prompt for an instruction that may be overriding the improved descriptions.",
+        "ko": "개선한 설명을 덮어쓰는 지시가 시스템 프롬프트에 있는지 점검하지 않고, 라우팅 결정을 통째로 없애요."
+      },
+      "D": {
+        "en": "A classifier adds a component that competes with the descriptions, and any keyword-sensitive instruction that may be overriding them stays in place.",
+        "ko": "설명과 다투는 분류기가 하나 더 붙고, 설명을 덮어쓰고 있을지 모르는 키워드 지시는 그대로 남아요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+        "title": "Claude Certified Architect – Foundations Exam Guide"
+      }
+    ],
+    "source": {
+      "name": "hamzafarooq/claude-certified-architect",
+      "url": "https://github.com/hamzafarooq/claude-certified-architect/blob/75473f1fea1e4def232ab8e4011710e275a35900/practice-exam.html",
+      "license": "MIT",
+      "author": "Hamza Farooq",
+      "originalId": "practice-exam D2 #3"
+    },
+    "review": {
+      "status": "verified"
+    }
+  },
+  {
+    "id": "ccar-f-ham-0011",
+    "examCode": "CCAR-F",
+    "domainId": "D2",
+    "taskId": "2.2",
+    "scenarioId": "structured-data-extraction",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "An MCP tool returns `{\"isError\": false, \"results\": []}` when no papers are found. A different tool returns `{\"isError\": true, \"message\": \"Database timeout\"}` on a connectivity failure. A teammate proposes unifying both to `{\"status\": \"no_results\"}`. Why is this problematic?",
+      "ko": "어떤 MCP 도구는 논문을 찾지 못하면 `{\"isError\": false, \"results\": []}`를 돌려줘요. 다른 도구는 연결 실패 시 `{\"isError\": true, \"message\": \"Database timeout\"}`을 돌려줘요. 팀원이 둘 다 `{\"status\": \"no_results\"}`로 통일하자고 제안해요. 이게 왜 문제일까요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "The isError flag is required by the MCP specification and cannot be omitted.",
+          "ko": "isError 플래그는 MCP 명세상 필수라서 뺄 수 없다."
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Conflating an access failure with a valid empty result prevents the coordinator from knowing whether to retry — destroying recovery logic.",
+          "ko": "접근 실패와 정상적인 빈 결과를 하나로 합치면 코디네이터가 재시도해야 할지 알 수 없어 복구 로직이 무너진다."
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Agents always retry on isError:true, so unification would cause unnecessary retry loops.",
+          "ko": "에이전트는 isError:true면 항상 재시도하므로, 통일하면 불필요한 재시도 루프가 생긴다."
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "The status field is not a recognised MCP response format.",
+          "ko": "status 필드는 인정된 MCP 응답 형식이 아니다."
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "en": "**isError:true means 'couldn't look.' isError:false + empty means 'looked, found nothing.'** These require opposite coordinator responses: access failures → retry or escalate; valid empty results → continue with alternate approaches. Unifying them makes both look identical, destroying the recovery decision signal entirely.",
+      "ko": "**`isError:true`는 '찾아보지 못했다'는 뜻이에요. `isError:false`에 빈 결과는 '찾아봤지만 없었다'는 뜻이에요.** 코디네이터는 둘에 정반대로 대응해야 해요. 접근 실패면 재시도하거나 에스컬레이션하고, 정상적인 빈 결과면 다른 방법으로 계속 진행해요. 둘을 통일하면 똑같아 보여서 복구 판단 신호가 아예 사라져요."
+    },
+    "optionRationales": {
+      "A": {
+        "en": "Even if the flag were optional, merging the two responses would still make a timeout look like a search that found nothing.",
+        "ko": "플래그를 뺄 수 있든 없든, 두 응답을 합치면 타임아웃이 '찾아봤지만 없었다'와 똑같이 보여요."
+      },
+      "C": {
+        "en": "An error doesn't mean the agent always retries; unifying removes the error signal, so a timeout would be handled like an empty result and likely not be retried at all.",
+        "ko": "`isError`가 온다고 에이전트가 늘 재시도하지는 않아요. 통일하면 오류 신호가 사라져서 타임아웃이 빈 결과처럼 처리되고, 재시도되지 않을 가능성이 커요."
+      },
+      "D": {
+        "en": "The field name isn't the problem: any shape that reports a timeout as 'no results' hides the failure the coordinator needs to decide whether to retry.",
+        "ko": "어떤 필드 이름을 쓰든 타임아웃을 '결과 없음'으로 보고하면, 코디네이터가 재시도를 정하는 데 필요한 실패가 가려져요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls",
+        "title": "Handle tool calls"
+      },
+      {
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+        "title": "Claude Certified Architect – Foundations Exam Guide"
+      }
+    ],
+    "source": {
+      "name": "hamzafarooq/claude-certified-architect",
+      "url": "https://github.com/hamzafarooq/claude-certified-architect/blob/75473f1fea1e4def232ab8e4011710e275a35900/practice-exam.html",
+      "license": "MIT",
+      "author": "Hamza Farooq",
+      "originalId": "practice-exam D2 #5"
+    },
+    "review": {
+      "status": "verified"
+    }
+  },
+  {
+    "id": "ccar-f-ham-0012",
+    "examCode": "CCAR-F",
+    "domainId": "D2",
+    "taskId": "2.4",
+    "scenarioId": "developer-productivity-with-claude",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "You want to share an MCP server configuration with your entire team via version control, using an environment variable for the auth token. Correct configuration:",
+      "ko": "인증 토큰은 환경 변수로 쓰면서, MCP 서버 설정을 버전 관리로 팀 전체와 공유하고 싶어요. 올바른 설정은 무엇인가요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "~/.claude.json with the token hardcoded, distributed via onboarding documentation.",
+          "ko": "토큰을 하드코딩한 ~/.claude.json을 온보딩 문서로 배포한다."
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": ".mcp.json in the project repository with ${GITHUB_TOKEN} environment variable expansion.",
+          "ko": "프로젝트 리포지토리의 .mcp.json에서 ${GITHUB_TOKEN} 환경 변수 확장을 쓴다."
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "~/.claude/CLAUDE.md with an @import pointing to the MCP server config.",
+          "ko": "~/.claude/CLAUDE.md에서 MCP 서버 설정을 가리키는 @import를 쓴다."
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": ".claude/settings.json with the token stored as a CI/CD pipeline secret.",
+          "ko": "토큰을 CI/CD 파이프라인 시크릿으로 저장하고 .claude/settings.json을 쓴다."
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "en": "**Project-level MCP = .mcp.json in the repo root.** Version-controlled, available to all team members on clone/pull. Environment variable expansion (e.g., `${GITHUB_TOKEN}`) handles credentials without committing secrets. ~/.claude.json is for personal/experimental servers — not shared via version control.",
+      "ko": "버전 관리로 팀 전체와 공유하려면 프로젝트 리포지토리 루트의 `.mcp.json`에 둬요. 버전 관리되니 팀원 모두가 clone이나 pull을 하면 써요. 토큰은 `${GITHUB_TOKEN}` 같은 환경 변수 확장으로 넣어서, 시크릿을 커밋하지 않고 자격 증명을 다뤄요. `~/.claude.json`은 개인용, 실험용 서버 자리라 버전 관리로 공유되지 않아요."
+    },
+    "optionRationales": {
+      "A": {
+        "en": "Personal config passed around by documentation, with the token hardcoded in it; nothing is shared through version control.",
+        "ko": "토큰을 하드코딩한 개인 설정을 문서로 돌려서, 버전 관리로 공유되는 건 없고 토큰은 파일에 그대로 적혀 있어요."
+      },
+      "C": {
+        "en": "The file lives in the home directory, not the repository, so nothing is shared through version control; project-level MCP config is .mcp.json in the repo root.",
+        "ko": "홈 디렉터리에 있는 파일이라 버전 관리로 공유되지 않아요. 프로젝트 수준 MCP 설정은 리포지토리 루트의 `.mcp.json`이에요."
+      },
+      "D": {
+        "en": "Project-level MCP config is .mcp.json in the repo root, and a token kept as a CI/CD pipeline secret is not in each developer's own environment.",
+        "ko": "프로젝트 수준 MCP 설정은 리포지토리 루트의 `.mcp.json`이에요. CI/CD 파이프라인 시크릿으로 둔 토큰은 개발자 각자의 환경에 없어요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://code.claude.com/docs/en/mcp",
+        "title": "Connect Claude Code to tools via MCP"
+      }
+    ],
+    "source": {
+      "name": "hamzafarooq/claude-certified-architect",
+      "url": "https://github.com/hamzafarooq/claude-certified-architect/blob/75473f1fea1e4def232ab8e4011710e275a35900/practice-exam.html",
+      "license": "MIT",
+      "author": "Hamza Farooq",
+      "originalId": "practice-exam D2 #6"
+    },
+    "review": {
+      "status": "verified"
+    }
+  },
+  {
+    "id": "ccar-f-ham-0013",
+    "examCode": "CCAR-F",
+    "domainId": "D2",
+    "taskId": "2.5",
+    "scenarioId": "developer-productivity-with-claude",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "While helping a developer refactor a large utility file, Claude attempts to use the Edit tool to update a repeated helper pattern, but the edit fails — the anchor text appears dozens of times and is not unique. What's the correct recovery approach?",
+      "ko": "개발자가 큰 유틸리티 파일을 리팩터링하는 걸 돕던 중, Claude가 반복되는 헬퍼 패턴을 Edit 도구로 고치려 했지만 실패했어요. 기준 텍스트(anchor)가 수십 번 나타나서 고유하지 않기 때문이에요. 올바른 복구 방법은 무엇인가요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Use Grep to find all instances, then run Edit once per match using the surrounding lines as unique anchor text.",
+          "ko": "Grep으로 모든 위치를 찾은 다음, 주변 줄을 고유한 기준 텍스트로 삼아 일치하는 곳마다 Edit을 한 번씩 실행한다."
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Use Bash with `sed` to perform a global search-and-replace across the file.",
+          "ko": "Bash에서 `sed`로 파일 전체를 찾아 바꾸기 한다."
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Use Read to load the full file contents, apply all modifications, then use Write to save the complete updated file.",
+          "ko": "Read로 파일 전체 내용을 불러와 모든 수정을 적용한 뒤, Write로 수정된 파일 전체를 저장한다."
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Use Glob to identify all files containing the pattern and edit them one at a time.",
+          "ko": "Glob으로 패턴이 들어 있는 모든 파일을 찾아 하나씩 수정한다."
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "C"
+    ],
+    "explanation": {
+      "en": "**When Edit fails due to non-unique anchor text, the fallback is Read + Write.** Load the full file, apply all changes in memory, write it back completely. This is reliable regardless of how many times the pattern appears. Multiple Edit calls (A) still fail when the surrounding context is also repeated. sed via Bash (B) works but bypasses the intended tooling. Glob (D) matches file paths by pattern — it's not a content-modification tool.",
+      "ko": "가이드 기준으로는 기준 텍스트가 고유하지 않아 Edit이 실패하면 대안이 Read + Write예요. 파일 전체를 불러와 메모리에서 모든 변경을 적용하고 통째로 다시 써요. 패턴이 몇 번 나오든 확실하게 동작해요. 일치하는 곳마다 Edit을 부르는 방식은 주변 줄까지 반복되면 또 실패해요. Bash의 `sed`는 동작은 하지만 의도된 도구를 우회해요. Glob은 패턴으로 파일 경로를 찾는 도구라 내용을 고치지 못해요. 지금 문서에서는 `old_string`이 여러 번 나오면 Claude가 앞뒤 맥락을 더 넣어 한 곳으로 좁히거나 `replace_all: true`로 전부 바꿔요."
+    },
+    "optionRationales": {
+      "A": {
+        "en": "The guide's fallback is Read plus Write; per-match Edit calls each need their own unique anchor from the surrounding lines, across dozens of matches.",
+        "ko": "가이드의 대안은 Read + Write이고, 일치하는 곳마다 Edit을 부르면 수십 곳 모두 주변 줄로 고유한 기준을 따로 만들어야 해요."
+      },
+      "B": {
+        "en": "A global sed replace changes every occurrence at once, including any that should stay as they are.",
+        "ko": "`sed`로 파일 전체를 찾아 바꾸면 그대로 둬야 할 곳이 있어도 모든 위치가 한꺼번에 바뀌어요."
+      },
+      "D": {
+        "en": "Glob matches file paths by pattern; it can't change file contents, and the problem is inside one file.",
+        "ko": "Glob은 패턴으로 파일 경로를 찾는 도구라 파일 내용을 고치지 못하고, 문제는 파일 하나 안에 있어요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+        "title": "Claude Certified Architect – Foundations Exam Guide"
+      },
+      {
+        "url": "https://code.claude.com/docs/en/tools-reference",
+        "title": "Tools reference"
+      }
+    ],
+    "source": {
+      "name": "hamzafarooq/claude-certified-architect",
+      "url": "https://github.com/hamzafarooq/claude-certified-architect/blob/75473f1fea1e4def232ab8e4011710e275a35900/practice-exam.html",
+      "license": "MIT",
+      "author": "Hamza Farooq",
+      "originalId": "practice-exam D2 #7"
+    },
+    "review": {
+      "status": "needs-fix",
+      "notes": "ko-review: The per-match Edit option with surrounding lines as anchors is the documented approach (f4) and the stem does not rule it out; the explanation's claim that the surrounding context also repeats is not in the stem, and a global sed fits 'update a repeated pattern' too (f4, f24)."
+    }
+  },
+  {
+    "id": "ccar-f-ham-0014",
+    "examCode": "CCAR-F",
+    "domainId": "D3",
+    "taskId": "3.2",
+    "scenarioId": "code-generation-with-claude-code",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "You want to create a custom `/review` slash command that runs your team's code review checklist. This command should be available to every developer automatically when they clone or pull the repository. Where should you create this command file?",
+      "ko": "팀의 코드 리뷰 체크리스트를 실행하는 커스텀 `/review` 슬래시 명령을 만들고 싶어요. 이 명령은 개발자가 리포지토리를 clone하거나 pull하면 자동으로 쓸 수 있어야 해요. 명령 파일을 어디에 만들어야 할까요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "In ~/.claude/commands/ in each developer's home directory.",
+          "ko": "개발자마다 홈 디렉터리의 ~/.claude/commands/에 만든다."
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "In the CLAUDE.md file at the project root as a command definition section.",
+          "ko": "프로젝트 루트 CLAUDE.md 파일 안에 명령 정의 섹션으로 만든다."
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "In .claude/commands/ in the project repository.",
+          "ko": "프로젝트 리포지토리의 .claude/commands/에 만든다."
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "In .claude/config.json with a commands array.",
+          "ko": "commands 배열이 있는 .claude/config.json에 만든다."
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "C"
+    ],
+    "explanation": {
+      "en": "**Path prefix is the whole answer.** ~/.claude/ is personal, never shared via version control. .claude/commands/ in the project repository is version-controlled — automatically available to all developers on clone/pull. CLAUDE.md is for project instructions, not command definitions. .claude/config.json does not exist as a commands mechanism.",
+      "ko": "`/review`를 프로젝트 리포지토리의 `.claude/commands/`에 두면 버전 관리돼서, clone이나 pull을 하면 모든 개발자가 자동으로 써요. 경로 접두어만 보면 답이 갈려요. `~/.claude/`는 개인용이라 버전 관리로 절대 공유되지 않아요. `CLAUDE.md`는 프로젝트 지시를 두는 곳이지 명령을 정의하는 곳이 아니에요. `.claude/config.json`으로 명령을 등록하는 방식은 없어요."
+    },
+    "optionRationales": {
+      "A": {
+        "en": "`~/.claude/commands/` is personal and not shared through version control, so a clone or pull doesn't bring it.",
+        "ko": "`~/.claude/commands/`는 개인용이라 버전 관리로 공유되지 않아서, clone이나 pull로는 받을 수 없어요."
+      },
+      "B": {
+        "en": "`CLAUDE.md` holds project instructions, not command definitions, so no `/review` command is created.",
+        "ko": "`CLAUDE.md`는 프로젝트 지시를 담는 곳이라, 그 안에 섹션을 써도 `/review` 명령이 생기지 않아요."
+      },
+      "D": {
+        "en": "`.claude/config.json` is not a commands mechanism, so no `/review` command appears.",
+        "ko": "`.claude/config.json`으로 명령을 정의하는 방식은 없어서, `/review` 명령이 생기지 않아요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+        "title": "Claude Certified Architect – Foundations Exam Guide"
+      },
+      {
+        "url": "https://code.claude.com/docs/en/skills",
+        "title": "Extend Claude with skills"
+      }
+    ],
+    "source": {
+      "name": "hamzafarooq/claude-certified-architect",
+      "url": "https://github.com/hamzafarooq/claude-certified-architect/blob/75473f1fea1e4def232ab8e4011710e275a35900/practice-exam.html",
+      "license": "MIT",
+      "author": "Hamza Farooq",
+      "originalId": "practice-exam D3 #1"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "ko-review: 최신 Claude Code에서는 커스텀 명령이 스킬(.claude/skills/)로 통합됐지만 .claude/commands/도 계속 동작해요."
+    }
+  },
+  {
+    "id": "ccar-f-ham-0015",
+    "examCode": "CCAR-F",
+    "domainId": "D3",
+    "taskId": "3.1",
+    "scenarioId": "code-generation-with-claude-code",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "Developer A's Claude Code faithfully follows team conventions. Developer B, on the same branch and repository, gets inconsistent behaviour. Both developers' `/memory` output shows their configuration files are loaded. Most likely root cause:",
+      "ko": "개발자 A의 Claude Code는 팀 컨벤션을 충실히 따라요. 같은 브랜치, 같은 리포지토리를 쓰는 개발자 B는 동작이 들쭉날쭉해요. 두 개발자의 `/memory` 출력 모두 설정 파일이 로드됐다고 나와요. 가장 그럴듯한 근본 원인은 무엇인가요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Developer B hasn't installed the required MCP servers for this project.",
+          "ko": "개발자 B가 이 프로젝트에 필요한 MCP 서버를 설치하지 않았다."
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Developer A wrote the conventions to ~/.claude/CLAUDE.md (user-level), which git never tracked or committed.",
+          "ko": "개발자 A가 컨벤션을 ~/.claude/CLAUDE.md(사용자 수준)에 써서 git이 추적하거나 커밋한 적이 없다."
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Developer B's CLAUDE.md has a YAML syntax error causing silent load failure.",
+          "ko": "개발자 B의 CLAUDE.md에 YAML 문법 오류가 있어 조용히 로드에 실패한다."
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "A directory-level CLAUDE.md in a subdirectory is overriding project-root configuration for Developer B.",
+          "ko": "하위 디렉터리의 디렉터리 수준 CLAUDE.md가 개발자 B에게만 프로젝트 루트 설정을 덮어쓴다."
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "en": "**Divergent teammates on the same repo → suspect user-level vs project-level config first.** ~/.claude/CLAUDE.md lives in the home directory — git never tracks it. Developer A wrote standards there; git never committed it; Developer B's clone has nothing. /memory confirming files are loaded is consistent with this — Developer B's ~/.claude/CLAUDE.md simply has no relevant content.",
+      "ko": "개발자 A가 컨벤션을 홈 디렉터리의 `~/.claude/CLAUDE.md`에 써서, git이 추적하거나 커밋한 적이 없어요. 그래서 개발자 B의 clone에는 아무것도 없어요. 같은 리포지토리에서 팀원끼리 동작이 다르면 사용자 수준과 프로젝트 수준 설정부터 의심해요. `/memory`에 파일이 로드됐다고 나와도 이 설명과 맞아요. 개발자 B의 `~/.claude/CLAUDE.md`에 관련 내용이 없을 뿐이에요."
+    },
+    "optionRationales": {
+      "A": {
+        "en": "A missing MCP server doesn't explain why the same conventions are followed in one developer's sessions and not the other's.",
+        "ko": "MCP 서버가 빠졌다고 해서, 같은 컨벤션을 개발자 A의 세션은 따르고 개발자 B의 세션은 따르지 않는 이유가 설명되지는 않아요."
+      },
+      "C": {
+        "en": "Both developers' /memory output shows their files loaded, so a load failure on Developer B's side doesn't fit.",
+        "ko": "두 개발자의 `/memory` 모두 설정 파일이 로드됐다고 나와서, 개발자 B 쪽에서만 로드에 실패했다는 설명과 맞지 않아요."
+      },
+      "D": {
+        "en": "CLAUDE.md files are concatenated, not overridden, and on the same branch both developers have the same subdirectory files.",
+        "ko": "`CLAUDE.md` 파일은 덮어쓰지 않고 이어 붙여지고, 같은 브랜치라면 하위 디렉터리 파일도 두 사람에게 똑같이 있어요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://code.claude.com/docs/en/memory",
+        "title": "How Claude remembers your project"
+      }
+    ],
+    "source": {
+      "name": "hamzafarooq/claude-certified-architect",
+      "url": "https://github.com/hamzafarooq/claude-certified-architect/blob/75473f1fea1e4def232ab8e4011710e275a35900/practice-exam.html",
+      "license": "MIT",
+      "author": "Hamza Farooq",
+      "originalId": "practice-exam D3 #2"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "ko-review: 현재 `/memory`는 CLAUDE.md 등 메모리 파일 위치를 보여 주고 여는 명령이에요(아직 없는 파일도 목록에 나와요). 실제로 로드됐는지는 `/context all`의 Memory files에서 확인해요(https://code.claude.com/docs/en/memory#troubleshoot-memory-issues). 정답에는 영향이 없어요."
+    }
+  },
+  {
+    "id": "ccar-f-ham-0016",
+    "examCode": "CCAR-F",
+    "domainId": "D3",
+    "taskId": "3.2",
+    "scenarioId": "code-generation-with-claude-code",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "Your team's `/brainstorm` skill explores design alternatives and produces extensive exploratory output — dozens of options and trade-off analyses. Developers complain this floods their main conversation history, making it hard to focus on implementation afterwards. The fix is:",
+      "ko": "팀의 `/brainstorm` 스킬은 설계 대안을 탐색하며 수십 개의 선택지와 트레이드오프 분석 같은 방대한 탐색 출력을 만들어요. 개발자들은 이게 메인 대화 기록을 뒤덮어서 이후 구현에 집중하기 어렵다고 불평해요. 해결책은 무엇인가요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Move the skill to ~/.claude/skills/ so it runs with reduced verbosity.",
+          "ko": "출력이 줄어들도록 스킬을 ~/.claude/skills/로 옮긴다."
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Add allowed-tools: [] to restrict the skill from making any tool calls.",
+          "ko": "allowed-tools: []를 추가해 스킬이 도구를 호출하지 못하게 한다."
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Add context: fork to the skill's SKILL.md frontmatter.",
+          "ko": "스킬의 SKILL.md 프런트매터에 context: fork를 추가한다."
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Split the skill into multiple smaller commands that each produce less output.",
+          "ko": "스킬을 각각 출력이 적은 여러 개의 작은 명령으로 나눈다."
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "C"
+    ],
+    "explanation": {
+      "en": "context: fork runs the skill in an isolated sub-agent context. Verbose output stays in the fork; only the summary returns to the main conversation. Moving the skill to ~/.claude/skills/ changes who has access, not output behaviour.",
+      "ko": "`context: fork`를 넣으면 `/brainstorm`이 격리된 서브에이전트 컨텍스트에서 실행돼요. 장황한 출력은 포크 안에 남고, 요약만 메인 대화로 돌아와요. `~/.claude/skills/`로 옮기면 접근할 수 있는 사람이 바뀔 뿐 출력 동작은 그대로예요."
+    },
+    "optionRationales": {
+      "A": {
+        "en": "Moving the skill changes who has access to it, not how much it outputs into the main conversation.",
+        "ko": "`~/.claude/skills/`로 옮기면 접근할 수 있는 사람만 바뀌고, 메인 대화에 쏟아지는 출력의 양은 그대로예요."
+      },
+      "B": {
+        "en": "`allowed-tools` deals with tool permissions during the skill, not with how much of its output lands in the main conversation.",
+        "ko": "`allowed-tools`는 스킬 실행 중의 도구 권한을 다루는 설정이라, 메인 대화에 남는 출력의 양은 줄지 않아요."
+      },
+      "D": {
+        "en": "Smaller commands still run in the main conversation, so their output lands there all the same.",
+        "ko": "작은 명령으로 나눠도 모두 메인 대화에서 실행돼서, 출력은 똑같이 메인 대화에 쌓여요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://code.claude.com/docs/en/skills",
+        "title": "Extend Claude with skills"
+      },
+      {
+        "url": "https://code.claude.com/docs/en/context-window",
+        "title": "Explore the context window"
+      }
+    ],
+    "source": {
+      "name": "hamzafarooq/claude-certified-architect",
+      "url": "https://github.com/hamzafarooq/claude-certified-architect/blob/75473f1fea1e4def232ab8e4011710e275a35900/practice-exam.html",
+      "license": "MIT",
+      "author": "Hamza Farooq",
+      "originalId": "practice-exam D3 #3"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "ko-review: 오답 해설의 'allowed-tools는 도구 호출을 제한한다'는 표현은 현재 문서와 달라요. 스킬의 allowed-tools는 확인 없이 쓰도록 미리 승인할 뿐이에요(https://code.claude.com/docs/en/skills#pre-approve-tools-for-a-skill). 정답에는 영향이 없어요."
+    }
+  },
+  {
+    "id": "ccar-f-ham-0018",
+    "examCode": "CCAR-F",
+    "domainId": "D3",
+    "taskId": "3.3",
+    "scenarioId": "code-generation-with-claude-code",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "Test files in your codebase are co-located alongside source files (`Button.test.tsx` next to `Button.tsx`) across dozens of directories. You want identical testing conventions applied to all test files regardless of location. Most maintainable approach:",
+      "ko": "코드베이스의 테스트 파일은 수십 개 디렉터리에 걸쳐 소스 파일 옆에 있어요(`Button.tsx` 옆에 `Button.test.tsx`). 위치와 상관없이 모든 테스트 파일에 같은 테스트 컨벤션을 적용하고 싶어요. 가장 유지 관리하기 좋은 방법은 무엇인가요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "A single CLAUDE.md at project root under a '## Testing' header, relying on Claude to infer when it applies.",
+          "ko": "프로젝트 루트의 CLAUDE.md 하나에 '## Testing' 제목으로 두고, 언제 적용할지는 Claude가 추론하게 한다."
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Place a CLAUDE.md in each directory containing test files.",
+          "ko": "테스트 파일이 있는 디렉터리마다 CLAUDE.md를 둔다."
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Create a .claude/rules/ file with paths: [\"**/*.test.*\", \"**/*.spec.*\"] YAML frontmatter containing the testing conventions.",
+          "ko": "테스트 컨벤션을 담고 paths: [\"**/*.test.*\", \"**/*.spec.*\"] YAML 프런트매터를 단 .claude/rules/ 파일을 만든다."
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Create a /generate-tests skill with conventions embedded in SKILL.md.",
+          "ko": "SKILL.md에 컨벤션을 넣은 /generate-tests 스킬을 만든다."
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "C"
+    ],
+    "explanation": {
+      "en": "Path-scoped rules suit file-type conventions that span many directories. .claude/rules/ with a glob loads automatically when editing matching files, across directories and with no manual invocation. A root CLAUDE.md loads for every interaction, including non-test work. A CLAUDE.md in each directory means maintaining N files, which does not scale. Skills require explicit invocation.",
+      "ko": "`Button.test.tsx` 같은 테스트 파일은 수십 개 디렉터리에 흩어져 있으니, 이런 파일 유형별 컨벤션은 경로 범위 규칙으로 걸어요. glob을 단 `.claude/rules/`는 일치하는 파일을 편집할 때 자동으로 로드돼요. 디렉터리를 가리지 않고, 직접 호출할 필요도 없어요. 루트 `CLAUDE.md`는 테스트와 상관없는 작업까지 모든 상호작용에서 로드돼요. 디렉터리별 `CLAUDE.md`는 파일 N개를 관리해야 해서 규모가 커지면 감당하기 어려워요. 스킬은 직접 호출해야 실행돼요."
+    },
+    "optionRationales": {
+      "A": {
+        "en": "Loads in every session, non-test work included, and leaves Claude to infer when the section applies.",
+        "ko": "테스트와 상관없는 작업까지 모든 세션에서 로드되고, 섹션을 언제 적용할지는 Claude가 추론해야 해요."
+      },
+      "B": {
+        "en": "One copy per test directory across dozens of directories, all maintained by hand; it doesn't scale.",
+        "ko": "테스트 디렉터리 수십 개마다 사본을 하나씩 두고 관리해야 해서, 규모가 커지면 감당하기 어려워요."
+      },
+      "D": {
+        "en": "A skill runs only when someone invokes it, so the conventions don't apply automatically on matching files.",
+        "ko": "스킬은 누군가 호출해야 실행돼서, 일치하는 파일에 컨벤션이 자동으로 적용되지 않아요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://code.claude.com/docs/en/memory",
+        "title": "How Claude remembers your project"
+      }
+    ],
+    "source": {
+      "name": "hamzafarooq/claude-certified-architect",
+      "url": "https://github.com/hamzafarooq/claude-certified-architect/blob/75473f1fea1e4def232ab8e4011710e275a35900/practice-exam.html",
+      "license": "MIT",
+      "author": "Hamza Farooq",
+      "originalId": "practice-exam D3 #5"
+    },
+    "review": {
+      "status": "verified"
+    }
+  },
+  {
+    "id": "ccar-f-ham-0019",
+    "examCode": "CCAR-F",
+    "domainId": "D3",
+    "taskId": "3.4",
+    "scenarioId": "code-generation-with-claude-code",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "You are restructuring a monolithic application into microservices — changes across 45+ files, decisions about service boundaries, module dependencies, and infrastructure requirements. Which mode should you use?",
+      "ko": "모놀리식 애플리케이션을 마이크로서비스로 재구성하고 있어요. 45개 이상 파일에 걸친 변경과 서비스 경계, 모듈 의존성, 인프라 요구 사항에 대한 결정이 필요해요. 어떤 모드를 써야 할까요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Direct execution with comprehensive upfront instructions detailing how each service should be structured.",
+          "ko": "서비스마다 구조를 어떻게 잡을지 자세히 적은 포괄적인 사전 지시와 함께 바로 실행한다."
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Plan mode — explore the codebase and design an implementation approach before making any changes.",
+          "ko": "플랜 모드. 변경하기 전에 코드베이스를 탐색하고 구현 방식을 설계한다."
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Direct execution incrementally, letting the implementation reveal natural service boundaries.",
+          "ko": "점진적으로 바로 실행하면서 구현 과정에서 자연스러운 서비스 경계가 드러나게 한다."
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Direct execution, switching to plan mode only if unexpected complexity emerges during implementation.",
+          "ko": "바로 실행하다가, 구현 중 예상치 못한 복잡도가 나타날 때만 플랜 모드로 바꾼다."
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "en": "**Plan mode for: large-scale changes, multiple valid approaches, architectural decisions, multi-file modifications.** The complexity is already known — it doesn't emerge later. Plan mode enables safe codebase exploration and design before committing to changes, preventing costly rework. Incremental direct execution (C) risks discovering incompatible decisions late, when rework is most expensive.",
+      "ko": "45개 이상 파일을 바꾸면서 서비스 경계, 모듈 의존성, 인프라 요구 사항까지 정해야 해요. 대규모 변경, 여러 파일 수정, 아키텍처 결정이 함께 있고 그 복잡도가 처음부터 알려져 있으니 플랜 모드를 써요. 플랜 모드에서는 변경을 확정하기 전에 코드베이스를 안전하게 탐색하고 설계할 수 있어서 비싼 재작업을 막아요. 점진적으로 바로 실행하면 서로 맞지 않는 결정을 재작업 비용이 가장 클 때 늦게 발견할 위험이 있어요."
+    },
+    "optionRationales": {
+      "A": {
+        "en": "Detailed instructions written before exploring the codebase fix the service boundaries without the design work the decisions need.",
+        "ko": "코드베이스를 탐색하기 전에 지시를 자세히 적으면, 결정에 필요한 설계 없이 서비스 경계를 미리 못 박아요."
+      },
+      "C": {
+        "en": "Lets the boundaries emerge during edits, so incompatible decisions surface late, when rework is most expensive.",
+        "ko": "서비스 경계가 수정하는 도중에 정해져서, 서로 맞지 않는 결정이 재작업 비용이 가장 클 때 늦게 드러나요."
+      },
+      "D": {
+        "en": "The complexity is known at the start; waiting for it to emerge means rework on files already changed.",
+        "ko": "복잡도는 처음부터 알려져 있어요. 나타나길 기다리면 이미 바꾼 파일을 다시 고쳐야 해요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://code.claude.com/docs/en/costs",
+        "title": "Manage costs effectively"
+      },
+      {
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+        "title": "Claude Certified Architect – Foundations Exam Guide"
+      }
+    ],
+    "source": {
+      "name": "hamzafarooq/claude-certified-architect",
+      "url": "https://github.com/hamzafarooq/claude-certified-architect/blob/75473f1fea1e4def232ab8e4011710e275a35900/practice-exam.html",
+      "license": "MIT",
+      "author": "Hamza Farooq",
+      "originalId": "practice-exam D3 #6"
+    },
+    "review": {
+      "status": "needs-fix",
+      "notes": "ko-review: 공식 가이드의 예시 문항을 복사하거나 가깝게 바꾼 문항이에요. 출처 규칙에 맞지 않아 연습과 모의시험에서 제외해요. 해설만 고쳐서는 출처 문제가 해결되지 않아요. (캐시된 Architect 가이드의 Sample Questions 절)"
+    }
+  },
+  {
+    "id": "ccar-f-ham-0020",
+    "examCode": "CCAR-F",
+    "domainId": "D3",
+    "taskId": "3.6",
+    "scenarioId": "claude-code-for-continuous-integration",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "After a second commit to a PR, the CI review re-flags issues that were already addressed in the first review, generating duplicate comments. How do you fix this?",
+      "ko": "PR에 두 번째 커밋이 올라간 뒤, CI 리뷰가 첫 리뷰에서 이미 해결된 이슈를 다시 지적해 중복 코멘트가 생겨요. 어떻게 고쳐야 할까요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Run the review on only the incremental diff since the last reviewed commit.",
+          "ko": "마지막으로 리뷰한 커밋 이후의 증분 diff만 리뷰한다."
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Include prior review findings in context when re-running, instructing Claude to report only new or still-unaddressed issues.",
+          "ko": "다시 실행할 때 이전 리뷰 발견 사항을 컨텍스트에 넣고, 새 이슈나 아직 해결되지 않은 이슈만 보고하라고 Claude에게 지시한다."
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Use a separate independent Claude instance for each commit review to avoid context contamination.",
+          "ko": "컨텍스트 오염을 피하려고 커밋마다 독립된 Claude 인스턴스로 리뷰한다."
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Increase max_tokens so Claude can process the full PR history and de-duplicate internally.",
+          "ko": "Claude가 PR 전체 이력을 처리해 내부에서 중복을 없앨 수 있게 max_tokens를 늘린다."
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "en": "Use incremental review with prior context injection. Including the previous findings and explicitly instructing Claude to report only new or still-unaddressed issues directly prevents duplicate comments. Running only the diff misses issues that span files not changed in the latest commit. Independent instances won't know what was already reported. `max_tokens` is irrelevant; the issue is the instruction, not output length.",
+      "ko": "첫 리뷰의 발견 사항을 컨텍스트에 넣고, 새 이슈나 아직 해결되지 않은 이슈만 보고하라고 분명히 지시해요. 그러면 이미 해결된 이슈를 다시 지적하는 중복 코멘트를 바로 막아요. 이전 컨텍스트를 넣어 증분으로 리뷰하는 방식이에요. 증분 diff만 리뷰하면 최신 커밋에서 바뀌지 않은 파일에 걸친 이슈를 놓쳐요. 독립 인스턴스는 무엇이 이미 보고됐는지 몰라요. `max_tokens`는 이 문제와 관계가 없어요. 문제는 출력 길이가 아니라 지시예요."
+    },
+    "optionRationales": {
+      "A": {
+        "en": "Reviewing only the new diff misses issues that span files the latest commit did not change.",
+        "ko": "마지막 리뷰 이후 diff만 보면, 최신 커밋에서 바뀌지 않은 파일에 걸친 이슈를 놓쳐요."
+      },
+      "C": {
+        "en": "A fresh instance per commit has no record of what was already reported, so it re-flags the same issues.",
+        "ko": "커밋마다 새 인스턴스를 띄우면 무엇이 이미 보고됐는지 몰라서 같은 이슈를 또 지적해요."
+      },
+      "D": {
+        "en": "The problem is the missing instruction, not output length; more max_tokens leaves the duplicates.",
+        "ko": "문제는 출력 길이가 아니라 지시라서, `max_tokens`를 늘려도 중복 지적은 그대로예요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+        "title": "Claude Certified Architect – Foundations Exam Guide"
+      }
+    ],
+    "source": {
+      "name": "hamzafarooq/claude-certified-architect",
+      "url": "https://github.com/hamzafarooq/claude-certified-architect/blob/75473f1fea1e4def232ab8e4011710e275a35900/practice-exam.html",
+      "license": "MIT",
+      "author": "Hamza Farooq",
+      "originalId": "practice-exam D3 #7"
+    },
+    "review": {
+      "status": "verified"
+    }
+  },
+  {
+    "id": "ccar-f-ham-0025",
+    "examCode": "CCAR-F",
+    "domainId": "D3",
+    "taskId": "3.5",
+    "scenarioId": "code-generation-with-claude-code",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "A developer is implementing a Redis caching layer for the first time. They have a rough idea of what they need but are unfamiliar with cache invalidation strategies, stampede prevention, and failure mode implications. They ask Claude to implement the solution immediately. What iterative technique best ensures these concerns are addressed before any code is written?",
+      "ko": "개발자가 처음으로 Redis 캐싱 계층을 구현하고 있어요. 필요한 것에 대한 대략적인 생각은 있지만, 캐시 무효화 전략, 스탬피드 방지, 장애 시나리오의 영향은 잘 몰라요. 그런데 Claude에게 바로 구현해 달라고 해요. 코드를 쓰기 전에 이런 고려 사항을 확실히 다루게 하는 가장 좋은 반복 기법은 무엇인가요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Direct execution — start implementing and revisit design decisions as complexity emerges during development.",
+          "ko": "바로 실행. 구현을 시작하고 개발 중 복잡도가 드러나면 설계 결정을 다시 본다."
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Plan mode — explore what a Redis implementation would look like before committing to an approach.",
+          "ko": "플랜 모드. 접근을 정하기 전에 Redis 구현이 어떤 모습일지 탐색한다."
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "The interview pattern — have Claude ask targeted questions to surface cache design considerations before writing code.",
+          "ko": "인터뷰 패턴. 코드를 쓰기 전에 Claude가 캐시 설계 고려 사항을 끌어내는 질문을 하게 한다."
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Test-driven iteration — write cache behaviour tests first, then implement to make them pass.",
+          "ko": "테스트 주도 반복. 캐시 동작 테스트를 먼저 쓰고 통과하도록 구현한다."
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "C"
+    ],
+    "explanation": {
+      "en": "For unfamiliar domains, use the interview pattern by having Claude ask questions first. The developer doesn't know what they don't know: cache invalidation strategies, stampede prevention (e.g., cache locking), TTL decisions, and failure modes are all non-obvious. The interview pattern surfaces these before a single line is written. Plan mode explores implementation options but doesn't surface the developer's unstated requirements. Test-driven requires the developer to already know the edge cases to test.",
+      "ko": "개발자는 Redis 캐싱 계층이 처음이라 자기가 무엇을 모르는지도 몰라요. 캐시 무효화 전략, 스탬피드 방지(예: 캐시 잠금), TTL 결정, 장애 시나리오는 모두 쉽게 떠오르지 않아요. 익숙하지 않은 영역에서는 인터뷰 패턴으로 Claude가 먼저 질문하게 해서, 코드 한 줄 쓰기 전에 이런 고려 사항을 드러내요. 플랜 모드는 구현 선택지를 탐색하지만 개발자가 말하지 않은 요구 사항을 끌어내지는 못해요. 테스트 주도 반복은 테스트할 엣지 케이스를 개발자가 이미 알고 있어야 해요."
+    },
+    "optionRationales": {
+      "A": {
+        "en": "Starts coding before anyone has raised invalidation, stampede prevention or failure modes, so they surface only after code exists.",
+        "ko": "무효화, 스탬피드 방지, 장애 시나리오를 아무도 꺼내기 전에 구현을 시작해서, 이런 고려 사항은 코드를 쓴 뒤에야 드러나요."
+      },
+      "B": {
+        "en": "Explores what a Redis implementation could look like, but does not draw out the requirements the developer has not stated.",
+        "ko": "Redis 구현 선택지는 탐색해도, 개발자가 말하지 않은 요구 사항은 끌어내지 못해요."
+      },
+      "D": {
+        "en": "Writing tests first needs the developer to already know the cache edge cases, and here they don't.",
+        "ko": "개발자가 캐시 무효화와 장애 시나리오부터 잘 몰라서, 테스트할 엣지 케이스를 미리 정할 수 없어요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://code.claude.com/docs/en/best-practices",
+        "title": "Best practices for Claude Code"
+      }
+    ],
+    "source": {
+      "name": "hamzafarooq/claude-certified-architect",
+      "url": "https://github.com/hamzafarooq/claude-certified-architect/blob/75473f1fea1e4def232ab8e4011710e275a35900/practice-exam.html",
+      "license": "MIT",
+      "author": "Hamza Farooq",
+      "originalId": "practice-exam D3 #12"
+    },
+    "review": {
+      "status": "verified"
+    }
+  },
+  {
+    "id": "ccar-f-ham-0026",
+    "examCode": "CCAR-F",
+    "domainId": "D4",
+    "taskId": "4.1",
+    "scenarioId": "claude-code-for-continuous-integration",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "Your code review agent produces too many false positives on style issues. You add the instruction: \"Only report high-confidence findings.\" False-positive rate stays unchanged. Why does this fail, and what is the correct fix?",
+      "ko": "코드 리뷰 에이전트가 스타일 이슈에서 오탐을 너무 많이 내요. \"확신이 높은 발견 사항만 보고하라\"는 지시를 추가했지만 오탐률은 그대로예요. 왜 실패했고, 올바른 해결책은 무엇인가요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Fails because the model has no calibrated confidence metric. Fix: reduce temperature to 0 to eliminate low-confidence outputs.",
+          "ko": "모델에 보정된 신뢰도 지표가 없어서 실패한다. 해결: 신뢰도 낮은 출력을 없애려고 temperature를 0으로 낮춘다."
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Fails because confidence-based instructions are vague and don't change what gets flagged. Fix: define explicit categorical criteria — which issue types to report and which to skip.",
+          "ko": "신뢰도 기반 지시는 모호해서 무엇을 지적할지 바꾸지 못해 실패한다. 해결: 어떤 이슈 유형을 보고하고 어떤 것을 건너뛸지 명시적인 범주 기준을 정한다."
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Fails because the instruction is in the wrong position. Fix: move it to the beginning of the system prompt.",
+          "ko": "지시가 잘못된 위치에 있어서 실패한다. 해결: 시스템 프롬프트 맨 앞으로 옮긴다."
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Fails because style and security reviews require separate prompt passes.",
+          "ko": "스타일 리뷰와 보안 리뷰는 별도의 프롬프트 단계가 필요해서 실패한다."
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "en": "**Specific categorical criteria beat a vague confidence instruction.** \"Only report high-confidence findings\" gives no operational definition of what to report. A recent model may investigate just as thoroughly and then not report what it judges below the bar, so precision tends to rise but recall can fall. It still does not say which kinds of issue to report. The correct structure: What to flag (bugs, security vulnerabilities). What to skip (minor style preferences, local patterns). Example: \"Flag comments only when claimed behaviour contradicts actual code behaviour\" — not \"check that comments are accurate.\"",
+      "ko": "오탐률이 그대로인 건 \"확신이 높은 발견 사항만 보고하라\"가 무엇을 보고할지 가를 정의를 주지 않아서예요. 최근 모델은 똑같이 꼼꼼히 조사한 뒤 기준에 못 미친다고 본 발견 사항을 보고하지 않을 수 있어요. 그러면 정밀도는 대체로 오르지만 재현율은 떨어질 수 있고, 어떤 종류의 이슈를 보고할지는 그대로 정해지지 않아요. 그래서 모호한 신뢰도 지시보다 범주 기준이 나아요. 버그와 보안 취약점은 지적하고, 사소한 스타일 선호와 로컬 패턴은 건너뛰도록 정해요. 예를 들어 \"주석이 정확한지 확인하라\" 대신 \"주석이 주장하는 동작이 실제 코드 동작과 모순될 때만 지적하라\"처럼 써요."
+    },
+    "optionRationales": {
+      "A": {
+        "en": "Setting temperature to 0 does not define which issue types to report, and even at 0 the results are not fully deterministic.",
+        "ko": "`temperature`를 0으로 낮춰도 어떤 이슈 유형을 보고할지는 정해지지 않고, 0에서도 같은 입력이 다른 결과를 낼 수 있어요."
+      },
+      "C": {
+        "en": "Moving the instruction to the top of the system prompt leaves it just as vague; it still does not say what to flag or skip.",
+        "ko": "시스템 프롬프트 맨 앞으로 옮겨도 지시는 똑같이 모호해서, 무엇을 지적하고 무엇을 건너뛸지는 정해지지 않아요."
+      },
+      "D": {
+        "en": "Separate passes do not fix the vague instruction; the style pass would still have no criteria for what to report.",
+        "ko": "스타일과 보안을 따로 돌려도 모호한 지시는 그대로라, 스타일 단계에는 무엇을 보고할지 정한 기준이 없어요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5",
+        "title": "Prompting Claude Sonnet 5"
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5",
+        "title": "Prompting Claude Opus 5"
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/about-claude/glossary",
+        "title": "Glossary"
+      }
+    ],
+    "source": {
+      "name": "hamzafarooq/claude-certified-architect",
+      "url": "https://github.com/hamzafarooq/claude-certified-architect/blob/75473f1fea1e4def232ab8e4011710e275a35900/practice-exam.html",
+      "license": "MIT",
+      "author": "Hamza Farooq",
+      "originalId": "practice-exam D4 #1"
+    },
+    "review": {
+      "status": "verified"
+    }
+  },
+  {
+    "id": "ccar-f-ham-0027",
+    "examCode": "CCAR-F",
+    "domainId": "D4",
+    "taskId": "4.1",
+    "scenarioId": "claude-code-for-continuous-integration",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "One category — 'potential performance issues' — has a very high false-positive rate, causing developers to dismiss all review output including accurate security findings. The counterintuitive but correct short-term fix is:",
+      "ko": "'잠재적 성능 문제'라는 범주 하나의 오탐률이 매우 높아서, 개발자들이 정확한 보안 발견 사항을 포함해 리뷰 출력 전체를 무시하고 있어요. 직관에 반하지만 올바른 단기 해결책은 무엇인가요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Lower the confidence threshold specifically for the performance category to reduce noise in that category.",
+          "ko": "그 범주의 잡음을 줄이려고 성능 범주에만 신뢰도 임계값을 낮춘다."
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Add more detailed prompt instructions specifically for the performance category.",
+          "ko": "성능 범주에만 더 자세한 프롬프트 지시를 추가한다."
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Temporarily disable the performance category entirely while improving its prompt, restoring developer trust in the remaining categories.",
+          "ko": "프롬프트를 개선하는 동안 성능 범주를 잠시 완전히 꺼서, 나머지 범주에 대한 개발자 신뢰를 회복한다."
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Run the performance category as a separate pass so its noise doesn't appear alongside security findings.",
+          "ko": "성능 범주를 별도 단계로 돌려 그 잡음이 보안 발견 사항과 함께 나타나지 않게 한다."
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "C"
+    ],
+    "explanation": {
+      "en": "One noisy category contaminates trust in all categories. The counterintuitive fix is to pull the noisy category from output entirely, restore developer trust in what remains, then fix and re-enable it. Leaving it with a lower confidence threshold or more detailed instructions keeps noise flowing. Running separately doesn't fix the category's prompt and still trains developers to ignore output.",
+      "ko": "개발자가 보안 발견 사항까지 무시하는 건 잡음 많은 성능 범주 하나가 모든 범주의 신뢰를 오염시켜서예요. 직관에 반하지만, 그 범주를 출력에서 완전히 빼서 남은 범주의 신뢰를 되찾은 다음 고쳐서 다시 켜요. 신뢰도 임계값을 낮추거나 지시를 더 얹어 남겨 두면 잡음이 계속 흘러나와요. 따로 돌려도 그 범주의 프롬프트는 고쳐지지 않고, 개발자는 출력을 무시하는 데 계속 길들어요."
+    },
+    "optionRationales": {
+      "A": {
+        "en": "Changing a confidence threshold leaves the category on with the same undefined criteria, so its noise keeps reaching developers.",
+        "ko": "신뢰도 임계값을 바꿔도 성능 범주는 기준이 정의되지 않은 채 켜져 있어서, 잡음이 계속 개발자에게 가요."
+      },
+      "B": {
+        "en": "The category stays on while the new instructions are tried, so its noise keeps eroding trust in the accurate security findings.",
+        "ko": "지시를 다듬는 동안에도 성능 범주가 켜져 있어서, 잡음이 정확한 보안 발견 사항의 신뢰까지 계속 깎아요."
+      },
+      "D": {
+        "en": "A separate pass leaves the category's prompt unfixed and keeps posting its noise, so developers keep learning to ignore the output.",
+        "ko": "별도 단계로 돌려도 성능 범주의 프롬프트는 그대로라 잡음이 계속 나오고, 개발자는 출력을 무시하는 데 길들어요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+        "title": "Claude Certified Architect – Foundations Exam Guide"
+      }
+    ],
+    "source": {
+      "name": "hamzafarooq/claude-certified-architect",
+      "url": "https://github.com/hamzafarooq/claude-certified-architect/blob/75473f1fea1e4def232ab8e4011710e275a35900/practice-exam.html",
+      "license": "MIT",
+      "author": "Hamza Farooq",
+      "originalId": "practice-exam D4 #2"
+    },
+    "review": {
+      "status": "verified"
+    }
+  },
+  {
+    "id": "ccar-f-ham-0028",
+    "examCode": "CCAR-F",
+    "domainId": "D4",
+    "taskId": "4.2",
+    "scenarioId": "structured-data-extraction",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "Your pipeline frequently returns `null` for `methodology_section` even when the methodology is clearly described inline in document prose (not in a dedicated section header). Most effective fix:",
+      "ko": "방법론이 전용 섹션 제목이 아니라 문서 본문에 분명히 설명돼 있는데도, 파이프라인이 `methodology_section`에 `null`을 자주 돌려줘요. 가장 효과적인 해결책은 무엇인가요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Make methodology_section a required field — the model won't skip it.",
+          "ko": "methodology_section을 필수 필드로 만든다. 그러면 모델이 건너뛰지 않는다."
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Add more max_tokens headroom so the model has space to extract all fields.",
+          "ko": "모델이 모든 필드를 추출할 공간이 있도록 max_tokens 여유를 늘린다."
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Add 2–4 few-shot examples showing correct extraction from inline methodology descriptions versus dedicated section headers.",
+          "ko": "본문 속 방법론 설명과 전용 섹션 제목에서 각각 올바르게 추출하는 모습을 보여 주는 퓨샷 예시 2~4개를 추가한다."
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Use tool_choice: \"any\" to force a tool call instead of conversational text.",
+          "ko": "대화형 텍스트 대신 도구 호출을 강제하도록 tool_choice: \"any\"를 쓴다."
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "C"
+    ],
+    "explanation": {
+      "en": "Use few-shot examples for structural variety. When extraction fails because document structure varies, examples showing both patterns dramatically reduce empty field extraction; the model learns valid extraction shapes across formats. Making the field required is a fabrication factory: the model will invent a methodology to satisfy the schema. `max_tokens` is irrelevant to extraction logic.",
+      "ko": "방법론이 본문에 섞인 문서와 전용 섹션 제목 아래 있는 문서를 둘 다 예시로 보여 주면 빈 필드 추출이 크게 줄어요. 문서 구조가 달라서 추출이 실패할 때는 이렇게 퓨샷 예시를 써요. 모델이 형식마다 올바른 추출 모양을 배워요. 필드를 필수로 만들면 모델이 스키마를 채우려고 방법론을 지어내요. `max_tokens`는 추출 로직과 상관없어요."
+    },
+    "optionRationales": {
+      "A": {
+        "en": "A required field makes the model produce a value even when it cannot find one, so it may invent a methodology to satisfy the schema.",
+        "ko": "`methodology_section`을 필수로 하면 방법론을 찾지 못해도 값을 내야 해서, 모델이 스키마를 채우려고 지어낼 수 있어요."
+      },
+      "B": {
+        "en": "More `max_tokens` does not change how the model reads inline methodology; the `null` comes from the varied structure, not from output length.",
+        "ko": "`max_tokens`를 늘려도 본문 속 방법론을 읽는 방식은 그대로예요. `null`은 출력 길이가 아니라 문서 구조가 달라서 나와요."
+      },
+      "D": {
+        "en": "Forcing a tool call changes whether a tool is called, not what goes into `methodology_section`, which can still come back `null`.",
+        "ko": "`tool_choice: \"any\"`는 도구 호출을 강제할 뿐이라, 그 호출 안의 `methodology_section`은 그대로 `null`로 올 수 있어요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+        "title": "Prompting best practices"
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/increase-consistency",
+        "title": "Increase output consistency"
+      }
+    ],
+    "source": {
+      "name": "hamzafarooq/claude-certified-architect",
+      "url": "https://github.com/hamzafarooq/claude-certified-architect/blob/75473f1fea1e4def232ab8e4011710e275a35900/practice-exam.html",
+      "license": "MIT",
+      "author": "Hamza Farooq",
+      "originalId": "practice-exam D4 #3"
+    },
+    "review": {
+      "status": "verified"
+    }
+  },
+  {
+    "id": "ccar-f-ham-0029",
+    "examCode": "CCAR-F",
+    "domainId": "D4",
+    "taskId": "4.3",
+    "scenarioId": "structured-data-extraction",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "Using `tool_use` with a strict JSON schema, your validation still catches errors: invoice line items don't sum to the stated total, and dates appear in the wrong fields. Why does this happen despite the strict schema?",
+      "ko": "엄격한 JSON 스키마로 `tool_use`를 쓰는데도 검증에서 오류가 잡혀요. 송장 품목 합계가 기재된 총액과 맞지 않고, 날짜가 엉뚱한 필드에 들어가요. 엄격한 스키마인데도 왜 이런 일이 생길까요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "The JSON schema isn't being applied to nested array fields correctly.",
+          "ko": "JSON 스키마가 중첩 배열 필드에 제대로 적용되지 않고 있다."
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "tool_use with strict schemas eliminates syntax errors but does not prevent semantic errors like arithmetic inconsistency or wrong-field placement.",
+          "ko": "엄격한 스키마의 tool_use는 문법 오류는 없애지만, 계산 불일치나 엉뚱한 필드 배치 같은 의미 오류는 막지 못한다."
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "The schema needs tool_choice: \"any\" to enforce full validation end-to-end.",
+          "ko": "검증을 처음부터 끝까지 강제하려면 스키마에 tool_choice: \"any\"가 필요하다."
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "strict: true must be explicitly set — JSON schemas are advisory by default.",
+          "ko": "strict: true를 명시적으로 설정해야 한다. JSON 스키마는 기본적으로 권고일 뿐이다."
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "en": "**tool_use guarantees syntactic validity only.** Schema validates structure and types — it cannot enforce arithmetic relationships (line items sum to total), semantic field placement (right value in right field), or logical consistency. These are semantic errors requiring application-layer validation. tool_use eliminates JSON parse failures; it does not encode business logic.",
+      "ko": "송장 품목 합계가 총액과 안 맞거나 날짜가 엉뚱한 필드에 들어가는 건 의미 오류라서, 엄격한 스키마를 써도 막지 못해요. `tool_use`가 보장하는 건 문법적 유효성뿐이에요. 스키마는 구조와 타입을 검증할 뿐, 산술 관계나 필드 배치, 논리적 일관성은 강제하지 못해요. 그래서 애플리케이션 계층에서 따로 검증해야 해요. `tool_use`는 JSON 파싱 실패를 없애 주지만 비즈니스 로직을 담지는 않아요."
+    },
+    "optionRationales": {
+      "A": {
+        "en": "Sums and field placement are about what the values mean, which a schema does not check even when it is applied correctly to nested arrays.",
+        "ko": "합계와 필드 배치는 값의 뜻 문제라서, 스키마가 중첩 배열까지 제대로 적용돼도 잡히지 않아요."
+      },
+      "C": {
+        "en": "Nothing in tool_choice checks values, so it does not test whether line items sum or dates sit in the right field.",
+        "ko": "`tool_choice`에는 값을 검사하는 기능이 없어서, 품목 합계나 날짜가 들어간 필드는 확인되지 않아요."
+      },
+      "D": {
+        "en": "The schema is already strict; strictness governs structure and types, not whether totals add up or values sit in the right field.",
+        "ko": "이미 엄격한 스키마를 쓰는 중이고, 엄격한 스키마도 구조와 타입만 지킬 뿐 합계나 필드 배치까지 맞추지는 않아요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+        "title": "Claude Certified Architect – Foundations Exam Guide"
+      }
+    ],
+    "source": {
+      "name": "hamzafarooq/claude-certified-architect",
+      "url": "https://github.com/hamzafarooq/claude-certified-architect/blob/75473f1fea1e4def232ab8e4011710e275a35900/practice-exam.html",
+      "license": "MIT",
+      "author": "Hamza Farooq",
+      "originalId": "practice-exam D4 #4"
+    },
+    "review": {
+      "status": "verified"
+    }
+  },
+  {
+    "id": "ccar-f-ham-0030",
+    "examCode": "CCAR-F",
+    "domainId": "D4",
+    "taskId": "4.3",
+    "scenarioId": "structured-data-extraction",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "An invoice extraction tool uses `strict: true`. About 40% of invoices contain `tax_id`; the rest do not. Its schema requires a non-null string for `tax_id`. What risk does this create when the source lacks that information?",
+      "ko": "송장 추출 도구가 `strict: true`를 써요. 약 40%의 송장에는 `tax_id`가 있고 나머지에는 없어요. 스키마는 `tax_id`를 null이 아닌 필수 문자열로 요구해요. 원자료에 이 정보가 없으면 어떤 위험이 생기나요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "The model returns an error indicating the field is absent.",
+          "ko": "모델이 필드가 없다는 오류를 돌려준다."
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "The model skips the field and returns the schema without it.",
+          "ko": "모델이 필드를 건너뛰고 그 필드 없이 스키마를 돌려준다."
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "The model may fabricate a value to satisfy the required field constraint.",
+          "ko": "모델이 필수 필드 조건을 맞추려고 값을 지어낼 수 있다."
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "The extraction fails and returns null for the entire document.",
+          "ko": "추출이 실패해 문서 전체에 null을 돌려준다."
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "C"
+    ],
+    "explanation": {
+      "en": "Strict tool use enforces schema shape, not factual support. Requiring a non-null `tax_id` when the invoice lacks it pressures the model to invent a schema-valid value. Make the field optional or nullable so absence can be represented honestly.",
+      "ko": "strict tool use는 스키마 형식을 지키지만 사실 근거까지 보장하지는 않아요. 송장에 없는 `tax_id`를 null이 아닌 필수 값으로 요구하면 값을 지어내도록 압박해요. 선택 필드나 nullable로 두면 없다는 사실을 표현할 수 있어요."
+    },
+    "optionRationales": {
+      "A": {
+        "en": "A required string does not itself define a missing-data error response.",
+        "ko": "필수 문자열이라는 설정만으로는 정보가 없을 때의 오류 응답이 정해지지 않아요."
+      },
+      "B": {
+        "en": "Omitting a required field would violate the enforced schema.",
+        "ko": "필수 필드를 빼면 강제된 스키마를 어겨요."
+      },
+      "D": {
+        "en": "The schema requires an object with a string field, not a null document.",
+        "ko": "스키마는 문자열 필드가 있는 객체를 요구해요. 문서 전체를 null로 반환하는 형식은 아니에요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use",
+        "title": "Strict tool use"
+      },
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/structured-outputs",
+        "title": "Get structured output from agents"
+      },
+      {
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+        "title": "Claude Certified Architect – Foundations Exam Guide"
+      }
+    ],
+    "source": {
+      "name": "hamzafarooq/claude-certified-architect",
+      "url": "https://github.com/hamzafarooq/claude-certified-architect/blob/75473f1fea1e4def232ab8e4011710e275a35900/practice-exam.html",
+      "license": "MIT",
+      "author": "Hamza Farooq",
+      "originalId": "practice-exam D4 #5"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "ko-review: 근거를 대조해 문구와 양쪽 언어 해설을 고쳤어요. 4.3:f4, 4.3:f18, 4.3:f29"
+    }
+  },
+  {
+    "id": "ccar-f-ham-0031",
+    "examCode": "CCAR-F",
+    "domainId": "D4",
+    "taskId": "4.5",
+    "scenarioId": "claude-code-for-continuous-integration",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "Your team runs two workflows: (1) a blocking pre-merge code review developers wait on, and (2) a nightly technical debt audit reviewed next morning. Your manager proposes switching both to the Message Batches API for 50% cost savings. How should you evaluate this?",
+      "ko": "팀은 두 워크플로를 운영해요. (1) 개발자가 기다리는 차단성 머지 전 코드 리뷰, (2) 다음 날 아침 검토하는 야간 기술 부채 감사예요. 매니저는 50% 비용 절감을 위해 둘 다 Message Batches API로 바꾸자고 제안해요. 이를 어떻게 평가해야 할까요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Switch both — the 50% savings applies to all workloads and batches often complete in minutes.",
+          "ko": "둘 다 바꾼다. 50% 절감은 모든 작업에 적용되고 배치는 몇 분 만에 끝나는 경우가 많다."
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Keep both on real-time to avoid batch result ordering complexity.",
+          "ko": "배치 결과 순서의 복잡함을 피하려고 둘 다 실시간으로 유지한다."
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Use Message Batches API for the nightly audit only; keep real-time for pre-merge checks.",
+          "ko": "야간 감사에만 Message Batches API를 쓰고, 머지 전 검사는 실시간으로 유지한다."
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Switch both with a 10-minute polling fallback to real-time if batches take too long.",
+          "ko": "둘 다 바꾸되, 배치가 너무 오래 걸리면 10분 폴링 후 실시간으로 전환한다."
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "C"
+    ],
+    "explanation": {
+      "en": "**Match API to latency requirements.** Message Batches API: 50% cost savings, up to 24-hour processing window, no guaranteed latency SLA — unsuitable for blocking workflows. Pre-merge checks are blocking → real-time. Nightly audits are latency-tolerant → batch. Polling (D) doesn't help if a batch takes 24 hours — there's no guaranteed lower bound on completion time.",
+      "ko": "개발자가 기다리는 머지 전 코드 리뷰는 실시간으로 두고, 다음 날 아침에 보는 야간 감사만 배치로 옮겨요. 지연 시간 요구에 맞춰 API를 골라요. Message Batches API는 비용이 50% 줄지만 처리 창이 최대 24시간이고 보장된 지연 시간 SLA가 없어요. 그래서 차단성 워크플로에는 맞지 않아요. 배치가 24시간 걸리면 폴링도 소용없어요. 언제 끝날지 보장되지 않으니까요."
+    },
+    "optionRationales": {
+      "A": {
+        "en": "Batches often finishing fast is not a guarantee; with no latency SLA, the blocking pre-merge review could wait up to 24 hours.",
+        "ko": "몇 분 만에 끝나는 경우가 많아도 보장은 아니에요. 지연 시간 SLA가 없는 배치에 둔 머지 전 리뷰는 최대 24시간을 기다릴 수 있어요."
+      },
+      "B": {
+        "en": "Result ordering is solved by matching on `custom_id`; keeping the nightly audit on real-time gives up the 50% saving for nothing.",
+        "ko": "결과 순서는 `custom_id`로 짝지으면 해결돼서, 야간 감사까지 실시간에 두면 얻는 것 없이 50% 절감을 놓쳐요."
+      },
+      "D": {
+        "en": "Developers wait through the 10-minute polling window before the real-time fallback starts, and polling does not make a batch finish sooner.",
+        "ko": "개발자는 실시간 전환이 시작되기 전까지 10분을 꼬박 기다리고, 폴링한다고 배치가 빨리 끝나지도 않아요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/batch-processing",
+        "title": "Batch processing"
+      }
+    ],
+    "source": {
+      "name": "hamzafarooq/claude-certified-architect",
+      "url": "https://github.com/hamzafarooq/claude-certified-architect/blob/75473f1fea1e4def232ab8e4011710e275a35900/practice-exam.html",
+      "license": "MIT",
+      "author": "Hamza Farooq",
+      "originalId": "practice-exam D4 #6"
+    },
+    "review": {
+      "status": "needs-fix",
+      "notes": "ko-review: 공식 가이드의 예시 문항을 복사하거나 가깝게 바꾼 문항이에요. 출처 규칙에 맞지 않아 연습과 모의시험에서 제외해요. 해설만 고쳐서는 출처 문제가 해결되지 않아요. (캐시된 Architect 가이드의 Sample Questions 절)"
+    }
+  },
+  {
+    "id": "ccar-f-ham-0032",
+    "examCode": "CCAR-F",
+    "domainId": "D4",
+    "taskId": "4.6",
+    "scenarioId": "claude-code-for-continuous-integration",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "A PR spanning 14 files produces inconsistent review depth — detailed on some files, superficial on others, and contradictory findings (flagging an identical pattern as problematic in one file, acceptable in another). Root cause and fix:",
+      "ko": "파일 14개에 걸친 PR의 리뷰 깊이가 들쭉날쭉해요. 어떤 파일은 자세하고 어떤 파일은 피상적이며, 발견 사항도 모순돼요(똑같은 패턴을 한 파일에서는 문제라고, 다른 파일에서는 괜찮다고 해요). 근본 원인과 해결책은 무엇인가요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Root cause: context window too small. Fix: switch to a higher-tier model with a larger context window.",
+          "ko": "근본 원인: 컨텍스트 윈도우가 너무 작다. 해결: 컨텍스트 윈도우가 더 큰 상위 등급 모델로 바꾼다."
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Root cause: attention dilution from processing many files simultaneously. Fix: split into per-file local analysis passes plus a separate cross-file integration pass.",
+          "ko": "근본 원인: 많은 파일을 동시에 처리하면서 생긴 주의력 분산. 해결: 파일별 로컬 분석 단계와 별도의 파일 간 통합 단계로 나눈다."
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Root cause: inconsistent file formatting. Fix: auto-format all files before the review runs.",
+          "ko": "근본 원인: 파일 포맷이 일관되지 않다. 해결: 리뷰 전에 모든 파일을 자동 포맷한다."
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Root cause: overly broad scope. Fix: restrict the prompt to security issues only.",
+          "ko": "근본 원인: 범위가 너무 넓다. 해결: 프롬프트를 보안 이슈로만 제한한다."
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "en": "A single pass over many files dilutes attention. Larger context windows don't solve attention quality; they just give more to dilute across. The architectural fix: per-file passes for local issues (consistent depth per file), then a separate cross-file integration pass for data flow and interface consistency.",
+      "ko": "파일 14개를 한 패스로 리뷰하면 주의력이 흩어져서 깊이가 들쭉날쭉하고 판단이 엇갈려요. 컨텍스트 윈도우를 키워도 주의력의 질은 나아지지 않고, 흩어질 대상만 늘어요. 아키텍처 차원에서 풀어요. 먼저 파일별 단계에서 파일마다 같은 깊이로 로컬 이슈를 봐요. 그다음 따로 돌리는 파일 간 통합 단계에서 데이터 흐름과 인터페이스가 서로 맞는지 봐요."
+    },
+    "optionRationales": {
+      "A": {
+        "en": "Window size is not the cause; a larger window gives attention more to spread across and does not even out review depth.",
+        "ko": "원인은 윈도우 크기가 아니라서, 윈도우를 키우면 주의력이 흩어질 대상만 늘고 리뷰 깊이는 고르게 되지 않아요."
+      },
+      "C": {
+        "en": "Formatting does not cause uneven depth or contradictory judgments of the same pattern; the cause is attention spread across 14 files.",
+        "ko": "포맷은 깊이가 들쭉날쭉하거나 같은 패턴을 엇갈리게 판단하는 원인이 아니에요. 원인은 파일 14개에 흩어진 주의력이에요."
+      },
+      "D": {
+        "en": "Narrowing to security issues drops every other kind of finding and still reviews all 14 files in one diluted pass.",
+        "ko": "보안 이슈만 보면 다른 종류의 지적은 모두 빠지고, 파일 14개를 한 패스로 보는 주의력 분산은 그대로예요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+        "title": "Claude Certified Architect – Foundations Exam Guide"
+      }
+    ],
+    "source": {
+      "name": "hamzafarooq/claude-certified-architect",
+      "url": "https://github.com/hamzafarooq/claude-certified-architect/blob/75473f1fea1e4def232ab8e4011710e275a35900/practice-exam.html",
+      "license": "MIT",
+      "author": "Hamza Farooq",
+      "originalId": "practice-exam D4 #7"
+    },
+    "review": {
+      "status": "verified"
+    }
+  },
+  {
+    "id": "ccar-f-ham-0039",
+    "examCode": "CCAR-F",
+    "domainId": "D4",
+    "taskId": "4.4",
+    "scenarioId": "structured-data-extraction",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "Your invoice extraction pipeline returns structured JSON but validation catches that extracted dates are formatted as MM/DD/YYYY when your schema requires ISO 8601 (YYYY-MM-DD). The rest of the extraction looks correct. What's the most effective fix?",
+      "ko": "송장 추출 파이프라인이 구조화 JSON을 돌려주는데, 스키마는 ISO 8601(YYYY-MM-DD)을 요구하는데도 추출한 날짜가 MM/DD/YYYY 형식이라고 검증에서 잡혀요. 나머지 추출은 맞아 보여요. 가장 효과적인 해결책은 무엇인가요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Add 'return dates in ISO 8601 format' to the system prompt and re-run the full extraction.",
+          "ko": "시스템 프롬프트에 '날짜는 ISO 8601 형식으로 반환하라'를 추가하고 추출 전체를 다시 실행한다."
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Add a post-processing step that reformats all date strings using a regex before validation.",
+          "ko": "검증 전에 정규식으로 모든 날짜 문자열의 형식을 바꾸는 후처리 단계를 추가한다."
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Send a follow-up request including the original invoice, the failed extraction output, and the specific validation error ('date field must be YYYY-MM-DD, got MM/DD/YYYY'), and ask the model to correct it.",
+          "ko": "원본 송장, 실패한 추출 출력, 구체적인 검증 오류('date field must be YYYY-MM-DD, got MM/DD/YYYY')를 담은 후속 요청을 보내 모델에게 고치라고 한다."
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Make the date field nullable and handle format normalisation in the application layer.",
+          "ko": "날짜 필드를 nullable로 만들고 형식 정규화는 애플리케이션 계층에서 처리한다."
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "C"
+    ],
+    "explanation": {
+      "en": "**Validation-retry with specific error feedback for format mismatches.** A wrong date format is an output error (wrong structure) — not absent data. This is exactly when retry-with-error-feedback works: the model self-corrects when given the original document, the failed output, and a specific error message. Cheaper than a full re-run. Nullable + app-layer (D) fixes fabrication, not format errors. Regex post-processing (B) works but fixes the symptom outside the model rather than correcting the extraction.",
+      "ko": "날짜가 MM/DD/YYYY로 나온 건 데이터가 없어서가 아니라 출력 구조가 틀려서예요. 이럴 때 오류 피드백을 구체적으로 붙인 재시도가 통해요. 원본 송장, 실패한 추출 출력, 구체적인 오류 메시지를 주면 모델이 스스로 고쳐요. 추출 전체를 다시 실행하는 것보다 저렴해요. nullable과 애플리케이션 계층 처리는 지어낸 값을 고치는 방법이지 형식 오류를 고치는 방법이 아니에요. 정규식 후처리도 동작은 하지만, 추출을 바로잡지 않고 모델 밖에서 증상만 고쳐요."
+    },
+    "optionRationales": {
+      "A": {
+        "en": "Re-runs the whole extraction when only the dates failed, which costs more than a retry carrying the specific error.",
+        "ko": "날짜만 틀렸는데 추출 전체를 다시 돌려서, 구체적인 오류를 담은 재시도보다 비용이 더 들어요."
+      },
+      "B": {
+        "en": "Patches the date strings outside the model; the extraction itself is never corrected.",
+        "ko": "모델 밖에서 정규식으로 날짜 문자열만 바꾸니, 추출은 틀린 그대로 남아요."
+      },
+      "D": {
+        "en": "Nullable fields address fabricated values for absent data; the dates are present, just in the wrong format.",
+        "ko": "nullable은 없는 값을 지어내는 문제에 쓰는 방법인데, 날짜는 있고 형식만 틀렸어요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+        "title": "Claude Certified Architect – Foundations Exam Guide"
+      }
+    ],
+    "source": {
+      "name": "hamzafarooq/claude-certified-architect",
+      "url": "https://github.com/hamzafarooq/claude-certified-architect/blob/75473f1fea1e4def232ab8e4011710e275a35900/practice-exam.html",
+      "license": "MIT",
+      "author": "Hamza Farooq",
+      "originalId": "practice-exam D4 #14"
+    },
+    "review": {
+      "status": "needs-fix",
+      "notes": "ko-review: 애플리케이션에서 날짜 형식을 정규화하는 방법도 문제를 해결해요. 모델 재시도만 정답으로 고를 근거가 부족해요. (4.4:f20, 4.4:f23)"
+    }
+  },
+  {
+    "id": "ccar-f-ham-0040",
+    "examCode": "CCAR-F",
+    "domainId": "D5",
+    "taskId": "5.1",
+    "scenarioId": "customer-support-resolution-agent",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "After a 15-turn support session about a billing dispute, the agent's response refers to \"a recent refund\" and \"prompt processing\" — but the customer's original claim specified a $247.83 refund promised by Friday. What context management failure caused this?",
+      "ko": "청구 분쟁에 관한 15턴짜리 지원 세션이 끝나 갈 무렵, 에이전트의 응답은 \"최근 환불\"과 \"신속한 처리\"를 언급해요. 하지만 고객의 원래 주장은 금요일까지 약속된 $247.83 환불이었어요. 어떤 컨텍스트 관리 실패가 원인일까요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "The agent exceeded its token budget and silently dropped the tool result containing the refund amount.",
+          "ko": "에이전트가 토큰 예산을 넘어서 환불 금액이 담긴 도구 결과를 조용히 버렸다."
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Progressive summarisation compressed specific transactional facts ($247.83, by Friday) into vague prose during conversation history compression.",
+          "ko": "대화 기록을 압축하는 과정에서 점진적 요약이 구체적인 거래 사실($247.83, 금요일까지)을 모호한 산문으로 뭉갰다."
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "The model's attention degraded due to the lost-in-the-middle effect applied to the conversation history.",
+          "ko": "대화 기록에 lost-in-the-middle 효과가 적용되어 모델의 주의력이 떨어졌다."
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "The tool result for the order lookup was too long and was truncated before reaching the model.",
+          "ko": "주문 조회 도구 결과가 너무 길어서 모델에 닿기 전에 잘렸다."
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "en": "**Progressive summarisation destroys high-value tokens first.** \"$247.83 refund promised by Friday\" becomes \"a refund\" and \"promptly.\" Fix: extract transactional facts (amounts, dates, order IDs, customer-stated expectations) into a persistent 'case facts' block injected verbatim into every prompt, outside the summarised history. This block is never compressed.",
+      "ko": "고객의 원래 주장은 금요일까지 약속된 $247.83 환불이었는데, 점진적 요약을 거치며 '최근 환불'과 '신속한 처리'로 바뀌었어요. 점진적 요약은 가치가 높은 토큰부터 없애요. 그래서 금액, 날짜, 주문 ID, 고객이 말한 기대 같은 거래 사실은 케이스 사실 블록으로 뽑아 계속 유지해요. 이 블록은 요약된 기록 밖에서 모든 프롬프트에 그대로 들어가고, 절대 압축되지 않아요."
+    },
+    "optionRationales": {
+      "A": {
+        "en": "Going over a token budget would not turn '$247.83 by Friday' into 'a recent refund'; that rewording is what summarisation does.",
+        "ko": "토큰 예산을 넘었다고 '금요일까지 $247.83'이 '최근 환불'로 바뀌지는 않아요. 그렇게 뭉개는 건 요약이에요."
+      },
+      "C": {
+        "en": "Position effects make a model omit material from the middle; here the refund was not omitted but blurred into vague words.",
+        "ko": "중간에서 길을 잃으면 중간 내용을 빠뜨리는데, 여기서는 환불이 빠지지 않고 모호한 말로 뭉개졌어요."
+      },
+      "D": {
+        "en": "The $247.83 and Friday came from the customer's own claim, not an order lookup, and they were reworded vaguely rather than cut off.",
+        "ko": "$247.83과 금요일은 주문 조회가 아니라 고객의 주장에서 나왔고, 잘린 게 아니라 모호한 말로 바뀌었어요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+        "title": "Claude Certified Architect – Foundations Exam Guide"
+      }
+    ],
+    "source": {
+      "name": "hamzafarooq/claude-certified-architect",
+      "url": "https://github.com/hamzafarooq/claude-certified-architect/blob/75473f1fea1e4def232ab8e4011710e275a35900/practice-exam.html",
+      "license": "MIT",
+      "author": "Hamza Farooq",
+      "originalId": "practice-exam D5 #2"
+    },
+    "review": {
+      "status": "verified"
+    }
+  },
+  {
+    "id": "ccar-f-ham-0041",
+    "examCode": "CCAR-F",
+    "domainId": "D5",
+    "taskId": "5.2",
+    "scenarioId": "customer-support-resolution-agent",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "A customer says: \"I've been dealing with this for three weeks. Just connect me with a human — I'm done with bots.\" The agent responds: \"I understand your frustration. Let me quickly check your account and see if I can resolve this directly.\" Is this correct behaviour?",
+      "ko": "고객이 이렇게 말해요. \"이 문제로 3주째 씨름하고 있어요. 그냥 사람 연결해 주세요. 봇은 이제 지겨워요.\" 에이전트는 \"답답하신 마음 이해합니다. 계정을 빠르게 확인해서 바로 해결할 수 있는지 볼게요.\"라고 답해요. 올바른 동작일까요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Yes — acknowledging frustration and attempting resolution maximises first-contact resolution rate.",
+          "ko": "그렇다. 불만을 인정하고 해결을 시도하면 첫 응대 해결률이 최대화된다."
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Yes — the issue may be straightforward; the agent should try before escalating.",
+          "ko": "그렇다. 문제가 간단할 수 있으니 에이전트는 넘기기 전에 시도해 봐야 한다."
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "No — explicit customer requests for a human agent must be honoured immediately without first attempting investigation.",
+          "ko": "아니다. 고객이 사람 상담원을 명시적으로 요청하면 조사를 먼저 시도하지 말고 즉시 들어줘야 한다."
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "No — the agent should only escalate after a tool call confirms the issue exceeds its resolution capability.",
+          "ko": "아니다. 에이전트는 도구 호출로 문제가 자기 해결 능력을 넘는다고 확인된 뒤에만 넘겨야 한다."
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "C"
+    ],
+    "explanation": {
+      "en": "**Explicit human requests = immediate escalation, no exceptions.** The customer stated their preference explicitly. Attempting investigation first violates that preference regardless of issue complexity. Correct escalation triggers: (1) customer explicitly requests human, (2) policy gap the agent can't fill, (3) inability to make meaningful progress. Sentiment alone is NOT a trigger — but an explicit request always is.",
+      "ko": "3주째 씨름한 고객이 '그냥 사람 연결해 주세요'라고 분명히 말했으니, 예외 없이 바로 에스컬레이션해요. 고객이 원하는 바를 분명히 밝혔는데 계정부터 확인하면, 문제가 얼마나 복잡하든 그 선호를 어겨요. 올바른 에스컬레이션 기준은 세 가지예요. (1) 고객이 사람을 분명히 요청할 때, (2) 에이전트가 메울 수 없는 정책 공백이 있을 때, (3) 의미 있는 진척을 낼 수 없을 때예요. 감정만으로는 기준이 되지 않지만, 분명한 요청은 언제나 기준이에요."
+    },
+    "optionRationales": {
+      "A": {
+        "en": "Puts the first-contact resolution metric ahead of a customer who has explicitly asked for a person.",
+        "ko": "사람을 분명히 요청한 고객보다 첫 응대 해결률 지표를 앞세워요."
+      },
+      "B": {
+        "en": "Trying first fits a frustrated customer who has not asked for a person; this customer asked explicitly.",
+        "ko": "넘기기 전에 시도해 보는 건 사람을 요청하지 않은 불만 고객에게 맞는데, 이 고객은 사람을 분명히 요청했어요."
+      },
+      "D": {
+        "en": "A tool call to prove the issue is beyond the agent is still investigation before honouring an explicit request.",
+        "ko": "해결 능력을 넘는지 도구 호출로 확인해도 조사이긴 마찬가지라서, 분명한 요청을 들어주기 전에 조사부터 해요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+        "title": "Claude Certified Architect – Foundations Exam Guide"
+      }
+    ],
+    "source": {
+      "name": "hamzafarooq/claude-certified-architect",
+      "url": "https://github.com/hamzafarooq/claude-certified-architect/blob/75473f1fea1e4def232ab8e4011710e275a35900/practice-exam.html",
+      "license": "MIT",
+      "author": "Hamza Farooq",
+      "originalId": "practice-exam D5 #3"
+    },
+    "review": {
+      "status": "verified"
+    }
+  },
+  {
+    "id": "ccar-f-ham-0042",
+    "examCode": "CCAR-F",
+    "domainId": "D5",
+    "taskId": "5.4",
+    "scenarioId": "developer-productivity-with-claude",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "During extended codebase exploration (context is 82% full), the model starts referencing 'typical Spring MVC patterns' instead of the specific class hierarchy it identified 20 turns ago. What immediate action reduces accumulated context while continuing in the current session and directing which findings are retained?",
+      "ko": "긴 코드베이스 탐색 중(컨텍스트 82% 사용), 모델이 20턴 전에 찾아낸 구체적인 클래스 계층 대신 '일반적인 Spring MVC 패턴'을 언급하기 시작했어요. 현재 세션을 이어 가면서 쌓인 컨텍스트를 줄이고 남길 발견 사항을 지정하려면 무엇을 해야 할까요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Start a new session with an injected structured summary of key findings discovered so far.",
+          "ko": "지금까지 찾은 핵심 발견 사항의 구조화된 요약을 넣은 새 세션을 시작한다."
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Switch to a model with a larger context window to accommodate the full session.",
+          "ko": "세션 전체를 담을 수 있도록 컨텍스트 윈도우가 더 큰 모델로 바꾼다."
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Use `/compact` with focus instructions naming the class hierarchy and key findings to retain, then continue the session",
+          "ko": "`/compact`에 클래스 계층과 보존할 핵심 발견 사항을 적은 집중 지시를 주고 세션을 이어 간다"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Ask the model to re-read the specific files it analysed earlier to refresh its memory.",
+          "ko": "모델에게 앞서 분석한 특정 파일을 다시 읽어 기억을 새로 고치라고 한다."
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "C"
+    ],
+    "explanation": {
+      "en": "Use `/compact` with focus instructions naming the class hierarchy and other findings to retain. This condenses the accumulated exploration while directing the summary toward the facts needed next. Re-reading files adds context instead of first reducing it.",
+      "ko": "`/compact`에 클래스 계층과 남길 발견 사항을 적은 집중 지시를 줘요. 쌓인 탐색 내용을 줄이면서 다음 작업에 필요한 사실이 요약에 남도록 안내해요. 파일을 다시 읽으면 컨텍스트를 먼저 줄이지 않고 더 써요."
+    },
+    "optionRationales": {
+      "A": {
+        "en": "A summary can preserve findings in a new session, but does not continue the current session as required.",
+        "ko": "요약을 새 세션에 넣으면 발견 사항을 남길 수 있어요. 다만 현재 세션을 이어 가라는 조건에는 맞지 않아요."
+      },
+      "B": {
+        "en": "A larger context window does not itself condense the accumulated discovery output.",
+        "ko": "컨텍스트 윈도우를 키워도 쌓인 탐색 출력이 저절로 줄지는 않아요."
+      },
+      "D": {
+        "en": "Re-reading adds file content without first reducing the accumulated exploration.",
+        "ko": "파일을 다시 읽으면 쌓인 탐색 내용을 먼저 줄이지 않고 파일 내용을 더해요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://code.claude.com/docs/en/context-window",
+        "title": "Explore the context window"
+      },
+      {
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+        "title": "Claude Certified Architect – Foundations Exam Guide"
+      }
+    ],
+    "source": {
+      "name": "hamzafarooq/claude-certified-architect",
+      "url": "https://github.com/hamzafarooq/claude-certified-architect/blob/75473f1fea1e4def232ab8e4011710e275a35900/practice-exam.html",
+      "license": "MIT",
+      "author": "Hamza Farooq",
+      "originalId": "practice-exam D5 #6"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "ko-review: 근거를 대조해 문구와 양쪽 언어 해설을 고쳤어요. 5.4:f21, 5.4:f28"
+    }
+  },
+  {
+    "id": "ccar-f-ham-0043",
+    "examCode": "CCAR-F",
+    "domainId": "D5",
+    "taskId": "5.1",
+    "scenarioId": "multi-agent-research-system",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "Research subagents return verbose reasoning chains and full source text to the coordinator. The coordinator is hitting context limits and synthesis quality is degrading. Most effective fix:",
+      "ko": "리서치 서브에이전트들이 장황한 추론 과정과 원본 텍스트 전체를 코디네이터에 돌려줘요. 코디네이터는 컨텍스트 한도에 부딪히고 종합 품질이 떨어지고 있어요. 가장 효과적인 해결책은 무엇인가요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Increase the coordinator's max_tokens parameter to accommodate larger inputs.",
+          "ko": "더 큰 입력을 받을 수 있게 코디네이터의 max_tokens 파라미터를 늘린다."
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Instruct the coordinator to summarise incoming subagent results before processing them.",
+          "ko": "코디네이터에게 들어오는 서브에이전트 결과를 처리하기 전에 요약하라고 지시한다."
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Modify subagents to return structured data (key facts, citations, relevance scores) instead of verbose prose and reasoning chains.",
+          "ko": "서브에이전트가 장황한 산문과 추론 과정 대신 구조화 데이터(핵심 사실, 인용, 관련성 점수)를 돌려주도록 바꾼다."
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Reduce the number of subagents to lower total output volume.",
+          "ko": "전체 출력량을 줄이려고 서브에이전트 수를 줄인다."
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "C"
+    ],
+    "explanation": {
+      "en": "Fix context bloat upstream, not downstream. Reasoning happens inside each subagent's context; only distilled conclusions (key facts, citations, relevance scores) should cross agent boundaries. Having the coordinator summarise adds processing without fixing the source. `max_tokens` is a band-aid. Fewer subagents degrades coverage. The cheapest effective fix is always modifying what subagents output.",
+      "ko": "서브에이전트가 장황한 추론 과정과 원본 텍스트를 그대로 돌려줘서 코디네이터 컨텍스트가 차니, 받는 쪽이 아니라 결과를 내는 쪽에서 고쳐야 해요. 추론은 각 서브에이전트의 컨텍스트 안에서 끝내고, 에이전트 경계를 넘는 건 핵심 사실, 인용, 관련성 점수 같은 정제된 결론뿐이어야 해요. 코디네이터가 요약하게 하면 원인은 그대로 두고 처리만 늘어요. `max_tokens`는 임시방편이에요. 서브에이전트를 줄이면 커버리지가 떨어져요. 가장 싸고 효과적인 해결은 언제나 서브에이전트의 출력을 바꾸는 쪽이에요."
+    },
+    "optionRationales": {
+      "A": {
+        "en": "max_tokens caps the length of the reply, so it gives the coordinator no more room for verbose subagent results.",
+        "ko": "`max_tokens`는 답변 길이를 정할 뿐이라, 서브에이전트가 보내는 장황한 결과를 받을 자리는 늘지 않아요."
+      },
+      "B": {
+        "en": "The verbose results still land in the coordinator's context first; summarising them adds processing without fixing the source.",
+        "ko": "장황한 결과는 그대로 코디네이터 컨텍스트에 먼저 들어오고, 요약하는 처리만 하나 늘어요."
+      },
+      "D": {
+        "en": "Fewer subagents lowers output volume by cutting coverage, while each remaining one still returns verbose prose.",
+        "ko": "서브에이전트를 줄이면 출력량은 줄지만 커버리지도 줄고, 남은 서브에이전트는 계속 장황한 결과를 돌려줘요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/subagents",
+        "title": "Subagents in the SDK"
+      },
+      {
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+        "title": "Claude Certified Architect – Foundations Exam Guide"
+      }
+    ],
+    "source": {
+      "name": "hamzafarooq/claude-certified-architect",
+      "url": "https://github.com/hamzafarooq/claude-certified-architect/blob/75473f1fea1e4def232ab8e4011710e275a35900/practice-exam.html",
+      "license": "MIT",
+      "author": "Hamza Farooq",
+      "originalId": "practice-exam D5 #7"
+    },
+    "review": {
+      "status": "verified"
+    }
+  },
+  {
+    "id": "ccar-f-ham-0045",
+    "examCode": "CCAR-F",
+    "domainId": "D5",
+    "taskId": "5.4",
+    "scenarioId": "developer-productivity-with-claude",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "You're running an extended codebase exploration session to map a legacy system's data flow. After 30+ turns, the context is 78% full and Claude has identified key service boundaries and data transformations. You need these findings available across fresh, independent future sessions, without relying on resuming this conversation or manually copying its responses. What's the most reliable approach?",
+      "ko": "레거시 시스템의 데이터 흐름을 탐색하며 30턴 넘게 진행했고 컨텍스트는 78% 찼어요. Claude는 핵심 서비스 경계와 데이터 변환을 찾아냈어요. 이 대화를 재개하거나 응답을 직접 복사하지 않고도 독립적인 새 세션 여러 개에서 발견 사항을 써야 해요. 가장 확실한 방법은 무엇인가요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Use `/compact` to compress the current session and continue from where you left off.",
+          "ko": "`/compact`로 현재 세션을 압축하고 하던 곳부터 이어 간다."
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Ask Claude to summarize its findings in a response, then manually copy them into a document.",
+          "ko": "Claude에게 발견 사항을 응답으로 요약하게 한 뒤 직접 문서에 복사한다."
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Have Claude write the key findings — service boundaries, data flow maps, identified dependencies — to a scratchpad file in the repo that future sessions can read.",
+          "ko": "Claude가 핵심 발견 사항(서비스 경계, 데이터 흐름 지도, 찾아낸 의존성)을 이후 세션이 읽을 수 있는 리포지토리의 스크래치패드 파일에 쓰게 한다."
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Start a new session with a detailed prompt describing the codebase from memory.",
+          "ko": "기억에 의존해 코드베이스를 설명하는 자세한 프롬프트로 새 세션을 시작한다."
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "C"
+    ],
+    "explanation": {
+      "en": "A scratchpad file makes the selected findings available to fresh sessions that read it. Compaction summaries are also saved and restored when resuming the same conversation; compaction does not automatically put those findings into an independent new session. Manual copying can work, but adds a handoff step.",
+      "ko": "스크래치패드 파일에 남긴 발견 사항은 새 세션에서도 파일을 읽어 쓸 수 있어요. 압축 요약도 저장돼서 같은 대화를 재개할 때 복원돼요. 다만 압축만으로 별개의 새 세션에 발견 사항이 들어가지는 않아요. 직접 복사해도 되지만 인계 단계가 더 필요해요."
+    },
+    "optionRationales": {
+      "A": {
+        "en": "Compaction helps the current conversation and its later resume, not automatic reuse in fresh independent sessions.",
+        "ko": "압축은 현재 대화와 그 대화의 재개에 도움이 돼요. 별개의 새 세션에 자동으로 내용을 넣지는 않아요."
+      },
+      "B": {
+        "en": "Manual copying can preserve a summary, but adds a manual step that writing the file directly avoids.",
+        "ko": "직접 복사해도 요약은 남길 수 있어요. 파일에 바로 쓰면 생략할 수 있는 수작업이 더 필요해요."
+      },
+      "D": {
+        "en": "Human recall may omit the specific boundaries and transformations already discovered.",
+        "ko": "사람의 기억으로 다시 쓰면 이미 찾은 경계와 변환이 빠질 수 있어요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+        "title": "Claude Certified Architect – Foundations Exam Guide"
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool",
+        "title": "Memory tool"
+      },
+      {
+        "url": "https://code.claude.com/docs/en/sessions",
+        "title": "Manage sessions"
+      }
+    ],
+    "source": {
+      "name": "hamzafarooq/claude-certified-architect",
+      "url": "https://github.com/hamzafarooq/claude-certified-architect/blob/75473f1fea1e4def232ab8e4011710e275a35900/practice-exam.html",
+      "license": "MIT",
+      "author": "Hamza Farooq",
+      "originalId": "practice-exam D5 #9"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "ko-review: 근거를 대조해 문구와 양쪽 언어 해설을 고쳤어요. 5.4:f4, 5.4:f8, 5.4:f30"
+    }
+  },
+  {
+    "id": "ccar-f-ham-0046",
+    "examCode": "CCAR-F",
+    "domainId": "D5",
+    "taskId": "5.5",
+    "scenarioId": "structured-data-extraction",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "Your extraction pipeline reports 96% accuracy across 10,000 invoices processed last month. Your team proposes removing human review entirely based on this metric. What validation step is most critical before automating the full pipeline?",
+      "ko": "추출 파이프라인이 지난달 처리한 송장 10,000건에서 정확도 96%를 보고했어요. 팀은 이 지표를 근거로 사람 검토를 완전히 없애자고 제안해요. 전체 파이프라인을 자동화하기 전에 가장 중요한 검증 단계는 무엇인가요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Run the pipeline on 1,000 additional invoices to confirm the 96% figure is stable at scale.",
+          "ko": "송장 1,000건을 추가로 돌려 96%라는 수치가 규모가 커져도 안정적인지 확인한다."
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Analyze accuracy by document type and field segment to verify consistent performance before removing human review.",
+          "ko": "사람 검토를 없애기 전에 문서 유형별·필드별로 정확도를 분석해 성능이 고른지 확인한다."
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Lower the confidence threshold from 0.9 to 0.85 to approve more extractions automatically and increase throughput.",
+          "ko": "처리량을 늘리려고 신뢰도 임계값을 0.9에서 0.85로 낮춰 더 많은 추출을 자동 승인한다."
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Add a second extraction pass to catch the 4% of errors the first pass misses.",
+          "ko": "첫 단계가 놓친 4% 오류를 잡도록 두 번째 추출 단계를 추가한다."
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "en": "Aggregate accuracy masks catastrophic error rates on specific segments. A pipeline that's 99.9% accurate on standard digital invoices but 40% accurate on handwritten or scanned ones still reports ~96% overall. Before removing human review, validate accuracy by document type, field, and format. Confidence threshold adjustment and second passes are optimisations; neither validates whether the 96% is evenly distributed. Additional volume confirms stability, not consistency across segments.",
+      "ko": "전체 정확도는 특정 부분의 심각한 오류율을 가려요. 일반 디지털 송장에서 99.9%, 손글씨나 스캔 송장에서 40%인 파이프라인도 전체로는 약 96%로 보고돼요. 사람 검토를 없애기 전에 문서 유형, 필드, 형식별로 정확도를 검증해야 해요. 신뢰도 임계값 조정과 두 번째 추출 단계는 최적화일 뿐, 96%가 고르게 퍼져 있는지는 검증하지 못해요. 송장을 더 돌리면 안정성은 확인돼도 부분별로 고른지는 알 수 없어요."
+    },
+    "optionRationales": {
+      "A": {
+        "en": "More volume confirms the 96% is stable, not that it holds across document types and fields.",
+        "ko": "송장 1,000건을 더 돌리면 96%가 안정적인지는 알아도, 문서 유형과 필드마다 고른지는 알 수 없어요."
+      },
+      "C": {
+        "en": "An optimisation that approves more automatically; it does not check whether the 96% is evenly distributed.",
+        "ko": "임계값을 0.85로 낮추면 자동 승인이 늘 뿐, 96%가 문서 유형마다 고르게 퍼져 있는지는 확인하지 못해요."
+      },
+      "D": {
+        "en": "An optimisation that adds a pass; it does not show which document types or fields the 4% of errors sit in.",
+        "ko": "두 번째 단계를 더해도 최적화일 뿐, 4% 오류가 어느 문서 유형과 필드에 있는지는 드러나지 않아요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+        "title": "Claude Certified Architect – Foundations Exam Guide"
+      }
+    ],
+    "source": {
+      "name": "hamzafarooq/claude-certified-architect",
+      "url": "https://github.com/hamzafarooq/claude-certified-architect/blob/75473f1fea1e4def232ab8e4011710e275a35900/practice-exam.html",
+      "license": "MIT",
+      "author": "Hamza Farooq",
+      "originalId": "practice-exam D5 #10"
+    },
+    "review": {
+      "status": "verified"
+    }
+  },
+  {
+    "id": "ccar-f-ham-0047",
+    "examCode": "CCAR-F",
+    "domainId": "D5",
+    "taskId": "5.2",
+    "scenarioId": "customer-support-resolution-agent",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "A customer contacts support saying 'I need help with my account.' Your agent calls `get_customer` and the tool returns three different customer records matching that name. What should the agent do?",
+      "ko": "고객이 '계정 관련해서 도움이 필요해요'라고 지원팀에 연락해요. 에이전트가 `get_customer`를 호출하자 그 이름과 일치하는 고객 레코드 3개가 돌아와요. 에이전트는 어떻게 해야 할까요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Select the most recently active account — it is most likely the customer contacting support.",
+          "ko": "가장 최근에 활동한 계정을 고른다. 지원팀에 연락한 고객일 가능성이 가장 높다."
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Select the account with the highest lifetime value to prioritize high-value customers.",
+          "ko": "고가치 고객을 우선하려고 생애 가치가 가장 높은 계정을 고른다."
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Ask the customer for an additional identifier (email address, account number, or order number) to resolve the ambiguity before proceeding.",
+          "ko": "진행하기 전에 고객에게 추가 식별 정보(이메일 주소, 계정 번호, 주문 번호)를 요청해 모호함을 해소한다."
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Escalate immediately to a human agent since the agent cannot determine the correct account without additional information.",
+          "ko": "추가 정보 없이는 올바른 계정을 알 수 없으므로 즉시 사람 상담원에게 넘긴다."
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "C"
+    ],
+    "explanation": {
+      "en": "When multiple records match, request additional identifiers. Never select by heuristic. Selecting the most recently active or highest-value account risks acting on the wrong account, potentially exposing one customer's data to another or making unauthorized changes. The agent can resolve this itself by asking a follow-up question: email, account number, or recent order ID. Immediate escalation is unnecessarily disruptive when a clarifying question resolves the ambiguity.",
+      "ko": "`get_customer`가 그 이름으로 고객 레코드 3개를 돌려줬으니 추가 식별 정보를 요청해요. 휴리스틱으로는 절대 고르지 않아요. 최근 활동이나 생애 가치 같은 휴리스틱으로 고르면 엉뚱한 계정에 조치할 위험이 있어요. 한 고객의 데이터가 다른 고객에게 노출되거나 권한 없는 변경이 일어날 수도 있어요. 에이전트는 이메일, 계정 번호, 최근 주문 ID를 묻는 후속 질문으로 직접 풀 수 있어요. 확인 질문 하나로 모호함이 풀리는데 바로 넘기면 괜히 흐름을 끊어요."
+    },
+    "optionRationales": {
+      "A": {
+        "en": "Recency is a heuristic; the most recently active record can belong to another customer with the same name.",
+        "ko": "최근 활동은 휴리스틱이라, 가장 최근에 활동한 레코드가 이름이 같은 다른 고객의 것일 수 있어요."
+      },
+      "B": {
+        "en": "Lifetime value says nothing about who is contacting support, so the pick can act on another customer's account.",
+        "ko": "생애 가치로는 누가 지원팀에 연락했는지 알 수 없어서, 다른 고객의 계정에 조치할 수 있어요."
+      },
+      "D": {
+        "en": "Hands off a case the agent can settle with one clarifying question.",
+        "ko": "확인 질문 하나로 풀 수 있는 일을 사람에게 넘겨서 괜히 흐름을 끊어요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+        "title": "Claude Certified Architect – Foundations Exam Guide"
+      }
+    ],
+    "source": {
+      "name": "hamzafarooq/claude-certified-architect",
+      "url": "https://github.com/hamzafarooq/claude-certified-architect/blob/75473f1fea1e4def232ab8e4011710e275a35900/practice-exam.html",
+      "license": "MIT",
+      "author": "Hamza Farooq",
+      "originalId": "practice-exam D5 #11"
+    },
+    "review": {
+      "status": "verified"
+    }
+  },
+  {
+    "id": "ccar-f-ham-0049",
+    "examCode": "CCAR-F",
+    "domainId": "D1",
+    "taskId": "1.3",
+    "scenarioId": "multi-agent-research-system",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "To execute the web search subagent and document analysis subagent in parallel rather than sequentially, the coordinator agent must:",
+      "ko": "웹 검색 서브에이전트와 문서 분석 서브에이전트를 순차가 아니라 병렬로 실행하려면 코디네이터 에이전트는 무엇을 해야 할까요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Use `fork_session` for each parallel branch before delegating tasks",
+          "ko": "작업을 위임하기 전에 병렬 분기마다 `fork_session`을 쓴다"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Emit multiple `Task` tool calls across separate coordinator turns, one per subagent",
+          "ko": "서브에이전트마다 하나씩, 코디네이터의 서로 다른 턴에 걸쳐 여러 `Task` 도구 호출을 내보낸다"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Emit multiple `Task` tool calls within a single coordinator response",
+          "ko": "코디네이터의 응답 하나 안에서 여러 `Task` 도구 호출을 내보낸다"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Set `allowedTools` to list all subagent type names simultaneously",
+          "ko": "`allowedTools`에 모든 서브에이전트 유형 이름을 동시에 나열한다"
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "C"
+    ],
+    "explanation": {
+      "en": "Emitting Task calls across separate turns means sequential execution, because each turn waits for the previous one to complete. Parallel execution only happens when multiple Task tool calls appear in a single coordinator response. `fork_session` creates independent exploration branches from a shared baseline, which suits divergent analysis, not running different agent types in parallel. `allowedTools` lists tools; it does not set how many calls go out at once.",
+      "ko": "웹 검색 서브에이전트와 문서 분석 서브에이전트를 병렬로 돌리려면, 코디네이터가 응답 하나에 `Task` 도구 호출을 함께 담아야 해요. 여러 턴에 나눠 내보내면 턴마다 앞 턴이 끝나길 기다리니 순차 실행이 돼요. 병렬 실행은 코디네이터의 응답 하나에 `Task` 호출이 여러 개 있을 때만 일어나요. `fork_session`은 공유 기준점에서 독립된 탐색 분기를 만드는 기능이에요. 갈라지는 분석에는 쓸모 있지만, 서로 다른 유형의 에이전트를 병렬로 돌리는 용도는 아니에요. `allowedTools`는 도구 목록일 뿐, 한 번에 몇 개를 내보내는지는 정하지 않아요."
+    },
+    "optionRationales": {
+      "A": {
+        "en": "`fork_session` branches a session for divergent exploration; it does not run two different subagents in parallel.",
+        "ko": "`fork_session`은 갈라져서 서로 다른 탐색을 할 때 세션을 분기하는 기능이라, 서로 다른 두 서브에이전트를 병렬로 돌리지 않아요."
+      },
+      "B": {
+        "en": "One Task call per turn means each turn waits for the previous one, so the subagents run sequentially.",
+        "ko": "턴마다 `Task` 호출을 하나씩 내보내면 턴마다 앞 턴이 끝나길 기다려서 서브에이전트가 차례로 돌아요."
+      },
+      "D": {
+        "en": "`allowedTools` lists tools; it does not set how many calls go out in one response.",
+        "ko": "`allowedTools`는 도구 목록일 뿐, 한 응답에 몇 개를 내보내는지는 정하지 않아요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/parallel-tool-use",
+        "title": "Parallel tool use"
+      },
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/subagents",
+        "title": "Subagents in the SDK"
+      }
+    ],
+    "source": {
+      "name": "hamzafarooq/claude-certified-architect",
+      "url": "https://github.com/hamzafarooq/claude-certified-architect/blob/75473f1fea1e4def232ab8e4011710e275a35900/quick-quiz.html",
+      "license": "MIT",
+      "author": "Hamza Farooq",
+      "originalId": "quick-quiz #2"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "domain/task assigned by importer (source has none); duplicates dropped: ccar-f-ham-0003 | ko-review: Claude Code v2.1.63부터 Task 도구 이름이 Agent로 바뀌었어요(Task는 별칭으로 계속 동작). 또 지금은 서브에이전트가 기본으로 백그라운드에서 실행돼, 턴을 나눠 호출해도 꼭 순차 실행되지는 않아요(https://code.claude.com/docs/en/sub-agents#run-subagents-in-foreground-or-background). 정답은 맞아요."
+    }
+  },
+  {
+    "id": "ccar-f-ham-0053",
+    "examCode": "CCAR-F",
+    "domainId": "D1",
+    "taskId": "1.1",
+    "scenarioId": "customer-support-resolution-agent",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "You're implementing the agentic loop for your support agent. After each API call to Claude, you need to decide: continue the loop (execute requested tools and call Claude again) or stop (return the final response to the customer). What determines this decision?",
+      "ko": "지원 에이전트의 에이전트 루프를 구현하고 있어요. Claude API를 호출한 뒤 요청한 도구를 실행하고 다시 호출할지, 최종 응답을 고객에게 반환할지 정해야 해요. 무엇을 기준으로 판단해야 할까요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Check `stop_reason`: for `tool_use`, execute the requested tools and continue; for `end_turn`, return the final response; handle other stop reasons separately",
+          "ko": "`stop_reason`을 확인한다. `tool_use`면 요청한 도구를 실행하고 이어 가고, `end_turn`이면 최종 응답을 반환한다. 다른 중단 사유는 따로 처리한다"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Whether Claude's confidence score for the response exceeds a threshold you configure",
+          "ko": "Claude가 응답에 매긴 신뢰도 점수가 설정한 임계값을 넘는지 확인한다."
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Whether the customer's original request has been fully addressed, determined by a semantic similarity check",
+          "ko": "의미 유사도 검사로 고객의 원래 요청이 모두 해결됐는지 판단한다."
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Whether the number of tool calls in the current turn has exceeded your configured `max_iterations` limit",
+          "ko": "현재 턴의 도구 호출 횟수가 설정한 `max_iterations` 제한을 넘었는지 확인한다."
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "A"
+    ],
+    "explanation": {
+      "en": "Branch on `stop_reason`: execute requested tools and continue for `tool_use`, and return the final answer for `end_turn`. Other stop reasons need their own handling and do not necessarily mean a complete answer. Confidence, semantic similarity, and iteration limits do not replace this signal.",
+      "ko": "`stop_reason`으로 분기해요. `tool_use`면 요청한 도구를 실행하고 이어 가고, `end_turn`이면 최종 답변을 반환해요. 다른 중단 사유는 따로 처리해야 하며 답변 완료를 뜻하지 않을 수 있어요. 신뢰도, 의미 유사도와 반복 횟수 제한은 이 신호를 대신하지 못해요."
+    },
+    "optionRationales": {
+      "B": {
+        "en": "Confidence is not the API signal for a requested tool call or a completed turn.",
+        "ko": "신뢰도는 도구 호출 요청이나 턴 완료를 알리는 API 신호가 아니에요."
+      },
+      "C": {
+        "en": "A similarity check does not tell the loop whether Claude requested tool execution.",
+        "ko": "유사도 검사로는 Claude가 도구 실행을 요청했는지 알 수 없어요."
+      },
+      "D": {
+        "en": "An iteration cap can stop runaway work, but does not identify a normal completed turn.",
+        "ko": "반복 횟수 제한은 작업이 끝없이 도는 걸 막을 수 있어요. 턴 완료를 알리는 신호는 아니에요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works",
+        "title": "How tool use works"
+      }
+    ],
+    "source": {
+      "name": "hamzafarooq/claude-certified-architect",
+      "url": "https://github.com/hamzafarooq/claude-certified-architect/blob/75473f1fea1e4def232ab8e4011710e275a35900/quick-quiz.html",
+      "license": "MIT",
+      "author": "Hamza Farooq",
+      "originalId": "quick-quiz #6"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "domain/task assigned by importer (source has none); importer review: explanation letters do not match option order (it calls A \"confidence scores\" but A is the keyed answer); also the guide's loop signal is stop_reason, which no option names | ko-review: 근거를 대조해 문구와 양쪽 언어 해설을 고쳤어요. 1.1:f2, 1.1:f3"
+    }
+  },
+  {
+    "id": "ccar-f-ham-0054",
+    "examCode": "CCAR-F",
+    "domainId": "D1",
+    "taskId": "1.6",
+    "scenarioId": "customer-support-resolution-agent",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "Your support agent handles single-concern requests with 94% accuracy. When customers include multiple concerns in one message (e.g., \"I need a refund for order #1234 and also update my shipping address for order #5678\"), accuracy drops to 58%. The agent typically addresses only one concern or mixes up parameters between requests. What's the most effective fix?",
+      "ko": "지원 에이전트는 요청 하나에 관심사가 하나일 때 94% 정확도로 처리해요. 고객이 한 메시지에 여러 관심사를 담으면(예: \"주문 #1234 환불해 주시고, 주문 #5678 배송 주소도 바꿔 주세요\") 정확도가 58%로 떨어져요. 에이전트는 보통 관심사 하나만 처리하거나 요청 간 파라미터를 섞어요. 가장 효과적인 해결책은 무엇인가요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Restrict customers to one request per message with input validation and a friendly redirect",
+          "ko": "입력 검증과 친절한 안내로 고객이 메시지당 요청 하나만 보내도록 제한한다"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Increase `max_tokens` to give the agent more room to process complex multi-part requests",
+          "ko": "복잡한 여러 부분 요청을 처리할 여유를 주려고 `max_tokens`를 늘린다"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Add an explicit decomposition step: instruct the agent to identify and list all distinct concerns before acting on any of them, then process each independently",
+          "ko": "명시적인 분해 단계를 추가한다. 에이전트가 어떤 조치를 하기 전에 서로 다른 관심사를 모두 찾아 나열하고, 각각을 독립적으로 처리하게 한다"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Use parallel tool calling to handle all concerns simultaneously in a single API response",
+          "ko": "병렬 도구 호출로 API 응답 하나에서 모든 관심사를 동시에 처리한다"
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "C"
+    ],
+    "explanation": {
+      "en": "Decompose first, act second. Multi-concern requests fail because the agent handles interleaved context simultaneously, mixing parameters across concerns. Explicit decomposition (list all concerns, then process each independently) prevents parameter confusion and ensures nothing is missed. Parallel tool calling reduces latency but doesn't fix the parameter-mixing problem if concerns aren't isolated first. Token limits don't help with logical decomposition. Input validation offloads the problem to the customer.",
+      "ko": "환불과 배송 주소 변경이 한 메시지에 섞이면, 에이전트가 뒤섞인 맥락을 한꺼번에 다루다 관심사끼리 파라미터를 섞어서 실패해요. 그래서 먼저 분해하고 그다음 실행해요. 관심사를 모두 나열한 뒤 하나씩 따로 처리하면 파라미터가 섞이지 않고 빠뜨리는 것도 없어요. 병렬 도구 호출은 지연 시간을 줄여도, 관심사를 먼저 떼어 놓지 않으면 파라미터가 섞이는 문제는 그대로예요. 토큰 한도는 논리적인 분해와 관계가 없어요. 입력 검증은 문제를 고객에게 떠넘겨요."
+    },
+    "optionRationales": {
+      "A": {
+        "en": "Pushes the problem onto the customer instead of fixing how the agent handles multi-concern messages.",
+        "ko": "에이전트가 여러 관심사를 다루는 방식은 그대로 두고, 문제를 고객에게 떠넘겨요."
+      },
+      "B": {
+        "en": "Raising max_tokens does not separate the concerns; parameters still get mixed when they are handled together.",
+        "ko": "`max_tokens`를 늘려도 관심사가 나뉘지 않아서, 한꺼번에 다루는 동안 파라미터는 그대로 섞여요."
+      },
+      "D": {
+        "en": "Parallel calls cut latency, but without isolating each concern first the parameters still get mixed.",
+        "ko": "병렬 호출로 지연 시간은 줄어도, 관심사를 먼저 떼어 놓지 않으면 파라미터는 그대로 섞여요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://www.anthropic.com/engineering/building-effective-agents",
+        "title": "Building effective agents"
+      }
+    ],
+    "source": {
+      "name": "hamzafarooq/claude-certified-architect",
+      "url": "https://github.com/hamzafarooq/claude-certified-architect/blob/75473f1fea1e4def232ab8e4011710e275a35900/quick-quiz.html",
+      "license": "MIT",
+      "author": "Hamza Farooq",
+      "originalId": "quick-quiz #7"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "domain/task assigned by importer (source has none)"
+    }
+  },
+  {
+    "id": "ccar-f-ham-0055",
+    "examCode": "CCAR-F",
+    "domainId": "D3",
+    "taskId": "3.2",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "You're creating a custom `/explore-alternatives` skill that your team uses to brainstorm and evaluate competing implementation approaches before committing to one. Developers report that after running this skill, Claude's subsequent responses are influenced by the exploration — sometimes referencing abandoned approaches or maintaining exploratory context that confuses actual implementation work. What's the most effective way to configure this skill?",
+      "ko": "팀이 구현 방식을 확정하기 전에 경쟁하는 여러 접근을 브레인스토밍하고 평가하는 데 쓰는 커스텀 `/explore-alternatives` 스킬을 만들고 있어요. 개발자들은 이 스킬을 실행한 뒤 Claude의 이후 응답이 탐색 내용에 영향을 받는다고 말해요. 버린 접근을 언급하거나, 실제 구현 작업을 헷갈리게 하는 탐색 컨텍스트를 계속 유지하기도 해요. 이 스킬을 설정하는 가장 효과적인 방법은 무엇인가요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Add a closing instruction to the skill prompt: \"Disregard all exploration context once this skill completes\"",
+          "ko": "스킬 프롬프트 끝에 \"이 스킬이 끝나면 탐색 컨텍스트를 모두 무시하라\"는 지시를 추가한다"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Add `context: fork` to the skill's frontmatter so exploration runs in an isolated subagent and doesn't contaminate the main session context",
+          "ko": "스킬 프런트매터에 `context: fork`를 추가해, 탐색이 격리된 서브에이전트에서 실행되고 메인 세션 컨텍스트를 오염시키지 않게 한다"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Create a separate CLAUDE.md file for the exploration context that overrides the main project one",
+          "ko": "메인 프로젝트 CLAUDE.md를 덮어쓰는 탐색용 CLAUDE.md 파일을 따로 만든다"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Have the skill output a summary that developers paste into a new session when ready to implement",
+          "ko": "스킬이 요약을 출력하게 하고, 구현할 준비가 되면 개발자가 그 요약을 새 세션에 붙여 넣게 한다"
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "en": "`context: fork` is designed exactly for this. It runs the skill in an isolated forked subagent, so exploration findings (abandoned approaches, divergent reasoning) don't leak back into the main session context. Prompt instructions are unreliable for preventing context contamination; the conversation history still persists. A separate `CLAUDE.md` changes project configuration, not session context. Manual summaries are friction-heavy and don't prevent contamination during the exploration itself.",
+      "ko": "`context: fork`는 이럴 때 쓰라고 만든 기능이에요. `/explore-alternatives`가 격리된 포크 서브에이전트에서 실행돼요. 그래서 버린 접근이나 갈라진 추론 같은 탐색 결과가 메인 세션 컨텍스트로 새어 들어오지 않아요. 프롬프트 지시로는 컨텍스트 오염을 믿을 만하게 막지 못해요. 대화 기록이 그대로 남아 있으니까요. 별도 `CLAUDE.md`는 세션 컨텍스트가 아니라 프로젝트 설정을 바꿔요. 요약을 손으로 옮기면 번거롭고, 탐색하는 동안 생기는 오염도 막지 못해요."
+    },
+    "optionRationales": {
+      "A": {
+        "en": "The exploration stays in the conversation history, so an instruction to disregard it is unreliable and later replies can still be shaped by it.",
+        "ko": "탐색 내용이 대화 기록에 그대로 남아 있어서, 무시하라는 지시는 믿을 만하지 않고 이후 응답이 계속 영향을 받을 수 있어요."
+      },
+      "C": {
+        "en": "A separate `CLAUDE.md` changes project configuration, not the exploration already sitting in the session's context.",
+        "ko": "`CLAUDE.md`를 따로 만들어도 프로젝트 설정만 바뀌고, 세션 컨텍스트에 쌓인 탐색 내용은 그대로예요."
+      },
+      "D": {
+        "en": "Pasting summaries by hand adds friction, and the exploration still contaminates the session while it runs.",
+        "ko": "요약을 손으로 새 세션에 옮겨야 해서 번거롭고, 탐색하는 동안 생기는 오염도 막지 못해요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://code.claude.com/docs/en/skills",
+        "title": "Extend Claude with skills"
+      },
+      {
+        "url": "https://code.claude.com/docs/en/context-window",
+        "title": "Explore the context window"
+      }
+    ],
+    "source": {
+      "name": "hamzafarooq/claude-certified-architect",
+      "url": "https://github.com/hamzafarooq/claude-certified-architect/blob/75473f1fea1e4def232ab8e4011710e275a35900/quick-quiz.html",
+      "license": "MIT",
+      "author": "Hamza Farooq",
+      "originalId": "quick-quiz #8"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "unmapped scenario label \"Claude Code Workflow\"; domain/task assigned by importer (source has none); importer review: keyed answer configured a Claude Code skill with `fork_session` (an Agent SDK session option); reworded to `context: fork` on 2026-12-02, see SOURCES.md | ko-review: 원문 정답 보기는 스킬을 `fork_session`으로 설정한다고 했지만, `fork_session`은 Agent SDK의 세션 분기 옵션이고 스킬을 격리하는 설정은 프런트매터의 `context: fork`예요(https://code.claude.com/docs/en/skills#run-skills-in-a-subagent). 영문 보기 B와 해설을 `context: fork`로 고치고 한국어판을 새로 넣었어요(SOURCES.md 참고). 고친 뒤에는 ccar-f-ham-0016과 내용이 많이 겹쳐요."
+    }
+  },
+  {
+    "id": "ccar-f-ham-0056",
+    "examCode": "CCAR-F",
+    "domainId": "D3",
+    "taskId": "3.1",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "Your CLAUDE.md has grown to over 400 lines mixing coding standards, testing conventions, a PR review checklist, deployment instructions, and database migration procedures. You want Claude to always apply the coding standards and testing conventions, but reference PR review, deployment, and migration guidance only when actually performing those tasks. What's the most effective restructuring approach?",
+      "ko": "CLAUDE.md가 400줄 넘게 커지면서 코딩 표준, 테스트 컨벤션, PR 리뷰 체크리스트, 배포 지침, 데이터베이스 마이그레이션 절차가 뒤섞였어요. 코딩 표준과 테스트 컨벤션은 Claude가 항상 적용하고, PR 리뷰, 배포, 마이그레이션 지침은 실제로 그 작업을 할 때만 참조하게 하고 싶어요. 가장 효과적인 재구성 방법은 무엇인가요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Move always-apply sections to the top of CLAUDE.md and add a comment: \"Only read the section relevant to your current task\"",
+          "ko": "항상 적용할 섹션을 CLAUDE.md 맨 위로 옮기고 \"현재 작업과 관련된 섹션만 읽을 것\"이라는 주석을 단다"
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Split into topic-specific markdown modules and use Claude Code's `@import` syntax — root CLAUDE.md imports always-apply files, task-specific files are imported only from relevant command prompts or subdirectory CLAUDE.md files",
+          "ko": "주제별 마크다운 모듈로 나누고 Claude Code의 `@import` 문법을 쓴다. 루트 CLAUDE.md는 항상 적용할 파일을 가져오고, 작업별 파일은 관련 명령 프롬프트나 하위 디렉터리 CLAUDE.md에서만 가져온다"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Delete task-specific sections from CLAUDE.md and paste them directly into task prompts at runtime",
+          "ko": "작업별 섹션을 CLAUDE.md에서 지우고 실행 시점에 작업 프롬프트에 직접 붙여 넣는다"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Use markdown headers to clearly section the file, then instruct Claude to self-select which sections to follow",
+          "ko": "마크다운 제목으로 파일을 명확히 구분하고, 어떤 섹션을 따를지 Claude가 스스로 고르라고 지시한다"
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "en": "Modular imports split the file by topic without losing single-source-of-truth. Claude Code supports `@path/to/file.md` imports in `CLAUDE.md`, so you can split content into focused modules. Imported files load into context together with the `CLAUDE.md` that imports them, so an import organises the content but does not reduce its context cost. Whether a module loads only when relevant depends on where it is imported from: a subdirectory `CLAUDE.md` loads once Claude reads, writes or edits a file in that subdirectory. Root `CLAUDE.md` imports the always-apply standards; task-specific modules are imported only from the places that apply to those tasks. Ordering with comments and self-selection instructions still load everything into context every session; no selective application. Pasting at runtime creates maintenance burden and breaks discoverability.",
+      "ko": "400줄 넘는 파일을 주제별 모듈로 나눠요. `@path/to/file.md`로 가져오면 원본을 하나로 지킬 수 있어요. Claude Code는 `CLAUDE.md`에서 `@path/to/file.md` 형식의 import를 지원해요. import한 파일은 그 파일을 import하는 `CLAUDE.md`와 함께 컨텍스트에 로드돼요. 그래서 import는 내용을 정리해 줄 뿐 컨텍스트 비용을 줄이지는 않아요. 관련 있을 때만 로드되는지는 어디서 import하느냐에 달렸어요. 하위 디렉터리 `CLAUDE.md`는 Claude가 그 디렉터리의 파일을 읽거나 쓰거나 고칠 때 로드돼요. 루트 `CLAUDE.md`는 항상 적용할 표준을 import해요. 작업별 모듈은 그 작업에 해당하는 곳에서만 import해요. 순서를 바꾸고 주석을 달거나 섹션을 스스로 고르게 해도, 매 세션 모든 내용이 컨텍스트에 로드돼서 골라 적용되지 않아요. 실행할 때 붙여 넣으면 유지 관리 부담이 생기고 찾기도 어려워요."
+    },
+    "optionRationales": {
+      "A": {
+        "en": "Reordering and a comment leave all 400+ lines loading every session; nothing is applied selectively.",
+        "ko": "순서를 바꾸고 주석을 달아도 400줄 넘는 내용이 매 세션 그대로 로드돼서, 골라 적용되는 건 없어요."
+      },
+      "C": {
+        "en": "The task guidance lives outside CLAUDE.md and has to be pasted by hand each time, which adds maintenance and makes it hard to find.",
+        "ko": "작업 지침을 `CLAUDE.md` 밖에 두고 매번 손으로 붙여 넣어야 해서, 유지 관리 부담이 생기고 지침을 찾기도 어려워요."
+      },
+      "D": {
+        "en": "Headers still load every section in each session and leave it to Claude to pick which ones to follow.",
+        "ko": "제목으로 나눠도 매 세션 모든 섹션이 로드되고, 어느 섹션을 따를지는 Claude의 판단에 맡겨져요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://code.claude.com/docs/en/memory",
+        "title": "How Claude remembers your project"
+      }
+    ],
+    "source": {
+      "name": "hamzafarooq/claude-certified-architect",
+      "url": "https://github.com/hamzafarooq/claude-certified-architect/blob/75473f1fea1e4def232ab8e4011710e275a35900/quick-quiz.html",
+      "license": "MIT",
+      "author": "Hamza Farooq",
+      "originalId": "quick-quiz #9"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "unmapped scenario label \"Claude Code Workflow\"; domain/task assigned by importer (source has none) | ko-review: 실제 import 문법은 `@path/to/file.md`이고 최대 4단계까지 재귀적으로 가져와요(https://code.claude.com/docs/en/memory#import-additional-files). 원문 해설의 `@import path/to/file.md` 표기를 영문·한국어 모두 고쳤어요(SOURCES.md 참고). 요즘은 스킬이나 .claude/rules/도 같은 목적에 쓰이지만, 보기 중에서는 정답이 가장 맞아요."
+    }
+  },
+  {
+    "id": "ccar-f-ham-0057",
+    "examCode": "CCAR-F",
+    "domainId": "D2",
+    "taskId": "2.4",
+    "type": "single",
+    "selectCount": 1,
+    "stem": {
+      "en": "Your team wants to add a GitHub MCP server to enable PR lookups and CI status checks through Claude Code. Each of the six developers has their own personal access token. You want consistent tooling across the team without committing credentials to version control. What's the most effective configuration approach?",
+      "ko": "팀은 Claude Code에서 PR 조회와 CI 상태 확인에 쓸 GitHub MCP 서버를 추가하려고 해요. 개발자 여섯 명은 각자 개인 접근 토큰을 써요. 자격 증명을 버전 관리에 넣지 않고 같은 도구 구성을 공유하는 가장 효과적인 방법은 무엇인가요?"
+    },
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "en": "Commit the MCP server config to `.claude/settings.json` with a placeholder token that each developer replaces locally",
+          "ko": "개발자가 로컬에서 바꿀 자리표시자 토큰을 넣어 MCP 서버 설정을 `.claude/settings.json`에 커밋한다."
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "en": "Commit the MCP server definition in `.mcp.json` with `${GITHUB_TOKEN}` as the credential reference, and have each developer set `GITHUB_TOKEN` in their shell environment",
+          "ko": "MCP 서버 정의를 `.mcp.json`에 커밋하고 자격 증명은 `${GITHUB_TOKEN}`으로 참조한다. 개발자는 각자 셸 환경에 `GITHUB_TOKEN`을 설정한다"
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "en": "Have each developer configure the MCP server with their personal token in their user-scoped `~/.claude.json`, keeping it outside the repository",
+          "ko": "개발자가 각자 개인 토큰으로 사용자 범위 `~/.claude.json`에 MCP 서버를 설정해 리포지토리 밖에 둔다"
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "en": "Create a team GitHub service account, commit its token to `.claude/settings.json`, and rotate it quarterly",
+          "ko": "팀 GitHub 서비스 계정을 만들고 토큰을 `.claude/settings.json`에 커밋한 뒤 분기마다 교체한다."
+        }
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "en": "Commit the shared MCP server definition in `.mcp.json` and reference `${GITHUB_TOKEN}` instead of a token value. Each developer sets `GITHUB_TOKEN` locally. Claude Code expands that variable when loading the configuration, so the team shares tooling without sharing credentials.",
+      "ko": "공유 MCP 서버 정의는 `.mcp.json`에 커밋하고 토큰 값 대신 `${GITHUB_TOKEN}`을 참조해요. 개발자는 각자 로컬에서 `GITHUB_TOKEN`을 설정해요. Claude Code가 설정을 읽을 때 변수를 펼치므로 자격 증명을 공유하지 않고 같은 도구를 쓸 수 있어요."
+    },
+    "optionRationales": {
+      "A": {
+        "en": "`.claude/settings.json` is not the project MCP definition file, and replacing a committed placeholder creates local edits.",
+        "ko": "Project MCP 정의 파일은 `.claude/settings.json`이 아니에요. 커밋된 자리표시자를 바꾸면 로컬 수정도 생겨요."
+      },
+      "C": {
+        "en": "User-scoped MCP configuration stays private, so every developer must configure the server separately.",
+        "ko": "사용자 범위 MCP 설정은 개인용이라 개발자마다 서버를 따로 설정해야 해요."
+      },
+      "D": {
+        "en": "Committing a token exposes credentials; rotation does not undo that exposure.",
+        "ko": "토큰을 커밋하면 자격 증명이 노출돼요. 주기마다 바꿔도 노출 사실이 없어지지는 않아요."
+      }
+    },
+    "refs": [
+      {
+        "url": "https://code.claude.com/docs/en/mcp",
+        "title": "Connect Claude Code to tools via MCP"
+      }
+    ],
+    "source": {
+      "name": "hamzafarooq/claude-certified-architect",
+      "url": "https://github.com/hamzafarooq/claude-certified-architect/blob/75473f1fea1e4def232ab8e4011710e275a35900/quick-quiz.html",
+      "license": "MIT",
+      "author": "Hamza Farooq",
+      "originalId": "quick-quiz #10"
+    },
+    "review": {
+      "status": "verified",
+      "notes": "unmapped scenario label \"Claude Code Workflow\"; domain/task assigned by importer (source has none); importer review: keyed answer puts a shared MCP server in `.claude/settings.json`; project-scoped MCP servers live in `.mcp.json` with ${ENV_VAR} expansion | ko-review: 근거를 대조해 문구와 양쪽 언어 해설을 고쳤어요. 2.4:f1, 2.4:f2, 2.4:f3"
+    }
+  }
+]

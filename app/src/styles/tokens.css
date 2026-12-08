@@ -1,0 +1,589 @@
+/*
+ * Design tokens. World: a picture book Tori reads in (the user's reference image, 2026-12-02).
+ * See DESIGN.md at the repo root.
+ *
+ * - Pigments (paper, tan, cocoa, persimmon, peach, leaf, berry, sky, honey) are the palette,
+ *   sampled from the reference and tuned for contrast. Components use the semantic tokens
+ *   (--color-*), never the pigments, so themes and registers can swap them.
+ * - Three registers share one type and spacing system:
+ *     shell  (default)            the picture book: cream paper, grain, cocoa ink, persimmon action
+ *     study  [data-mode='study']  the same book plus the study jobs (leaf, berry, honey, sky)
+ *     exam   [data-mode='exam']   the test sheet: warm off-white, dark-brown ink, no grain,
+ *                                 no colour but the attention honey, 2–4px corners, no easing
+ * - Light is the default. Dark (a warm cocoa night, never black-green) applies under
+ *   prefers-color-scheme unless the user picked light, and always under [data-theme='dark'].
+ * Contrast of every text pair below was measured (WCAG 2.2 AA, both themes, all registers).
+ */
+
+@layer tokens {
+  :root {
+    color-scheme: light;
+
+    /* ── Type ─────────────────────────────────────────────────────────────── */
+    /* Plex Sans KR is the reading voice everywhere (Korean UI, English questions, inline
+       code share one family). Jua is the picture book's titling voice: its round terminals
+       are the reference's round shapes in letters. The exam never uses it. */
+    --font-sans: 'IBM Plex Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif;
+    --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+    --font-display: 'Jua', var(--font-sans);
+    --font-display-study: var(--font-display);
+
+    --weight-regular: 400;
+    --weight-strong: 600;
+
+    /* Integer scale on a 4px grid. Sizes only step through this list. */
+    --text-xs: 0.75rem; /* 12 */
+    --leading-xs: 1rem; /* 16 */
+    --text-sm: 0.875rem; /* 14 */
+    --leading-sm: 1.25rem; /* 20 */
+    --text-md: 1rem; /* 16 */
+    --leading-md: 1.5rem; /* 24 */
+    --text-lg: 1.125rem; /* 18 */
+    --leading-lg: 1.75rem; /* 28 */
+    --text-xl: 1.25rem; /* 20 */
+    --leading-xl: 1.75rem; /* 28 */
+    --text-2xl: 1.5rem; /* 24 */
+    --leading-2xl: 2rem; /* 32 */
+    --text-3xl: 2rem; /* 32 */
+    --leading-3xl: 2.5rem; /* 40 */
+    --text-4xl: 2.5rem; /* 40 */
+    --leading-4xl: 3rem; /* 48 */
+    --text-5xl: 3.5rem; /* 56 */
+    --leading-5xl: 3.75rem; /* 60 */
+    --text-6xl: 4.5rem; /* 72 */
+    --leading-6xl: 4.5rem; /* 72 */
+    /* Korean prose (explanations) reads better a little looser than UI text. */
+    --leading-prose: 1.75rem; /* 16/28 */
+    --tracking-tight: -0.02em;
+    --tracking-label: 0.02em;
+    --measure: 68ch;
+
+    /* ── Space (4px base) ─────────────────────────────────────────────────── */
+    --space-0-5: 2px;
+    --space-1: 4px;
+    --space-1-5: 6px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 20px;
+    --space-6: 24px;
+    --space-8: 32px;
+    --space-10: 40px;
+    --space-12: 48px;
+    --space-16: 64px;
+    --space-20: 80px;
+
+    /* ── Radius ───────────────────────────────────────────────────────────── */
+    /* The book is soft and round; the test sheet is crisp. */
+    --radius-exam-sm: 2px;
+    --radius-exam: 4px;
+    --radius-book-sm: 10px;
+    --radius-book: 16px;
+    --radius-book-lg: 24px;
+    --radius-pill: 999px;
+    /* Older names, kept for the components that still read them. */
+    --radius-shell-sm: var(--radius-book-sm);
+    --radius-shell: var(--radius-book);
+    --radius-study-sm: var(--radius-book-sm);
+    --radius-study: var(--radius-book);
+    --radius-study-lg: var(--radius-book-lg);
+    /* Active register; [data-mode='exam'] swaps these. */
+    --radius-sm: var(--radius-book-sm);
+    --radius: var(--radius-book);
+    --radius-lg: var(--radius-book-lg);
+    --radius-control: 12px; /* inputs, selects, segmented items */
+    --radius-button: var(--radius-pill);
+
+    /* ── Motion ───────────────────────────────────────────────────────────── */
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1); /* expo-out: UI state changes */
+    --ease-emphasis: cubic-bezier(0.22, 1, 0.36, 1); /* quint-out: study moments (answer feedback, acorns) */
+    --dur-step: 90ms;
+    --dur-fast: 160ms;
+    --dur-base: 240ms;
+    --dur-slow: 400ms;
+    /* Overshoot: a press springing back, a badge or tick popping in. Book only. */
+    --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    /* A press: the face goes down at once and springs back on release (DESIGN.md, Press). */
+    --dur-press: 60ms;
+    /* How far a pressed button sinks while the finger is down. The exam and reduced motion: 0. */
+    --press-travel: 2px;
+    /* Ordinary UI transitions (hover, focus). Exam mode sets it to 0s: a CBT never animates. */
+    --dur-ui: var(--dur-fast);
+
+    /* ── Layers (ply is the only rank: elevation means a real layer) ──────── */
+    --z-bar: 20;
+    --z-notice: 25;
+    --z-drawer: 30;
+    --z-scrim: 40;
+    --z-dialog: 50;
+
+    /* ── Layout ───────────────────────────────────────────────────────────── */
+    --page-max: 1120px;
+    --page-gutter: clamp(16px, 4vw, 40px);
+    --bar-height: 60px;
+    --paper-max: 760px;
+
+    /* ── Pigments (sampled from the reference; fixed in both themes) ──────── */
+    --paper: oklch(0.957 0.015 67.6); /* #f8efe6 the page itself */
+    --paper-page: oklch(0.924 0.032 71.9); /* #f4e3cf a book's page block */
+    --tan: oklch(0.776 0.059 65.1); /* #d1af8f tan book cloth */
+    --tan-deep: oklch(0.592 0.062 58.3); /* #9a7559 control boundaries (≥3:1 on paper) */
+    --cocoa: oklch(0.374 0.029 56.2); /* #4d3d32 dark book cloth */
+    --cocoa-2: oklch(0.427 0.041 53.3); /* #61493a */
+    --umber: oklch(0.498 0.052 55.3); /* #7a5b46 the "!" ticks and glasses' linework */
+    --cocoa-deep: oklch(0.261 0.02 56.7); /* #2c221b ink on persimmon */
+    --persimmon: oklch(0.683 0.153 44.2); /* #e6733f Tori's fur and the one action: fills only */
+    --persimmon-deep: oklch(0.628 0.15 45.1); /* #d06630 fills that must reach 3:1 on paper */
+    --persimmon-ink: oklch(0.508 0.14 41.5); /* #a5441a persimmon as text: ≥4.5:1 on every book ground */
+    --peach: oklch(0.784 0.099 55.6); /* #eaa87a highlights */
+    --peach-tint: oklch(0.922 0.038 61); /* #f9e0cc */
+    --leaf: oklch(0.654 0.094 130.3); /* #7d9c5e */
+    --leaf-ink: oklch(0.488 0.084 133.6); /* #4c6a37 */
+    --leaf-tint: oklch(0.933 0.029 119.9); /* #e6ecd7 */
+    --berry-ink: oklch(0.493 0.128 5.2); /* #9a3c57 */
+    --berry-tint: oklch(0.925 0.024 4.5); /* #f5e0e4 */
+    --sky-ink: oklch(0.485 0.059 243.3); /* #41637e */
+    --sky-tint: oklch(0.927 0.011 243.7); /* #e1e8ee */
+    --honey: oklch(0.83 0.131 84.5); /* #efc059 XP and streak fills; never text */
+    --honey-tint: oklch(0.951 0.048 90.1); /* #fbeecb */
+    --white: oklch(1 0 0);
+
+    /* Riso grain for drawn fills only (the persimmon action, book cloth): a cocoa speckle
+       drawn once by the browser and tiled. The paper itself stays clean, as in the
+       reference; none in the exam. */
+    --book-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .21 0 0 0 0 .15 0 0 0 .95 -.41'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+    --grain-size: 220px;
+
+    /* ── The book (light) ─────────────────────────────────────────────────── */
+    /* Raw values per theme; the registers below map them onto the semantic tokens. */
+    --book-ground: var(--paper);
+    --book-paper: oklch(0.981 0.01 72.7);
+    --book-desk: oklch(0.925 0.024 69.6);
+    --book-ink: oklch(0.309 0.025 56.3);
+    --book-ink-2: var(--cocoa-2);
+    --book-ink-3: var(--umber);
+    --book-rule: oklch(0.879 0.034 70.3);
+    --book-rule-strong: oklch(0.815 0.045 69.4);
+    --book-control: var(--tan-deep);
+    --book-hover: oklch(0.938 0.02 68);
+    --book-raised: oklch(0.905 0.03 70); /* #ecdccb secondary buttons, chips, tracks */
+    --book-plate: oklch(0.917 0.034 66); /* #f5e1cd Tori's warm page */
+    --book-tile: oklch(0.925 0.024 69.6); /* answer tiles on a sheet */
+    --book-ground-shadow: oklch(0.776 0.059 65.1 / 0.6); /* tan ellipse under objects */
+    --book-selected: var(--peach-tint);
+    --book-code-bg: oklch(0.925 0.024 69.6);
+    --book-text-selection: oklch(0.86 0.07 58);
+    --book-board: var(--cocoa);
+    --book-board-raised: oklch(0.44 0.033 55);
+    --book-board-rule: oklch(0.5 0.035 56);
+    --book-on-board: oklch(0.946 0.023 71.8);
+    --book-on-board-2: oklch(0.842 0.036 65.9);
+    --book-attention: var(--honey);
+    --book-primary: var(--persimmon);
+    --book-primary-hover: oklch(0.725 0.142 47.5); /* #ee8550 */
+    --book-primary-press: oklch(0.66 0.156 43); /* #df6c37 */
+    --book-on-primary: var(--cocoa-deep);
+    --book-accent-fill: var(--persimmon-deep);
+    --book-accent-ink: var(--persimmon-ink);
+    --book-accent-tint: var(--peach-tint);
+    --book-correct: var(--leaf-ink);
+    --book-correct-tint: var(--leaf-tint);
+    --book-wrong: var(--berry-ink);
+    --book-wrong-tint: var(--berry-tint);
+    --book-info: var(--sky-ink);
+    --book-info-tint: var(--sky-tint);
+    --book-xp: var(--honey);
+    --book-on-xp: var(--cocoa-deep);
+    --book-focus: oklch(0.309 0.025 56.3);
+    --book-focus-on-board: var(--honey);
+    --book-shadow-ply-1: 0 1px 2px oklch(0.4 0.04 56 / 0.1), 0 6px 14px -6px oklch(0.4 0.04 56 / 0.18);
+    --book-shadow-ply-2: 0 2px 6px oklch(0.4 0.04 56 / 0.12), 0 20px 44px -14px oklch(0.4 0.04 56 / 0.34);
+    --book-shadow-ground: 0 1px 0 oklch(0.815 0.045 69.4 / 0.55), 0 18px 28px -22px oklch(0.45 0.06 55 / 0.55);
+    --book-shadow-lift: 0 2px 0 oklch(0.815 0.045 69.4 / 0.5), 0 14px 22px -14px oklch(0.45 0.06 55 / 0.5);
+    --book-scrim: oklch(0.26 0.02 56 / 0.45);
+    --book-glyph-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23fdf8f2' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 10.5l3.5 3.5 7.5-8'/%3E%3C/svg%3E");
+    --book-glyph-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%233a2d24' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5.5 8l4.5 4.5L14.5 8'/%3E%3C/svg%3E");
+
+    /* ── The test sheet (light): read by the exam register ─────────────────── */
+    --exam-ground: oklch(0.97 0.014 72); /* #fbf4ec: the book's hue, off Anthropic's ivory */
+    --exam-paper: oklch(0.986 0.012 76); /* #fffaf3 */
+    --exam-desk: oklch(0.948 0.011 75);
+    --exam-ink: oklch(0.26 0.016 55);
+    --exam-ink-2: oklch(0.44 0.03 58);
+    --exam-ink-3: oklch(0.51 0.03 60);
+    --exam-rule: oklch(0.91 0.014 75);
+    --exam-rule-strong: oklch(0.84 0.022 72);
+    --exam-control: oklch(0.58 0.035 62);
+    --exam-hover: oklch(0.96 0.009 75);
+    --exam-selected: oklch(0.928 0.015 72);
+    --exam-text-selection: oklch(0.88 0.03 70);
+    --exam-board: oklch(0.29 0.022 58);
+    --exam-board-raised: oklch(0.36 0.026 58);
+    --exam-board-rule: oklch(0.43 0.03 60);
+    --exam-on-board: oklch(0.954 0.015 75);
+    --exam-on-board-2: oklch(0.83 0.025 68);
+    --exam-correct: oklch(0.47 0.09 140);
+    --exam-correct-tint: oklch(0.94 0.025 135);
+    --exam-wrong: oklch(0.5 0.13 35);
+    --exam-wrong-tint: oklch(0.93 0.03 35);
+
+    /* ── Semantic tokens: components read only these ──────────────────────── */
+    /* Book roles: ground under the grain; paper = sheets laid on it; desk = wells; board =
+       dark book cloth (dock, exam bars, 404 cover); primary = persimmon with cocoa text; accent-fill =
+       persimmon that must reach 3:1 alone (progress, switches, rings); xp = honey, never text. */
+    --grain: var(--book-grain);
+    --color-ground: var(--book-ground);
+    --color-paper: var(--book-paper);
+    --color-desk: var(--book-desk);
+    --color-ink: var(--book-ink);
+    --color-ink-2: var(--book-ink-2);
+    --color-ink-3: var(--book-ink-3);
+    --color-rule: var(--book-rule);
+    --color-rule-strong: var(--book-rule-strong);
+    --color-control: var(--book-control);
+    --color-hover: var(--book-hover);
+    --color-raised: var(--book-raised);
+    --color-plate: var(--book-plate);
+    --color-tile: var(--book-tile);
+    --color-ground-shadow: var(--book-ground-shadow);
+    /* The book draws no outlines: shapes are told apart by fill. The sheet draws hairlines. */
+    --line-soft: transparent;
+    --line-button: transparent;
+    --color-selected: var(--book-selected);
+    --color-code-bg: var(--book-code-bg);
+    --color-text-selection: var(--book-text-selection);
+    --color-board: var(--book-board);
+    --color-board-raised: var(--book-board-raised);
+    --color-board-rule: var(--book-board-rule);
+    --color-on-board: var(--book-on-board);
+    --color-on-board-2: var(--book-on-board-2);
+    --color-attention: var(--book-attention);
+    --color-primary: var(--book-primary);
+    --color-primary-hover: var(--book-primary-hover);
+    --color-primary-press: var(--book-primary-press);
+    --color-on-primary: var(--book-on-primary);
+    --color-accent-fill: var(--book-accent-fill);
+    --color-accent-ink: var(--book-accent-ink);
+    --color-accent-tint: var(--book-accent-tint);
+    --color-correct: var(--book-correct);
+    --color-correct-tint: var(--book-correct-tint);
+    --color-wrong: var(--book-wrong);
+    --color-wrong-tint: var(--book-wrong-tint);
+    --color-info: var(--book-info);
+    --color-info-tint: var(--book-info-tint);
+    --color-xp: var(--book-xp);
+    --color-on-xp: var(--book-on-xp);
+    --color-danger: var(--book-wrong);
+    --color-danger-tint: var(--book-wrong-tint);
+    --focus-ring: var(--book-focus);
+    --focus-ring-on-board: var(--book-focus-on-board);
+    --shadow-ply-1: var(--book-shadow-ply-1);
+    --shadow-ply-2: var(--book-shadow-ply-2);
+    --shadow-ground: var(--book-shadow-ground);
+    --shadow-lift: var(--book-shadow-lift);
+    --scrim: var(--book-scrim);
+    --glyph-check: var(--book-glyph-check);
+    --glyph-chevron: var(--book-glyph-chevron);
+  }
+
+  /* ── Dark: a warm cocoa night, never black-green ────────────────────────── */
+  /* The same block twice: once for the system preference, once for the manual choice. */
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme='light']) {
+      color-scheme: dark;
+      --book-ground: oklch(0.215 0.018 55);
+      --book-paper: oklch(0.245 0.02 56);
+      --book-desk: oklch(0.19 0.016 55);
+      --book-ink: oklch(0.945 0.022 70);
+      --book-ink-2: oklch(0.84 0.035 66);
+      --book-ink-3: oklch(0.72 0.04 62);
+      --book-rule: oklch(0.33 0.025 57);
+      --book-rule-strong: oklch(0.4 0.03 58);
+      --book-control: oklch(0.6 0.045 60);
+      --book-hover: oklch(0.27 0.022 56);
+      --book-raised: oklch(0.3 0.024 57);
+      --book-plate: oklch(0.255 0.022 56);
+      --book-tile: oklch(0.3 0.024 57);
+      --book-ground-shadow: oklch(0.1 0.012 55 / 0.6);
+      --book-selected: oklch(0.32 0.05 50);
+      --book-code-bg: oklch(0.285 0.022 56);
+      --book-text-selection: oklch(0.42 0.07 50);
+      --book-board: oklch(0.3 0.026 57);
+      --book-board-raised: oklch(0.36 0.03 57);
+      --book-board-rule: oklch(0.42 0.034 58);
+      --book-on-board: oklch(0.946 0.023 71.8);
+      --book-on-board-2: oklch(0.842 0.036 65.9);
+      --book-attention: oklch(0.85 0.12 86);
+      --book-primary: oklch(0.722 0.152 48.1);
+      --book-primary-hover: oklch(0.768 0.131 51.3);
+      --book-primary-press: oklch(0.7 0.155 47.5);
+      --book-on-primary: oklch(0.215 0.018 55);
+      --book-accent-fill: oklch(0.722 0.152 48.1);
+      --book-accent-ink: oklch(0.784 0.118 48.3);
+      --book-accent-tint: oklch(0.33 0.05 48);
+      --book-correct: oklch(0.8 0.09 132);
+      --book-correct-tint: oklch(0.32 0.04 128);
+      --book-wrong: oklch(0.8 0.08 2);
+      --book-wrong-tint: oklch(0.31 0.045 5);
+      --book-info: oklch(0.8 0.05 245);
+      --book-info-tint: oklch(0.29 0.025 245);
+      --book-xp: oklch(0.85 0.12 86);
+      --book-on-xp: oklch(0.215 0.018 55);
+      --book-focus: oklch(0.945 0.022 70);
+      --book-focus-on-board: oklch(0.85 0.12 86);
+      --book-shadow-ply-1: 0 1px 2px oklch(0.08 0.01 55 / 0.4), 0 6px 14px -6px oklch(0.08 0.01 55 / 0.5);
+      --book-shadow-ply-2: 0 2px 6px oklch(0.08 0.01 55 / 0.45), 0 20px 44px -14px oklch(0.08 0.01 55 / 0.7);
+      --book-shadow-ground: 0 1px 0 oklch(0.33 0.025 57 / 0.8), 0 18px 28px -20px oklch(0.06 0.01 55 / 0.8);
+      --book-shadow-lift: 0 2px 0 oklch(0.33 0.025 57 / 0.8), 0 14px 22px -14px oklch(0.06 0.01 55 / 0.75);
+      --book-scrim: oklch(0.1 0.01 55 / 0.6);
+      --book-glyph-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23221a14' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 10.5l3.5 3.5 7.5-8'/%3E%3C/svg%3E");
+      --book-glyph-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23f6ebdf' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5.5 8l4.5 4.5L14.5 8'/%3E%3C/svg%3E");
+      --exam-ground: oklch(0.2 0.013 55);
+      --exam-paper: oklch(0.23 0.014 55);
+      --exam-desk: oklch(0.18 0.012 55);
+      --exam-ink: oklch(0.94 0.018 70);
+      --exam-ink-2: oklch(0.83 0.028 68);
+      --exam-ink-3: oklch(0.71 0.032 66);
+      --exam-rule: oklch(0.3 0.016 57);
+      --exam-rule-strong: oklch(0.37 0.02 58);
+      --exam-control: oklch(0.59 0.035 62);
+      --exam-hover: oklch(0.26 0.014 56);
+      --exam-selected: oklch(0.3 0.016 57);
+      --exam-text-selection: oklch(0.4 0.03 60);
+      --exam-board: oklch(0.15 0.019 55); /* cocoa at night, not warm black (AA rechecked) */
+      --exam-board-raised: oklch(0.24 0.016 56);
+      --exam-board-rule: oklch(0.31 0.018 57);
+      --exam-on-board: oklch(0.945 0.016 72);
+      --exam-on-board-2: oklch(0.81 0.025 68);
+      --exam-correct: oklch(0.8 0.09 140);
+      --exam-correct-tint: oklch(0.3 0.04 140);
+      --exam-wrong: oklch(0.79 0.09 35);
+      --exam-wrong-tint: oklch(0.3 0.045 35);
+    }
+  }
+
+  :root[data-theme='dark'] {
+    color-scheme: dark;
+    --book-ground: oklch(0.215 0.018 55);
+    --book-paper: oklch(0.245 0.02 56);
+    --book-desk: oklch(0.19 0.016 55);
+    --book-ink: oklch(0.945 0.022 70);
+    --book-ink-2: oklch(0.84 0.035 66);
+    --book-ink-3: oklch(0.72 0.04 62);
+    --book-rule: oklch(0.33 0.025 57);
+    --book-rule-strong: oklch(0.4 0.03 58);
+    --book-control: oklch(0.6 0.045 60);
+    --book-hover: oklch(0.27 0.022 56);
+    --book-raised: oklch(0.3 0.024 57);
+    --book-plate: oklch(0.255 0.022 56);
+    --book-tile: oklch(0.3 0.024 57);
+    --book-ground-shadow: oklch(0.1 0.012 55 / 0.6);
+    --book-selected: oklch(0.32 0.05 50);
+    --book-code-bg: oklch(0.285 0.022 56);
+    --book-text-selection: oklch(0.42 0.07 50);
+    --book-board: oklch(0.3 0.026 57);
+    --book-board-raised: oklch(0.36 0.03 57);
+    --book-board-rule: oklch(0.42 0.034 58);
+    --book-on-board: oklch(0.946 0.023 71.8);
+    --book-on-board-2: oklch(0.842 0.036 65.9);
+    --book-attention: oklch(0.85 0.12 86);
+    --book-primary: oklch(0.722 0.152 48.1);
+    --book-primary-hover: oklch(0.768 0.131 51.3);
+    --book-primary-press: oklch(0.7 0.155 47.5);
+    --book-on-primary: oklch(0.215 0.018 55);
+    --book-accent-fill: oklch(0.722 0.152 48.1);
+    --book-accent-ink: oklch(0.784 0.118 48.3);
+    --book-accent-tint: oklch(0.33 0.05 48);
+    --book-correct: oklch(0.8 0.09 132);
+    --book-correct-tint: oklch(0.32 0.04 128);
+    --book-wrong: oklch(0.8 0.08 2);
+    --book-wrong-tint: oklch(0.31 0.045 5);
+    --book-info: oklch(0.8 0.05 245);
+    --book-info-tint: oklch(0.29 0.025 245);
+    --book-xp: oklch(0.85 0.12 86);
+    --book-on-xp: oklch(0.215 0.018 55);
+    --book-focus: oklch(0.945 0.022 70);
+    --book-focus-on-board: oklch(0.85 0.12 86);
+    --book-shadow-ply-1: 0 1px 2px oklch(0.08 0.01 55 / 0.4), 0 6px 14px -6px oklch(0.08 0.01 55 / 0.5);
+    --book-shadow-ply-2: 0 2px 6px oklch(0.08 0.01 55 / 0.45), 0 20px 44px -14px oklch(0.08 0.01 55 / 0.7);
+    --book-shadow-ground: 0 1px 0 oklch(0.33 0.025 57 / 0.8), 0 18px 28px -20px oklch(0.06 0.01 55 / 0.8);
+    --book-shadow-lift: 0 2px 0 oklch(0.33 0.025 57 / 0.8), 0 14px 22px -14px oklch(0.06 0.01 55 / 0.75);
+    --book-scrim: oklch(0.1 0.01 55 / 0.6);
+    --book-glyph-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23221a14' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 10.5l3.5 3.5 7.5-8'/%3E%3C/svg%3E");
+    --book-glyph-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23f6ebdf' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5.5 8l4.5 4.5L14.5 8'/%3E%3C/svg%3E");
+    --exam-ground: oklch(0.2 0.013 55);
+    --exam-paper: oklch(0.23 0.014 55);
+    --exam-desk: oklch(0.18 0.012 55);
+    --exam-ink: oklch(0.94 0.018 70);
+    --exam-ink-2: oklch(0.83 0.028 68);
+    --exam-ink-3: oklch(0.71 0.032 66);
+    --exam-rule: oklch(0.3 0.016 57);
+    --exam-rule-strong: oklch(0.37 0.02 58);
+    --exam-control: oklch(0.59 0.035 62);
+    --exam-hover: oklch(0.26 0.014 56);
+    --exam-selected: oklch(0.3 0.016 57);
+    --exam-text-selection: oklch(0.4 0.03 60);
+    --exam-board: oklch(0.15 0.019 55); /* cocoa at night, not warm black (AA rechecked) */
+    --exam-board-raised: oklch(0.24 0.016 56);
+    --exam-board-rule: oklch(0.31 0.018 57);
+    --exam-on-board: oklch(0.945 0.016 72);
+    --exam-on-board-2: oklch(0.81 0.025 68);
+    --exam-correct: oklch(0.8 0.09 140);
+    --exam-correct-tint: oklch(0.3 0.04 140);
+    --exam-wrong: oklch(0.79 0.09 35);
+    --exam-wrong-tint: oklch(0.3 0.045 35);
+  }
+
+  /* ── Registers ──────────────────────────────────────────────────────────── */
+
+  /* The test sheet: sober warm paper and dark-brown ink, no grain, no persimmon, crisp
+     corners, no easing. The whole document takes it while an exam page is on screen, so the
+     page ground and the site bars around the hall go quiet too. */
+  [data-mode='exam'],
+  :root:has(.page[data-mode='exam'], .exam-session) {
+    --grain: none;
+    --radius-sm: var(--radius-exam-sm);
+    --radius: var(--radius-exam);
+    --radius-lg: var(--radius-exam);
+    --radius-control: var(--radius-exam-sm);
+    --radius-button: var(--radius-exam);
+    /* No easing in the exam: selections, flags, panels and navigation change instantly. */
+    --dur-ui: 0s;
+    /* Nothing moves under the finger either: a press is a fill change. */
+    --press-travel: 0px;
+    --color-ground: var(--exam-ground);
+    --color-paper: var(--exam-paper);
+    --color-desk: var(--exam-desk);
+    --color-ink: var(--exam-ink);
+    --color-ink-2: var(--exam-ink-2);
+    --color-ink-3: var(--exam-ink-3);
+    --color-rule: var(--exam-rule);
+    --color-rule-strong: var(--exam-rule-strong);
+    --color-control: var(--exam-control);
+    --color-hover: var(--exam-hover);
+    --color-raised: var(--exam-paper);
+    --color-plate: var(--exam-desk);
+    --color-tile: var(--exam-paper);
+    --color-ground-shadow: transparent;
+    --line-soft: var(--exam-rule-strong);
+    --line-button: var(--exam-control);
+    --color-selected: var(--exam-selected);
+    --color-text-selection: var(--exam-text-selection);
+    --color-board: var(--exam-board);
+    --color-board-raised: var(--exam-board-raised);
+    --color-board-rule: var(--exam-board-rule);
+    --color-on-board: var(--exam-on-board);
+    --color-on-board-2: var(--exam-on-board-2);
+    --color-correct: var(--exam-correct);
+    --color-correct-tint: var(--exam-correct-tint);
+    --color-wrong: var(--exam-wrong);
+    --color-wrong-tint: var(--exam-wrong-tint);
+    --color-code-bg: var(--exam-desk);
+    --color-attention: var(--book-attention);
+    /* Ink on paper: the strongest mark on the page in both themes. */
+    --color-primary: var(--exam-ink);
+    --color-primary-hover: var(--exam-ink-2);
+    --color-primary-press: var(--exam-ink-2);
+    --color-on-primary: var(--exam-paper);
+    --color-accent-fill: var(--exam-ink);
+    --color-accent-ink: var(--exam-ink);
+    --color-accent-tint: var(--exam-selected);
+    --color-danger: var(--exam-wrong);
+    --color-danger-tint: var(--exam-wrong-tint);
+    --color-info: var(--exam-ink-2);
+    --color-info-tint: var(--exam-desk);
+    --focus-ring: var(--exam-ink);
+    --shadow-ground: none;
+    --shadow-lift: none;
+    /* The site mark goes to ink with the rest of the hall. */
+    --mark-ear: var(--exam-ink-2);
+    --mark-face: var(--exam-ink);
+    --mark-line: var(--exam-paper);
+  }
+
+  /* Study is the book itself. It restates the book's map so Tori's spot inside the exam
+     report (MascotSlot) is still the book. */
+  [data-mode='study'] {
+    --radius-sm: var(--radius-book-sm);
+    --radius: var(--radius-book);
+    --radius-lg: var(--radius-book-lg);
+    --radius-control: 12px;
+    --radius-button: var(--radius-pill);
+    --dur-ui: var(--dur-fast);
+    --press-travel: 2px;
+    --grain: var(--book-grain);
+    --color-ground: var(--book-ground);
+    --color-paper: var(--book-paper);
+    --color-desk: var(--book-desk);
+    --color-ink: var(--book-ink);
+    --color-ink-2: var(--book-ink-2);
+    --color-ink-3: var(--book-ink-3);
+    --color-rule: var(--book-rule);
+    --color-rule-strong: var(--book-rule-strong);
+    --color-control: var(--book-control);
+    --color-hover: var(--book-hover);
+    --color-raised: var(--book-raised);
+    --color-plate: var(--book-plate);
+    --color-tile: var(--book-tile);
+    --color-ground-shadow: var(--book-ground-shadow);
+    /* The book draws no outlines: shapes are told apart by fill. The sheet draws hairlines. */
+    --line-soft: transparent;
+    --line-button: transparent;
+    --color-selected: var(--book-selected);
+    --color-code-bg: var(--book-code-bg);
+    --color-text-selection: var(--book-text-selection);
+    --color-board: var(--book-board);
+    --color-board-raised: var(--book-board-raised);
+    --color-board-rule: var(--book-board-rule);
+    --color-on-board: var(--book-on-board);
+    --color-on-board-2: var(--book-on-board-2);
+    --color-attention: var(--book-attention);
+    --color-primary: var(--book-primary);
+    --color-primary-hover: var(--book-primary-hover);
+    --color-primary-press: var(--book-primary-press);
+    --color-on-primary: var(--book-on-primary);
+    --color-accent-fill: var(--book-accent-fill);
+    --color-accent-ink: var(--book-accent-ink);
+    --color-accent-tint: var(--book-accent-tint);
+    --color-correct: var(--book-correct);
+    --color-correct-tint: var(--book-correct-tint);
+    --color-wrong: var(--book-wrong);
+    --color-wrong-tint: var(--book-wrong-tint);
+    --color-info: var(--book-info);
+    --color-info-tint: var(--book-info-tint);
+    --color-xp: var(--book-xp);
+    --color-on-xp: var(--book-on-xp);
+    --color-danger: var(--book-wrong);
+    --color-danger-tint: var(--book-wrong-tint);
+    --focus-ring: var(--book-focus);
+    --focus-ring-on-board: var(--book-focus-on-board);
+    --shadow-ply-1: var(--book-shadow-ply-1);
+    --shadow-ply-2: var(--book-shadow-ply-2);
+    --shadow-ground: var(--book-shadow-ground);
+    --shadow-lift: var(--book-shadow-lift);
+    --scrim: var(--book-scrim);
+    --glyph-check: var(--book-glyph-check);
+    --glyph-chevron: var(--book-glyph-chevron);
+  }
+
+  /* A band of dark book cloth (the exam's bars and notices, the practice dock, the 404
+     cover). Text is cream and focus rings turn honey. */
+  [data-surface='board'] {
+    --focus-ring: var(--focus-ring-on-board);
+    color: var(--color-on-board);
+    background-color: var(--color-board);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :root,
+    [data-mode='study'] {
+      --dur-step: 0s;
+      --dur-fast: 0s;
+      --dur-base: 0s;
+      --dur-slow: 0s;
+      --dur-ui: 0s;
+      --dur-press: 0s;
+      --press-travel: 0px;
+    }
+  }
+}

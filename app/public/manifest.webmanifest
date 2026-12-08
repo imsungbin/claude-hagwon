@@ -1,0 +1,18 @@
+{
+  "name": "Claude 학원",
+  "short_name": "Claude 학원",
+  "description": "Claude 자격증 시험을 준비하는 모의고사와 학습 도구입니다. Anthropic과 관계없는 비공식 학습 서비스입니다.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f8efe6",
+  "theme_color": "#f8efe6",
+  "icons": [
+    { "src": "favicon.svg", "type": "image/svg+xml", "sizes": "any", "purpose": "any" },
+    { "src": "icon-192.png", "type": "image/png", "sizes": "192x192", "purpose": "any" },
+    { "src": "icon-512.png", "type": "image/png", "sizes": "512x512", "purpose": "any" },
+    { "src": "icon-512.png", "type": "image/png", "sizes": "512x512", "purpose": "maskable" }
+  ]
+}

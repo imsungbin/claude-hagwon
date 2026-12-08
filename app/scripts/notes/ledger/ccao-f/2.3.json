@@ -1,0 +1,189 @@
+{
+  "examCode": "CCAO-F",
+  "taskId": "2.3",
+  "facts": [
+    {
+      "id": "f1",
+      "claim": "Claude should not be the single source of truth and high-stakes advice needs careful scrutiny.",
+      "url": "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f2",
+      "claim": "Trust in AI works like a dial: the doctor example contrasts accepting trivial advice with seeking a second opinion before surgery.",
+      "url": "https://academy.claude.com/tutorials/can-you-trust-what-ai-tells-you",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f3",
+      "claim": "The level of scrutiny is something the user sets, rather than a yes-or-no judgment about trust.",
+      "url": "https://academy.claude.com/tutorials/can-you-trust-what-ai-tells-you",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f4",
+      "claim": "Deployment Diligence is taking responsibility for verifying and vouching for outputs that are used or shared.",
+      "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-diligence",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f5",
+      "claim": "Transparency Diligence means being honest about AI's role in the work with everyone who needs to know.",
+      "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-diligence",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f6",
+      "claim": "Expectations for disclosure and verification differ between personal, academic and professional contexts.",
+      "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-diligence",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f7",
+      "claim": "Using AI does not remove the user's accountability for checking results or the duty to be transparent about AI's role.",
+      "url": "https://academy.claude.com/courses/claude-101/getting-better-results",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f8",
+      "claim": "For high-stakes work, key facts should be verified independently.",
+      "url": "https://academy.claude.com/courses/claude-101/getting-better-results",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f9",
+      "claim": "Reproducing an analysis the user already completed shows whether a task is safe to delegate.",
+      "url": "https://academy.claude.com/courses/claude-101/getting-better-results",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f10",
+      "claim": "Techniques that reduce hallucination do not eliminate it, so critical information in high-stakes decisions must still be validated.",
+      "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f11",
+      "claim": "Lack of domain expertise was the most named barrier to checking Claude's work.",
+      "url": "https://academy.claude.com/tutorials/discernment-toolkit",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f12",
+      "claim": "The toolkit suggests knowing who to call for a second read outside one's own expertise and reaching out before shipping.",
+      "url": "https://academy.claude.com/tutorials/discernment-toolkit",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f13",
+      "claim": "Some users added approval gates at each step of a multi-step task instead of reviewing only at the end.",
+      "url": "https://academy.claude.com/tutorials/discernment-toolkit",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f14",
+      "claim": "A reviewer that was not involved in producing the work is more likely to catch errors or dangerous assumptions.",
+      "url": "https://academy.claude.com/tutorials/discernment-toolkit",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f15",
+      "claim": "Errors caught too late led some users to change their workflows, not just to check harder.",
+      "url": "https://academy.claude.com/tutorials/discernment-toolkit",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f16",
+      "claim": "Being the human in the loop means deciding what problems AI should solve, not only overseeing it.",
+      "url": "https://academy.claude.com/courses/ai-fluency-for-small-businesses/human-in-the-loop",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f17",
+      "claim": "Writing an AI policy involves naming the work where judgment, relationships or accountability are non-negotiable and stays with a person.",
+      "url": "https://academy.claude.com/courses/ai-fluency-for-small-businesses/human-in-the-loop",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f18",
+      "claim": "The most effective use combines human and AI strengths, with humans supplying critical thinking, judgment and ethical oversight.",
+      "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations/capabilities-limitations",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f19",
+      "claim": "Even the most advanced AI systems benefit from human judgment and oversight.",
+      "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-discernment",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f20",
+      "claim": "The more precise and consequential-looking a claim (names, dates, statistics, citations), the more it warrants verification.",
+      "url": "https://academy.claude.com/courses/ai-capabilities-and-limitations/next-token-prediction",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f21",
+      "claim": "Claude may claim to have sent an email or produced an external document, but it has no access to tools that are not integrated.",
+      "url": "https://support.claude.com/en/articles/8241188-claude-is-producing-links-that-don-t-work-and-falsely-claiming-that-it-has-sent-emails-or-produced-external-documents-what-s-going-on",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f22",
+      "claim": "Without tools Claude has no information after its training cutoff, so it cannot know about developments after that date.",
+      "url": "https://academy.claude.com/courses/ai-capabilities-and-limitations/knowledge",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f23",
+      "claim": "In the loop, the user integrates their own expertise and takes responsibility for the final output.",
+      "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations/the-description-discernment-loop",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f24",
+      "claim": "Fine-tuning leaves loose calibration between stated confidence and actual reliability, so confident wording is not evidence of reliability.",
+      "url": "https://academy.claude.com/courses/ai-capabilities-and-limitations/how-ai-gets-its-character",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f25",
+      "claim": "The exam guide frames this task as evaluating the risk and accountability profile of an AI-assisted work product, including consequence of error, internal-draft versus external-delivery standards, and what must be verified, corrected or escalated.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f26",
+      "claim": "In the guide's sample-question rationale, the client brief is an external deliverable for which the manager remains accountable.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+      "checked": "2026-12-05"
+    }
+  ],
+  "reading": [
+    {
+      "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-diligence",
+      "title": "A closer look at Diligence",
+      "why": "Deployment and Transparency Diligence, and context-dependent expectations."
+    },
+    {
+      "url": "https://academy.claude.com/tutorials/can-you-trust-what-ai-tells-you",
+      "title": "Can you trust what AI tells you?",
+      "why": "Trust as a dial: scrutiny proportional to stakes."
+    },
+    {
+      "url": "https://academy.claude.com/tutorials/discernment-toolkit",
+      "title": "How people check Claude's work",
+      "why": "Approval gates, second readers, independent reviewers."
+    },
+    {
+      "url": "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on",
+      "title": "Claude is providing incorrect or misleading responses...",
+      "why": "Help-centre advice on high-stakes use."
+    },
+    {
+      "url": "https://academy.claude.com/courses/ai-fluency-for-small-businesses/human-in-the-loop",
+      "title": "Human in the loop",
+      "why": "Deciding what stays with a person."
+    }
+  ]
+}

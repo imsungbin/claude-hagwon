@@ -1,0 +1,258 @@
+{
+  "examCode": "CCAR-F",
+  "taskId": "3.6",
+  "facts": [
+    {
+      "id": "f1",
+      "claim": "Adding -p (or --print) to a claude command runs it non-interactively.",
+      "url": "https://code.claude.com/docs/en/headless.md",
+      "checked": "2026-12-05",
+      "point": 0
+    },
+    {
+      "id": "f2",
+      "claim": "claude -p runs once and exits, which is how Claude Code is used in CI jobs, git hooks and shell loops.",
+      "url": "https://code.claude.com/docs/en/best-practices.md",
+      "checked": "2026-12-05",
+      "point": 4
+    },
+    {
+      "id": "f3",
+      "claim": "Running Claude non-interactively is the documented route for CI, pre-commit hooks and batch processing.",
+      "url": "https://code.claude.com/docs/en/common-workflows.md",
+      "checked": "2026-12-05",
+      "point": 4
+    },
+    {
+      "id": "f4",
+      "claim": "--output-format json with --json-schema returns output conforming to a schema, with the structured result in the structured_output field.",
+      "url": "https://code.claude.com/docs/en/headless.md",
+      "checked": "2026-12-05",
+      "point": 1
+    },
+    {
+      "id": "f5",
+      "claim": "If the --json-schema value is not a valid JSON Schema, claude exits with an error.",
+      "url": "https://code.claude.com/docs/en/headless.md",
+      "checked": "2026-12-05",
+      "point": 5
+    },
+    {
+      "id": "f6",
+      "claim": "--json-schema is available in print mode only.",
+      "url": "https://code.claude.com/docs/en/cli-reference.md",
+      "checked": "2026-12-05",
+      "point": 1
+    },
+    {
+      "id": "f7",
+      "claim": "--output-format json gives a single result object to parse, and stream-json with --verbose streams events as they happen.",
+      "url": "https://code.claude.com/docs/en/best-practices.md",
+      "checked": "2026-12-05",
+      "point": 1
+    },
+    {
+      "id": "f8",
+      "claim": "stream-json with --verbose and --include-partial-messages emits one JSON event per line as tokens are generated.",
+      "url": "https://code.claude.com/docs/en/headless.md",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f9",
+      "claim": "CLAUDE.md in the repository root can define code style, review criteria and project rules that Claude follows in GitHub Actions runs.",
+      "url": "https://code.claude.com/docs/en/github-actions.md",
+      "checked": "2026-12-05",
+      "point": 2
+    },
+    {
+      "id": "f10",
+      "claim": "In GitLab CI/CD, Claude reads the root CLAUDE.md during runs and follows its coding standards and review criteria.",
+      "url": "https://code.claude.com/docs/en/gitlab-ci-cd.md",
+      "checked": "2026-12-05",
+      "point": 2
+    },
+    {
+      "id": "f11",
+      "claim": "The local /code-review follows your CLAUDE.md, including in a non-interactive -p run.",
+      "url": "https://code.claude.com/docs/en/code-review-local.md",
+      "checked": "2026-12-05",
+      "point": 2
+    },
+    {
+      "id": "f12",
+      "claim": "--bare makes claude -p skip auto-discovery of hooks, skills, custom commands, subagents, MCP servers, auto memory and CLAUDE.md.",
+      "url": "https://code.claude.com/docs/en/headless.md",
+      "checked": "2026-12-05",
+      "point": 2
+    },
+    {
+      "id": "f13",
+      "claim": "Without --bare, claude -p loads hooks, skills and CLAUDE.md like an interactive session, including anything in the working directory or ~/.claude.",
+      "url": "https://code.claude.com/docs/en/headless.md",
+      "checked": "2026-12-05",
+      "point": 2
+    },
+    {
+      "id": "f14",
+      "claim": "Without --bare, a -p session runs the project's settings hooks and connects its .mcp.json servers even in a folder never trusted.",
+      "url": "https://code.claude.com/docs/en/headless.md",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f15",
+      "claim": "--bare is the recommended mode for scripted and SDK calls that do not need hooks and is planned to become the default for -p.",
+      "url": "https://code.claude.com/docs/en/headless.md",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f16",
+      "claim": "In scripts, --allowedTools pre-approves tools and --permission-mode dontAsk refuses anything else that would have prompted.",
+      "url": "https://code.claude.com/docs/en/best-practices.md",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f17",
+      "claim": "--permission-prompts none denies anything that would prompt when nobody is available to answer, such as a scheduled job.",
+      "url": "https://code.claude.com/docs/en/headless.md",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f18",
+      "claim": "Unattended runs should have a cap such as --max-turns or --max-budget-usd.",
+      "url": "https://code.claude.com/docs/en/best-practices.md",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f19",
+      "claim": "Code review by a fresh subagent that never saw the conversation is not swayed by the reasoning that produced the code.",
+      "url": "https://code.claude.com/docs/en/best-practices.md",
+      "checked": "2026-12-05",
+      "point": 3
+    },
+    {
+      "id": "f20",
+      "claim": "A second session that did not watch the code being written is an easy independent reviewer.",
+      "url": "https://code.claude.com/docs/en/best-practices.md",
+      "checked": "2026-12-05",
+      "point": 3
+    },
+    {
+      "id": "f21",
+      "claim": "A fresh reviewer helps because it has not seen your reasoning, which differs from simply delegating to a subagent.",
+      "url": "https://code.claude.com/docs/en/best-practices.md",
+      "checked": "2026-12-05",
+      "point": 3
+    },
+    {
+      "id": "f22",
+      "claim": "A later automatic review in the managed Code Review service focuses on what changed since the last review and posts fewer nits and pre-existing findings.",
+      "url": "https://code.claude.com/docs/en/code-review-pull-requests.md",
+      "checked": "2026-12-05",
+      "point": 6
+    },
+    {
+      "id": "f23",
+      "claim": "The managed Code Review service reads the root CLAUDE.md plus the CLAUDE.md files in the parent directories of each changed file.",
+      "url": "https://code.claude.com/docs/en/code-review-customize.md",
+      "checked": "2026-12-05",
+      "point": 2
+    },
+    {
+      "id": "f24",
+      "claim": "Handing Claude a file with @ instead of describing it is the documented way to give it content it needs.",
+      "url": "https://code.claude.com/docs/en/best-practices.md",
+      "checked": "2026-12-05",
+      "point": 7
+    },
+    {
+      "id": "f25",
+      "claim": "The single most useful CLAUDE.md line in a repo that already has a check is the command that runs it.",
+      "url": "https://code.claude.com/docs/en/best-practices.md",
+      "checked": "2026-12-05",
+      "point": 8
+    },
+    {
+      "id": "f26",
+      "claim": "CLAUDE.md works best when it holds only what Claude cannot work out from the code, such as how to confirm work in this repo.",
+      "url": "https://code.claude.com/docs/en/best-practices.md",
+      "checked": "2026-12-05",
+      "point": 8
+    },
+    {
+      "id": "f27",
+      "claim": "The exam guide teaches running Claude Code in CI with -p to prevent interactive input hangs.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 4
+    },
+    {
+      "id": "f28",
+      "claim": "The exam guide teaches --output-format json with --json-schema to produce machine-parseable findings for automated inline PR comments.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 5
+    },
+    {
+      "id": "f29",
+      "claim": "The exam guide teaches including prior review findings when re-running reviews after new commits and asking for only new or still-unaddressed issues.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 6
+    },
+    {
+      "id": "f30",
+      "claim": "The exam guide teaches providing existing test files in context so test generation avoids duplicate scenarios.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 7
+    },
+    {
+      "id": "f31",
+      "claim": "The exam guide teaches documenting testing standards, valuable test criteria and available fixtures in CLAUDE.md.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 8
+    },
+    {
+      "id": "f32",
+      "claim": "The exam guide names CLAUDE.md as the mechanism for giving project context to CI-invoked Claude Code.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 2
+    },
+    {
+      "id": "f33",
+      "claim": "The exam guide says the session that generated code is less effective at reviewing its own changes than an independent review instance.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 3
+    }
+  ],
+  "reading": [
+    {
+      "url": "https://code.claude.com/docs/en/headless.md",
+      "title": "Run Claude Code programmatically",
+      "why": "Official reference for -p, --output-format, --json-schema, --bare and permission flags."
+    },
+    {
+      "url": "https://code.claude.com/docs/en/github-actions.md",
+      "title": "Claude Code GitHub Actions",
+      "why": "Shows CLAUDE.md as project standards for CI runs."
+    },
+    {
+      "url": "https://code.claude.com/docs/en/gitlab-ci-cd.md",
+      "title": "Claude Code GitLab CI/CD",
+      "why": "GitLab equivalent with CLAUDE.md configuration."
+    },
+    {
+      "url": "https://code.claude.com/docs/en/best-practices.md",
+      "title": "Best practices for Claude Code",
+      "why": "Section \"Run Claude from a script\" and independent-reviewer guidance."
+    },
+    {
+      "url": "https://code.claude.com/docs/en/code-review-pull-requests.md",
+      "title": "Code Review pull requests",
+      "why": "How the managed review handles later reviews after new commits."
+    }
+  ]
+}

@@ -1,0 +1,260 @@
+{
+  "examCode": "CCAR-F",
+  "taskId": "2.5",
+  "facts": [
+    {
+      "id": "f1",
+      "claim": "Grep searches file contents for patterns.",
+      "url": "https://code.claude.com/docs/en/tools-reference.md",
+      "checked": "2026-12-05",
+      "point": 0
+    },
+    {
+      "id": "f2",
+      "claim": "Glob finds files by name pattern.",
+      "url": "https://code.claude.com/docs/en/tools-reference.md",
+      "checked": "2026-12-05",
+      "point": 1
+    },
+    {
+      "id": "f3",
+      "claim": "Read returns file contents with line numbers.",
+      "url": "https://code.claude.com/docs/en/tools-reference.md",
+      "checked": "2026-12-05",
+      "point": 2
+    },
+    {
+      "id": "f4",
+      "claim": "Edit requires old_string to appear exactly once; otherwise Claude supplies more context or sets replace_all.",
+      "url": "https://code.claude.com/docs/en/tools-reference.md",
+      "checked": "2026-12-05",
+      "point": 3
+    },
+    {
+      "id": "f5",
+      "claim": "Write creates a new file or overwrites an existing one with the full content provided.",
+      "url": "https://code.claude.com/docs/en/tools-reference.md",
+      "checked": "2026-12-05",
+      "point": 2
+    },
+    {
+      "id": "f6",
+      "claim": "For partial changes to an existing file, Claude uses Edit rather than Write.",
+      "url": "https://code.claude.com/docs/en/tools-reference.md",
+      "checked": "2026-12-05",
+      "point": 2
+    },
+    {
+      "id": "f7",
+      "claim": "Edit matches old_string exactly, so a single whitespace or indentation difference causes a miss.",
+      "url": "https://code.claude.com/docs/en/tools-reference.md",
+      "checked": "2026-12-05",
+      "point": 3
+    },
+    {
+      "id": "f8",
+      "claim": "Edit performs exact string replacement of old_string by new_string.",
+      "url": "https://code.claude.com/docs/en/tools-reference.md",
+      "checked": "2026-12-05",
+      "point": 2
+    },
+    {
+      "id": "f9",
+      "claim": "Older models always require a read before Write to an existing file, and a Write to an unread file fails with an error.",
+      "url": "https://code.claude.com/docs/en/tools-reference.md",
+      "checked": "2026-12-05",
+      "point": 6
+    },
+    {
+      "id": "f10",
+      "claim": "Glob supports ** for recursive matching, for example **/*.js for all .js files at any depth.",
+      "url": "https://code.claude.com/docs/en/tools-reference.md",
+      "checked": "2026-12-05",
+      "point": 5
+    },
+    {
+      "id": "f11",
+      "claim": "Glob results are sorted by modification time and capped at 100 files.",
+      "url": "https://code.claude.com/docs/en/tools-reference.md",
+      "checked": "2026-12-05",
+      "point": 5
+    },
+    {
+      "id": "f12",
+      "claim": "Glob does not respect .gitignore by default, while Grep skips gitignored files.",
+      "url": "https://code.claude.com/docs/en/tools-reference.md",
+      "checked": "2026-12-05",
+      "point": 1
+    },
+    {
+      "id": "f13",
+      "claim": "On macOS, Linux and WSL, Glob and Grep are left out of the default tool set and Claude searches through Bash with find and grep.",
+      "url": "https://code.claude.com/docs/en/tools-reference.md",
+      "checked": "2026-12-05",
+      "point": 0
+    },
+    {
+      "id": "f14",
+      "claim": "Grep uses ripgrep regex syntax, not POSIX grep, so metacharacters need escaping.",
+      "url": "https://code.claude.com/docs/en/tools-reference.md",
+      "checked": "2026-12-05",
+      "point": 4
+    },
+    {
+      "id": "f15",
+      "claim": "Grep's default output mode returns only file paths without line content.",
+      "url": "https://code.claude.com/docs/en/tools-reference.md",
+      "checked": "2026-12-05",
+      "point": 4
+    },
+    {
+      "id": "f16",
+      "claim": "Bash executes shell commands in the user's environment.",
+      "url": "https://code.claude.com/docs/en/tools-reference.md",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f17",
+      "claim": "File reads and Grep need no approval inside the working directory.",
+      "url": "https://code.claude.com/docs/en/permissions.md",
+      "checked": "2026-12-05",
+      "point": 0
+    },
+    {
+      "id": "f18",
+      "claim": "Claude chooses tools from the prompt and from what it learns along the way.",
+      "url": "https://code.claude.com/docs/en/how-claude-code-works.md",
+      "checked": "2026-12-05",
+      "point": 7
+    },
+    {
+      "id": "f19",
+      "claim": "Each tool use gives Claude new information that informs the next step.",
+      "url": "https://code.claude.com/docs/en/how-claude-code-works.md",
+      "checked": "2026-12-05",
+      "point": 7
+    },
+    {
+      "id": "f20",
+      "claim": "Claude delegates codebase searches to Explore, which keeps exploration results out of the main conversation context.",
+      "url": "https://code.claude.com/docs/en/sub-agents.md",
+      "checked": "2026-12-05",
+      "point": 7
+    },
+    {
+      "id": "f21",
+      "claim": "A code intelligence plugin lets Claude jump to a definition instead of reading through many files.",
+      "url": "https://code.claude.com/docs/en/best-practices.md",
+      "checked": "2026-12-05",
+      "point": 7
+    },
+    {
+      "id": "f22",
+      "claim": "Broad codebase searches go to the built-in Explore agent.",
+      "url": "https://code.claude.com/docs/en/best-practices.md",
+      "checked": "2026-12-05",
+      "point": 7
+    },
+    {
+      "id": "f23",
+      "claim": "A read cut short with a PARTIAL view notice does not count as reading the file before an edit.",
+      "url": "https://code.claude.com/docs/en/tools-reference.md",
+      "checked": "2026-12-05",
+      "point": 6
+    },
+    {
+      "id": "f24",
+      "claim": "The exam guide states that when Edit fails due to non-unique text matches, Read + Write should be used as a fallback for reliable file modifications.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 3
+    },
+    {
+      "id": "f25",
+      "claim": "The exam guide states that Read should load full file contents followed by Write when Edit cannot find unique anchor text.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 6
+    },
+    {
+      "id": "f26",
+      "claim": "The exam guide states that function usage across wrapper modules should be traced by first identifying all exported names, then searching for each name across the codebase.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 8
+    },
+    {
+      "id": "f27",
+      "claim": "The exam guide assigns Grep to content search, such as function names, error messages or import statements.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 0
+    },
+    {
+      "id": "f28",
+      "claim": "The exam guide assigns Glob to file path pattern matching by name or extension.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 1
+    },
+    {
+      "id": "f29",
+      "claim": "The exam guide assigns Read/Write to full file operations and Edit to targeted modifications using unique text matching.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 2
+    },
+    {
+      "id": "f30",
+      "claim": "The exam guide describes building understanding incrementally: Grep for entry points, then Read to follow imports, rather than reading all files upfront.",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "checked": "2026-12-05",
+      "point": 7
+    },
+    {
+      "id": "f31",
+      "claim": "Bash is marked as needing permission in Manual mode but runs a built-in set of read-only commands without prompting.",
+      "url": "https://code.claude.com/docs/en/tools-reference.md",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f32",
+      "claim": "Bash rules match the whole command text, with * standing in for any text.",
+      "url": "https://code.claude.com/docs/en/permissions.md",
+      "checked": "2026-12-05"
+    },
+    {
+      "id": "f33",
+      "claim": "In the permission rule documentation, git log appears as an example of a Bash command pattern, where Bash(git log *) matches git log.",
+      "url": "https://code.claude.com/docs/en/permissions.md",
+      "checked": "2026-12-05"
+    }
+  ],
+  "reading": [
+    {
+      "url": "https://code.claude.com/docs/en/tools-reference.md",
+      "title": "Tools reference (Claude Code)",
+      "why": "Exact behavior of Edit, Glob, Grep, Read, Write and Bash, including defaults per platform."
+    },
+    {
+      "url": "https://code.claude.com/docs/en/how-claude-code-works.md",
+      "title": "How Claude Code works",
+      "why": "The agentic loop: search, read, edit, verify, each result informing the next step."
+    },
+    {
+      "url": "https://code.claude.com/docs/en/permissions.md",
+      "title": "Configure permissions",
+      "why": "Which tools need approval: reads and Grep do not, Bash and file edits do."
+    },
+    {
+      "url": "https://code.claude.com/docs/en/sub-agents.md",
+      "title": "Create custom subagents",
+      "why": "The built-in Explore subagent for broad codebase searches."
+    },
+    {
+      "url": "https://code.claude.com/docs/en/best-practices.md",
+      "title": "Best practices for Claude Code",
+      "why": "Delegating broad searches and code intelligence to avoid reading many files."
+    }
+  ]
+}
